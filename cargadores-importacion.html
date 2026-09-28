@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://unpkg.com https://*.basemaps.cartocdn.com https://server.arcgisonline.com https://*.tile.opentopomap.org https://*.tile.openstreetmap.org https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://www.google.cl https://*.doubleclick.net; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.google.com https://*.doubleclick.net https://www.googletagmanager.com https://www.google.cl; base-uri 'self'; frame-src https://www.googletagmanager.com; form-action 'none'; object-src 'none'">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-NM4KNK6H');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0C4Z3N1KZJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date()); gtag('config', 'G-0C4Z3N1KZJ'); </script>
+<!-- End Google tag (gtag.js) -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Importaciones de cargadores EV — Energías Futuro</title>
+<meta name="description" content="Cuántos cargadores para vehículo eléctrico entran a Chile, de qué potencia, quién los trae y desde dónde — reconstruido desde la microdata aduanera, fila a fila.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/estilo.css?v=260928a">
+<script>var _pwv=Math.floor(Date.now()/6e5)</script>
+<script>document.write('<link rel="preload" as="script" href="data/cargadores_importacion.js?v='+_pwv+'">')</script>
+<script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NM4KNK6H"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<main>
+  <h1>Importaciones de cargadores EV</h1>
+  <p class="sub">Cuánto entra, de qué potencia, quién lo trae y desde dónde: la microdata aduanera
+  de convertidores estáticos (partida 8504.40), curada fila a fila para aislar los cargadores de
+  vehículo eléctrico del resto (UPS, variadores de frecuencia, inversores solares, cargadores de
+  teléfono).</p>
+  <p class="nota" id="nota"></p>
+
+  <div class="tarjeta">
+    <h2 style="margin-top:0">Valor CIF importado por mes (USD)</h2>
+    <div id="g-mensual"></div>
+  </div>
+
+  <div class="fila2">
+    <div class="tarjeta">
+      <h2 style="margin-top:0">Completos vs. componentes (CIF, 12 meses)</h2>
+      <div id="g-tipo"></div>
+      <p class="nota">Módulos y gabinetes de potencia se suman a un cargador ya instalado para
+      ampliar su capacidad; un dispensador es la mitad de salida de un sistema DC dividido. Ninguno
+      es un equipo independiente.</p>
+    </div>
+    <div class="tarjeta">
+      <h2 style="margin-top:0">Por banda de potencia — solo completos (CIF, 12 meses)</h2>
+      <div id="g-potencia"></div>
+    </div>
+  </div>
+
+  <div class="fila2">
+    <div class="tarjeta">
+      <h2 style="margin-top:0">Por país de origen (CIF, 12 meses)</h2>
+      <div id="g-pais"></div>
+    </div>
+    <div class="tarjeta">
+      <h2 style="margin-top:0">Top marcas (CIF, 12 meses)</h2>
+      <div id="g-marca"></div>
+    </div>
+  </div>
+</main>
+<script>document.write('<script src="data/cargadores_importacion.js?v='+_pwv+'"><\/script>')</script>
+<script src="assets/comun.js?v=260928a"></script>
+<script>
+PW.montarNav("cargadores-importacion.html"); const D = PW_DATA.cargadores_importacion;
+document.getElementById("nota").textContent =
+  "Último mes publicado: " + D.ultimo_mes + ". " + D.nota;
+// Millones con un decimal colapsa a "US$0M" todo lo que este bajo 50 mil, y en estas barras
+// hay valores reales de entre 1.900 y 44.000 dolares: siete de ellos se leian como cero. Bajo el
+// millon se muestra la cifra completa, que es exacta y cabe igual.
+const usd = v => "US$" + (v >= 1e6 ? PW.fmt(v / 1e6, 1) + "M" : PW.fmt(v, 0));
+const desde = D.mensual.findIndex(m => m.ym >= "2019-01");
+const mensual = D.mensual.slice(desde);
+PW.lineas("g-mensual", {
+  labels: mensual.map(m => m.ym),
+  series: [{ nombre: "CIF USD", valores: mensual.map(m => m.cif_usd) }],
+  fmtV: v => "US$" + PW.fmt(v),
+  fmtY: v => "US$" + PW.fmt(v / 1e6, 1) + "M",
+  alto: 260,
+});
+PW.barras("g-tipo", {
+  items: D.tipo_equipo_12m.map(t => ({
+    nombre: ({cargador_completo:"Cargador completo", modulo_potencia:"Módulo de potencia",
+              gabinete_potencia:"Gabinete de potencia", dispensador:"Dispensador",
+              cable_accesorio:"Cable/accesorio"})[t.tipo] || t.tipo,
+    valor: t.cif_usd, extra: PW.fmt(t.unidades) + " unidades",
+  })),
+  fmtV: usd,
+});
+PW.barras("g-potencia", {
+  items: D.banda_potencia_12m.map(b => ({
+    nombre: b.banda, valor: b.cif_usd, extra: PW.fmt(b.unidades) + " unidades",
+  })),
+  color: PW.color("--s2"),
+  fmtV: usd,
+});
+PW.barras("g-pais", {
+  items: D.pais_12m.map(p => ({ nombre: p.pais, valor: p.cif_usd })),
+  color: PW.color("--s3"),
+  fmtV: usd,
+});
+PW.barras("g-marca", {
+  items: D.marca_12m.map(m => ({
+    nombre: m.marca, valor: m.cif_usd, extra: PW.fmt(m.unidades) + " unidades",
+  })),
+  color: PW.color("--s4"),
+  fmtV: usd,
+});
+</script>
+</body>
+</html>
