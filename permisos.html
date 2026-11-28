@@ -71,6 +71,15 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <p class="nota" id="proy-metodo"></p>
   </div>
 
+  <div class="tarjeta" id="tarjeta-sim2026">
+    <h2>Simulación 2026: la flota eléctrica <span class="pill" style="background:var(--warning);color:#1a1a1a;border-color:transparent">SIMULACIÓN</span></h2>
+    <div class="aviso-borrador" id="sim26-aviso"></div>
+    <div class="kpis" id="sim26-cards"></div>
+    <div id="sim26-chart"></div>
+    <div id="sim26-tabla"></div>
+    <p class="nota" id="sim26-metodo"></p>
+  </div>
+
   <div class="tarjeta">
     <h2>Por región <span class="pill" id="ano-reg"></span></h2>
     <p class="sub">Vehículos motorizados por región y tipo de motor. Ordena por la columna que quieras; la columna “% eléctrico e híbrido” muestra qué región electrifica más rápido su flota.</p>
@@ -153,7 +162,64 @@ g("ano-ult").textContent = T.ano; g("ano-reg").textContent = T.ano; g("ano-tipo"
   g("proy-metodo").textContent = PY.metodoElectrico
     ? _base + PY.metodoElectrico.trim() + " " + _reg
     : _base + "Columna eléctrica e híbrida anclada en las ventas de electrificados 2025 con tasa de captura histórica " +
-      "(0,80–1,00). " + _reg + " Cuando el INE publique 2025, esta sección se reemplaza por el dato real."; pintarProyeccion(); })(); const colsReg = [
+      "(0,80–1,00). " + _reg + " Cuando el INE publique 2025, esta sección se reemplaza por el dato real."; pintarProyeccion(); })();
+// ---------- Simulación 2026: flota eléctrica (SIMULACIÓN, no dato oficial) ----------
+// Insumo de #23 (D.proyeccion.sim2026, CAMBIOS 3015): simulación de la flota eléctrica e híbrida
+// 2026 desde las ventas ANAC y los ingresos de importación (Aduana). Es SOLO el eléctrico y NO se
+// mezcla con la proyección 2025 de arriba (parque total y su banda). Contrato y unidades en
+// Permisos de Circulacion\proyeccion\README.md. Si falta la clave, la tarjeta se oculta sola.
+(function () {
+  const Z = (D.proyeccion || {}).sim2026, card = g("tarjeta-sim2026");
+  if (!Z) { if (card) card.style.display = "none"; return; }
+  const serie = Z.serieElec || [];
+  const base = Z.base2024, cen2025 = Z.ref2025.central, aMes = Z.aMesUltimo.central, cierre = Z.cierre.central;
+  const mesNom = Z.mesUltimoNombre || ("mes " + Z.mesUltimo);
+  g("sim26-aviso").innerHTML =
+    "<b>Es una simulación</b>, no dato oficial ni el parque del INE. Combina las <b>ventas de " +
+    "vehículos electrificados</b> (ANAC) y los <b>ingresos por importación</b> (Aduana), y proyecta " +
+    "el cierre de 2026 con el crecimiento observado este año (alrededor de " + PW.esc(Z.crecimientoYoY) +
+    " interanual). Es <b>solo la flota eléctrica e híbrida</b>: no se mezcla con la proyección 2025 " +
+    "de arriba, que estima el parque total y su banda.";
+  g("sim26-cards").innerHTML = [
+    [PW.fmt(base), "eléctricos e híbridos en 2024", "último dato real del INE"],
+    [PW.fmt(cen2025), "proyección 2025", "estimación del padrón (central)"],
+    [PW.fmt(aMes), "a " + mesNom + " de 2026", "con ventas reales del año"],
+    [PW.fmt(cierre), "cierre 2026 estimado", "proyectando noviembre y diciembre"],
+  ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join("");
+  // Grafico: historia real del INE (linea solida, 2008-2024) y la simulacion 2026 como serie aparte
+  // y punteada que arranca del ultimo dato real; asi no se confunde lo real con lo simulado.
+  const anios = serie.map(p => p[0]).concat([2025, 2026]);
+  const real = serie.map(p => p[1]).concat([null, null]);
+  const sim = serie.map(() => null); sim[sim.length - 1] = base; sim.push(cen2025, cierre);
+  PW.lineas("sim26-chart", {
+    labels: anios.map(String),
+    series: [
+      { nombre: "Registro INE (real)", valores: real, color: PW.color("--ink-2"), bordesEstructurales: true },
+      { nombre: "Simulación (cierre)", valores: sim, color: PW.color("--s1"), dash: true, bordesEstructurales: true },
+    ],
+    fmtY: v => PW.fmt(Math.round(v)),
+  });
+  // Tabla de transparencia. La banda es el RANGO DEL MODELO (factor 0,80 / 1,00 / 1,20), no
+  // escenarios de crecimiento del parque. Columnas objeto, contenedor div (PW.tabla).
+  const colsSim = [
+    { k: "hito", titulo: "Momento", fmt: v => `<b>${v}</b>` },
+    { k: "baja", titulo: "Rango bajo", fmt: v => v == null ? "—" : PW.fmt(v) },
+    { k: "central", titulo: "Central", fmt: v => v == null ? "—" : `<b>${PW.fmt(v)}</b>` },
+    { k: "alta", titulo: "Rango alto", fmt: v => v == null ? "—" : PW.fmt(v) },
+  ];
+  const filasSim = [
+    { hito: "2024 (real, INE)", baja: null, central: base, alta: null },
+    { hito: "2025 (proyección padrón)", baja: Z.ref2025.baja, central: Z.ref2025.central, alta: Z.ref2025.alta },
+    { hito: "2026 a " + mesNom + " (ventas reales)", baja: Z.aMesUltimo.baja, central: Z.aMesUltimo.central, alta: Z.aMesUltimo.alta },
+    { hito: "2026 cierre estimado", baja: Z.cierre.baja, central: Z.cierre.central, alta: Z.cierre.alta },
+  ];
+  PW.tabla("sim26-tabla", colsSim, filasSim, { orden: null, buscador: false });
+  g("sim26-metodo").textContent = (Z.metodo || "") +
+    " Rango del modelo: factor 0,80 / 1,00 / 1,20 (incertidumbre del parque y la composición), no " +
+    "escenarios de crecimiento del parque. Cruce de control por tendencia lineal: cierre central " +
+    PW.fmt(Z.cierreTendencia.central) + ".";
+})();
+const colsReg = [
   { k: "region", titulo: "Región", fmt: v => `<b>${v}</b>` },
   { k: "total", titulo: "Motorizados", fmt: miles },
   { k: "bencinero", titulo: "Bencinero", fmt: miles },
