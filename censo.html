@@ -110,6 +110,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <p class="nota">Variación de la población censada por comuna entre el Censo 2017 y el Censo 2024.
     <b style="color:var(--ink-baja)">Rojo = disminución</b>, <b style="color:var(--ink-alza)">verde = aumento</b>; gris = sin comparación 2017. Respeta el filtro de <b>Región</b>. Pasa el mouse por una comuna
     para ver su población en ambos censos.</p>
+    <p class="nota"><b>Sobre la comparación.</b> El Censo 2017 fue "de hecho" (contó a las personas donde pasaron la noche del censo) y el Censo 2024 es "de derecho" (cuenta a los residentes habituales). Este mapa compara la población censada de 2017 con la de 2024, que es la única base disponible por comuna: el INE no publica la población por residencia habitual de 2017 a nivel comunal, solo nacional y regional. Con la población censada, el crecimiento nacional es 5,2%; con la base de residencia habitual que el INE usa para comparar (2017 ajustado a 17.327.192), es 6,7%. Las cifras del mapa no cambian. Fuente: Nota Técnica N° 3, INE, Censo 2024.</p>
     <div class="fila2">
       <div><h3 style="margin:10px 0 4px">Más crecen</h3><div id="g-crecen"></div></div>
       <div><h3 style="margin:10px 0 4px">Más decrecen</h3><div id="g-decrecen"></div></div>

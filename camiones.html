@@ -63,6 +63,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <p id="txt-penetracion"></p>
     <div id="g-penetracion"></div>
     <p class="nota" id="nota-penetracion"></p>
+    <p class="nota" id="nota-gas" hidden></p>
   </div>
 
   <div class="tarjeta">
@@ -206,19 +207,24 @@ const rot = a => String(a) + (String(a) === anioParcial ? "*" : "");
 const pct1 = v => v == null ? "—" : Number(v).toLocaleString("es-CL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
 const notaParcial = anioParcial ? " * " + anioParcial + " cubre de enero a " + mesParcial + ", en las inscripciones y en el mercado total." : "";
 
-(function () {   // camiones: electricos + GNL sobre Camion + Tractocamion
-  const filas = (D.por_anio || []).filter(x => x.mercado_total_inscripciones && x.penetracion_cero_baja_pct != null); if (!filas.length) return; document.getElementById("card-penetracion").hidden = false; const completos = filas.filter(x => String(x.anio) !== anioParcial); const u = (completos.length ? completos : filas).slice(-1)[0]; document.getElementById("txt-penetracion").innerHTML =
-    "En " + PW.esc(u.anio) + ", <b>" + pct1(u.penetracion_cero_baja_pct) + "</b> de los camiones inscritos fue eléctrico o a GNL: " +
-    PW.fmt((u.electrico_inscripciones || 0) + (u.gnl_inscripciones || 0)) + " de " + PW.fmt(u.mercado_total_inscripciones) +
-    ". Solo eléctricos: " + pct1(u.penetracion_electrico_pct) + "."; PW.lineas("g-penetracion", {
+(function () {   // camiones: indicador principal de ANAC (ventas) + historial de eléctricos sobre inscripciones
+  const I = D.indicador_principal; if (!I || !I.numerador || !I.denominador) return;
+  document.getElementById("card-penetracion").hidden = false;
+  const pc = v => Number(v).toLocaleString("es-CL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " %";
+  const per = String(I.periodo).replace(/ (\d{4})$/, " de $1"), R = I.referencia_anual;
+  document.getElementById("txt-penetracion").innerHTML =
+    "<b>Camiones eléctricos: " + pc(I.porcentaje) + " de los camiones vendidos de " + PW.esc(per) + ", según ANAC.</b><br>" +
+    PW.fmt(I.numerador.valor) + " de " + PW.fmt(I.denominador.valor) + " camiones vendidos fueron eléctricos. Fuente: ANAC, Cero y Bajas Emisiones (eléctricos) y Mercado Automotor (camiones totales). Mismo periodo para ambos." +
+    (R && R.numerador && R.denominador ? "<br>En " + PW.esc(R.anio) + ": " + pc(R.porcentaje) + " (" + PW.fmt(R.numerador.valor) + " de " + PW.fmt(R.denominador.valor) + ")." : "");
+  const filas = (D.por_anio || []).filter(x => x.mercado_total_inscripciones && x.penetracion_electrico_pct != null);
+  if (filas.length) PW.lineas("g-penetracion", {
     labels: filas.map(x => rot(x.anio)),
-    series: [
-      { nombre: "Eléctricos + GNL", valores: filas.map(x => x.penetracion_cero_baja_pct) },
-      { nombre: "Solo eléctricos", valores: filas.map(x => x.penetracion_electrico_pct) },
-    ],
+    series: [{ nombre: "Eléctricos sobre inscripciones", valores: filas.map(x => x.penetracion_electrico_pct) }],
     alto: 240, fmtY: v => PW.fmt(v, 1) + "%", fmtV: pct1,
-  }); document.getElementById("nota-penetracion").textContent =
-    "Porcentaje de las inscripciones de cada año. El mercado total son los camiones y tractocamiones de todas las energías; no incluye chasis cabina ni carros bomba." + notaParcial; })();
+  });
+  document.getElementById("nota-penetracion").textContent = filas.length
+    ? "Gráfico: eléctricos sobre las inscripciones de cada año (camiones y tractocamiones de todas las energías, sin chasis cabina ni carros bomba; Observatorio Logístico). Es otra medida que el porcentaje de ventas de ANAC de arriba: las cifras no son comparables entre sí." + notaParcial : "";
+  const G = D.nota_gas; if (G && G.texto) { const e = document.getElementById("nota-gas"); e.textContent = G.texto; e.hidden = false; } })();
 
 (function () {   // ventas por marca y segmento (c_camiones.por_marca, export de #20 desde 2025-03)
   const M = D.por_marca; if (!M || !(M.marcas || []).length) return; document.getElementById("card-marcas").hidden = false;
