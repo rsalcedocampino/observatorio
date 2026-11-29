@@ -109,6 +109,12 @@ function variacion(s, v) {
 }
 
 let actual = "usd";
+// Dolar observado: ademas del dato del dia, el promedio de 15 dias habiles que usan los calculos (#25, regla 17).
+function refDolar(s) {
+  const R = s.clave === "usd" ? D.dolar_referencia : null; if (!R) return "";
+  const f = iso => String(iso).split("-").reverse().join("-");
+  return `<div class="f">Promedio de los últimos 15 días hábiles, usado en los cálculos: <b>${n(R.promedio_15_dias_habiles, 2)}</b> (${f(R.desde)} a ${f(R.hasta)})</div>`;
+}
 function tarjeta(s) {
   const atraso = s.atrasada ? ` <span class="atraso">· sin actualizar hace ${s.dias_de_atraso} días</span>` : "";
   return `<button type="button" class="ind" data-clave="${PW.esc(s.clave)}" aria-pressed="${s.clave === actual}">
@@ -116,7 +122,7 @@ function tarjeta(s) {
     <div class="v">${num(s, s.valor)}</div>
     <div class="u">${PW.esc(s.unidad)}</div>
     <div class="vars"><span>1 mes <b>${variacion(s, s.var_1m)}</b></span><span>12 meses <b>${variacion(s, s.var_12m)}</b></span></div>
-    <div class="f">Dato ${s.frecuencia === "mensual" ? "de" : "del"} ${fecha(s)}${atraso}</div>
+    <div class="f">Dato ${s.frecuencia === "mensual" ? "de" : "del"} ${fecha(s)}${atraso}</div>${refDolar(s)}
   </button>`;
 }
 function pintarTarjetas() {
