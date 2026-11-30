@@ -24,7 +24,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Parque de generación y almacenamiento — Energías Futuro</title>
-<meta name="description" content="Las centrales del Sistema Eléctrico Nacional (Coordinador y ACERA): tecnología, potencia, fase de operación, construcción o desarrollo, y propietario.">
+<meta name="description" content="Las centrales del Sistema Eléctrico Nacional (Coordinador y ACERA): tecnología, potencia, fase de operación, pruebas, construcción o desarrollo, y propietario.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/estilo.css?v=261122a">
@@ -42,7 +42,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <main>
   <h1>Parque de generación y almacenamiento</h1>
   <p class="sub">El registro de las centrales del <b>Sistema Eléctrico Nacional</b> (Coordinador +
-  ACERA): qué tecnología, cuánta potencia, en qué fase (operación, construcción o desarrollo) y de
+  ACERA): qué tecnología, cuánta potencia, en qué fase (operación, pruebas, construcción o desarrollo) y de
   quién. Filtra por tecnología, fase o región y busca por nombre o propietario.
   <span class="pill">SEN</span></p>
 
@@ -135,7 +135,7 @@ g("kpis").innerHTML = [
   [PW.fmt(T.almacenamiento_mwh) + " MWh", "en almacenamiento", "catalogada, todas las fases"],
 ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); function llenar(id, valores, etiqueta) {
   const arr = [...new Set(valores)].filter(Boolean).sort((a, b) => String(a).localeCompare(String(b), "es")); g(id).innerHTML = `<option value="">${etiqueta}</option>` + arr.map(x => `<option>${x}</option>`).join(""); }
-llenar("f-tec", GEN.map(x => x.tecnologia), "Todas"); llenar("f-fase", GEN.map(x => x.fase), "Todas"); llenar("f-reg", GEN.map(x => x.region), "Todas"); const COLOR_FASE = { "En operación": "--s3", "En construcción": "--s2", "En desarrollo": "--ink-3" }; function faseBadge(x) {
+llenar("f-tec", GEN.map(x => x.tecnologia), "Todas"); llenar("f-fase", GEN.map(x => x.fase), "Todas"); llenar("f-reg", GEN.map(x => x.region), "Todas"); const COLOR_FASE = { "En operación": "--s3", "En construcción": "--s2", "En pruebas": "--s1", "En desarrollo": "--ink-3" }; function faseBadge(x) {
   const col = PW.color(COLOR_FASE[x.fase] || "--ink-3"); return `<span class="badge-fase" style="background:color-mix(in srgb, ${col} 20%, transparent);color:${col}">${x.fase}</span>`; }
 
 const cols = [
