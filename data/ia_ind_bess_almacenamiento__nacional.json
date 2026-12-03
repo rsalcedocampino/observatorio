@@ -1,0 +1,1 @@
+{"esquema":"ia-v1","id":"bess_almacenamiento","nivel":"nacional","fecha_corte":"2026-12-01","filas":[{"nivel":"nacional","codigo":"CL","nombre":"Chile","periodo":"2026-12-01","valores":{"proyectos":455,"mwh":185909,"proyectos_sin_region":0,"mwh_sin_region":0},"granularidad":"catastro"}]}
