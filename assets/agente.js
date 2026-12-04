@@ -5059,6 +5059,8 @@ function ajustarPuntajes(res, q, ctx) {
   if (k.importa) { sumar("importaciones_electrificados", 4); sumar("pesados_importacion", 2); }
   if (k.conPesados && k.stock) agregar("pesados_parque");              // «cuantos tractocamiones hay»: ese nombre solo esta en las importaciones, pero el parque de pesados es el que cuenta lo que circula
   if (k.conPesados) { sumar("pesados_parque", 4); sumar("pesados_importacion", 4); }
+  // «cuantas baterias hay»: es la cantidad de baterias almacenadas (BESS), no la importacion en USD. Solo si la frase no habla de importar ni de ventas.
+  if (/\b(cuantas?|cuanto)\s+(baterias?|bateria)\b/.test(q) && !k.importa && !k.ventas) { sumar("baterias_importacion", -30); agregar("bess_almacenamiento"); sumar("bess_almacenamiento", 12); }
   // «electrico» tambien es la palabra de la generacion electrica: con vehiculos y sin palabras de generacion, no es ese tema
   if (/\b(autos?|vehiculos?|camiones?|buses|bus|camionetas?|motos?|flota)\b/.test(q) && !/\b(generacion|generar|genera|produce|produccion|energia|electricidad|renovables?|solar|eolic\w*|hidraulic\w*|termic\w*|central\w*)\b/.test(q)) sumar("generacion_electrica", -8);
   if (/\b(bencina|bencinas|gasolina|parafina|combustible|combustibles)\b/.test(q)) sumar("precio_bencina93", 6);
@@ -5110,7 +5112,7 @@ function ajustarPuntajes(res, q, ctx) {
 const CLASE = {
   parque_ev_ine: "stock", pesados_parque: "stock",
   ventas_enchufables_mensual: "ventas", ventas_electrificados_anual: "ventas", ventas_buses_mensual: "ventas", ventas_camiones_mensual: "ventas",
-  importaciones_electrificados: "importacion", pesados_importacion: "importacion",
+  importaciones_electrificados: "importacion", pesados_importacion: "importacion", baterias_importacion: "importacion",
   cortes_en_vivo: "vivo", cortes_historico: "historia",
 };
 
