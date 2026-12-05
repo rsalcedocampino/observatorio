@@ -431,7 +431,8 @@
       "Fuentes oficiales: ACERA, ANB (Academia Nacional de Bomberos), BCN – LeyChile, " +
       "CMF (Comisión para el Mercado Financiero), CNE (Comisión Nacional de Energía), " +
       "Coordinador Eléctrico Nacional, Euro NCAP, IEA (Agencia Internacional de Energía), INE (Instituto Nacional de Estadísticas), " +
-      "Ministerio de Energía (EcoCarga / PELP / IDE), SEC (Superintendencia de Electricidad " +
+      "Ministerio de Energía (EcoCarga / PELP / IDE), Ministerio de Transportes y Telecomunicaciones, " +
+      "Subsecretaría de Transportes, SEC (Superintendencia de Electricidad " +
       "y Combustibles), Servicio Nacional de Aduanas y los operadores de carga. Cada cifra es " +
       "trazable a su fuente y está homologada por comuna (CUT INE), tipo de conector, estado " +
       "y tecnología.<br>" +
