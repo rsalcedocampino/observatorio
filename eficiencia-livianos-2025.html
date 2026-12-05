@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://unpkg.com https://*.basemaps.cartocdn.com https://server.arcgisonline.com https://*.tile.opentopomap.org https://*.tile.openstreetmap.org https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://www.google.cl https://*.doubleclick.net; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.google.com https://*.doubleclick.net https://www.googletagmanager.com https://www.google.cl; base-uri 'self'; frame-src https://www.googletagmanager.com; form-action 'none'; object-src 'none'">
+<!-- Google Tag Manager -->
+<!-- [CONSENTIMIENTO] Ley 21.719: GTM y GA4 se cargan solo si el visitante acepto la medicion
+     (localStorage pw_consent = "si"). El aviso y el cambio de eleccion estan en assets/comun.js. -->
+<script>
+window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+window.pwCargarMedicion = function () {
+  if (window.pwMedicionCargada) return; window.pwMedicionCargada = true;
+  gtag('consent', 'update', {analytics_storage: 'granted'});
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NM4KNK6H');
+  var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=G-0C4Z3N1KZJ'; document.head.appendChild(g);
+  gtag('js', new Date()); gtag('config', 'G-0C4Z3N1KZJ');
+};
+try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion(); } catch (e) {}
+</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Eficiencia de los vehículos livianos nuevos 2025 — Energías Futuro</title>
+<meta name="description" content="Rendimiento, CO2 y certificados de los vehículos livianos nuevos de 2025, y qué importadores quedaron sobre o bajo el estándar de eficiencia energética.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/estilo.css?v=261205a">
+<script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>var _pwv=Math.floor(Date.now()/6e5)</script>
+<script>document.write('<link rel="preload" as="script" href="data/livianos_2025.js?v='+_pwv+'">')</script>
+<style>
+.aviso{background:var(--surface-1);border:1px solid var(--border);border-left:4px solid var(--warning);border-radius:8px;padding:12px 16px;margin:12px 0 8px;max-width:860px}
+.aviso h2{font-size:15px;margin:0 0 6px}
+.aviso ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.aviso li+li{margin-top:4px}
+.aviso b{color:var(--ink-1)}
+.etq-prel{display:inline-block;padding:0 8px;border:1px dashed var(--warning);border-radius:999px;font-size:11.5px;font-weight:500;line-height:1.6;color:var(--ink-2);white-space:nowrap;vertical-align:1px}
+.prel{font-size:11px;font-weight:400;line-height:1.3;color:var(--ink-2);white-space:nowrap}
+#kpis .kpi .d{color:var(--ink-2)}
+.nw{white-space:nowrap}
+.etq-cum{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.5;border:2px solid var(--c,var(--border));white-space:nowrap}
+@media (max-width:560px){
+.prel{white-space:normal}
+.etq-cum .mas{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+.cum-sobre{--c:var(--s3)}
+.cum-bajo{--c:var(--s2)}
+.tarjeta h3{font-size:15px;margin:0 0 6px}
+.cabeza{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 8px}
+.cabeza h2{margin:0}
+.fila2 > div > h3{margin-top:4px}
+#t-mod table.pw th,#t-cum table.pw th{white-space:normal;vertical-align:bottom}
+#t-mod table.pw th,#t-mod table.pw td,#t-cum table.pw th,#t-cum table.pw td{padding-left:8px;padding-right:8px}
+#t-mod table.pw td:first-child,#t-mod table.pw th:first-child{min-width:160px}
+#t-cum table.pw td:first-child,#t-cum table.pw th:first-child{min-width:115px}
+@media (min-width:761px){
+#t-mod table.pw td:first-child,#t-mod table.pw th:first-child{min-width:210px}
+#t-cum table.pw td:first-child,#t-cum table.pw th:first-child{min-width:250px}
+}
+#t-mod table.pw td:nth-child(7),#t-mod table.pw td:nth-child(8){white-space:nowrap}
+#t-cum .scroll-x{max-height:none}
+.filtros input[type="search"]{width:300px;max-width:100%}
+.lista-fuentes{margin:0;padding-left:18px}
+.lista-fuentes li{margin:5px 0}
+.leyenda-cum{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;font-size:12.5px;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Eficiencia de los vehículos livianos nuevos 2025</h1>
+  <p class="sub">Cuántos kilómetros recorre cada modelo con la energía de un litro de gasolina y qué importadores quedaron sobre
+  o bajo el estándar de eficiencia energética de la Ley 21.305, según el informe de cumplimiento preliminar de enero de 2026.</p>
+  <p class="nota" id="estado-datos" role="status" hidden></p>
+
+  <section class="aviso" id="aviso" role="note" aria-labelledby="aviso-t">
+    <h2 id="aviso-t">Cifras preliminares</h2>
+    <ul>
+      <li><b>Los modelos</b> son los del listado oficial del Ministerio de Transportes y Telecomunicaciones y el Ministerio de Energía
+      (marzo de 2026), que es el definitivo.</li>
+      <li><b>Los certificados, el rendimiento, el CO2 y el cumplimiento</b> vienen del informe de cumplimiento preliminar de la
+      Subsecretaría de Transportes, versión V02 de enero de 2026. En esta página llevan el rótulo
+      <span class="etq-prel">preliminar V02 ene-2026</span>.</li>
+      <li><b>El cuadro de cumplimiento por importador no está en el listado del Ministerio.</b> Por eso esa parte sigue siendo la del
+      informe preliminar, y puede cambiar cuando el cuadro del informe definitivo se incorpore.</li>
+      <li id="li-verif" hidden><b>Cómo se verificaron las cifras.</b> <span id="txt-verif"></span></li>
+    </ul>
+  </section>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="tarjeta" id="sec-cumple">
+    <div class="cabeza"><h2>¿Quién cumple el estándar?</h2><span class="etq-prel">preliminar V02 ene-2026</span></div>
+    <p>La Ley 21.305 de eficiencia energética manda fijar un estándar para los vehículos livianos nuevos que se comercializan en
+    el país. Los responsables de cumplirlo son los importadores o representantes de cada marca. El estándar se mide como el
+    rendimiento promedio, en kilómetros por litro de gasolina equivalente (km/lge), de todos los certificados de homologación
+    individual que cada responsable emitió en el año. Cada importador tiene su propio estándar: queda <b>sobre</b> él si su
+    rendimiento lo supera y <b>bajo</b> él si no lo alcanza.</p>
+    <p id="txt-cumple"></p>
+    <div class="fila2">
+      <div>
+        <h3>Sobre el estándar: cuánto lo superan</h3>
+        <div id="g-sobre"></div>
+        <p class="nota" id="n-sobre"></p>
+      </div>
+      <div>
+        <h3>Bajo el estándar: cuánto les falta</h3>
+        <div id="g-bajo"></div>
+        <p class="nota" id="n-bajo"></p>
+      </div>
+    </div>
+    <h3 style="margin-top:18px">Cumplimiento de cada importador</h3>
+    <div id="t-cum"></div>
+    <p class="nota" id="n-cum"></p>
+  </div>
+
+  <div class="tarjeta" id="sec-modelos">
+    <div class="cabeza"><h2>Todos los modelos</h2></div>
+    <p class="nota" id="n-modelos"></p>
+    <div class="filtros">
+      <label>Buscar <input type="search" id="f-texto" placeholder="Modelo, marca, importador o CIT" autocomplete="off"></label>
+      <label>Importador <select id="f-imp"><option value="">Todos</option></select></label>
+      <label>Marca <select id="f-marca"><option value="">Todas</option></select></label>
+      <label>Tecnología <select id="f-tec"><option value="">Todas</option></select></label>
+      <label>Combustible <select id="f-comb"><option value="">Todos</option></select></label>
+      <button type="button" id="f-limpiar" class="preset-btn">Limpiar filtros</button>
+    </div>
+    <p class="nota" id="nota-filtro" role="status" aria-live="polite"></p>
+    <div id="t-mod"></div>
+    <p class="nota" id="n-tabla"></p>
+  </div>
+
+  <div class="tarjeta" id="sec-tec">
+    <div class="cabeza"><h2>Certificados por tecnología</h2><span class="etq-prel">preliminar V02 ene-2026</span></div>
+    <div id="g-tec"></div>
+    <p class="nota" id="n-tec"></p>
+  </div>
+
+  <div class="tarjeta">
+    <h2 style="margin-top:0">Cómo leer estas cifras</h2>
+    <ul>
+      <li><b>km/lge</b> son los kilómetros que recorre un vehículo con la energía que hay en un litro de gasolina. Permite comparar con la
+      misma medida un auto a gasolina, uno diésel, un híbrido y un eléctrico: mientras más alto, más eficiente.</li>
+      <li><b>Certificado de homologación individual</b> es la unidad que usa el informe para contar. Cada fila indica cuántos se
+      emitieron para ese modelo entre el 1 de enero y el 31 de diciembre de 2025. No es una cifra de ventas.</li>
+      <li><b>CO2 (g/km)</b> es la equivalencia en gramos de dióxido de carbono por kilómetro que el informe entrega junto al
+      rendimiento. Donde no hay valor se muestra «—».</li>
+      <li><b>CIT</b> es el código de informe técnico: identifica una versión homologada. Un mismo nombre de modelo puede repetirse con
+      distinto CIT, y un mismo CIT puede aparecer en más de un importador.</li>
+      <li><b>Tecnología y combustible</b> salen de la nómina oficial de homologaciones del 3CV (Subsecretaría de Transportes),
+      cruzada por el CIT. No vienen del listado ni del informe.</li>
+      <li><b>El rendimiento y el estándar de cada importador no son el promedio simple de sus modelos.</b> Los calcula el informe con
+      las reglas de la Resolución Exenta 5 de 2022 y esta página no los recalcula: los toma tal cual.</li>
+      <li><b>Qué pasa si un importador queda bajo el estándar:</b> según el informe, el Ministerio de Transportes fiscaliza el
+      cumplimiento cada año y, si lo constata, oficia a la Superintendencia de Electricidad y Combustibles (SEC) para que inicie el
+      procedimiento sancionatorio. Este cuadro es preliminar.</li>
+    </ul>
+  </div>
+
+  <div class="tarjeta">
+    <h2 style="margin-top:0">Fuentes y límites</h2>
+    <ul class="lista-fuentes" id="lista-fuentes"></ul>
+    <p class="nota" id="n-fuente"></p>
+  </div>
+
+  <div class="tarjeta">
+    <h2 style="margin-top:0">Para seguir</h2>
+    <ul>
+      <li><a href="homologaciones.html">Homologaciones</a>: los modelos que vienen.</li>
+      <li><a href="vehiculo.html#buscador">Modelos eléctricos</a>: buscador y ficha de cada uno.</li>
+      <li><a href="reporte-energetico.html">Empresas obligadas a reportar energía</a>: otra obligación de la misma ley.</li>
+      <li><a href="tracker.html">Meta 2035</a>: ¿vamos a llegar?</li>
+      <li><a href="normativa.html">Metas y marco legal</a> de la electromovilidad en Chile.</li>
+    </ul>
+  </div>
+</main>
+<script>document.write('<script src="data/livianos_2025.js?v='+_pwv+'"><\/script>')</script>
+<script src="assets/comun.js?v=261205a"></script>
+<script>
+PW.montarNav("eficiencia-livianos-2025.html");
+(function () {
+  const D = (window.PW_DATA || {}).livianos_2025;
+  const PRELIM = "preliminar V02 ene-2026";
+  const esc = PW.esc;
+  const $ = id => document.getElementById(id);
+  const nf0 = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 0 });
+  // el informe trae el CO2 con decimales en unos pocos modelos (46,3; 121,82): se muestra como viene
+  const nfCO2 = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 2 });
+  const nf1 = new Intl.NumberFormat("es-CL", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const nf1s = new Intl.NumberFormat("es-CL", { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: "exceptZero" });
+  // rótulo bajo el título de una columna; el espacio antes del salto deja «Ordenar por Certificados preliminar V02 ene-2026» en la ayuda de la cabecera
+  const prel = () => ' <br><span class="prel">' + PRELIM + "</span>";
+  const norm = s => String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  // OMODA y JAECOO van en mayúsculas en todo el sitio (decisión del usuario, 22 y 23 de noviembre): el dato de esta página
+  // no pasa por el generador que lo aplica, así que se aplica aquí al mostrar nombres.
+  const vis = s => String(s).replace(/(^|[^\/\w\-.%=])(Omoda|Jaecoo)/g, (m, a, b) => a + b.toUpperCase());
+  const fin = v => typeof v === "number" && isFinite(v);
+  const MARCAS = {"alfa-romeo":"Alfa Romeo","aston-martin":"Aston Martin","audi":"Audi","baic":"BAIC","bmw":"BMW","brilliance":"Brilliance","byd":"BYD","changan":"Changan","chery":"Chery","chevrolet":"Chevrolet","citroen":"Citroen","cupra":"Cupra","dflm":"DFLM","dfm":"DFM","dfsk":"DFSK","dongfeng":"Dongfeng","ds":"DS","exlantix":"Exlantix","faw":"FAW","ferrari":"Ferrari","fiat":"Fiat","ford":"Ford","foton":"Foton","gac":"GAC","geely":"Geely","gwm":"GWM","haval":"Haval","honda":"Honda","hyundai":"Hyundai","jac":"JAC","jaecoo":"Jaecoo","jaguar":"Jaguar","jeep":"Jeep","jetour":"Jetour","kaiyi":"Kaiyi","karry":"Karry","kgm":"KGM (ex SsangYong)","kia":"Kia","kyc":"KYC","land-rover":"Land Rover","leapmotor":"Leapmotor","lexus":"Lexus","livan":"Livan","lynk-co":"Lynk & Co","mahindra":"Mahindra","maserati":"Maserati","maxus":"Maxus","mazda":"Mazda","mercedes-benz":"Mercedes-Benz","mg":"MG","mini":"Mini","mitsubishi":"Mitsubishi","nammi":"Nammi","neta":"Neta","nissan":"Nissan","omoda":"Omoda","opel":"Opel","peugeot":"Peugeot","porsche":"Porsche","ram":"RAM","renault":"Renault","riddara":"Riddara","seat":"Seat","shineray":"Shineray","skoda":"Skoda","smart":"Smart","subaru":"Subaru","suzuki":"Suzuki","swm":"SWM","tesla":"Tesla","toyota":"Toyota","volkswagen":"Volkswagen","volvo":"Volvo","weltmeister":"Weltmeister","zx-auto":"ZX Auto"};
+  const marcaDe = r => (typeof r.marca === "string" && r.marca) ? r.marca
+    : (MARCAS[r.marca_id] || String(r.marca_id || "Sin marca").split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" "));
+  const corto = n => vis(n).replace(/\s+(S\.?\s?P\.?\s?A\.?|SpA|S\.A\.|Ltda\.?)$/i, "");
+
+  const crudas = D && Array.isArray(D.modelos) ? D.modelos : [];
+  const okMod = r => r && typeof r === "object" && typeof r.modelo === "string" && r.modelo && typeof r.importador === "string" && r.importador
+    && fin(r.rendimiento_km_lge) && r.rendimiento_km_lge > 0 && Number.isInteger(r.certificados) && r.certificados >= 0;
+  const buenas = crudas.filter(okMod);
+  if (!buenas.length) {
+    const e = $("estado-datos");
+    e.textContent = "Los datos de esta página no están disponibles por ahora. Vuelve a intentarlo más tarde.";
+    e.hidden = false;
+    document.querySelectorAll("main > .tarjeta, main > .kpis, main > .aviso").forEach(x => { x.hidden = true; });
+    return;
+  }
+  const descartadas = crudas.length - buenas.length;
+
+  // ---- modelos
+  const FILAS = buenas.map((r, i) => {
+    const marca = vis(marcaDe(r));
+    return Object.assign({}, r, {
+      i, marca,
+      busca: norm([vis(r.modelo), marca, vis(r.importador), r.cit, r.propulsion, r.combustible].join(" ")),
+    });
+  });
+  const totalCert = FILAS.reduce((s, f) => s + f.certificados, 0);
+  const porImp = new Map();
+  FILAS.forEach(f => {
+    const a = porImp.get(f.importador) || { n: 0, cert: 0, soloEV: true };
+    a.n++; a.cert += f.certificados;
+    if (f.propulsion !== "Vehículo eléctrico") a.soloEV = false;
+    porImp.set(f.importador, a);
+  });
+
+  // ---- cumplimiento por importador (cuadro 2 del informe)
+  const crudasC = D && Array.isArray(D.cumplimiento) ? D.cumplimiento : [];
+  const okCum = c => c && typeof c === "object" && typeof c.importador === "string" && c.importador && fin(c.rendimiento_responsable_km_lge)
+    && fin(c.estandar_km_lge) && /^(sobre|bajo)\b/i.test(String(c.cumplimiento || ""));
+  const CUMP = crudasC.filter(okCum).map(c => {
+    const a = porImp.get(c.importador);
+    const sobre = /^sobre/i.test(c.cumplimiento);
+    // el informe publica «estándar menos rendimiento»; aquí se muestra al revés (rendimiento menos estándar): positivo = sobre el estándar
+    const margen = fin(c.estandar_menos_rendimiento) ? -c.estandar_menos_rendimiento : c.rendimiento_responsable_km_lge - c.estandar_km_lge;
+    return { importador: c.importador, sobre, cumple_n: sobre ? 1 : 0, rend: c.rendimiento_responsable_km_lge, est: c.estandar_km_lge, margen,
+      n_modelos: a ? a.n : null, certs: a ? a.cert : null, soloEV: !!(a && a.soloEV) };
+  });
+  const descartadasC = crudasC.length - CUMP.length;
+  const incoherentes = CUMP.filter(c => (c.margen < 0) === c.sobre && c.margen !== 0).length;
+  const nSobre = CUMP.filter(c => c.sobre).length;
+  const nBajo = CUMP.length - nSobre;
+  const certBajo = CUMP.filter(c => !c.sobre).reduce((s, c) => s + (c.certs || 0), 0);
+
+  const avisos = [];
+  if (descartadas) avisos.push(nf0.format(descartadas) + " de " + nf0.format(crudas.length) + " filas de modelos no se pudieron leer y no se muestran.");
+  if (descartadasC) avisos.push(nf0.format(descartadasC) + " de " + nf0.format(crudasC.length) + " filas del cuadro de cumplimiento no se pudieron leer y no se muestran.");
+  if (incoherentes) avisos.push("Hay " + nf0.format(incoherentes) + (incoherentes === 1 ? " importador con un rótulo" : " importadores con un rótulo") +
+    " de cumplimiento que no calza con su diferencia; se muestra el rótulo del informe.");
+  if (avisos.length) { const e = $("estado-datos"); e.textContent = avisos.join(" "); e.hidden = false; }
+
+  // ---- resumen
+  // el rótulo «preliminar V02 ene-2026» no se parte entre líneas (en celular se cortaba en «ene-» y «2026»)
+  const kpi = (v, l, d) => `<div class="kpi"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div><div class="d">${esc(d).split(PRELIM).join('<span class="nw">' + PRELIM + "</span>")}</div></div>`;
+  const kp = [kpi(nf0.format(FILAS.length), "modelos en el listado", "listado del Ministerio de Transportes y Telecomunicaciones"),
+    kpi(nf0.format(totalCert), "certificados de homologación individual", PRELIM + " · enero a diciembre de 2025")];
+  if (CUMP.length) {
+    kp.push(kpi(nf0.format(CUMP.length), "importadores o representantes", "responsables del cumplimiento"),
+      kpi(nf0.format(nSobre), "sobre el estándar", PRELIM),
+      kpi(nf0.format(nBajo), "bajo el estándar", PRELIM),
+      kpi(nf1.format(100 * certBajo / totalCert) + " %", "de los certificados son de importadores bajo el estándar", PRELIM));
+  }
+  $("kpis").innerHTML = kp.join("");
+
+  // ---- sobre y bajo el estándar
+  if (!CUMP.length) {
+    $("sec-cumple").hidden = true;
+  } else {
+    $("txt-cumple").textContent = "Según el informe preliminar, " + nf0.format(nSobre) + " de " + nf0.format(CUMP.length) +
+      " importadores quedaron sobre el estándar y " + nf0.format(nBajo) + " quedaron bajo él. Los importadores bajo el estándar emitieron " +
+      nf1.format(100 * certBajo / totalCert) + " % de los certificados (" + nf0.format(certBajo) + " de " + nf0.format(totalCert) + ").";
+    // el tooltip de PW.barras arma HTML con el nombre de la barra: se le quitan < y > para que un nombre del dato no pueda abrir una etiqueta
+    const seguro = s => String(s).replace(/[<>]/g, "");
+    const item = c => ({ nombre: seguro(corto(c.importador)), valor: Math.abs(c.margen),
+      extra: esc(vis(c.importador)) + "<br>Rendimiento " + nf1.format(c.rend) + " · estándar " + nf1.format(c.est) + " km/lge" });
+    const dibujar = (id, lista, color, vacio) => {
+      if (!lista.length) { $(id).innerHTML = '<p class="nota">' + esc(vacio) + "</p>"; return; }
+      PW.barras(id, { items: lista.map(item), color, fmtV: v => nf1.format(v) + " km/lge" });
+    };
+    const sobre = CUMP.filter(c => c.sobre).sort((a, b) => b.margen - a.margen);
+    const bajo = CUMP.filter(c => !c.sobre).sort((a, b) => a.margen - b.margen);
+    dibujar("g-sobre", sobre, PW.color("--s3"), "Ningún importador quedó sobre el estándar.");
+    dibujar("g-bajo", bajo, PW.color("--s2"), "Ningún importador quedó bajo el estándar.");
+    const soloEV = sobre.filter(c => c.soloEV).map(c => corto(c.importador));
+    const unir = a => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " y " + a[a.length - 1]);
+    $("n-sobre").textContent = "Margen: rendimiento del importador menos su estándar, en km/lge." +
+      (soloEV.length ? " Solo tienen vehículos eléctricos en el listado: " + unir(soloEV) + "." : "");
+    $("n-bajo").textContent = "Faltante: estándar del importador menos su rendimiento, en km/lge.";
+
+    const COLS_CUM = [
+      { k: "importador", titulo: "Importador o representante", prio: true, fmt: v => esc(vis(v)) },
+      { k: "cumple_n", titulo: "Cumplimiento" + prel(), prio: true,
+        fmt: (v, f) => `<span class="etq-cum cum-${f.sobre ? "sobre" : "bajo"}">${f.sobre ? "Sobre" : "Bajo"}<span class="mas"> el estándar</span></span>` },
+      { k: "margen", titulo: "Margen (km/lge)" + prel(), num: true, prio: true, fmt: v => nf1s.format(v) },
+      { k: "rend", titulo: "Rendimiento (km/lge)" + prel(), num: true, fmt: v => nf1.format(v) },
+      { k: "est", titulo: "Estándar (km/lge)" + prel(), num: true, fmt: v => nf1.format(v) },
+      { k: "n_modelos", titulo: "Modelos en el listado", num: true, fmt: v => (v == null ? "—" : nf0.format(v)) },
+      { k: "certs", titulo: "Certificados" + prel(), num: true, fmt: v => (v == null ? "—" : nf0.format(v)) },
+    ];
+    PW.tabla("t-cum", COLS_CUM, CUMP, { orden: "margen", asc: false, buscador: false });
+    $("n-cum").textContent = "El margen es el rendimiento del importador menos su estándar: positivo quiere decir sobre el estándar. El informe publica la " +
+      "diferencia al revés, como estándar menos rendimiento. Los modelos y los certificados de cada importador se suman desde la tabla de modelos de más abajo.";
+  }
+
+  // ---- tabla de modelos y filtros
+  $("n-modelos").textContent = "Es el listado del Ministerio, modelo por modelo, con los certificados, el rendimiento y el CO2 del informe preliminar. " +
+    "Haz clic en el título de una columna para ordenar.";
+  // las cifras van junto al nombre del modelo; en celular solo se ven las marcadas prio (el botón «Ver todas las columnas» trae el resto)
+  const COLS = [
+    { k: "modelo", titulo: "Modelo", prio: true, fmt: v => esc(vis(v)) },
+    { k: "rendimiento_km_lge", titulo: "Rendimiento (km/lge)" + prel(), num: true, prio: true, fmt: v => nf1.format(v) },
+    { k: "co2_g_km", titulo: "CO2 (g/km)" + prel(), num: true, fmt: v => (v == null ? "—" : nfCO2.format(v)) },
+    { k: "certificados", titulo: "Certificados" + prel(), num: true, fmt: v => nf0.format(v) },
+    { k: "propulsion", titulo: "Tecnología", prio: true, fmt: v => esc(v == null ? "—" : v) },
+    { k: "importador", titulo: "Importador", fmt: v => esc(vis(v)) },
+    { k: "combustible", titulo: "Combustible", fmt: v => esc(v === "N/A" ? "No aplica" : (v == null ? "—" : v)) },
+    { k: "cit", titulo: "CIT", fmt: v => esc(v == null ? "—" : v) },
+  ];
+  const T = PW.tabla("t-mod", COLS, FILAS, { orden: "rendimiento_km_lge", asc: false, buscador: false });
+
+  const llenar = (sel, pares) => pares.forEach(([valor, rotulo, n]) =>
+    sel.insertAdjacentHTML("beforeend", `<option value="${esc(valor)}">${esc(rotulo)} (${nf0.format(n)})</option>`));
+  const cuenta = (campo, rotular) => {
+    const m = new Map();
+    FILAS.forEach(f => { const k = f[campo]; if (k != null) m.set(k, (m.get(k) || 0) + 1); });
+    return [...m.entries()].map(([k, n]) => [k, rotular ? rotular(k) : k, n]).sort((a, b) => a[1].localeCompare(b[1], "es"));
+  };
+  const selImp = $("f-imp"), selMar = $("f-marca"), selTec = $("f-tec"), selCom = $("f-comb"), txt = $("f-texto");
+  llenar(selImp, cuenta("importador", vis));
+  // la marca se filtra por su identificador (marca_id) y se rotula con su nombre; sin identificador, por el rótulo
+  const mm = new Map();
+  FILAS.forEach(f => { const k = f.marca_id || f.marca; const a = mm.get(k) || { r: f.marca, n: 0 }; a.n++; mm.set(k, a); });
+  llenar(selMar, [...mm.entries()].map(([k, a]) => [k, a.r, a.n]).sort((a, b) => a[1].localeCompare(b[1], "es")));
+  llenar(selTec, cuenta("propulsion"));
+  llenar(selCom, cuenta("combustible", v => (v === "N/A" ? "No aplica" : v)));
+
+  const hayFiltro = () => !!(norm(txt.value).trim() || selImp.value || selMar.value || selTec.value || selCom.value);
+  function aplicar() {
+    const palabras = norm(txt.value).split(/\s+/).filter(Boolean);
+    const imp = selImp.value, mar = selMar.value, tec = selTec.value, com = selCom.value;
+    const sel = FILAS.filter(f => (!imp || f.importador === imp) && (!mar || (f.marca_id || f.marca) === mar) && (!tec || f.propulsion === tec)
+      && (!com || f.combustible === com) && palabras.every(p => f.busca.includes(p)));
+    T.actualizar(sel);
+    $("nota-filtro").textContent = hayFiltro()
+      ? nf0.format(sel.length) + " de " + nf0.format(FILAS.length) + " modelos con estos filtros." + (sel.length ? "" : " Prueba quitando alguno.")
+      : nf0.format(FILAS.length) + " modelos. Usa el buscador o los filtros para acotar la lista.";
+  }
+  let espera = 0;
+  txt.addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(aplicar, 120); });
+  [selImp, selMar, selTec, selCom].forEach(el => el.addEventListener("change", aplicar));
+  $("f-limpiar").addEventListener("click", () => { txt.value = ""; selImp.value = ""; selMar.value = ""; selTec.value = ""; selCom.value = ""; aplicar(); });
+  aplicar();
+  const sinCO2 = FILAS.filter(f => f.co2_g_km == null);
+  const soloEVsinCO2 = sinCO2.length > 0 && sinCO2.every(f => f.propulsion === "Vehículo eléctrico");
+  $("n-tabla").textContent = "El rendimiento está en km/lge; la tabla parte ordenada del modelo más eficiente al menos eficiente. " +
+    (sinCO2.length ? (soloEVsinCO2 ? "Un «—» en CO2 quiere decir que el informe no trae el valor: es el caso de los vehículos eléctricos."
+      : "Un «—» en CO2 quiere decir que el informe no trae el valor de ese modelo.") : "");
+
+  // ---- certificados por tecnología
+  const porTec = new Map();
+  FILAS.forEach(f => { const k = f.propulsion || "Sin dato"; const a = porTec.get(k) || { n: 0, cert: 0 }; a.n++; a.cert += f.certificados; porTec.set(k, a); });
+  const tecs = [...porTec.entries()].sort((a, b) => b[1].cert - a[1].cert);
+  PW.barras("g-tec", { items: tecs.map(([t, a]) => ({ nombre: String(t).replace(/[<>]/g, ""), valor: a.cert,
+    extra: nf0.format(a.n) + " modelos · " + nf1.format(100 * a.cert / totalCert) + " % de los certificados" })), fmtV: v => nf0.format(v) });
+  $("n-tec").textContent = "Certificados de homologación individual emitidos de enero a diciembre de 2025, sumados por la tecnología de propulsión de cada modelo. " +
+    "Pasa el cursor sobre una barra para ver cuántos modelos reúne.";
+
+  // ---- fuentes y límites
+  const meta = (D && D._meta) || {};
+  const enlace = (href, texto) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(texto)}</a>`;
+  $("lista-fuentes").innerHTML = [
+    "<b>Modelos:</b> " + enlace("https://mtt.gob.cl/wp-content/uploads/2026/03/Listado-vehiculos-livianos-2025.pdf",
+      "Listado de vehículos livianos nuevos con mejor eficiencia energética 2025") + ", Ministerio de Transportes y Telecomunicaciones y Ministerio de Energía, marzo de 2026.",
+    "<b>Certificados, rendimiento, CO2 y cumplimiento:</b> " + enlace("https://www.subtrans.gob.cl/wp-content/uploads/2026/01/Informe-de-Cumplimiento-Preliminar-ano-2025-vehiculos-livianos_v02.pdf",
+      "Informe de cumplimiento preliminar año 2025, vehículos motorizados livianos") + ", versión V02, Subsecretaría de Transportes, enero de 2026 (" + PRELIM + ").",
+    "<b>Tecnología y combustible:</b> nómina oficial de homologaciones del 3CV, Subsecretaría de Transportes, cruzada por el CIT.",
+  ].map(x => "<li>" + x + "</li>").join("");
+  $("n-fuente").textContent = (meta.notas ? "Límites: " + meta.notas : "El cuadro de cumplimiento se tomó de la tabla 2 del informe preliminar.") +
+    (meta.generado ? " Datos generados el " + String(meta.generado).slice(0, 10) + "." : "");
+  // lo que el dato dice de su propia verificación (las frases de _meta.notas que hablan de cotejo) va también arriba, en el aviso de cifras preliminares:
+  // la página no afirma ni niega nada por su cuenta, repite lo que declara quien entrega el dato y cambia sola cuando esa nota cambia
+  const cotejo = String(meta.notas || "").split(/\.\s+(?=[A-ZÁÉÍÓÚÑ])/).map(s => s.trim()).filter(s => /cotej/i.test(s)).map(s => s.replace(/\.?$/, "."));
+  if (cotejo.length) { $("txt-verif").textContent = cotejo.join(" "); $("li-verif").hidden = false; }
+})();
+</script>
+</body>
+</html>
