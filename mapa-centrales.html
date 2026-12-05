@@ -252,7 +252,7 @@ PW.montarNav("mapa-centrales.html");
       const s = { prom: serie(c.promedio_mes_mw), dia: serie(c.dia_mw) };
       if (!s.prom && !s.dia) return;
       cs.push({ n: String(c.nombre || "Sin nombre"), t: String(c.tecnologia || "otra"), tn: String(c.tecnologia_nombre || c.tecnologia || "Otra"),
-        p: num(c.potencia_mw) || 0, rev: c.potencia_revisar === true, lat, lon, s });
+        p: num(c.potencia_mw) || 0, rev: c.potencia_revisar === true, med: c.potencia_medida === true, nom: num(c.potencia_nominal_mw), lat, lon, s });
     });
     if (!cs.length) return fallo();
     cs.sort((a, b) => b.p - a.p);                       // las grandes se dibujan primero: las chicas quedan encima
@@ -282,7 +282,7 @@ PW.montarNav("mapa-centrales.html");
         segura: b.confianza === "seguro", hib: typeof b.hibrido_con_tecnologia === "string" && b.hibrido_con_tecnologia ? b.hibrido_con_tecnologia : null,
         apx, met: apx ? (typeof b.ubicacion_metodo === "string" ? b.ubicacion_metodo : (pu && typeof pu.metodo === "string" ? pu.metodo : null)) : null,
         cu: apx && (b.ubicacion_confianza === "alta" || b.ubicacion_confianza === "media") ? b.ubicacion_confianza : null, pto: pu && typeof pu.punto === "string" ? pu.punto : null,
-        rev: b.potencia_revisar === true, lat, lon, inj, ret, s });
+        rev: b.potencia_revisar === true, med: b.potencia_medida === true, nom: num(b.potencia_nominal_mw), lat, lon, inj, ret, s });
     });
     bs.sort((a, b) => b.p - a.p);
     const hayBat = bs.length > 0;
@@ -388,7 +388,7 @@ PW.montarNav("mapa-centrales.html");
         `<div class="pop-sub"><span class="mc-sw" style="--c:${col}"></span> ${esc(c.tn)}</div>` +
         fila("Hora", rangoHora(h)) +
         fila("Entrega", v == null ? "sin dato" : mw(v)) +
-        fila("Potencia", c.p > 0 ? mw(c.p) + " (registrada)" : null) +
+        fila("Potencia", c.p > 0 ? mw(c.p) + (c.med ? " (medida por el Coordinador)" : " (registrada)") : null) +
         fila("Energía", e == null ? null : energia(e) + (est.modo === "prom" ? " en un día típico" : " en el día")) +
         (s ? spark(s, h, col) : "") +
         (c.rev ? `<p class="pop-detalle mc-pop-aviso"><b>Potencia por revisar:</b> en el día destacado esta central generó más que su potencia registrada. La potencia viene de las fuentes.</p>` : "") +
@@ -425,7 +425,7 @@ PW.montarNav("mapa-centrales.html");
         fila("Hora", rangoHora(h)) +
         fila("Descarga", a == null ? "sin dato" : (a > 0.05 ? mw(a) : "no se descarga")) +
         fila("Carga", r == null ? "sin dato" : (r < -0.05 ? mw(-r) : "no se carga")) +
-        fila("Potencia", c.p > 0 ? mw(c.p) + (c.cap ? " · " + fmt(c.cap, 0) + " MWh" : "") + " (registrados)" : null) +
+        fila("Potencia", c.p > 0 ? (c.med ? mw(c.p) + " (medida por el Coordinador)" + (c.cap ? " · " + fmt(c.cap, 0) + " MWh (registrados)" : "") : mw(c.p) + (c.cap ? " · " + fmt(c.cap, 0) + " MWh" : "") + " (registrados)") : null) +
         fila("Energía", eA == null && eR == null ? null : "descarga " + energia(eA || 0) + (eR == null ? "" : ", carga " + energia(-eR)) + (modo === "prom" ? " en un día típico" : " en el día")) +
         fila("Catálogo", c.segura ? "central confirmada" : "central probable, no confirmada") +
         fila("Ubicación", c.apx ? "aproximada: " + esc(METODO[c.met] || "punto de conexión") + (c.pto ? " «" + esc(c.pto) + "»" : "") + (c.cu ? ", confianza " + c.cu : "") : "la del catálogo") +
@@ -811,8 +811,17 @@ PW.montarNav("mapa-centrales.html");
       const motivo = typeof meta.motivo_sin_dato_dia === "string" ? meta.motivo_sin_dato_dia.trim().replace(/[.\s]+$/, "") : "";
       if (conDato.dia && sinDia) li.push(`<b>Sin dato en el día destacado.</b> ${fmt(sinDia)} ${sinDia === 1 ? "central" : "centrales"}${motivo ? ": " + esc(motivo) : ""}. Se dibujan con un anillo punteado y no se cuentan como cero.`);
       if (nRev) li.push(`<b>Potencia por revisar.</b> ${fmt(nRev)} ${nRev === 1 ? "central generó" : "centrales generaron"} en el día destacado más que su potencia registrada. La potencia viene de las fuentes; cada ficha lo avisa.`);
+      // potencia que el Coordinador midio en una hora en lugar de la que declara el catastro: el dato la marca (potencia_medida) y trae la declarada (potencia_nominal_mw)
+      const notaMedida = (lista, mayor) => {
+        if (!lista.length) return;
+        const items = lista.slice(0, 3).map(c => `${esc(c.n)}: ${mw(c.p)}, la mayor ${mayor} que el Coordinador le ha medido en una hora${c.nom ? " (el catastro declara " + mw(c.nom) + ")" : ""}`);
+        if (lista.length > 3) items.push(`y ${fmt(lista.length - 3)} más`);
+        li.push(`<b>Potencia medida.</b> ${items.join("; ")}.`);
+      };
+      notaMedida(cs.filter(c => c.med), "potencia");
       const nRevB = bs.filter(b => b.rev).length;
       if (nRevB) li.push(`<b>Potencia de baterías por revisar.</b> ${fmt(nRevB)} ${nRevB === 1 ? "batería movió" : "baterías movieron"} en el día destacado más que su potencia registrada. La potencia viene de las fuentes; cada ficha lo avisa.`);
+      notaMedida(bs.filter(b => b.med), "inyección");
       $("mc-notas").innerHTML = li.map(x => "<li>" + x + "</li>").join("");
     }
 
