@@ -1,1 +1,1 @@
-{"esquema":"ia-v1","id":"precio_kwh_carga","nivel":"nacional","fecha_corte":"2026-12-06","filas":[{"nivel":"nacional","codigo":"CL","nombre":"Chile","periodo":"2026-12-06 10:45","valores":{"precio_promedio_clp_kwh":419.0,"conectores_con_precio":1906,"potencia_promedio_kw":45.2}}]}
+{"esquema":"ia-v1","id":"precio_kwh_carga","nivel":"nacional","fecha_corte":"2026-12-06","filas":[{"nivel":"nacional","codigo":"CL","nombre":"Chile","periodo":"2026-12-06 12:45","valores":{"precio_promedio_clp_kwh":421.0,"conectores_con_precio":1906,"potencia_promedio_kw":45.2}}]}
