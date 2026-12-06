@@ -1,10 +1,10 @@
 window.PW_DATA.c_tarifas_bt = {
- "generado": "2026-11-21",
- "vigencia": "2026-11-01",
+ "generado": "2026-12-06",
+ "vigencia": "2026-12-01",
  "vigencia_por_distribuidor": {
-  "cge": "2026-10-01",
+  "cge": "2026-12-01",
   "cooprel": "2026-10-01",
-  "chilquinta": "2026-11-01",
+  "chilquinta": "2026-12-01",
   "coopelan": "2026-11-01",
   "eepa": "2026-11-01",
   "edelaysen": "2026-11-01",
@@ -24,7 +24,7 @@ window.PW_DATA.c_tarifas_bt = {
  "fuente": [
   {
    "distribuidora": "CGE y filiales",
-   "documento": "Tarifas de suministro eléctrico vigentes en octubre de 2026",
+   "documento": "Tarifas de suministro eléctrico vigentes en diciembre de 2026",
    "url": "https://www.cge.cl/informacion-comercial/tarifas-y-procesos-tarifarios/tarifa-de-suministro/"
   },
   {
@@ -54,7 +54,7 @@ window.PW_DATA.c_tarifas_bt = {
   },
   {
    "distribuidora": "Chilquinta",
-   "documento": "Tarifas de suministro eléctrico vigentes en noviembre de 2026",
+   "documento": "Tarifas de suministro eléctrico vigentes en diciembre de 2026",
    "url": "https://www.chilquinta.cl/informacion-de-interes/tarifas-vigentes"
   },
   {
@@ -337,23 +337,23 @@ window.PW_DATA.c_tarifas_bt = {
   "01": {
    "cge": {
     "BT1": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "variable_clp_kwh_tramo1": 267.19
+     "cargo_fijo_clp_mes": 1080.41,
+     "variable_clp_kwh_tramo1": 268.58
     },
     "BT2": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 192.4,
-     "potencia_punta_clp_kw": 29177.0,
-     "potencia_parcial_punta_clp_kw": 20551.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 192.45,
+     "potencia_punta_clp_kw": 29847.0,
+     "potencia_parcial_punta_clp_kw": 20992.0
     },
     "BT3": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 192.4,
-     "potencia_leida_punta_clp_kw": 29177.0,
-     "potencia_leida_parcial_punta_clp_kw": 20551.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 192.45,
+     "potencia_leida_punta_clp_kw": 29847.0,
+     "potencia_leida_parcial_punta_clp_kw": 20992.0
     },
     "BT4": {
-     "potencia_contratada_clp_kw": 5973.0,
+     "potencia_contratada_clp_kw": 6206.0,
      "energia_clp_kwh": 161.12
     }
    }
@@ -361,23 +361,23 @@ window.PW_DATA.c_tarifas_bt = {
   "02": {
    "cge": {
     "BT1": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "variable_clp_kwh_tramo1": 219.1
+     "cargo_fijo_clp_mes": 1080.41,
+     "variable_clp_kwh_tramo1": 220.48
     },
     "BT2": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 145.93,
-     "potencia_punta_clp_kw": 28605.0,
-     "potencia_parcial_punta_clp_kw": 20136.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 145.98,
+     "potencia_punta_clp_kw": 29267.0,
+     "potencia_parcial_punta_clp_kw": 20571.0
     },
     "BT3": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 145.93,
-     "potencia_leida_punta_clp_kw": 28605.0,
-     "potencia_leida_parcial_punta_clp_kw": 20136.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 145.98,
+     "potencia_leida_punta_clp_kw": 29267.0,
+     "potencia_leida_parcial_punta_clp_kw": 20571.0
     },
     "BT4": {
-     "potencia_contratada_clp_kw": 5902.0,
+     "potencia_contratada_clp_kw": 6132.0,
      "energia_clp_kwh": 114.38
     }
    },
@@ -407,23 +407,23 @@ window.PW_DATA.c_tarifas_bt = {
   "03": {
    "cge": {
     "BT1": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "variable_clp_kwh_tramo1": 249.39
+     "cargo_fijo_clp_mes": 1080.41,
+     "variable_clp_kwh_tramo1": 250.78
     },
     "BT2": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 180.99,
-     "potencia_punta_clp_kw": 27145.0,
-     "potencia_parcial_punta_clp_kw": 19016.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 181.04,
+     "potencia_punta_clp_kw": 27805.0,
+     "potencia_parcial_punta_clp_kw": 19450.0
     },
     "BT3": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 180.99,
-     "potencia_leida_punta_clp_kw": 27145.0,
-     "potencia_leida_parcial_punta_clp_kw": 19016.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 181.04,
+     "potencia_leida_punta_clp_kw": 27805.0,
+     "potencia_leida_parcial_punta_clp_kw": 19450.0
     },
     "BT4": {
-     "potencia_contratada_clp_kw": 5468.0,
+     "potencia_contratada_clp_kw": 5680.0,
      "energia_clp_kwh": 148.06
     }
    }
@@ -431,23 +431,23 @@ window.PW_DATA.c_tarifas_bt = {
   "04": {
    "cge": {
     "BT1": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "variable_clp_kwh_tramo1": 263.73
+     "cargo_fijo_clp_mes": 1080.41,
+     "variable_clp_kwh_tramo1": 265.11
     },
     "BT2": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 195.38,
-     "potencia_punta_clp_kw": 26414.0,
-     "potencia_parcial_punta_clp_kw": 18533.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 195.44,
+     "potencia_punta_clp_kw": 27046.0,
+     "potencia_parcial_punta_clp_kw": 18949.0
     },
     "BT3": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 195.38,
-     "potencia_leida_punta_clp_kw": 26414.0,
-     "potencia_leida_parcial_punta_clp_kw": 18533.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 195.44,
+     "potencia_leida_punta_clp_kw": 27046.0,
+     "potencia_leida_parcial_punta_clp_kw": 18949.0
     },
     "BT4": {
-     "potencia_contratada_clp_kw": 5235.0,
+     "potencia_contratada_clp_kw": 5439.0,
      "energia_clp_kwh": 162.46
     }
    }
@@ -455,45 +455,45 @@ window.PW_DATA.c_tarifas_bt = {
   "05": {
    "cge": {
     "BT1": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "variable_clp_kwh_tramo1": 257.44
+     "cargo_fijo_clp_mes": 1080.41,
+     "variable_clp_kwh_tramo1": 258.89
     },
     "BT2": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 188.59,
-     "potencia_punta_clp_kw": 27032.0,
-     "potencia_parcial_punta_clp_kw": 18902.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 188.65,
+     "potencia_punta_clp_kw": 27701.0,
+     "potencia_parcial_punta_clp_kw": 19342.0
     },
     "BT3": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 188.59,
-     "potencia_leida_punta_clp_kw": 27032.0,
-     "potencia_leida_parcial_punta_clp_kw": 18902.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 188.65,
+     "potencia_leida_punta_clp_kw": 27701.0,
+     "potencia_leida_parcial_punta_clp_kw": 19342.0
     },
     "BT4": {
-     "potencia_contratada_clp_kw": 5991.0,
+     "potencia_contratada_clp_kw": 6225.0,
      "energia_clp_kwh": 154.26
     }
    },
    "chilquinta": {
     "BT1": {
-     "cargo_fijo_clp_mes": 1257.23,
-     "variable_clp_kwh_tramo1": 283.23
+     "cargo_fijo_clp_mes": 1263.16,
+     "variable_clp_kwh_tramo1": 284.09
     },
     "BT2": {
-     "cargo_fijo_clp_mes": 1257.23,
-     "energia_total_clp_kwh": 205.56,
-     "potencia_punta_clp_kw": 30613.0,
-     "potencia_parcial_punta_clp_kw": 20424.0
+     "cargo_fijo_clp_mes": 1263.16,
+     "energia_total_clp_kwh": 205.61,
+     "potencia_punta_clp_kw": 30934.0,
+     "potencia_parcial_punta_clp_kw": 20634.0
     },
     "BT3": {
-     "cargo_fijo_clp_mes": 1257.23,
-     "energia_total_clp_kwh": 205.56,
-     "potencia_leida_punta_clp_kw": 30613.0,
-     "potencia_leida_parcial_punta_clp_kw": 20424.0
+     "cargo_fijo_clp_mes": 1263.16,
+     "energia_total_clp_kwh": 205.61,
+     "potencia_leida_punta_clp_kw": 30934.0,
+     "potencia_leida_parcial_punta_clp_kw": 20634.0
     },
     "BT4": {
-     "potencia_contratada_clp_kw": 6167.0,
+     "potencia_contratada_clp_kw": 6280.0,
      "energia_clp_kwh": 166.46
     }
    }
@@ -501,23 +501,23 @@ window.PW_DATA.c_tarifas_bt = {
   "06": {
    "cge": {
     "BT1": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "variable_clp_kwh_tramo1": 249.47
+     "cargo_fijo_clp_mes": 1080.41,
+     "variable_clp_kwh_tramo1": 250.86
     },
     "BT2": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 184.32,
-     "potencia_punta_clp_kw": 25744.0,
-     "potencia_parcial_punta_clp_kw": 17986.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 184.38,
+     "potencia_punta_clp_kw": 26387.0,
+     "potencia_parcial_punta_clp_kw": 18408.0
     },
     "BT3": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 184.32,
-     "potencia_leida_punta_clp_kw": 25744.0,
-     "potencia_leida_parcial_punta_clp_kw": 17986.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 184.38,
+     "potencia_leida_punta_clp_kw": 26387.0,
+     "potencia_leida_parcial_punta_clp_kw": 18408.0
     },
     "BT4": {
-     "potencia_contratada_clp_kw": 5365.0,
+     "potencia_contratada_clp_kw": 5574.0,
      "energia_clp_kwh": 151.95
     }
    }
@@ -525,23 +525,23 @@ window.PW_DATA.c_tarifas_bt = {
   "07": {
    "cge": {
     "BT1": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "variable_clp_kwh_tramo1": 255.32
+     "cargo_fijo_clp_mes": 1080.41,
+     "variable_clp_kwh_tramo1": 256.87
     },
     "BT2": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 185.83,
-     "potencia_punta_clp_kw": 27766.0,
-     "potencia_parcial_punta_clp_kw": 19315.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 185.89,
+     "potencia_punta_clp_kw": 28489.0,
+     "potencia_parcial_punta_clp_kw": 19790.0
     },
     "BT3": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 185.83,
-     "potencia_leida_punta_clp_kw": 27766.0,
-     "potencia_leida_parcial_punta_clp_kw": 19315.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 185.89,
+     "potencia_leida_punta_clp_kw": 28489.0,
+     "potencia_leida_parcial_punta_clp_kw": 19790.0
     },
     "BT4": {
-     "potencia_contratada_clp_kw": 6421.0,
+     "potencia_contratada_clp_kw": 6671.0,
      "energia_clp_kwh": 153.46
     }
    }
@@ -549,23 +549,23 @@ window.PW_DATA.c_tarifas_bt = {
   "08": {
    "cge": {
     "BT1": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "variable_clp_kwh_tramo1": 257.75
+     "cargo_fijo_clp_mes": 1080.41,
+     "variable_clp_kwh_tramo1": 259.71
     },
     "BT2": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 177.77,
-     "potencia_punta_clp_kw": 33350.0,
-     "potencia_parcial_punta_clp_kw": 22987.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 177.82,
+     "potencia_punta_clp_kw": 34292.0,
+     "potencia_parcial_punta_clp_kw": 23606.0
     },
     "BT3": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 177.77,
-     "potencia_leida_punta_clp_kw": 33350.0,
-     "potencia_leida_parcial_punta_clp_kw": 22987.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 177.82,
+     "potencia_leida_punta_clp_kw": 34292.0,
+     "potencia_leida_parcial_punta_clp_kw": 23606.0
     },
     "BT4": {
-     "potencia_contratada_clp_kw": 9717.0,
+     "potencia_contratada_clp_kw": 10097.0,
      "energia_clp_kwh": 145.4
     }
    },
@@ -617,23 +617,23 @@ window.PW_DATA.c_tarifas_bt = {
   "09": {
    "cge": {
     "BT1": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "variable_clp_kwh_tramo1": 270.91
+     "cargo_fijo_clp_mes": 1080.41,
+     "variable_clp_kwh_tramo1": 272.94
     },
     "BT2": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 189.27,
-     "potencia_punta_clp_kw": 34256.0,
-     "potencia_parcial_punta_clp_kw": 23583.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 189.33,
+     "potencia_punta_clp_kw": 35234.0,
+     "potencia_parcial_punta_clp_kw": 24226.0
     },
     "BT3": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 189.27,
-     "potencia_leida_punta_clp_kw": 34256.0,
-     "potencia_leida_parcial_punta_clp_kw": 23583.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 189.33,
+     "potencia_leida_punta_clp_kw": 35234.0,
+     "potencia_leida_parcial_punta_clp_kw": 24226.0
     },
     "BT4": {
-     "potencia_contratada_clp_kw": 9927.0,
+     "potencia_contratada_clp_kw": 10315.0,
      "energia_clp_kwh": 156.9
     }
    },
@@ -823,23 +823,23 @@ window.PW_DATA.c_tarifas_bt = {
   "13": {
    "cge": {
     "BT1": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "variable_clp_kwh_tramo1": 244.25
+     "cargo_fijo_clp_mes": 1080.41,
+     "variable_clp_kwh_tramo1": 245.65
     },
     "BT2": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 179.27,
-     "potencia_punta_clp_kw": 25844.0,
-     "potencia_parcial_punta_clp_kw": 18037.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 179.32,
+     "potencia_punta_clp_kw": 26496.0,
+     "potencia_parcial_punta_clp_kw": 18466.0
     },
     "BT3": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 179.27,
-     "potencia_leida_punta_clp_kw": 25844.0,
-     "potencia_leida_parcial_punta_clp_kw": 18037.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 179.32,
+     "potencia_leida_punta_clp_kw": 26496.0,
+     "potencia_leida_parcial_punta_clp_kw": 18466.0
     },
     "BT4": {
-     "potencia_contratada_clp_kw": 5399.0,
+     "potencia_contratada_clp_kw": 5610.0,
      "energia_clp_kwh": 152.99
     }
    },
@@ -959,23 +959,23 @@ window.PW_DATA.c_tarifas_bt = {
   "15": {
    "cge": {
     "BT1": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "variable_clp_kwh_tramo1": 271.63
+     "cargo_fijo_clp_mes": 1080.41,
+     "variable_clp_kwh_tramo1": 273.05
     },
     "BT2": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 195.66,
-     "potencia_punta_clp_kw": 28541.0,
-     "potencia_parcial_punta_clp_kw": 20158.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 195.72,
+     "potencia_punta_clp_kw": 29177.0,
+     "potencia_parcial_punta_clp_kw": 20576.0
     },
     "BT3": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 195.66,
-     "potencia_leida_punta_clp_kw": 28541.0,
-     "potencia_leida_parcial_punta_clp_kw": 20158.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 195.72,
+     "potencia_leida_punta_clp_kw": 29177.0,
+     "potencia_leida_parcial_punta_clp_kw": 20576.0
     },
     "BT4": {
-     "potencia_contratada_clp_kw": 5693.0,
+     "potencia_contratada_clp_kw": 5915.0,
      "energia_clp_kwh": 164.39
     }
    }
@@ -983,23 +983,23 @@ window.PW_DATA.c_tarifas_bt = {
   "16": {
    "cge": {
     "BT1": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "variable_clp_kwh_tramo1": 274.96
+     "cargo_fijo_clp_mes": 1080.41,
+     "variable_clp_kwh_tramo1": 277.15
     },
     "BT2": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 189.19,
-     "potencia_punta_clp_kw": 36384.0,
-     "potencia_parcial_punta_clp_kw": 24982.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 189.25,
+     "potencia_punta_clp_kw": 37446.0,
+     "potencia_parcial_punta_clp_kw": 25680.0
     },
     "BT3": {
-     "cargo_fijo_clp_mes": 1071.14,
-     "energia_total_clp_kwh": 189.19,
-     "potencia_leida_punta_clp_kw": 36384.0,
-     "potencia_leida_parcial_punta_clp_kw": 24982.0
+     "cargo_fijo_clp_mes": 1080.41,
+     "energia_total_clp_kwh": 189.25,
+     "potencia_leida_punta_clp_kw": 37446.0,
+     "potencia_leida_parcial_punta_clp_kw": 25680.0
     },
     "BT4": {
-     "potencia_contratada_clp_kw": 11019.0,
+     "potencia_contratada_clp_kw": 11451.0,
      "energia_clp_kwh": 156.83
     }
    },
@@ -1033,23 +1033,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "01",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 266.57
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 267.95
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 192.22,
-    "potencia_punta_clp_kw": 28958.0,
-    "potencia_parcial_punta_clp_kw": 20408.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 192.27,
+    "potencia_punta_clp_kw": 29620.0,
+    "potencia_parcial_punta_clp_kw": 20842.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 192.22,
-    "potencia_leida_punta_clp_kw": 28958.0,
-    "potencia_leida_parcial_punta_clp_kw": 20408.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 192.27,
+    "potencia_leida_punta_clp_kw": 29620.0,
+    "potencia_leida_parcial_punta_clp_kw": 20842.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6747.0,
+    "potencia_contratada_clp_kw": 7010.0,
     "energia_clp_kwh": 160.94
    }
   },
@@ -1058,23 +1058,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "01",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 272.7
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 274.08
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 198.35,
-    "potencia_punta_clp_kw": 28958.0,
-    "potencia_parcial_punta_clp_kw": 20408.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 198.41,
+    "potencia_punta_clp_kw": 29620.0,
+    "potencia_parcial_punta_clp_kw": 20842.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 198.35,
-    "potencia_leida_punta_clp_kw": 28958.0,
-    "potencia_leida_parcial_punta_clp_kw": 20408.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 198.41,
+    "potencia_leida_punta_clp_kw": 29620.0,
+    "potencia_leida_parcial_punta_clp_kw": 20842.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6747.0,
+    "potencia_contratada_clp_kw": 7010.0,
     "energia_clp_kwh": 167.07
    }
   },
@@ -1083,23 +1083,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "01",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 257.91
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 259.29
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 183.56,
-    "potencia_punta_clp_kw": 28958.0,
-    "potencia_parcial_punta_clp_kw": 20408.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 183.62,
+    "potencia_punta_clp_kw": 29620.0,
+    "potencia_parcial_punta_clp_kw": 20842.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 183.56,
-    "potencia_leida_punta_clp_kw": 28958.0,
-    "potencia_leida_parcial_punta_clp_kw": 20408.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 183.62,
+    "potencia_leida_punta_clp_kw": 29620.0,
+    "potencia_leida_parcial_punta_clp_kw": 20842.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5480.0,
+    "potencia_contratada_clp_kw": 5693.0,
     "energia_clp_kwh": 152.29
    }
   },
@@ -1108,23 +1108,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "01",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.32
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 276.81
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 198.35,
-    "potencia_punta_clp_kw": 30268.0,
-    "potencia_parcial_punta_clp_kw": 21268.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 198.41,
+    "potencia_punta_clp_kw": 30981.0,
+    "potencia_parcial_punta_clp_kw": 21737.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 198.35,
-    "potencia_leida_punta_clp_kw": 30268.0,
-    "potencia_leida_parcial_punta_clp_kw": 21268.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 198.41,
+    "potencia_leida_punta_clp_kw": 30981.0,
+    "potencia_leida_parcial_punta_clp_kw": 21737.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5907.0,
+    "potencia_contratada_clp_kw": 6137.0,
     "energia_clp_kwh": 167.07
    }
   },
@@ -1133,23 +1133,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "01",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 272.7
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 274.08
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 198.35,
-    "potencia_punta_clp_kw": 28958.0,
-    "potencia_parcial_punta_clp_kw": 20408.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 198.41,
+    "potencia_punta_clp_kw": 29620.0,
+    "potencia_parcial_punta_clp_kw": 20842.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 198.35,
-    "potencia_leida_punta_clp_kw": 28958.0,
-    "potencia_leida_parcial_punta_clp_kw": 20408.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 198.41,
+    "potencia_leida_punta_clp_kw": 29620.0,
+    "potencia_leida_parcial_punta_clp_kw": 20842.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5480.0,
+    "potencia_contratada_clp_kw": 5693.0,
     "energia_clp_kwh": 167.07
    }
   },
@@ -1158,23 +1158,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "01",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 257.91
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 259.29
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 183.56,
-    "potencia_punta_clp_kw": 28958.0,
-    "potencia_parcial_punta_clp_kw": 20408.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 183.62,
+    "potencia_punta_clp_kw": 29620.0,
+    "potencia_parcial_punta_clp_kw": 20842.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 183.56,
-    "potencia_leida_punta_clp_kw": 28958.0,
-    "potencia_leida_parcial_punta_clp_kw": 20408.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 183.62,
+    "potencia_leida_punta_clp_kw": 29620.0,
+    "potencia_leida_parcial_punta_clp_kw": 20842.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5480.0,
+    "potencia_contratada_clp_kw": 5693.0,
     "energia_clp_kwh": 152.29
    }
   },
@@ -1183,45 +1183,45 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "02",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 270.17
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 271.55
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 197.25,
-    "potencia_punta_clp_kw": 28531.0,
-    "potencia_parcial_punta_clp_kw": 20079.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 197.3,
+    "potencia_punta_clp_kw": 29193.0,
+    "potencia_parcial_punta_clp_kw": 20514.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 197.25,
-    "potencia_leida_punta_clp_kw": 28531.0,
-    "potencia_leida_parcial_punta_clp_kw": 20079.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 197.3,
+    "potencia_leida_punta_clp_kw": 29193.0,
+    "potencia_leida_parcial_punta_clp_kw": 20514.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6747.0,
+    "potencia_contratada_clp_kw": 7010.0,
     "energia_clp_kwh": 165.97
    },
    "por_distribuidor": {
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 270.17
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 271.55
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 197.25,
-      "potencia_punta_clp_kw": 28531.0,
-      "potencia_parcial_punta_clp_kw": 20079.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 197.3,
+      "potencia_punta_clp_kw": 29193.0,
+      "potencia_parcial_punta_clp_kw": 20514.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 197.25,
-      "potencia_leida_punta_clp_kw": 28531.0,
-      "potencia_leida_parcial_punta_clp_kw": 20079.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 197.3,
+      "potencia_leida_punta_clp_kw": 29193.0,
+      "potencia_leida_parcial_punta_clp_kw": 20514.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 6747.0,
+      "potencia_contratada_clp_kw": 7010.0,
       "energia_clp_kwh": 165.97
      }
     },
@@ -1254,23 +1254,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "02",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 136.11
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 137.49
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 63.19,
-    "potencia_punta_clp_kw": 28531.0,
-    "potencia_parcial_punta_clp_kw": 20079.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 63.24,
+    "potencia_punta_clp_kw": 29193.0,
+    "potencia_parcial_punta_clp_kw": 20514.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 63.19,
-    "potencia_leida_punta_clp_kw": 28531.0,
-    "potencia_leida_parcial_punta_clp_kw": 20079.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 63.24,
+    "potencia_leida_punta_clp_kw": 29193.0,
+    "potencia_leida_parcial_punta_clp_kw": 20514.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5480.0,
+    "potencia_contratada_clp_kw": 5693.0,
     "energia_clp_kwh": 31.91
    }
   },
@@ -1279,23 +1279,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "02",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 227.24
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 228.62
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 154.32,
-    "potencia_punta_clp_kw": 28531.0,
-    "potencia_parcial_punta_clp_kw": 20079.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 154.38,
+    "potencia_punta_clp_kw": 29193.0,
+    "potencia_parcial_punta_clp_kw": 20514.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 154.32,
-    "potencia_leida_punta_clp_kw": 28531.0,
-    "potencia_leida_parcial_punta_clp_kw": 20079.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 154.38,
+    "potencia_leida_punta_clp_kw": 29193.0,
+    "potencia_leida_parcial_punta_clp_kw": 20514.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5480.0,
+    "potencia_contratada_clp_kw": 5693.0,
     "energia_clp_kwh": 123.04
    }
   },
@@ -1304,45 +1304,45 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "02",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 236.52
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 237.9
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 162.11,
-    "potencia_punta_clp_kw": 28976.0,
-    "potencia_parcial_punta_clp_kw": 20421.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 162.17,
+    "potencia_punta_clp_kw": 29638.0,
+    "potencia_parcial_punta_clp_kw": 20856.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 162.11,
-    "potencia_leida_punta_clp_kw": 28976.0,
-    "potencia_leida_parcial_punta_clp_kw": 20421.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 162.17,
+    "potencia_leida_punta_clp_kw": 29638.0,
+    "potencia_leida_parcial_punta_clp_kw": 20856.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5480.0,
+    "potencia_contratada_clp_kw": 5693.0,
     "energia_clp_kwh": 129.19
    },
    "por_distribuidor": {
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 236.52
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 237.9
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 162.11,
-      "potencia_punta_clp_kw": 28976.0,
-      "potencia_parcial_punta_clp_kw": 20421.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 162.17,
+      "potencia_punta_clp_kw": 29638.0,
+      "potencia_parcial_punta_clp_kw": 20856.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 162.11,
-      "potencia_leida_punta_clp_kw": 28976.0,
-      "potencia_leida_parcial_punta_clp_kw": 20421.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 162.17,
+      "potencia_leida_punta_clp_kw": 29638.0,
+      "potencia_leida_parcial_punta_clp_kw": 20856.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 5480.0,
+      "potencia_contratada_clp_kw": 5693.0,
       "energia_clp_kwh": 129.19
      }
     },
@@ -1375,23 +1375,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "02",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 270.17
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 271.55
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 197.25,
-    "potencia_punta_clp_kw": 28531.0,
-    "potencia_parcial_punta_clp_kw": 20079.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 197.3,
+    "potencia_punta_clp_kw": 29193.0,
+    "potencia_parcial_punta_clp_kw": 20514.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 197.25,
-    "potencia_leida_punta_clp_kw": 28531.0,
-    "potencia_leida_parcial_punta_clp_kw": 20079.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 197.3,
+    "potencia_leida_punta_clp_kw": 29193.0,
+    "potencia_leida_parcial_punta_clp_kw": 20514.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6747.0,
+    "potencia_contratada_clp_kw": 7010.0,
     "energia_clp_kwh": 165.97
    }
   },
@@ -1400,23 +1400,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "02",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 174.38
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 175.76
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 101.46,
-    "potencia_punta_clp_kw": 28531.0,
-    "potencia_parcial_punta_clp_kw": 20079.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 101.52,
+    "potencia_punta_clp_kw": 29193.0,
+    "potencia_parcial_punta_clp_kw": 20514.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 101.46,
-    "potencia_leida_punta_clp_kw": 28531.0,
-    "potencia_leida_parcial_punta_clp_kw": 20079.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 101.52,
+    "potencia_leida_punta_clp_kw": 29193.0,
+    "potencia_leida_parcial_punta_clp_kw": 20514.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5480.0,
+    "potencia_contratada_clp_kw": 5693.0,
     "energia_clp_kwh": 70.19
    }
   },
@@ -1425,23 +1425,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "03",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 266.49
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 267.87
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 198.08,
-    "potencia_punta_clp_kw": 27188.0,
-    "potencia_parcial_punta_clp_kw": 19044.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 198.14,
+    "potencia_punta_clp_kw": 27849.0,
+    "potencia_parcial_punta_clp_kw": 19479.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 198.08,
-    "potencia_leida_punta_clp_kw": 27188.0,
-    "potencia_leida_parcial_punta_clp_kw": 19044.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 198.14,
+    "potencia_leida_punta_clp_kw": 27849.0,
+    "potencia_leida_parcial_punta_clp_kw": 19479.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5481.0,
+    "potencia_contratada_clp_kw": 5695.0,
     "energia_clp_kwh": 165.16
    }
   },
@@ -1450,23 +1450,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "03",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 282.86
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 284.24
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 214.45,
-    "potencia_punta_clp_kw": 27188.0,
-    "potencia_parcial_punta_clp_kw": 19044.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 214.5,
+    "potencia_punta_clp_kw": 27849.0,
+    "potencia_parcial_punta_clp_kw": 19479.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 214.45,
-    "potencia_leida_punta_clp_kw": 27188.0,
-    "potencia_leida_parcial_punta_clp_kw": 19044.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 214.5,
+    "potencia_leida_punta_clp_kw": 27849.0,
+    "potencia_leida_parcial_punta_clp_kw": 19479.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5481.0,
+    "potencia_contratada_clp_kw": 5695.0,
     "energia_clp_kwh": 181.52
    }
   },
@@ -1475,23 +1475,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "03",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 253.71
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 255.1
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 185.31,
-    "potencia_punta_clp_kw": 27188.0,
-    "potencia_parcial_punta_clp_kw": 19044.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 185.36,
+    "potencia_punta_clp_kw": 27849.0,
+    "potencia_parcial_punta_clp_kw": 19479.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 185.31,
-    "potencia_leida_punta_clp_kw": 27188.0,
-    "potencia_leida_parcial_punta_clp_kw": 19044.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 185.36,
+    "potencia_leida_punta_clp_kw": 27849.0,
+    "potencia_leida_parcial_punta_clp_kw": 19479.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5481.0,
+    "potencia_contratada_clp_kw": 5695.0,
     "energia_clp_kwh": 152.38
    }
   },
@@ -1500,23 +1500,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "03",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 266.49
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 267.87
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 198.08,
-    "potencia_punta_clp_kw": 27188.0,
-    "potencia_parcial_punta_clp_kw": 19044.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 198.14,
+    "potencia_punta_clp_kw": 27849.0,
+    "potencia_parcial_punta_clp_kw": 19479.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 198.08,
-    "potencia_leida_punta_clp_kw": 27188.0,
-    "potencia_leida_parcial_punta_clp_kw": 19044.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 198.14,
+    "potencia_leida_punta_clp_kw": 27849.0,
+    "potencia_leida_parcial_punta_clp_kw": 19479.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5481.0,
+    "potencia_contratada_clp_kw": 5695.0,
     "energia_clp_kwh": 165.16
    }
   },
@@ -1525,23 +1525,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "03",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 228.16
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 229.54
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 159.75,
-    "potencia_punta_clp_kw": 27188.0,
-    "potencia_parcial_punta_clp_kw": 19044.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 159.81,
+    "potencia_punta_clp_kw": 27849.0,
+    "potencia_parcial_punta_clp_kw": 19479.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 159.75,
-    "potencia_leida_punta_clp_kw": 27188.0,
-    "potencia_leida_parcial_punta_clp_kw": 19044.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 159.81,
+    "potencia_leida_punta_clp_kw": 27849.0,
+    "potencia_leida_parcial_punta_clp_kw": 19479.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5481.0,
+    "potencia_contratada_clp_kw": 5695.0,
     "energia_clp_kwh": 126.83
    }
   },
@@ -1550,23 +1550,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "03",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 266.49
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 267.87
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 198.08,
-    "potencia_punta_clp_kw": 27188.0,
-    "potencia_parcial_punta_clp_kw": 19044.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 198.14,
+    "potencia_punta_clp_kw": 27849.0,
+    "potencia_parcial_punta_clp_kw": 19479.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 198.08,
-    "potencia_leida_punta_clp_kw": 27188.0,
-    "potencia_leida_parcial_punta_clp_kw": 19044.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 198.14,
+    "potencia_leida_punta_clp_kw": 27849.0,
+    "potencia_leida_parcial_punta_clp_kw": 19479.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5481.0,
+    "potencia_contratada_clp_kw": 5695.0,
     "energia_clp_kwh": 165.16
    }
   },
@@ -1575,23 +1575,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "03",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 282.86
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 284.24
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 214.45,
-    "potencia_punta_clp_kw": 27188.0,
-    "potencia_parcial_punta_clp_kw": 19044.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 214.5,
+    "potencia_punta_clp_kw": 27849.0,
+    "potencia_parcial_punta_clp_kw": 19479.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 214.45,
-    "potencia_leida_punta_clp_kw": 27188.0,
-    "potencia_leida_parcial_punta_clp_kw": 19044.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 214.5,
+    "potencia_leida_punta_clp_kw": 27849.0,
+    "potencia_leida_parcial_punta_clp_kw": 19479.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5481.0,
+    "potencia_contratada_clp_kw": 5695.0,
     "energia_clp_kwh": 181.52
    }
   },
@@ -1600,23 +1600,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "03",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 224.38
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 225.76
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 156.0,
-    "potencia_punta_clp_kw": 26801.0,
-    "potencia_parcial_punta_clp_kw": 18789.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 156.06,
+    "potencia_punta_clp_kw": 27448.0,
+    "potencia_parcial_punta_clp_kw": 19214.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 156.0,
-    "potencia_leida_punta_clp_kw": 26801.0,
-    "potencia_leida_parcial_punta_clp_kw": 18789.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 156.06,
+    "potencia_leida_punta_clp_kw": 27448.0,
+    "potencia_leida_parcial_punta_clp_kw": 19214.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5358.0,
+    "potencia_contratada_clp_kw": 5567.0,
     "energia_clp_kwh": 123.08
    }
   },
@@ -1625,23 +1625,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "03",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 173.11
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 174.49
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 104.7,
-    "potencia_punta_clp_kw": 27188.0,
-    "potencia_parcial_punta_clp_kw": 19044.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 104.75,
+    "potencia_punta_clp_kw": 27849.0,
+    "potencia_parcial_punta_clp_kw": 19479.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 104.7,
-    "potencia_leida_punta_clp_kw": 27188.0,
-    "potencia_leida_parcial_punta_clp_kw": 19044.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 104.75,
+    "potencia_leida_punta_clp_kw": 27849.0,
+    "potencia_leida_parcial_punta_clp_kw": 19479.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5481.0,
+    "potencia_contratada_clp_kw": 5695.0,
     "energia_clp_kwh": 71.78
    }
   },
@@ -1650,23 +1650,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "04",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 270.99
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 272.37
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 202.64,
-    "potencia_punta_clp_kw": 26414.0,
-    "potencia_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 202.69,
+    "potencia_punta_clp_kw": 27046.0,
+    "potencia_parcial_punta_clp_kw": 18949.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 202.64,
-    "potencia_leida_punta_clp_kw": 26414.0,
-    "potencia_leida_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 202.69,
+    "potencia_leida_punta_clp_kw": 27046.0,
+    "potencia_leida_parcial_punta_clp_kw": 18949.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5235.0,
+    "potencia_contratada_clp_kw": 5439.0,
     "energia_clp_kwh": 169.72
    }
   },
@@ -1675,23 +1675,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "04",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 270.99
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 272.37
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 202.64,
-    "potencia_punta_clp_kw": 26414.0,
-    "potencia_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 202.69,
+    "potencia_punta_clp_kw": 27046.0,
+    "potencia_parcial_punta_clp_kw": 18949.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 202.64,
-    "potencia_leida_punta_clp_kw": 26414.0,
-    "potencia_leida_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 202.69,
+    "potencia_leida_punta_clp_kw": 27046.0,
+    "potencia_leida_parcial_punta_clp_kw": 18949.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5235.0,
+    "potencia_contratada_clp_kw": 5439.0,
     "energia_clp_kwh": 169.72
    }
   },
@@ -1700,23 +1700,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "04",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 270.99
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 272.37
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 202.64,
-    "potencia_punta_clp_kw": 26414.0,
-    "potencia_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 202.69,
+    "potencia_punta_clp_kw": 27046.0,
+    "potencia_parcial_punta_clp_kw": 18949.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 202.64,
-    "potencia_leida_punta_clp_kw": 26414.0,
-    "potencia_leida_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 202.69,
+    "potencia_leida_punta_clp_kw": 27046.0,
+    "potencia_leida_parcial_punta_clp_kw": 18949.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5235.0,
+    "potencia_contratada_clp_kw": 5439.0,
     "energia_clp_kwh": 169.72
    }
   },
@@ -1725,23 +1725,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "04",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 244.14
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 245.52
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 175.79,
-    "potencia_punta_clp_kw": 26414.0,
-    "potencia_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 175.85,
+    "potencia_punta_clp_kw": 27046.0,
+    "potencia_parcial_punta_clp_kw": 18949.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 175.79,
-    "potencia_leida_punta_clp_kw": 26414.0,
-    "potencia_leida_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 175.85,
+    "potencia_leida_punta_clp_kw": 27046.0,
+    "potencia_leida_parcial_punta_clp_kw": 18949.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5235.0,
+    "potencia_contratada_clp_kw": 5439.0,
     "energia_clp_kwh": 142.87
    }
   },
@@ -1750,23 +1750,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "04",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 270.99
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 272.37
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 202.64,
-    "potencia_punta_clp_kw": 26414.0,
-    "potencia_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 202.69,
+    "potencia_punta_clp_kw": 27046.0,
+    "potencia_parcial_punta_clp_kw": 18949.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 202.64,
-    "potencia_leida_punta_clp_kw": 26414.0,
-    "potencia_leida_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 202.69,
+    "potencia_leida_punta_clp_kw": 27046.0,
+    "potencia_leida_parcial_punta_clp_kw": 18949.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5235.0,
+    "potencia_contratada_clp_kw": 5439.0,
     "energia_clp_kwh": 169.72
    }
   },
@@ -1775,23 +1775,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "04",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 261.79
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 263.17
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 193.44,
-    "potencia_punta_clp_kw": 26414.0,
-    "potencia_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 193.5,
+    "potencia_punta_clp_kw": 27046.0,
+    "potencia_parcial_punta_clp_kw": 18949.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 193.44,
-    "potencia_leida_punta_clp_kw": 26414.0,
-    "potencia_leida_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 193.5,
+    "potencia_leida_punta_clp_kw": 27046.0,
+    "potencia_leida_parcial_punta_clp_kw": 18949.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5235.0,
+    "potencia_contratada_clp_kw": 5439.0,
     "energia_clp_kwh": 160.52
    }
   },
@@ -1800,23 +1800,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "04",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 270.99
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 272.37
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 202.64,
-    "potencia_punta_clp_kw": 26414.0,
-    "potencia_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 202.69,
+    "potencia_punta_clp_kw": 27046.0,
+    "potencia_parcial_punta_clp_kw": 18949.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 202.64,
-    "potencia_leida_punta_clp_kw": 26414.0,
-    "potencia_leida_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 202.69,
+    "potencia_leida_punta_clp_kw": 27046.0,
+    "potencia_leida_parcial_punta_clp_kw": 18949.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5235.0,
+    "potencia_contratada_clp_kw": 5439.0,
     "energia_clp_kwh": 169.72
    }
   },
@@ -1825,23 +1825,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "04",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.91
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 257.29
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 187.56,
-    "potencia_punta_clp_kw": 26414.0,
-    "potencia_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 187.62,
+    "potencia_punta_clp_kw": 27046.0,
+    "potencia_parcial_punta_clp_kw": 18949.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 187.56,
-    "potencia_leida_punta_clp_kw": 26414.0,
-    "potencia_leida_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 187.62,
+    "potencia_leida_punta_clp_kw": 27046.0,
+    "potencia_leida_parcial_punta_clp_kw": 18949.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5235.0,
+    "potencia_contratada_clp_kw": 5439.0,
     "energia_clp_kwh": 154.64
    }
   },
@@ -1850,23 +1850,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "04",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.91
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 257.29
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 187.56,
-    "potencia_punta_clp_kw": 26414.0,
-    "potencia_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 187.62,
+    "potencia_punta_clp_kw": 27046.0,
+    "potencia_parcial_punta_clp_kw": 18949.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 187.56,
-    "potencia_leida_punta_clp_kw": 26414.0,
-    "potencia_leida_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 187.62,
+    "potencia_leida_punta_clp_kw": 27046.0,
+    "potencia_leida_parcial_punta_clp_kw": 18949.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5235.0,
+    "potencia_contratada_clp_kw": 5439.0,
     "energia_clp_kwh": 154.64
    }
   },
@@ -1875,23 +1875,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "04",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 270.99
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 272.37
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 202.64,
-    "potencia_punta_clp_kw": 26414.0,
-    "potencia_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 202.69,
+    "potencia_punta_clp_kw": 27046.0,
+    "potencia_parcial_punta_clp_kw": 18949.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 202.64,
-    "potencia_leida_punta_clp_kw": 26414.0,
-    "potencia_leida_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 202.69,
+    "potencia_leida_punta_clp_kw": 27046.0,
+    "potencia_leida_parcial_punta_clp_kw": 18949.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5235.0,
+    "potencia_contratada_clp_kw": 5439.0,
     "energia_clp_kwh": 169.72
    }
   },
@@ -1900,23 +1900,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "04",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.91
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 257.29
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 187.56,
-    "potencia_punta_clp_kw": 26414.0,
-    "potencia_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 187.62,
+    "potencia_punta_clp_kw": 27046.0,
+    "potencia_parcial_punta_clp_kw": 18949.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 187.56,
-    "potencia_leida_punta_clp_kw": 26414.0,
-    "potencia_leida_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 187.62,
+    "potencia_leida_punta_clp_kw": 27046.0,
+    "potencia_leida_parcial_punta_clp_kw": 18949.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5235.0,
+    "potencia_contratada_clp_kw": 5439.0,
     "energia_clp_kwh": 154.64
    }
   },
@@ -1925,23 +1925,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "04",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 261.79
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 263.17
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 193.44,
-    "potencia_punta_clp_kw": 26414.0,
-    "potencia_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 193.5,
+    "potencia_punta_clp_kw": 27046.0,
+    "potencia_parcial_punta_clp_kw": 18949.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 193.44,
-    "potencia_leida_punta_clp_kw": 26414.0,
-    "potencia_leida_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 193.5,
+    "potencia_leida_punta_clp_kw": 27046.0,
+    "potencia_leida_parcial_punta_clp_kw": 18949.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5235.0,
+    "potencia_contratada_clp_kw": 5439.0,
     "energia_clp_kwh": 160.52
    }
   },
@@ -1950,23 +1950,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "04",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 261.79
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 263.17
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 193.44,
-    "potencia_punta_clp_kw": 26414.0,
-    "potencia_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 193.5,
+    "potencia_punta_clp_kw": 27046.0,
+    "potencia_parcial_punta_clp_kw": 18949.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 193.44,
-    "potencia_leida_punta_clp_kw": 26414.0,
-    "potencia_leida_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 193.5,
+    "potencia_leida_punta_clp_kw": 27046.0,
+    "potencia_leida_parcial_punta_clp_kw": 18949.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5235.0,
+    "potencia_contratada_clp_kw": 5439.0,
     "energia_clp_kwh": 160.52
    }
   },
@@ -1975,23 +1975,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "04",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 261.79
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 263.17
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 193.44,
-    "potencia_punta_clp_kw": 26414.0,
-    "potencia_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 193.5,
+    "potencia_punta_clp_kw": 27046.0,
+    "potencia_parcial_punta_clp_kw": 18949.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 193.44,
-    "potencia_leida_punta_clp_kw": 26414.0,
-    "potencia_leida_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 193.5,
+    "potencia_leida_punta_clp_kw": 27046.0,
+    "potencia_leida_parcial_punta_clp_kw": 18949.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5235.0,
+    "potencia_contratada_clp_kw": 5439.0,
     "energia_clp_kwh": 160.52
    }
   },
@@ -2000,23 +2000,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "04",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 270.99
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 272.37
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 202.64,
-    "potencia_punta_clp_kw": 26414.0,
-    "potencia_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 202.69,
+    "potencia_punta_clp_kw": 27046.0,
+    "potencia_parcial_punta_clp_kw": 18949.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 202.64,
-    "potencia_leida_punta_clp_kw": 26414.0,
-    "potencia_leida_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 202.69,
+    "potencia_leida_punta_clp_kw": 27046.0,
+    "potencia_leida_parcial_punta_clp_kw": 18949.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5235.0,
+    "potencia_contratada_clp_kw": 5439.0,
     "energia_clp_kwh": 169.72
    }
   },
@@ -2025,67 +2025,67 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 296.7
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 297.63
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_punta_clp_kw": 32800.0,
-    "potencia_parcial_punta_clp_kw": 21857.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_punta_clp_kw": 33161.0,
+    "potencia_parcial_punta_clp_kw": 22094.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_leida_punta_clp_kw": 32800.0,
-    "potencia_leida_parcial_punta_clp_kw": 21857.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_leida_punta_clp_kw": 33161.0,
+    "potencia_leida_parcial_punta_clp_kw": 22094.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6161.0,
+    "potencia_contratada_clp_kw": 6273.0,
     "energia_clp_kwh": 176.6
    },
    "por_distribuidor": {
     "chilquinta": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "variable_clp_kwh_tramo1": 296.7
+      "cargo_fijo_clp_mes": 1263.16,
+      "variable_clp_kwh_tramo1": 297.63
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "energia_total_clp_kwh": 215.7,
-      "potencia_punta_clp_kw": 32800.0,
-      "potencia_parcial_punta_clp_kw": 21857.0
+      "cargo_fijo_clp_mes": 1263.16,
+      "energia_total_clp_kwh": 215.75,
+      "potencia_punta_clp_kw": 33161.0,
+      "potencia_parcial_punta_clp_kw": 22094.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "energia_total_clp_kwh": 215.7,
-      "potencia_leida_punta_clp_kw": 32800.0,
-      "potencia_leida_parcial_punta_clp_kw": 21857.0
+      "cargo_fijo_clp_mes": 1263.16,
+      "energia_total_clp_kwh": 215.75,
+      "potencia_leida_punta_clp_kw": 33161.0,
+      "potencia_leida_parcial_punta_clp_kw": 22094.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 6161.0,
+      "potencia_contratada_clp_kw": 6273.0,
       "energia_clp_kwh": 176.6
      }
     },
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 277.57
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 279.34
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 200.77,
-      "potencia_punta_clp_kw": 31648.0,
-      "potencia_parcial_punta_clp_kw": 21931.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 200.82,
+      "potencia_punta_clp_kw": 32501.0,
+      "potencia_parcial_punta_clp_kw": 22492.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 200.77,
-      "potencia_leida_punta_clp_kw": 31648.0,
-      "potencia_leida_parcial_punta_clp_kw": 21931.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 200.82,
+      "potencia_leida_punta_clp_kw": 32501.0,
+      "potencia_leida_parcial_punta_clp_kw": 22492.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 7935.0,
+      "potencia_contratada_clp_kw": 8245.0,
       "energia_clp_kwh": 161.67
      }
     }
@@ -2096,23 +2096,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 283.68
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 284.55
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 206.13,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 206.19,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 206.13,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 206.19,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 167.03
    }
   },
@@ -2121,23 +2121,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 283.68
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 284.55
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 206.13,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 206.19,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 206.13,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 206.19,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 167.03
    }
   },
@@ -2146,67 +2146,67 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 200.22
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 201.09
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 122.67,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 122.73,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 122.67,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 122.73,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 83.57
    },
    "por_distribuidor": {
     "chilquinta": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "variable_clp_kwh_tramo1": 200.22
+      "cargo_fijo_clp_mes": 1263.16,
+      "variable_clp_kwh_tramo1": 201.09
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "energia_total_clp_kwh": 122.67,
-      "potencia_punta_clp_kw": 30535.0,
-      "potencia_parcial_punta_clp_kw": 20372.0
+      "cargo_fijo_clp_mes": 1263.16,
+      "energia_total_clp_kwh": 122.73,
+      "potencia_punta_clp_kw": 30854.0,
+      "potencia_parcial_punta_clp_kw": 20582.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "energia_total_clp_kwh": 122.67,
-      "potencia_leida_punta_clp_kw": 30535.0,
-      "potencia_leida_parcial_punta_clp_kw": 20372.0
+      "cargo_fijo_clp_mes": 1263.16,
+      "energia_total_clp_kwh": 122.73,
+      "potencia_leida_punta_clp_kw": 30854.0,
+      "potencia_leida_parcial_punta_clp_kw": 20582.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 6167.0,
+      "potencia_contratada_clp_kw": 6280.0,
       "energia_clp_kwh": 83.57
      }
     },
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 181.58
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 182.96
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 113.23,
-      "potencia_punta_clp_kw": 26414.0,
-      "potencia_parcial_punta_clp_kw": 18533.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 113.29,
+      "potencia_punta_clp_kw": 27046.0,
+      "potencia_parcial_punta_clp_kw": 18949.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 113.23,
-      "potencia_leida_punta_clp_kw": 26414.0,
-      "potencia_leida_parcial_punta_clp_kw": 18533.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 113.29,
+      "potencia_leida_punta_clp_kw": 27046.0,
+      "potencia_leida_parcial_punta_clp_kw": 18949.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 6446.0,
+      "potencia_contratada_clp_kw": 6697.0,
       "energia_clp_kwh": 80.31
      }
     }
@@ -2217,23 +2217,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 221.06
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 221.93
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 143.51,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 143.57,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 143.51,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 143.57,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 104.41
    }
   },
@@ -2242,67 +2242,67 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 293.25
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 294.12
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 176.6
    },
    "por_distribuidor": {
     "chilquinta": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "variable_clp_kwh_tramo1": 293.25
+      "cargo_fijo_clp_mes": 1263.16,
+      "variable_clp_kwh_tramo1": 294.12
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "energia_total_clp_kwh": 215.7,
-      "potencia_punta_clp_kw": 30535.0,
-      "potencia_parcial_punta_clp_kw": 20372.0
+      "cargo_fijo_clp_mes": 1263.16,
+      "energia_total_clp_kwh": 215.75,
+      "potencia_punta_clp_kw": 30854.0,
+      "potencia_parcial_punta_clp_kw": 20582.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "energia_total_clp_kwh": 215.7,
-      "potencia_leida_punta_clp_kw": 30535.0,
-      "potencia_leida_parcial_punta_clp_kw": 20372.0
+      "cargo_fijo_clp_mes": 1263.16,
+      "energia_total_clp_kwh": 215.75,
+      "potencia_leida_punta_clp_kw": 30854.0,
+      "potencia_leida_parcial_punta_clp_kw": 20582.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 6167.0,
+      "potencia_contratada_clp_kw": 6280.0,
       "energia_clp_kwh": 176.6
      }
     },
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 267.82
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 269.2
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 200.77,
-      "potencia_punta_clp_kw": 26454.0,
-      "potencia_parcial_punta_clp_kw": 18516.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 200.82,
+      "potencia_punta_clp_kw": 27103.0,
+      "potencia_parcial_punta_clp_kw": 18942.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 200.77,
-      "potencia_leida_punta_clp_kw": 26454.0,
-      "potencia_leida_parcial_punta_clp_kw": 18516.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 200.82,
+      "potencia_leida_punta_clp_kw": 27103.0,
+      "potencia_leida_parcial_punta_clp_kw": 18942.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 6618.0,
+      "potencia_contratada_clp_kw": 6875.0,
       "energia_clp_kwh": 161.67
      }
     }
@@ -2313,23 +2313,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 283.68
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 284.55
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 206.13,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 206.19,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 206.13,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 206.19,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 167.03
    }
   },
@@ -2338,23 +2338,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 293.25
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 294.12
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 176.6
    }
   },
@@ -2363,23 +2363,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 283.68
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 284.55
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 206.13,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 206.19,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 206.13,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 206.19,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 167.03
    }
   },
@@ -2388,23 +2388,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 283.68
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 284.55
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 206.13,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 206.19,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 206.13,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 206.19,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 167.03
    }
   },
@@ -2413,23 +2413,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 261.79
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 263.17
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 193.44,
-    "potencia_punta_clp_kw": 26414.0,
-    "potencia_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 193.5,
+    "potencia_punta_clp_kw": 27046.0,
+    "potencia_parcial_punta_clp_kw": 18949.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 193.44,
-    "potencia_leida_punta_clp_kw": 26414.0,
-    "potencia_leida_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 193.5,
+    "potencia_leida_punta_clp_kw": 27046.0,
+    "potencia_leida_parcial_punta_clp_kw": 18949.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5235.0,
+    "potencia_contratada_clp_kw": 5439.0,
     "energia_clp_kwh": 160.52
    }
   },
@@ -2438,23 +2438,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 261.79
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 263.17
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 193.44,
-    "potencia_punta_clp_kw": 26414.0,
-    "potencia_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 193.5,
+    "potencia_punta_clp_kw": 27046.0,
+    "potencia_parcial_punta_clp_kw": 18949.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 193.44,
-    "potencia_leida_punta_clp_kw": 26414.0,
-    "potencia_leida_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 193.5,
+    "potencia_leida_punta_clp_kw": 27046.0,
+    "potencia_leida_parcial_punta_clp_kw": 18949.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5235.0,
+    "potencia_contratada_clp_kw": 5439.0,
     "energia_clp_kwh": 160.52
    }
   },
@@ -2463,23 +2463,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 270.99
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 272.37
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 202.64,
-    "potencia_punta_clp_kw": 26414.0,
-    "potencia_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 202.69,
+    "potencia_punta_clp_kw": 27046.0,
+    "potencia_parcial_punta_clp_kw": 18949.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 202.64,
-    "potencia_leida_punta_clp_kw": 26414.0,
-    "potencia_leida_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 202.69,
+    "potencia_leida_punta_clp_kw": 27046.0,
+    "potencia_leida_parcial_punta_clp_kw": 18949.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5235.0,
+    "potencia_contratada_clp_kw": 5439.0,
     "energia_clp_kwh": 169.72
    }
   },
@@ -2488,23 +2488,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 261.79
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 263.17
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 193.44,
-    "potencia_punta_clp_kw": 26414.0,
-    "potencia_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 193.5,
+    "potencia_punta_clp_kw": 27046.0,
+    "potencia_parcial_punta_clp_kw": 18949.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 193.44,
-    "potencia_leida_punta_clp_kw": 26414.0,
-    "potencia_leida_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 193.5,
+    "potencia_leida_punta_clp_kw": 27046.0,
+    "potencia_leida_parcial_punta_clp_kw": 18949.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5235.0,
+    "potencia_contratada_clp_kw": 5439.0,
     "energia_clp_kwh": 160.52
    }
   },
@@ -2513,23 +2513,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 270.99
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 272.37
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 202.64,
-    "potencia_punta_clp_kw": 26414.0,
-    "potencia_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 202.69,
+    "potencia_punta_clp_kw": 27046.0,
+    "potencia_parcial_punta_clp_kw": 18949.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 202.64,
-    "potencia_leida_punta_clp_kw": 26414.0,
-    "potencia_leida_parcial_punta_clp_kw": 18533.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 202.69,
+    "potencia_leida_punta_clp_kw": 27046.0,
+    "potencia_leida_parcial_punta_clp_kw": 18949.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6446.0,
+    "potencia_contratada_clp_kw": 6697.0,
     "energia_clp_kwh": 169.72
    }
   },
@@ -2538,23 +2538,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 256.57
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 257.44
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 179.02,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 179.08,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 179.02,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 179.08,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 139.92
    }
   },
@@ -2563,23 +2563,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 293.25
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 294.12
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 176.6
    }
   },
@@ -2588,23 +2588,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 293.25
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 294.12
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 176.6
    }
   },
@@ -2613,23 +2613,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 293.25
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 294.12
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 176.6
    }
   },
@@ -2638,23 +2638,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 293.25
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 294.12
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 176.6
    }
   },
@@ -2663,67 +2663,67 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 283.68
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 284.55
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 206.13,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 206.19,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 206.13,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 206.19,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 167.03
    },
    "por_distribuidor": {
     "chilquinta": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "variable_clp_kwh_tramo1": 283.68
+      "cargo_fijo_clp_mes": 1263.16,
+      "variable_clp_kwh_tramo1": 284.55
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "energia_total_clp_kwh": 206.13,
-      "potencia_punta_clp_kw": 30535.0,
-      "potencia_parcial_punta_clp_kw": 20372.0
+      "cargo_fijo_clp_mes": 1263.16,
+      "energia_total_clp_kwh": 206.19,
+      "potencia_punta_clp_kw": 30854.0,
+      "potencia_parcial_punta_clp_kw": 20582.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "energia_total_clp_kwh": 206.13,
-      "potencia_leida_punta_clp_kw": 30535.0,
-      "potencia_leida_parcial_punta_clp_kw": 20372.0
+      "cargo_fijo_clp_mes": 1263.16,
+      "energia_total_clp_kwh": 206.19,
+      "potencia_leida_punta_clp_kw": 30854.0,
+      "potencia_leida_parcial_punta_clp_kw": 20582.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 6167.0,
+      "potencia_contratada_clp_kw": 6280.0,
       "energia_clp_kwh": 167.03
      }
     },
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 246.87
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 248.25
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 181.71,
-      "potencia_punta_clp_kw": 25744.0,
-      "potencia_parcial_punta_clp_kw": 17986.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 181.77,
+      "potencia_punta_clp_kw": 26387.0,
+      "potencia_parcial_punta_clp_kw": 18408.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 181.71,
-      "potencia_leida_punta_clp_kw": 25744.0,
-      "potencia_leida_parcial_punta_clp_kw": 17986.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 181.77,
+      "potencia_leida_punta_clp_kw": 26387.0,
+      "potencia_leida_parcial_punta_clp_kw": 18408.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 5328.0,
+      "potencia_contratada_clp_kw": 5535.0,
       "energia_clp_kwh": 149.34
      }
     }
@@ -2734,67 +2734,67 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 293.25
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 294.12
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 176.6
    },
    "por_distribuidor": {
     "chilquinta": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "variable_clp_kwh_tramo1": 293.25
+      "cargo_fijo_clp_mes": 1263.16,
+      "variable_clp_kwh_tramo1": 294.12
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "energia_total_clp_kwh": 215.7,
-      "potencia_punta_clp_kw": 30535.0,
-      "potencia_parcial_punta_clp_kw": 20372.0
+      "cargo_fijo_clp_mes": 1263.16,
+      "energia_total_clp_kwh": 215.75,
+      "potencia_punta_clp_kw": 30854.0,
+      "potencia_parcial_punta_clp_kw": 20582.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "energia_total_clp_kwh": 215.7,
-      "potencia_leida_punta_clp_kw": 30535.0,
-      "potencia_leida_parcial_punta_clp_kw": 20372.0
+      "cargo_fijo_clp_mes": 1263.16,
+      "energia_total_clp_kwh": 215.75,
+      "potencia_leida_punta_clp_kw": 30854.0,
+      "potencia_leida_parcial_punta_clp_kw": 20582.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 6167.0,
+      "potencia_contratada_clp_kw": 6280.0,
       "energia_clp_kwh": 176.6
      }
     },
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 265.02
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 266.79
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_punta_clp_kw": 29850.0,
-      "potencia_parcial_punta_clp_kw": 20685.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_punta_clp_kw": 30654.0,
+      "potencia_parcial_punta_clp_kw": 21214.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_leida_punta_clp_kw": 29850.0,
-      "potencia_leida_parcial_punta_clp_kw": 20685.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_leida_punta_clp_kw": 30654.0,
+      "potencia_leida_parcial_punta_clp_kw": 21214.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 7484.0,
+      "potencia_contratada_clp_kw": 7776.0,
       "energia_clp_kwh": 157.74
      }
     }
@@ -2805,23 +2805,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 293.25
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 294.12
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 176.6
    }
   },
@@ -2830,67 +2830,67 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 293.25
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 294.12
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 176.6
    },
    "por_distribuidor": {
     "chilquinta": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "variable_clp_kwh_tramo1": 293.25
+      "cargo_fijo_clp_mes": 1263.16,
+      "variable_clp_kwh_tramo1": 294.12
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "energia_total_clp_kwh": 215.7,
-      "potencia_punta_clp_kw": 30535.0,
-      "potencia_parcial_punta_clp_kw": 20372.0
+      "cargo_fijo_clp_mes": 1263.16,
+      "energia_total_clp_kwh": 215.75,
+      "potencia_punta_clp_kw": 30854.0,
+      "potencia_parcial_punta_clp_kw": 20582.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "energia_total_clp_kwh": 215.7,
-      "potencia_leida_punta_clp_kw": 30535.0,
-      "potencia_leida_parcial_punta_clp_kw": 20372.0
+      "cargo_fijo_clp_mes": 1263.16,
+      "energia_total_clp_kwh": 215.75,
+      "potencia_leida_punta_clp_kw": 30854.0,
+      "potencia_leida_parcial_punta_clp_kw": 20582.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 6167.0,
+      "potencia_contratada_clp_kw": 6280.0,
       "energia_clp_kwh": 176.6
      }
     },
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 255.26
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 256.65
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_punta_clp_kw": 25744.0,
-      "potencia_parcial_punta_clp_kw": 17986.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_punta_clp_kw": 26387.0,
+      "potencia_parcial_punta_clp_kw": 18408.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_leida_punta_clp_kw": 25744.0,
-      "potencia_leida_parcial_punta_clp_kw": 17986.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_leida_punta_clp_kw": 26387.0,
+      "potencia_leida_parcial_punta_clp_kw": 18408.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 5328.0,
+      "potencia_contratada_clp_kw": 5535.0,
       "energia_clp_kwh": 157.74
      }
     }
@@ -2901,23 +2901,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 293.25
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 294.12
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 176.6
    }
   },
@@ -2926,23 +2926,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 283.68
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 284.55
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 206.13,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 206.19,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 206.13,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 206.19,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 167.03
    }
   },
@@ -2951,23 +2951,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 277.57
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 278.43
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 200.01,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 200.07,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 200.01,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 200.07,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 160.92
    }
   },
@@ -2976,23 +2976,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 283.68
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 284.55
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 206.13,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 206.19,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 206.13,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 206.19,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 167.03
    }
   },
@@ -3001,23 +3001,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 293.25
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 294.12
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 176.6
    }
   },
@@ -3026,23 +3026,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 293.25
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 294.12
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 176.6
    }
   },
@@ -3051,67 +3051,67 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 293.25
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 294.12
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 176.6
    },
    "por_distribuidor": {
     "chilquinta": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "variable_clp_kwh_tramo1": 293.25
+      "cargo_fijo_clp_mes": 1263.16,
+      "variable_clp_kwh_tramo1": 294.12
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "energia_total_clp_kwh": 215.7,
-      "potencia_punta_clp_kw": 30535.0,
-      "potencia_parcial_punta_clp_kw": 20372.0
+      "cargo_fijo_clp_mes": 1263.16,
+      "energia_total_clp_kwh": 215.75,
+      "potencia_punta_clp_kw": 30854.0,
+      "potencia_parcial_punta_clp_kw": 20582.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1257.23,
-      "energia_total_clp_kwh": 215.7,
-      "potencia_leida_punta_clp_kw": 30535.0,
-      "potencia_leida_parcial_punta_clp_kw": 20372.0
+      "cargo_fijo_clp_mes": 1263.16,
+      "energia_total_clp_kwh": 215.75,
+      "potencia_leida_punta_clp_kw": 30854.0,
+      "potencia_leida_parcial_punta_clp_kw": 20582.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 6167.0,
+      "potencia_contratada_clp_kw": 6280.0,
       "energia_clp_kwh": 176.6
      }
     },
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 267.82
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 269.2
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 200.77,
-      "potencia_punta_clp_kw": 26454.0,
-      "potencia_parcial_punta_clp_kw": 18516.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 200.82,
+      "potencia_punta_clp_kw": 27103.0,
+      "potencia_parcial_punta_clp_kw": 18942.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 200.77,
-      "potencia_leida_punta_clp_kw": 26454.0,
-      "potencia_leida_parcial_punta_clp_kw": 18516.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 200.82,
+      "potencia_leida_punta_clp_kw": 27103.0,
+      "potencia_leida_parcial_punta_clp_kw": 18942.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 5374.0,
+      "potencia_contratada_clp_kw": 5584.0,
       "energia_clp_kwh": 161.67
      }
     }
@@ -3122,23 +3122,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 293.25
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 294.12
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 176.6
    }
   },
@@ -3147,23 +3147,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 293.25
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 294.12
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 176.6
    }
   },
@@ -3172,23 +3172,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "05",
    "distribuidor": "chilquinta",
    "BT1": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "variable_clp_kwh_tramo1": 293.25
+    "cargo_fijo_clp_mes": 1263.16,
+    "variable_clp_kwh_tramo1": 294.12
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_punta_clp_kw": 30535.0,
-    "potencia_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_punta_clp_kw": 30854.0,
+    "potencia_parcial_punta_clp_kw": 20582.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1257.23,
-    "energia_total_clp_kwh": 215.7,
-    "potencia_leida_punta_clp_kw": 30535.0,
-    "potencia_leida_parcial_punta_clp_kw": 20372.0
+    "cargo_fijo_clp_mes": 1263.16,
+    "energia_total_clp_kwh": 215.75,
+    "potencia_leida_punta_clp_kw": 30854.0,
+    "potencia_leida_parcial_punta_clp_kw": 20582.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6167.0,
+    "potencia_contratada_clp_kw": 6280.0,
     "energia_clp_kwh": 176.6
    }
   },
@@ -3197,23 +3197,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6560.0,
+    "potencia_contratada_clp_kw": 6815.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -3222,23 +3222,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 246.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 248.25
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -3247,23 +3247,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 246.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 248.25
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -3272,23 +3272,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -3297,23 +3297,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -3322,23 +3322,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -3347,23 +3347,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 241.5
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 242.88
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.34,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.4,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.34,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.4,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 143.98
    }
   },
@@ -3372,23 +3372,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 246.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 248.25
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -3397,23 +3397,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 246.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 248.25
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -3422,23 +3422,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 241.5
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 242.88
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.34,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.4,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.34,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.4,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 143.98
    }
   },
@@ -3447,23 +3447,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -3472,23 +3472,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -3497,23 +3497,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 241.5
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 242.88
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.34,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.4,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.34,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.4,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 143.98
    }
   },
@@ -3522,23 +3522,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -3547,23 +3547,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 246.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 248.25
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -3572,23 +3572,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 246.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 248.25
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -3597,23 +3597,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -3622,23 +3622,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -3647,23 +3647,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 230.75
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 232.13
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 165.6,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 165.66,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 165.6,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 165.66,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 133.23
    }
   },
@@ -3672,23 +3672,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 230.75
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 232.13
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 165.6,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 165.66,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 165.6,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 165.66,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 133.23
    }
   },
@@ -3697,23 +3697,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 246.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 248.25
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -3722,23 +3722,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -3747,23 +3747,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -3772,23 +3772,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 246.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 248.25
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -3797,23 +3797,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 246.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 248.25
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -3822,23 +3822,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 246.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 248.25
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -3847,23 +3847,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 246.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 248.25
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -3872,23 +3872,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -3897,23 +3897,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -3922,23 +3922,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 246.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 248.25
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -3947,23 +3947,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -3972,23 +3972,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -3997,23 +3997,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "06",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4022,23 +4022,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6149.0,
+    "potencia_contratada_clp_kw": 6389.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4047,23 +4047,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 256.62
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 258.39
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 29850.0,
-    "potencia_parcial_punta_clp_kw": 20685.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 30654.0,
+    "potencia_parcial_punta_clp_kw": 21214.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 29850.0,
-    "potencia_leida_parcial_punta_clp_kw": 20685.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 30654.0,
+    "potencia_leida_parcial_punta_clp_kw": 21214.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 7484.0,
+    "potencia_contratada_clp_kw": 7776.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -4072,23 +4072,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4097,23 +4097,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4122,23 +4122,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 246.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 248.25
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -4147,23 +4147,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4172,23 +4172,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 246.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 248.25
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -4197,23 +4197,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4222,23 +4222,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 241.5
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 242.88
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.34,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.4,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.34,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.4,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 143.98
    }
   },
@@ -4247,23 +4247,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 246.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 248.25
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -4272,23 +4272,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4297,23 +4297,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 246.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 248.25
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -4322,23 +4322,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4347,23 +4347,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4372,23 +4372,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4397,23 +4397,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4422,23 +4422,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4447,23 +4447,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4472,23 +4472,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 246.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 248.25
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -4497,23 +4497,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4522,23 +4522,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 241.5
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 242.88
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.34,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.4,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.34,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.4,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 143.98
    }
   },
@@ -4547,23 +4547,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4572,23 +4572,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 265.02
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 266.79
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 29850.0,
-    "potencia_parcial_punta_clp_kw": 20685.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 30654.0,
+    "potencia_parcial_punta_clp_kw": 21214.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 29850.0,
-    "potencia_leida_parcial_punta_clp_kw": 20685.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 30654.0,
+    "potencia_leida_parcial_punta_clp_kw": 21214.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 7484.0,
+    "potencia_contratada_clp_kw": 7776.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4597,23 +4597,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 231.3
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 233.07
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 156.39,
-    "potencia_punta_clp_kw": 29850.0,
-    "potencia_parcial_punta_clp_kw": 20685.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 156.44,
+    "potencia_punta_clp_kw": 30654.0,
+    "potencia_parcial_punta_clp_kw": 21214.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 156.39,
-    "potencia_leida_punta_clp_kw": 29850.0,
-    "potencia_leida_parcial_punta_clp_kw": 20685.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 156.44,
+    "potencia_leida_punta_clp_kw": 30654.0,
+    "potencia_leida_parcial_punta_clp_kw": 21214.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 7484.0,
+    "potencia_contratada_clp_kw": 7776.0,
     "energia_clp_kwh": 124.02
    }
   },
@@ -4622,23 +4622,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 265.02
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 266.79
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 29850.0,
-    "potencia_parcial_punta_clp_kw": 20685.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 30654.0,
+    "potencia_parcial_punta_clp_kw": 21214.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 29850.0,
-    "potencia_leida_parcial_punta_clp_kw": 20685.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 30654.0,
+    "potencia_leida_parcial_punta_clp_kw": 21214.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 7484.0,
+    "potencia_contratada_clp_kw": 7776.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4647,23 +4647,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4672,23 +4672,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 267.47
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 269.67
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -4697,23 +4697,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 265.02
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 266.79
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 29850.0,
-    "potencia_parcial_punta_clp_kw": 20685.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 30654.0,
+    "potencia_parcial_punta_clp_kw": 21214.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 29850.0,
-    "potencia_leida_parcial_punta_clp_kw": 20685.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 30654.0,
+    "potencia_leida_parcial_punta_clp_kw": 21214.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 7484.0,
+    "potencia_contratada_clp_kw": 7776.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4722,23 +4722,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 265.02
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 266.79
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 29850.0,
-    "potencia_parcial_punta_clp_kw": 20685.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 30654.0,
+    "potencia_parcial_punta_clp_kw": 21214.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 29850.0,
-    "potencia_leida_parcial_punta_clp_kw": 20685.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 30654.0,
+    "potencia_leida_parcial_punta_clp_kw": 21214.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 7484.0,
+    "potencia_contratada_clp_kw": 7776.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4747,23 +4747,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "07",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 256.62
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 258.39
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 29850.0,
-    "potencia_parcial_punta_clp_kw": 20685.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 30654.0,
+    "potencia_parcial_punta_clp_kw": 21214.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 29850.0,
-    "potencia_leida_parcial_punta_clp_kw": 20685.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 30654.0,
+    "potencia_leida_parcial_punta_clp_kw": 21214.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 7484.0,
+    "potencia_contratada_clp_kw": 7776.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -4772,23 +4772,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "08",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6560.0,
+    "potencia_contratada_clp_kw": 6815.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4797,45 +4797,45 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "08",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 194.24
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 196.43
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 108.47,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 108.53,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 108.47,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 108.53,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 11930.0,
+    "potencia_contratada_clp_kw": 12397.0,
     "energia_clp_kwh": 76.11
    },
    "por_distribuidor": {
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 194.24
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 196.43
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 108.47,
-      "potencia_punta_clp_kw": 36384.0,
-      "potencia_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 108.53,
+      "potencia_punta_clp_kw": 37446.0,
+      "potencia_parcial_punta_clp_kw": 25680.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 108.47,
-      "potencia_leida_punta_clp_kw": 36384.0,
-      "potencia_leida_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 108.53,
+      "potencia_leida_punta_clp_kw": 37446.0,
+      "potencia_leida_parcial_punta_clp_kw": 25680.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 11930.0,
+      "potencia_contratada_clp_kw": 12397.0,
       "energia_clp_kwh": 76.11
      }
     },
@@ -4868,23 +4868,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "08",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -4893,45 +4893,45 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "08",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 293.96
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 296.86
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 45526.0,
-    "potencia_parcial_punta_clp_kw": 30994.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 46948.0,
+    "potencia_parcial_punta_clp_kw": 31928.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 45526.0,
-    "potencia_leida_parcial_punta_clp_kw": 30994.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 46948.0,
+    "potencia_leida_parcial_punta_clp_kw": 31928.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 16111.0,
+    "potencia_contratada_clp_kw": 16742.0,
     "energia_clp_kwh": 157.74
    },
    "por_distribuidor": {
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 293.96
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 296.86
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_punta_clp_kw": 45526.0,
-      "potencia_parcial_punta_clp_kw": 30994.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_punta_clp_kw": 46948.0,
+      "potencia_parcial_punta_clp_kw": 31928.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_leida_punta_clp_kw": 45526.0,
-      "potencia_leida_parcial_punta_clp_kw": 30994.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_leida_punta_clp_kw": 46948.0,
+      "potencia_leida_parcial_punta_clp_kw": 31928.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 16111.0,
+      "potencia_contratada_clp_kw": 16742.0,
       "energia_clp_kwh": 157.74
      }
     },
@@ -4964,45 +4964,45 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "08",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 293.96
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 296.86
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 45526.0,
-    "potencia_parcial_punta_clp_kw": 30994.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 46948.0,
+    "potencia_parcial_punta_clp_kw": 31928.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 45526.0,
-    "potencia_leida_parcial_punta_clp_kw": 30994.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 46948.0,
+    "potencia_leida_parcial_punta_clp_kw": 31928.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 16111.0,
+    "potencia_contratada_clp_kw": 16742.0,
     "energia_clp_kwh": 157.74
    },
    "por_distribuidor": {
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 293.96
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 296.86
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_punta_clp_kw": 45526.0,
-      "potencia_parcial_punta_clp_kw": 30994.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_punta_clp_kw": 46948.0,
+      "potencia_parcial_punta_clp_kw": 31928.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_leida_punta_clp_kw": 45526.0,
-      "potencia_leida_parcial_punta_clp_kw": 30994.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_leida_punta_clp_kw": 46948.0,
+      "potencia_leida_parcial_punta_clp_kw": 31928.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 16111.0,
+      "potencia_contratada_clp_kw": 16742.0,
       "energia_clp_kwh": 157.74
      }
     },
@@ -5060,23 +5060,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "08",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -5085,23 +5085,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "08",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6560.0,
+    "potencia_contratada_clp_kw": 6815.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -5135,23 +5135,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "08",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -5160,45 +5160,45 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "08",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    },
    "por_distribuidor": {
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 275.87
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 278.06
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_punta_clp_kw": 36384.0,
-      "potencia_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_punta_clp_kw": 37446.0,
+      "potencia_parcial_punta_clp_kw": 25680.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_leida_punta_clp_kw": 36384.0,
-      "potencia_leida_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_leida_punta_clp_kw": 37446.0,
+      "potencia_leida_parcial_punta_clp_kw": 25680.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 10954.0,
+      "potencia_contratada_clp_kw": 11383.0,
       "energia_clp_kwh": 157.74
      }
     },
@@ -5231,23 +5231,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "08",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 205.58
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 206.96
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 140.43,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 140.48,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 140.43,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 140.48,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 108.06
    }
   },
@@ -5431,45 +5431,45 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "08",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 285.56
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 288.46
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 45526.0,
-    "potencia_parcial_punta_clp_kw": 30994.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 46948.0,
+    "potencia_parcial_punta_clp_kw": 31928.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 45526.0,
-    "potencia_leida_parcial_punta_clp_kw": 30994.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 46948.0,
+    "potencia_leida_parcial_punta_clp_kw": 31928.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 16111.0,
+    "potencia_contratada_clp_kw": 16742.0,
     "energia_clp_kwh": 149.34
    },
    "por_distribuidor": {
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 285.56
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 288.46
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 181.71,
-      "potencia_punta_clp_kw": 45526.0,
-      "potencia_parcial_punta_clp_kw": 30994.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 181.77,
+      "potencia_punta_clp_kw": 46948.0,
+      "potencia_parcial_punta_clp_kw": 31928.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 181.71,
-      "potencia_leida_punta_clp_kw": 45526.0,
-      "potencia_leida_parcial_punta_clp_kw": 30994.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 181.77,
+      "potencia_leida_punta_clp_kw": 46948.0,
+      "potencia_leida_parcial_punta_clp_kw": 31928.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 16111.0,
+      "potencia_contratada_clp_kw": 16742.0,
       "energia_clp_kwh": 149.34
      }
     },
@@ -5645,45 +5645,45 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "08",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 267.47
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 269.67
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 149.34
    },
    "por_distribuidor": {
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 267.47
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 269.67
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 181.71,
-      "potencia_punta_clp_kw": 36384.0,
-      "potencia_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 181.77,
+      "potencia_punta_clp_kw": 37446.0,
+      "potencia_parcial_punta_clp_kw": 25680.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 181.71,
-      "potencia_leida_punta_clp_kw": 36384.0,
-      "potencia_leida_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 181.77,
+      "potencia_leida_punta_clp_kw": 37446.0,
+      "potencia_leida_parcial_punta_clp_kw": 25680.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 10954.0,
+      "potencia_contratada_clp_kw": 11383.0,
       "energia_clp_kwh": 149.34
      }
     },
@@ -6055,45 +6055,45 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "09",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 11930.0,
+    "potencia_contratada_clp_kw": 12397.0,
     "energia_clp_kwh": 157.74
    },
    "por_distribuidor": {
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 275.87
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 278.06
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_punta_clp_kw": 36384.0,
-      "potencia_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_punta_clp_kw": 37446.0,
+      "potencia_parcial_punta_clp_kw": 25680.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_leida_punta_clp_kw": 36384.0,
-      "potencia_leida_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_leida_punta_clp_kw": 37446.0,
+      "potencia_leida_parcial_punta_clp_kw": 25680.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 11930.0,
+      "potencia_contratada_clp_kw": 12397.0,
       "energia_clp_kwh": 157.74
      }
     },
@@ -6176,23 +6176,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "09",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -6201,45 +6201,45 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "09",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    },
    "por_distribuidor": {
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 275.87
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 278.06
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_punta_clp_kw": 36384.0,
-      "potencia_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_punta_clp_kw": 37446.0,
+      "potencia_parcial_punta_clp_kw": 25680.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_leida_punta_clp_kw": 36384.0,
-      "potencia_leida_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_leida_punta_clp_kw": 37446.0,
+      "potencia_leida_parcial_punta_clp_kw": 25680.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 10954.0,
+      "potencia_contratada_clp_kw": 11383.0,
       "energia_clp_kwh": 157.74
      }
     },
@@ -6368,45 +6368,45 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "09",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 267.47
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 269.67
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 149.34
    },
    "por_distribuidor": {
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 267.47
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 269.67
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 181.71,
-      "potencia_punta_clp_kw": 36384.0,
-      "potencia_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 181.77,
+      "potencia_punta_clp_kw": 37446.0,
+      "potencia_parcial_punta_clp_kw": 25680.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 181.71,
-      "potencia_leida_punta_clp_kw": 36384.0,
-      "potencia_leida_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 181.77,
+      "potencia_leida_punta_clp_kw": 37446.0,
+      "potencia_leida_parcial_punta_clp_kw": 25680.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 10954.0,
+      "potencia_contratada_clp_kw": 11383.0,
       "energia_clp_kwh": 149.34
      }
     },
@@ -6439,45 +6439,45 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "09",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    },
    "por_distribuidor": {
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 275.87
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 278.06
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_punta_clp_kw": 36384.0,
-      "potencia_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_punta_clp_kw": 37446.0,
+      "potencia_parcial_punta_clp_kw": 25680.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_leida_punta_clp_kw": 36384.0,
-      "potencia_leida_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_leida_punta_clp_kw": 37446.0,
+      "potencia_leida_parcial_punta_clp_kw": 25680.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 10954.0,
+      "potencia_contratada_clp_kw": 11383.0,
       "energia_clp_kwh": 157.74
      }
     },
@@ -6560,45 +6560,45 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "09",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    },
    "por_distribuidor": {
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 275.87
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 278.06
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_punta_clp_kw": 36384.0,
-      "potencia_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_punta_clp_kw": 37446.0,
+      "potencia_parcial_punta_clp_kw": 25680.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_leida_punta_clp_kw": 36384.0,
-      "potencia_leida_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_leida_punta_clp_kw": 37446.0,
+      "potencia_leida_parcial_punta_clp_kw": 25680.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 10954.0,
+      "potencia_contratada_clp_kw": 11383.0,
       "energia_clp_kwh": 157.74
      }
     },
@@ -6656,45 +6656,45 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "09",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    },
    "por_distribuidor": {
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 275.87
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 278.06
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_punta_clp_kw": 36384.0,
-      "potencia_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_punta_clp_kw": 37446.0,
+      "potencia_parcial_punta_clp_kw": 25680.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_leida_punta_clp_kw": 36384.0,
-      "potencia_leida_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_leida_punta_clp_kw": 37446.0,
+      "potencia_leida_parcial_punta_clp_kw": 25680.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 10954.0,
+      "potencia_contratada_clp_kw": 11383.0,
       "energia_clp_kwh": 157.74
      }
     },
@@ -6727,23 +6727,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "09",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -6873,45 +6873,45 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "09",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    },
    "por_distribuidor": {
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 275.87
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 278.06
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_punta_clp_kw": 36384.0,
-      "potencia_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_punta_clp_kw": 37446.0,
+      "potencia_parcial_punta_clp_kw": 25680.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_leida_punta_clp_kw": 36384.0,
-      "potencia_leida_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_leida_punta_clp_kw": 37446.0,
+      "potencia_leida_parcial_punta_clp_kw": 25680.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 10954.0,
+      "potencia_contratada_clp_kw": 11383.0,
       "energia_clp_kwh": 157.74
      }
     },
@@ -6944,45 +6944,45 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "09",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    },
    "por_distribuidor": {
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 275.87
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 278.06
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_punta_clp_kw": 36384.0,
-      "potencia_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_punta_clp_kw": 37446.0,
+      "potencia_parcial_punta_clp_kw": 25680.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_leida_punta_clp_kw": 36384.0,
-      "potencia_leida_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_leida_punta_clp_kw": 37446.0,
+      "potencia_leida_parcial_punta_clp_kw": 25680.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 10954.0,
+      "potencia_contratada_clp_kw": 11383.0,
       "energia_clp_kwh": 157.74
      }
     },
@@ -8923,23 +8923,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "13",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 240.83
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 242.21
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.46,
-    "potencia_punta_clp_kw": 25826.0,
-    "potencia_parcial_punta_clp_kw": 18013.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.52,
+    "potencia_punta_clp_kw": 26481.0,
+    "potencia_parcial_punta_clp_kw": 18444.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.46,
-    "potencia_leida_punta_clp_kw": 25826.0,
-    "potencia_leida_parcial_punta_clp_kw": 18013.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.52,
+    "potencia_leida_punta_clp_kw": 26481.0,
+    "potencia_leida_parcial_punta_clp_kw": 18444.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5431.0,
+    "potencia_contratada_clp_kw": 5642.0,
     "energia_clp_kwh": 155.12
    }
   },
@@ -9098,23 +9098,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "13",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 240.83
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 242.21
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.46,
-    "potencia_punta_clp_kw": 25826.0,
-    "potencia_parcial_punta_clp_kw": 18013.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.52,
+    "potencia_punta_clp_kw": 26481.0,
+    "potencia_parcial_punta_clp_kw": 18444.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.46,
-    "potencia_leida_punta_clp_kw": 25826.0,
-    "potencia_leida_parcial_punta_clp_kw": 18013.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.52,
+    "potencia_leida_punta_clp_kw": 26481.0,
+    "potencia_leida_parcial_punta_clp_kw": 18444.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5431.0,
+    "potencia_contratada_clp_kw": 5642.0,
     "energia_clp_kwh": 155.12
    }
   },
@@ -9623,45 +9623,45 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "13",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 236.12
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 237.31
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.46,
-    "potencia_punta_clp_kw": 24031.0,
-    "potencia_parcial_punta_clp_kw": 16833.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.52,
+    "potencia_punta_clp_kw": 24616.0,
+    "potencia_parcial_punta_clp_kw": 17217.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.46,
-    "potencia_leida_punta_clp_kw": 24031.0,
-    "potencia_leida_parcial_punta_clp_kw": 16833.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.52,
+    "potencia_leida_punta_clp_kw": 24616.0,
+    "potencia_leida_parcial_punta_clp_kw": 17217.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 3955.0,
+    "potencia_contratada_clp_kw": 4108.0,
     "energia_clp_kwh": 155.12
    },
    "por_distribuidor": {
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 236.12
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 237.31
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 176.46,
-      "potencia_punta_clp_kw": 24031.0,
-      "potencia_parcial_punta_clp_kw": 16833.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 176.52,
+      "potencia_punta_clp_kw": 24616.0,
+      "potencia_parcial_punta_clp_kw": 17217.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 176.46,
-      "potencia_leida_punta_clp_kw": 24031.0,
-      "potencia_leida_parcial_punta_clp_kw": 16833.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 176.52,
+      "potencia_leida_punta_clp_kw": 24616.0,
+      "potencia_leida_parcial_punta_clp_kw": 17217.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 3955.0,
+      "potencia_contratada_clp_kw": 4108.0,
       "energia_clp_kwh": 155.12
      }
     },
@@ -9694,23 +9694,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "13",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 232.61
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 233.99
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 168.24,
-    "potencia_punta_clp_kw": 25826.0,
-    "potencia_parcial_punta_clp_kw": 18013.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 168.29,
+    "potencia_punta_clp_kw": 26481.0,
+    "potencia_parcial_punta_clp_kw": 18444.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 168.24,
-    "potencia_leida_punta_clp_kw": 25826.0,
-    "potencia_leida_parcial_punta_clp_kw": 18013.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 168.29,
+    "potencia_leida_punta_clp_kw": 26481.0,
+    "potencia_leida_parcial_punta_clp_kw": 18444.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5431.0,
+    "potencia_contratada_clp_kw": 5642.0,
     "energia_clp_kwh": 146.89
    }
   },
@@ -9719,23 +9719,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "13",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 216.83
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 218.21
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 152.46,
-    "potencia_punta_clp_kw": 25826.0,
-    "potencia_parcial_punta_clp_kw": 18013.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 152.52,
+    "potencia_punta_clp_kw": 26481.0,
+    "potencia_parcial_punta_clp_kw": 18444.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 152.46,
-    "potencia_leida_punta_clp_kw": 25826.0,
-    "potencia_leida_parcial_punta_clp_kw": 18013.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 152.52,
+    "potencia_leida_punta_clp_kw": 26481.0,
+    "potencia_leida_parcial_punta_clp_kw": 18444.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5431.0,
+    "potencia_contratada_clp_kw": 5642.0,
     "energia_clp_kwh": 131.12
    }
   },
@@ -9819,23 +9819,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "13",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 240.83
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 242.21
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.46,
-    "potencia_punta_clp_kw": 25826.0,
-    "potencia_parcial_punta_clp_kw": 18013.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.52,
+    "potencia_punta_clp_kw": 26481.0,
+    "potencia_parcial_punta_clp_kw": 18444.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.46,
-    "potencia_leida_punta_clp_kw": 25826.0,
-    "potencia_leida_parcial_punta_clp_kw": 18013.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.52,
+    "potencia_leida_punta_clp_kw": 26481.0,
+    "potencia_leida_parcial_punta_clp_kw": 18444.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5431.0,
+    "potencia_contratada_clp_kw": 5642.0,
     "energia_clp_kwh": 155.12
    }
   },
@@ -9844,23 +9844,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "13",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -9869,23 +9869,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "13",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 240.83
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 242.21
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.46,
-    "potencia_punta_clp_kw": 25826.0,
-    "potencia_parcial_punta_clp_kw": 18013.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.52,
+    "potencia_punta_clp_kw": 26481.0,
+    "potencia_parcial_punta_clp_kw": 18444.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.46,
-    "potencia_leida_punta_clp_kw": 25826.0,
-    "potencia_leida_parcial_punta_clp_kw": 18013.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.52,
+    "potencia_leida_punta_clp_kw": 26481.0,
+    "potencia_leida_parcial_punta_clp_kw": 18444.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5431.0,
+    "potencia_contratada_clp_kw": 5642.0,
     "energia_clp_kwh": 155.12
    }
   },
@@ -9894,23 +9894,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "13",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -9919,23 +9919,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "13",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -9944,23 +9944,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "13",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 246.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 248.25
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 181.71,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 181.77,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 149.34
    }
   },
@@ -9969,23 +9969,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "13",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 250.59
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 252.35
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.46,
-    "potencia_punta_clp_kw": 29930.0,
-    "potencia_parcial_punta_clp_kw": 20712.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.52,
+    "potencia_punta_clp_kw": 30747.0,
+    "potencia_parcial_punta_clp_kw": 21249.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.46,
-    "potencia_leida_punta_clp_kw": 29930.0,
-    "potencia_leida_parcial_punta_clp_kw": 20712.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.52,
+    "potencia_leida_punta_clp_kw": 30747.0,
+    "potencia_leida_parcial_punta_clp_kw": 21249.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 7599.0,
+    "potencia_contratada_clp_kw": 7896.0,
     "energia_clp_kwh": 155.12
    }
   },
@@ -9994,23 +9994,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "13",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 239.74
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 241.12
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 174.97,
-    "potencia_punta_clp_kw": 25785.0,
-    "potencia_parcial_punta_clp_kw": 17999.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 175.03,
+    "potencia_punta_clp_kw": 26434.0,
+    "potencia_parcial_punta_clp_kw": 18426.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 174.97,
-    "potencia_leida_punta_clp_kw": 25785.0,
-    "potencia_leida_parcial_punta_clp_kw": 17999.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 175.03,
+    "potencia_leida_punta_clp_kw": 26434.0,
+    "potencia_leida_parcial_punta_clp_kw": 18426.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5379.0,
+    "potencia_contratada_clp_kw": 5589.0,
     "energia_clp_kwh": 148.12
    }
   },
@@ -10019,23 +10019,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "13",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 241.5
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 242.88
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.34,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.4,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.34,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.4,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 143.98
    }
   },
@@ -10044,23 +10044,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "13",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 248.05
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 249.43
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 183.29,
-    "potencia_punta_clp_kw": 25785.0,
-    "potencia_parcial_punta_clp_kw": 17999.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 183.34,
+    "potencia_punta_clp_kw": 26434.0,
+    "potencia_parcial_punta_clp_kw": 18426.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 183.29,
-    "potencia_leida_punta_clp_kw": 25785.0,
-    "potencia_leida_parcial_punta_clp_kw": 17999.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 183.34,
+    "potencia_leida_punta_clp_kw": 26434.0,
+    "potencia_leida_parcial_punta_clp_kw": 18426.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5379.0,
+    "potencia_contratada_clp_kw": 5589.0,
     "energia_clp_kwh": 156.43
    }
   },
@@ -10069,23 +10069,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "13",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -10094,23 +10094,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "13",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 255.26
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 256.65
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 25744.0,
-    "potencia_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 26387.0,
+    "potencia_parcial_punta_clp_kw": 18408.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 25744.0,
-    "potencia_leida_parcial_punta_clp_kw": 17986.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 26387.0,
+    "potencia_leida_parcial_punta_clp_kw": 18408.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5328.0,
+    "potencia_contratada_clp_kw": 5535.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -10119,23 +10119,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "13",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 240.83
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 242.21
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.46,
-    "potencia_punta_clp_kw": 25826.0,
-    "potencia_parcial_punta_clp_kw": 18013.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.52,
+    "potencia_punta_clp_kw": 26481.0,
+    "potencia_parcial_punta_clp_kw": 18444.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.46,
-    "potencia_leida_punta_clp_kw": 25826.0,
-    "potencia_leida_parcial_punta_clp_kw": 18013.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.52,
+    "potencia_leida_punta_clp_kw": 26481.0,
+    "potencia_leida_parcial_punta_clp_kw": 18444.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5431.0,
+    "potencia_contratada_clp_kw": 5642.0,
     "energia_clp_kwh": 155.12
    }
   },
@@ -10144,23 +10144,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "13",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 248.05
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 249.43
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 183.29,
-    "potencia_punta_clp_kw": 24520.0,
-    "potencia_parcial_punta_clp_kw": 17167.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 183.34,
+    "potencia_punta_clp_kw": 25120.0,
+    "potencia_parcial_punta_clp_kw": 17562.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 183.29,
-    "potencia_leida_punta_clp_kw": 24520.0,
-    "potencia_leida_parcial_punta_clp_kw": 17167.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 183.34,
+    "potencia_leida_punta_clp_kw": 25120.0,
+    "potencia_leida_parcial_punta_clp_kw": 17562.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4967.0,
+    "potencia_contratada_clp_kw": 5160.0,
     "energia_clp_kwh": 156.43
    }
   },
@@ -10651,23 +10651,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "15",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.77
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 277.15
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 200.68,
-    "potencia_punta_clp_kw": 29181.0,
-    "potencia_parcial_punta_clp_kw": 20579.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 200.74,
+    "potencia_punta_clp_kw": 29842.0,
+    "potencia_parcial_punta_clp_kw": 21014.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 200.68,
-    "potencia_leida_punta_clp_kw": 29181.0,
-    "potencia_leida_parcial_punta_clp_kw": 20579.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 200.74,
+    "potencia_leida_punta_clp_kw": 29842.0,
+    "potencia_leida_parcial_punta_clp_kw": 21014.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 6747.0,
+    "potencia_contratada_clp_kw": 7010.0,
     "energia_clp_kwh": 169.4
    }
   },
@@ -10676,23 +10676,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "15",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 260.73
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 262.11
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 185.64,
-    "potencia_punta_clp_kw": 29181.0,
-    "potencia_parcial_punta_clp_kw": 20579.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 185.69,
+    "potencia_punta_clp_kw": 29842.0,
+    "potencia_parcial_punta_clp_kw": 21014.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 185.64,
-    "potencia_leida_punta_clp_kw": 29181.0,
-    "potencia_leida_parcial_punta_clp_kw": 20579.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 185.69,
+    "potencia_leida_punta_clp_kw": 29842.0,
+    "potencia_leida_parcial_punta_clp_kw": 21014.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 5480.0,
+    "potencia_contratada_clp_kw": 5693.0,
     "energia_clp_kwh": 154.36
    }
   },
@@ -10701,23 +10701,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "15",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 278.4
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 279.88
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 200.68,
-    "potencia_punta_clp_kw": 27260.0,
-    "potencia_parcial_punta_clp_kw": 19316.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 200.74,
+    "potencia_punta_clp_kw": 27846.0,
+    "potencia_parcial_punta_clp_kw": 19701.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 200.68,
-    "potencia_leida_punta_clp_kw": 27260.0,
-    "potencia_leida_parcial_punta_clp_kw": 19316.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 200.74,
+    "potencia_leida_punta_clp_kw": 27846.0,
+    "potencia_leida_parcial_punta_clp_kw": 19701.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4853.0,
+    "potencia_contratada_clp_kw": 5042.0,
     "energia_clp_kwh": 169.4
    }
   },
@@ -10726,23 +10726,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "16",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 11930.0,
+    "potencia_contratada_clp_kw": 12397.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -10776,45 +10776,45 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "16",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    },
    "por_distribuidor": {
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 275.87
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 278.06
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_punta_clp_kw": 36384.0,
-      "potencia_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_punta_clp_kw": 37446.0,
+      "potencia_parcial_punta_clp_kw": 25680.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_leida_punta_clp_kw": 36384.0,
-      "potencia_leida_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_leida_punta_clp_kw": 37446.0,
+      "potencia_leida_parcial_punta_clp_kw": 25680.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 10954.0,
+      "potencia_contratada_clp_kw": 11383.0,
       "energia_clp_kwh": 157.74
      }
     },
@@ -10897,45 +10897,45 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "16",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    },
    "por_distribuidor": {
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 275.87
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 278.06
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_punta_clp_kw": 36384.0,
-      "potencia_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_punta_clp_kw": 37446.0,
+      "potencia_parcial_punta_clp_kw": 25680.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 190.11,
-      "potencia_leida_punta_clp_kw": 36384.0,
-      "potencia_leida_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 190.17,
+      "potencia_leida_punta_clp_kw": 37446.0,
+      "potencia_leida_parcial_punta_clp_kw": 25680.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 10954.0,
+      "potencia_contratada_clp_kw": 11383.0,
       "energia_clp_kwh": 157.74
      }
     },
@@ -11043,23 +11043,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "16",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -11068,23 +11068,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "16",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -11093,23 +11093,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "16",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -11118,23 +11118,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "16",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -11143,23 +11143,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "16",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -11168,45 +11168,45 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "16",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 262.11
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 264.3
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.34,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.4,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 176.34,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 176.4,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 143.98
    },
    "por_distribuidor": {
     "cge": {
      "BT1": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "variable_clp_kwh_tramo1": 262.11
+      "cargo_fijo_clp_mes": 1080.41,
+      "variable_clp_kwh_tramo1": 264.3
      },
      "BT2": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 176.34,
-      "potencia_punta_clp_kw": 36384.0,
-      "potencia_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 176.4,
+      "potencia_punta_clp_kw": 37446.0,
+      "potencia_parcial_punta_clp_kw": 25680.0
      },
      "BT3": {
-      "cargo_fijo_clp_mes": 1071.14,
-      "energia_total_clp_kwh": 176.34,
-      "potencia_leida_punta_clp_kw": 36384.0,
-      "potencia_leida_parcial_punta_clp_kw": 24982.0
+      "cargo_fijo_clp_mes": 1080.41,
+      "energia_total_clp_kwh": 176.4,
+      "potencia_leida_punta_clp_kw": 37446.0,
+      "potencia_leida_parcial_punta_clp_kw": 25680.0
      },
      "BT4": {
-      "potencia_contratada_clp_kw": 10954.0,
+      "potencia_contratada_clp_kw": 11383.0,
       "energia_clp_kwh": 143.98
      }
     },
@@ -11239,23 +11239,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "16",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -11264,23 +11264,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "16",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -11289,23 +11289,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "16",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -11314,23 +11314,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "16",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -11339,23 +11339,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "16",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    }
   },
@@ -11364,23 +11364,23 @@ window.PW_DATA.c_tarifas_bt = {
    "region_cut": "16",
    "distribuidor": "cge",
    "BT1": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "variable_clp_kwh_tramo1": 275.87
+    "cargo_fijo_clp_mes": 1080.41,
+    "variable_clp_kwh_tramo1": 278.06
    },
    "BT2": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_punta_clp_kw": 36384.0,
-    "potencia_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_punta_clp_kw": 37446.0,
+    "potencia_parcial_punta_clp_kw": 25680.0
    },
    "BT3": {
-    "cargo_fijo_clp_mes": 1071.14,
-    "energia_total_clp_kwh": 190.11,
-    "potencia_leida_punta_clp_kw": 36384.0,
-    "potencia_leida_parcial_punta_clp_kw": 24982.0
+    "cargo_fijo_clp_mes": 1080.41,
+    "energia_total_clp_kwh": 190.17,
+    "potencia_leida_punta_clp_kw": 37446.0,
+    "potencia_leida_parcial_punta_clp_kw": 25680.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10954.0,
+    "potencia_contratada_clp_kw": 11383.0,
     "energia_clp_kwh": 157.74
    }
   }
