@@ -21,7 +21,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés y servicios — Energías Futuro</title>
-<meta name="description" content="Mapa de turismo, naturaleza protegida, patrimonio cultural, salud, vialidad y destinos turísticos de Chile. Datos SERNATUR, MINSAL, CONAF, CMN y MOP.">
+<meta name="description" content="Mapa de turismo, atractivos turísticos, naturaleza protegida, patrimonio cultural, salud, vialidad y destinos turísticos de Chile. Datos SERNATUR, MINSAL, CONAF, CMN y MOP.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/estilo.css?v=261205b">
@@ -53,7 +53,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <!-- ===== PESTAÑA MAPA ===== -->
   <section class="tab-content activo" id="mapa">
     <h1>Puntos de interés y servicios</h1>
-    <p class="hero-sub">Turismo, naturaleza protegida, patrimonio, salud, vialidad, aeropuertos, museos, centrales el&eacute;ctricas y escuelas de Chile. Fuentes oficiales y OpenStreetMap.</p>
+    <p class="hero-sub">Turismo, atractivos tur&iacute;sticos, naturaleza protegida, patrimonio, salud, vialidad, aeropuertos, museos, centrales el&eacute;ctricas y escuelas de Chile. Fuentes oficiales y OpenStreetMap.</p>
     <div id="mapa-pois"></div>
     <p class="fuente-nota" id="fuente-mapa"></p>
   </section>
@@ -92,6 +92,7 @@ const CAPAS_DEF = [
   { k: "destinos",    label: "Destinos turísticos",  color: "#2980b9" },
   { k: "zoit",        label: "ZOIT",                 color: "#16a085" },
   { k: "circuitos",   label: "Circuitos",            color: "#c0392b" },
+  { k: "atractivos",  label: "Atractivos turísticos", color: "#795548" },
   { k: "aeropuertos", label: "Aeropuertos",          color: "#1abc9c" },
   { k: "museos",      label: "Museos y cultura",     color: "#d35400" },
   { k: "centrales",   label: "Centrales eléctricas", color: "#f39c12" },
@@ -105,6 +106,7 @@ const POI_CAMPOS = {
   salud: [["t", "Tipo"], ["d", "Dependencia"]],
   vialidad: [["c", "Ruta"], ["km", "Kilómetro de la ruta", 1]],
   destinos: [["c", "Categoría"]],
+  atractivos: [["t", "Tipo"], ["j", "Jerarquía"]],
   aeropuertos: [["iata", "Código IATA"]],
   museos: [["t", "Tipo"]],
   centrales: [["t", "Tecnología"], ["mw", "Potencia (MW)", 1]],
@@ -120,6 +122,7 @@ const COLS_DETALLE = {
   destinos:    [{ k: "n", titulo: "Nombre" }, { k: "c", titulo: "Categoría" }],
   zoit:        [{ k: "n", titulo: "Nombre" }],
   circuitos:   [{ k: "n", titulo: "Nombre" }],
+  atractivos:  [{ k: "n", titulo: "Nombre" }, { k: "t", titulo: "Tipo" }, { k: "j", titulo: "Jerarquía" }],
   aeropuertos: [{ k: "n", titulo: "Nombre" }, { k: "iata", titulo: "IATA" }],
   museos:      [{ k: "n", titulo: "Nombre" }, { k: "t", titulo: "Tipo" }],
   centrales:   [{ k: "n", titulo: "Nombre" }, { k: "t", titulo: "Tecnología" }, { k: "mw", titulo: "MW", num: true, fmt: v => PW.fmt(v, 1) }],
@@ -172,6 +175,7 @@ function montarResumen(datos) {
     { k: "nv", titulo: "Vialidad", num: true, fmt: v => PW.fmt(v, 0) },
     { k: "nd", titulo: "Destinos", num: true, fmt: v => PW.fmt(v, 0) },
     { k: "nz", titulo: "ZOIT", num: true, fmt: v => PW.fmt(v, 0) },
+    { k: "nat", titulo: "Atractivos", num: true, fmt: v => PW.fmt(v, 0) },
     { k: "nae", titulo: "Aerop.", num: true, fmt: v => PW.fmt(v, 0) },
     { k: "nmu", titulo: "Museos", num: true, fmt: v => PW.fmt(v, 0) },
     { k: "nce", titulo: "Centrales", num: true, fmt: v => PW.fmt(v, 0) },
