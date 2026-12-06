@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Todos los vehículos con permiso de circulación en Chile según el INE: cuántos hay, con qué tipo de motor y en qué región, desde 2008.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261205b">
+<link rel="stylesheet" href="assets/estilo.css?v=261206a">
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/permisos.js?v='+_pwv+'">')</script>
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -46,8 +46,8 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <div class="tarjeta">
     <h2>La flota eléctrica en el tiempo</h2>
     <p class="sub">Vehículos eléctricos e híbridos con permiso de circulación por año; aun así el salto es claro tras 2018.</p>
-    <p class="nota">Según la metodología del INE (Tabla 2), la categoría "Eléctrico" del registro municipal incluye los híbridos,
-    enchufables o no (BEV, PHEV y HEV): no es solo 100% eléctrico. En esta página se rotula "eléctrico e híbrido".</p>
+    <p class="nota">Según la metodología del INE (Tabla 2), la categoría “Eléctrico” del registro municipal incluye los híbridos,
+    enchufables o no (BEV, PHEV y HEV): no es solo 100% eléctrico. En esta página se rotula “eléctrico e híbrido”.</p>
     <div id="ch-elec"></div>
   </div>
 
@@ -95,7 +95,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <p class="fuente" id="fuente"></p>
 </main>
 <script>document.write('<script src="data/permisos.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261205b"></script>
+<script src="assets/comun.js?v=261206a"></script>
 <script>
 PW.montarNav("permisos.html"); const D = PW_DATA.permisos; const T = D.totales, S = D.serie; function g(id) { return document.getElementById(id); }
 function miles(v) { return (v || v === 0) ? PW.fmt(v) : "—"; }

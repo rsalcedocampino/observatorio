@@ -6,7 +6,7 @@
   --plane: #f9f9f7;
   --ink-1: #0b0b0b;
   --ink-2: #52514e;
-  --ink-3: #898781;
+  --ink-3: #6f6d68;       /* terciario en claro: 4,90 sobre --plane y 5,03 sobre --surface-1 (el #898781 daba 3,41 y 3,50 en notas y pie; auditoria 2026-12-06) */
   --grid: #e1e0d9;
   --axis: #c3c2b7;
   --border: rgba(11, 11, 11, 0.10);
@@ -23,6 +23,10 @@
   --warning: #fab219;
   --serious: #ec835a;
   --critical: #d03b3b;
+  --critical-texto: #d03b3b;  /* --critical como TEXTO: 4,7 sobre la tarjeta clara; en oscuro va una variante mas clara */
+  --warning-texto: #8a5d00;  /* --warning como TEXTO: 5,4 sobre claro (el #fab219 daba 1,79) */
+  --s2-texto: #b3470f;       /* --s2 como TEXTO sobre claro: 5,2 (el #eb6834 daba 3,12) */
+  --s3-texto: #0e7a56;       /* --s3 como TEXTO sobre claro: 5,0 (el #1baf7a daba 2,74) */
   --seq-400: #3987e5;
   /* Escala secuencial de 5 tramos (coropletas y su leyenda). En claro va de claro a oscuro
      sobre fondo blanco; en oscuro se invierte el sentido -- de oscuro a claro -- para que el
@@ -55,6 +59,10 @@
     --accion: #3987e5;
     --accion-texto: #0b0b0b;
     --good-texto: #0ca30c;
+    --critical-texto: #e5605f;  /* 5,1 sobre la tarjeta oscura (el #d03b3b daba 3,62) */
+    --warning-texto: #fab219;
+    --s2-texto: #e8845a;
+    --s3-texto: #199e70;
     --s2: #d95926;
     --s3: #199e70;
     --s4: #c98500;
@@ -83,6 +91,10 @@
   --accion: #3987e5;
   --accion-texto: #0b0b0b;
   --good-texto: #0ca30c;
+  --critical-texto: #e5605f;
+  --warning-texto: #fab219;
+  --s2-texto: #e8845a;
+  --s3-texto: #199e70;
   --s2: #d95926;
   --s3: #199e70;
   --s4: #c98500;
@@ -418,7 +430,7 @@ table.pw tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--plan
   background: var(--plane);
 }
 .estado-ok { color: var(--good-texto); font-weight: 600; }
-.estado-mal { color: var(--critical); font-weight: 600; }
+.estado-mal { color: var(--critical-texto); font-weight: 600; }
 
 /* Mapas Interactivos: cruces sugeridos + panel de capas toggleables */
 .presets { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0 4px; }
@@ -706,3 +718,11 @@ main:focus { outline: none; }
 footer.pw .pie-legal { display: block; margin-top: 10px; font-size: 13px; }
 footer.pw .pie-cookies { font: inherit; padding: 0; border: 0; background: none; color: var(--accion); cursor: pointer; text-decoration: underline; }
 @media (max-width: 520px) { .pw-cookies { left: 8px; right: 8px; bottom: 8px; } .pw-cookies-btn { width: 100%; } .pw-cookies-btn button { flex: 1; } }
+
+/* Auditoria 2026-12-06: los controles de formulario y de mapa heredan la fuente del sitio (sistema),
+   en vez de Arial (select, button) o Lucida Console / Helvetica Neue (Leaflet). */
+select, button, input, textarea { font-family: inherit; }
+select, option, input, textarea, button { font-size: 13.5px; }  /* el predeterminado del navegador (13,33 a 13,54) no esta en la lista del capitulo 7 */
+h3 { font-size: 17px; }  /* el predeterminado (1,17 em = 17,55 px) no esta en la lista; las reglas por clase siguen mandando */
+body .leaflet-control-layers, body .leaflet-control-layers label { font-size: 13.5px; }
+body .leaflet-container, body .leaflet-control-zoom a, body .leaflet-bar a, body .leaflet-control { font-family: inherit; }

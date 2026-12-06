@@ -27,12 +27,12 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Costo total de un bus urbano eléctrico frente a uno diésel para un operador de ruta fija: energía, mantención, seguro, permiso y depreciación.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261205b">
+<link rel="stylesheet" href="assets/estilo.css?v=261206a">
 <style>
 .filtros input[type=number] { min-width: 0; width: 120px; }
 .filtros input.miles { min-width: 0; width: 140px; }
-.faltan { margin: 6px 0 0; font-size: 13px; color: var(--critical); }
-.kpi .v.estado-mal { color: var(--critical); }
+.faltan { margin: 6px 0 0; font-size: 13px; color: var(--critical-texto); }
+.kpi .v.estado-mal { color: var(--critical-texto); }
 </style>
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -97,7 +97,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </main>
 <script>document.write('<script src="data/c_tco_buses.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/c_tco.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261205b"></script>
+<script src="assets/comun.js?v=261206a"></script>
 <script>
 PW.montarNav("tco-buses.html");
 const g = id => document.getElementById(id);

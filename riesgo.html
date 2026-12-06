@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="El suministro eléctrico de Chile en un solo lugar: quién está sin luz ahora según la SEC y el registro histórico de cortes desde 2017.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261205b">
+<link rel="stylesheet" href="assets/estilo.css?v=261206a">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
@@ -71,7 +71,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <p class="nota">En <b>azul</b> las comunas <b>sin luz ahora</b> (más intenso = más clientes sin luz,
     según el detalle por comuna de la SEC); en <b>amarillo claro</b> las que <b>tienen luz</b>. Los puntos
     son la red de carga mapeada; los que están en comunas con corte confirmado por la distribuidora
-    aparecen en <span style="color:var(--critical);font-weight:600">rojo</span>. Pasa el mouse por una
+    aparecen en <span style="color:var(--critical-texto);font-weight:600">rojo</span>. Pasa el mouse por una
     comuna para ver sus cortes activos, el % de la comuna y los cortes de los últimos 12 meses.</p>
   </div>
 
@@ -225,7 +225,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <script>document.write('<script src="data/riesgo.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/cortes.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/mapa_carga.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261205b"></script>
+<script src="assets/comun.js?v=261206a"></script>
 <script>
 PW.montarNav("riesgo.html"); const D = PW_DATA.riesgo; const DC = window.PW_DATA.cortes || null; const kpiHTML = d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2] || ""}</div></div>`; // ============================================================
 // PARTE 1 — EN VIVO (cortes.js: foto SEC del momento)
@@ -236,7 +236,7 @@ PW.montarNav("riesgo.html"); const D = PW_DATA.riesgo; const DC = window.PW_DATA
       "La foto en vivo de la SEC no está disponible en este momento."; document.getElementById("kpis-vivo").style.display = "none"; return; }
   // Lectura vencida (#22): la SEC no respondio y se muestra la ultima lectura buena; no se dice "ahora".
   const VE = DC.vivo_estado || {}; const ahora = VE.obsoleto ? "en la última lectura" : "ahora"; const avisoVivo = VE.obsoleto && VE.aviso ? " " + VE.aviso : "";
-  const V = DC.vivo; const hayCorte = (V.clientes || 0) > 0; estado.textContent = hayCorte ? PW.fmt(V.clientes) + " sin luz" : "sin cortes relevantes"; estado.style.color = hayCorte ? "var(--critical)" : "var(--good)"; estado.style.borderColor = hayCorte ? "var(--critical)" : "var(--good)"; estado.style.fontWeight = "600"; document.getElementById("nota-vivo-head").textContent =
+  const V = DC.vivo; const hayCorte = (V.clientes || 0) > 0; estado.textContent = hayCorte ? PW.fmt(V.clientes) + " sin luz" : "sin cortes relevantes"; estado.style.color = hayCorte ? "var(--critical-texto)" : "var(--good-texto)"; estado.style.borderColor = hayCorte ? "var(--critical)" : "var(--good)"; estado.style.fontWeight = "600"; document.getElementById("nota-vivo-head").textContent =
     "Fuente: " + (DC.fuente || "SEC") + " · lectura en vivo " + (DC.hora_sec || "—") +
     " · generado " + (DC.generado || "—") + "."; document.getElementById("kpis-vivo").innerHTML = [
     [PW.fmt(V.clientes), "clientes sin luz " + ahora, "SEC " + (DC.hora_sec || "")],
@@ -304,11 +304,11 @@ function mapaVivo() {
   const REG_DETALLE = {}; Object.keys(VIVO_CUT).forEach(c => { REG_DETALLE[c.slice(0, 2)] = true; }); function tipComuna(cut, comuna) {
     cut = String(cut).padStart(5, "0"); const rc = cut.slice(0, 2); const vc = VIVO_CUT[cut], dc = DIST_CUT[cut], h = HIST12[cut]; const Lc = [`<b>${PW.esc(comuna)}</b>`]; // VEREDICTO explicito (alineado con el color del mapa: azul=sin luz / amarillo=con luz)
     if (vc && (vc.clientes || 0) > 0) {
-      const pctTxt = vc.pct == null ? null : (vc.pct >= 0.05 ? PW.fmt(vc.pct, 1) : (vc.pct > 0 ? "<0,1" : "0")); Lc.push(`<b style="color:var(--critical)">SIN LUZ</b> · <b>${PW.fmt(vc.clientes)}</b> clientes sin suministro` + (pctTxt != null ? ` (<b>${pctTxt}%</b> de la comuna)` : "")); } else if (dc && (dc.clientes || 0) > 0) {
-      Lc.push(`<b style="color:var(--critical)">SIN LUZ</b> · corte activo: <b>${PW.fmt(dc.clientes)}</b> clientes` + (dc.outages ? ` · ${PW.fmt(dc.outages)} falla${dc.outages === 1 ? "" : "s"}` : "") + (dc.empresa ? ` (${PW.esc(dc.empresa)})` : "")); } else if (regCli[rc] && REG_DETALLE[rc]) {
-      Lc.push(`<b style="color:var(--good)">CON LUZ</b> · sin corte reportado en esta comuna`); Lc.push(`<span style="opacity:.75">Su región registra ${PW.fmt(regCli[rc])} clientes sin luz en otras comunas</span>`); } else if (regCli[rc]) {
-      Lc.push(`<b style="color:var(--warning)">SIN DETALLE COMUNAL</b> · la SEC reporta ${PW.fmt(regCli[rc])} sin luz en la región, sin desglosar comunas (podría incluir esta)`); } else {
-      Lc.push(`<b style="color:var(--good)">CON LUZ</b> · sin corte reportado ahora`); }
+      const pctTxt = vc.pct == null ? null : (vc.pct >= 0.05 ? PW.fmt(vc.pct, 1) : (vc.pct > 0 ? "<0,1" : "0")); Lc.push(`<b style="color:var(--critical-texto)">SIN LUZ</b> · <b>${PW.fmt(vc.clientes)}</b> clientes sin suministro` + (pctTxt != null ? ` (<b>${pctTxt}%</b> de la comuna)` : "")); } else if (dc && (dc.clientes || 0) > 0) {
+      Lc.push(`<b style="color:var(--critical-texto)">SIN LUZ</b> · corte activo: <b>${PW.fmt(dc.clientes)}</b> clientes` + (dc.outages ? ` · ${PW.fmt(dc.outages)} falla${dc.outages === 1 ? "" : "s"}` : "") + (dc.empresa ? ` (${PW.esc(dc.empresa)})` : "")); } else if (regCli[rc] && REG_DETALLE[rc]) {
+      Lc.push(`<b style="color:var(--good-texto)">CON LUZ</b> · sin corte reportado en esta comuna`); Lc.push(`<span style="opacity:.75">Su región registra ${PW.fmt(regCli[rc])} clientes sin luz en otras comunas</span>`); } else if (regCli[rc]) {
+      Lc.push(`<b style="color:var(--warning-texto)">SIN DETALLE COMUNAL</b> · la SEC reporta ${PW.fmt(regCli[rc])} sin luz en la región, sin desglosar comunas (podría incluir esta)`); } else {
+      Lc.push(`<b style="color:var(--good-texto)">CON LUZ</b> · sin corte reportado ahora`); }
     if (h && h.ev12 != null) {
       Lc.push(`Últimos 12 meses: <b>${PW.fmt(h.ev12)}</b> corte${h.ev12 === 1 ? "" : "s"}` + (h.peak12 ? ` · peak ${PW.fmt(h.peak12)} clientes` : "")); } else {
       Lc.push(`Últimos 12 meses: sin cortes registrados`); }
@@ -345,7 +345,7 @@ function mapaVivo() {
     { k: "cortes", nombre: "Cortes en vivo", col: "--seq-400", on: true },
     { k: "carga", nombre: "Cargadores", col: "--s3", on: true },
   ]; const onCap = k => (CAP_CORTES.find(c => c.k === k) || {}).on; let mapaCortes = null; function popupCargaCorte(p) {
-    const afx = afectadas.has(_norm(p.com)); return PW.popupEstacion(p) + (afx ? `<div class="pop-detalle" style="color:var(--critical);font-weight:600">Corte activo en ${PW.esc(p.com)}: posiblemente sin servicio.</div>` : ""); }
+    const afx = afectadas.has(_norm(p.com)); return PW.popupEstacion(p) + (afx ? `<div class="pop-detalle" style="color:var(--critical-texto);font-weight:600">Corte activo en ${PW.esc(p.com)}: posiblemente sin servicio.</div>` : ""); }
   function renderMapaCortes() {
     const capas = onCap("carga") ? [{
       nombre: "Cargadores", visible: true, color: PW.color("--s3"),

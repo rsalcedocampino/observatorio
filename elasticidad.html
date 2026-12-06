@@ -27,14 +27,14 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="¿Sube la adopción de enchufables cuando sube la bencina? Participación de mercado enchufable frente al precio real de la bencina 93.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261205b">
+<link rel="stylesheet" href="assets/estilo.css?v=261206a">
 <style>
   /* flex-wrap: a 360px los 5 botones median 587px en una fila de 320 y desbordaban la pagina
-     entera (medido: scrollWidth 584 contra ventana 360). El color de esta barra no se toca. */
-  .tab-nav { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 1rem; border-bottom: 1px solid #ccc; }
+     entera (medido: scrollWidth 584 contra ventana 360). El color de esta barra ahora sale de los tokens: con #000 el titulo activo quedaba negro sobre fondo oscuro (auditoria 2026-12-06). */
+  .tab-nav { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 1rem; border-bottom: 1px solid var(--border); }
   .tab-nav button { padding: 12px 20px; background: none; border: none; cursor: pointer; font-size: 1rem; color: var(--ink-3); border-bottom: 3px solid transparent; }
-  .tab-nav button.activo { color: #000; font-weight: bold; border-bottom-color: #0066cc; }
-  .tab-nav button:hover { color: #000; }
+  .tab-nav button.activo { color: var(--ink-1); font-weight: bold; border-bottom-color: var(--s1); }
+  .tab-nav button:hover { color: var(--ink-1); }
   .tab-content { display: none; }
   .tab-content.activo { display: block; }
 </style>
@@ -244,7 +244,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 })(); </script>
 <script>document.write('<script src="data/combustible.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/c_bencina93_serie.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261205b"></script>
+<script src="assets/comun.js?v=261206a"></script>
 <script>
 // Navegación de tabs
 document.querySelectorAll(".tab-btn").forEach(btn => {

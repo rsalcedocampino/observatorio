@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Cuánto se vende, de qué tecnología y qué marca lidera: el pulso mensual del mercado de vehículos electrificados livianos y medianos en Chile.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261205b">
+<link rel="stylesheet" href="assets/estilo.css?v=261206a">
 <style>
   .part { display: flex; align-items: center; gap: 9px; }
   .part .n { min-width: 92px; text-align: right; font-variant-numeric: tabular-nums; }
@@ -50,7 +50,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 
   <div class="tarjeta">
     <h2 style="margin-top:0" id="t-serie">Ventas mensuales: enchufables vs. no enchufables</h2>
-    <p class="nota" id="aviso-cache" style="display:none;color:var(--critical);font-weight:600"></p>
+    <p class="nota" id="aviso-cache" style="display:none;color:var(--critical-texto);font-weight:600"></p>
     <div class="filtros">
       <label>Año <select id="f-anio"><option value="">Todos</option></select></label>
       <label>Tecnología <select id="f-tec"><option value="">Todas</option></select></label>
@@ -60,7 +60,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <div id="g-serie"></div>
     <p class="nota" id="nota-serie">Enchufables = BEV + PHEV/PEREV (se cargan de la red). No
     enchufables = HEV/EREV, MHEV y FCEV: se electrifican pero no se enchufan.</p>
-    <p class="nota" id="nota-hueco" style="display:none;color:var(--warning)"></p>
+    <p class="nota" id="nota-hueco" style="display:none;color:var(--warning-texto)"></p>
     <p class="nota">Los filtros de marca y tecnología usan el detalle desde
     <span id="detalle-desde"></span> (cuando la fuente empieza a desglosar por marca) y también
     recalculan el ranking de marcas de más abajo.</p>
@@ -76,7 +76,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <div class="tarjeta">
     <h2 style="margin-top:0" id="t-marcas-titulo">Ranking de marcas (enchufables)</h2>
     <div id="t-marcas"></div>
-    <p class="nota" id="nota-marcas-hueco" style="display:none;color:var(--warning)"></p>
+    <p class="nota" id="nota-marcas-hueco" style="display:none;color:var(--warning-texto)"></p>
     <p class="nota">Unidades acumuladas de toda la serie homologada (desde 2020-05, cuando la
     fuente empieza a desglosar por marca). ¿Buscas la lectura por grupo económico? →
     <a href="grupos-economicos.html#automotriz">Grupo automotriz 360</a>.</p>
@@ -94,7 +94,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </main>
 
 <script>document.write('<script src="data/c_ventas.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261205b"></script>
+<script src="assets/comun.js?v=261206a"></script>
 <script>
 PW.montarNav("ventas.html"); const D = PW_DATA.c_ventas; const K = D.kpis; document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + "."; const lider = D.marcas[0]; const varTxt = K.var_mes_pct == null ? "sin dato el mes anterior" :
   (K.var_mes_pct >= 0 ? "+" : "") + PW.fmt(K.var_mes_pct, 1) + "% vs. mes anterior"; document.getElementById("kpis").innerHTML = [

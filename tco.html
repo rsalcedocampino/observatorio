@@ -27,15 +27,15 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Compara el costo real de un vehículo eléctrico frente a uno a combustión: compra, energía, mantención, seguro, permiso de circulación e impuesto verde.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261205b">
+<link rel="stylesheet" href="assets/estilo.css?v=261206a">
 <style>
 .pestanas { display: flex; gap: 2px; flex-wrap: wrap; margin: 16px 0 4px; border-bottom: 1px solid var(--border); }
 .pestanas button { background: none; border: 0; padding: 8px 14px; font: inherit; color: var(--ink-2); cursor: pointer; border-radius: 8px 8px 0 0; border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .pestanas button:hover { color: var(--ink-1); }
 .pestanas button.activo { background: var(--surface-1); color: var(--ink-1); border-bottom-color: var(--s1); font-weight: 600; }
 .fila2 > * { min-width: 0; }
-.kpi .v.estado-ok { color: var(--good); }
-.kpi .v.estado-mal { color: var(--critical); } .kpi { container-type: inline-size; } .kpi .v { font-size: min(26px, 16cqi); }
+.kpi .v.estado-ok { color: var(--good-texto); }
+.kpi .v.estado-mal { color: var(--critical-texto); } .kpi { container-type: inline-size; } .kpi .v { font-size: min(26px, 16cqi); }
 .veredicto { margin: 10px 0 0; font-size: 13.5px; }
 .ajustes { margin: 4px 0 8px; }
 .ajustes > summary { cursor: pointer; color: var(--ink-2); font-size: 13px; padding: 5px 0; user-select: none; }
@@ -198,7 +198,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </main>
 
 <script>document.write('<script src="data/c_tco.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261205b"></script>
+<script src="assets/comun.js?v=261206a"></script>
 <script>document.write('<script src="assets/franja-macro.js?v='+_pwv+'"><\/script>')</script>
 <script>
 PW.montarNav("tco.html"); let D = PW_DATA.c_tco; let V = D.v, P0 = D.p, E0 = D.e; const g = id => document.getElementById(id); // [MILES] los campos de dinero (clase "miles") son type=text y muestran puntos de miles; // numIn les quita los puntos antes de parsear (los campos con decimales, p.ej. km/kWh, NO llevan la clase).
@@ -235,7 +235,7 @@ function breakevenConCompra(evC, iceC, difPrecio) { for (let t = 0; t < evC.leng
 // -------- utilidades UI --------
 const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, " ") : ""; // carga: texto "AC X kW · DC Y kW" y estimacion de minutos de carga rapida DC al 80% (aprox, potencia constante).
 const cargaTxt = v => { const p = []; if (v.pac) p.push("AC " + v.pac + " kW"); if (v.pdc) p.push("DC " + v.pdc + " kW"); return p.join(" · "); }; const dcMin = v => (v.pdc && v.bt) ? Math.round(v.bt * 0.7 / v.pdc * 60) : null; // credibilidad del precio (pcf = alta/media/baja; pfe = fecha AAAA-MM si el origen la trae).
-const CONF_TXT = { alta: "alta", media: "media", baja: "estimada" }; const CONF_COL = { alta: "--good", media: "--ink-2", baja: "--critical" }; const confLabel = v => v.pcf ? `<span style="color:var(${CONF_COL[v.pcf] || "--ink-2"})">${CONF_TXT[v.pcf] || v.pcf}${v.pfe ? " (" + v.pfe + ")" : ""}</span>` : "—"; const confNota = v => v.pcf === "baja" ? "precio estimado desde tasación fiscal (no es precio de mercado citado)" : (v.pcf === "media" ? "precio de portal/catálogo" : ""); const rngTxt = v => (v.rmn && v.rmx && v.rmn !== v.rmx) ? ` &mdash; rango verificado ${PW.clp(v.rmn)} a ${PW.clp(v.rmx)}` : ""; function opts(arr, fmt) { return arr.map(x => `<option value="${PW.esc(String(x))}">${PW.esc(fmt ? fmt(x) : x)}</option>`).join(""); }
+const CONF_TXT = { alta: "alta", media: "media", baja: "estimada" }; const CONF_COL = { alta: "--good-texto", media: "--ink-2", baja: "--critical-texto" }; const confLabel = v => v.pcf ? `<span style="color:var(${CONF_COL[v.pcf] || "--ink-2"})">${CONF_TXT[v.pcf] || v.pcf}${v.pfe ? " (" + v.pfe + ")" : ""}</span>` : "—"; const confNota = v => v.pcf === "baja" ? "precio estimado desde tasación fiscal (no es precio de mercado citado)" : (v.pcf === "media" ? "precio de portal/catálogo" : ""); const rngTxt = v => (v.rmn && v.rmx && v.rmn !== v.rmx) ? ` &mdash; rango verificado ${PW.clp(v.rmn)} a ${PW.clp(v.rmx)}` : ""; function opts(arr, fmt) { return arr.map(x => `<option value="${PW.esc(String(x))}">${PW.esc(fmt ? fmt(x) : x)}</option>`).join(""); }
 function marcas(pool) { return [...new Set(pool.map(x => x.mk))].sort((a, b) => a.localeCompare(b, "es")); }
 function modelos(pool, mk) { return [...new Set(pool.filter(x => x.mk === mk).map(x => x.md))].sort((a, b) => a.localeCompare(b, "es")); }
 // [VARIANTES] (mk, md, yr) NO identifica un vehiculo, asi que buscar() devolvia siempre la

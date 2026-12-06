@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Mapa interactivo de la red de carga de Chile: cada punto es una estación, con su operador, conectores, potencia, estado, dirección y horario.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261205b">
+<link rel="stylesheet" href="assets/estilo.css?v=261206a">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
@@ -76,8 +76,8 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <p class="nota">Los puntos se agrupan en clústeres al alejar; acércate o haz clic en un clúster para
     separarlos. Clic en una estación para ver operador, conectores, potencia, estado, dirección,
     horario, medios de pago y acceso. Relleno por tipo de carga:
-    <b style="color:var(--s2)">DC (rápida)</b> / <b style="color:var(--s3)">AC</b>. Borde por acceso:
-    blanco = público, <b style="color:var(--good)">verde</b> = público con restricción (inscrito en
+    <b style="color:var(--s2-texto)">DC (rápida)</b> / <b style="color:var(--s3-texto)">AC</b>. Borde por acceso:
+    blanco = público, <b style="color:var(--good-texto)">verde</b> = público con restricción (inscrito en
     el registro SEC con alguna condición; el detalle está en la ficha), gris = restringido, azul =
     mixto (sitio con conectores de ambos tipos).</p>
   </div>
@@ -105,7 +105,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     </div>
     <p class="nota"><b>Modo "Zonas con corte":</b> En <b>azul</b> las comunas <b>sin luz ahora</b> (más intenso = más clientes sin luz,
     según la SEC); en <b>amarillo claro</b> las que <b>tienen luz</b>. <b>Modo "Red de carga":</b> Los puntos de color verde son estaciones de carga (clic para ver detalles: operador, conectores, potencia, estado, horario, pago, etc.). Las estaciones en
-    <span style="color:var(--critical);font-weight:600">rojo</span> están en comunas con corte confirmado por la distribuidora (posiblemente sin servicio).</p>
+    <span style="color:var(--critical-texto);font-weight:600">rojo</span> están en comunas con corte confirmado por la distribuidora (posiblemente sin servicio).</p>
   </div>
 
   <div class="tarjeta">
@@ -125,7 +125,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </main>
 <script>document.write('<script src="data/mapa_carga.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/fuentes_carga.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261205b"></script>
+<script src="assets/comun.js?v=261206a"></script>
 <script>
 // Operadores cuyo feed no responde (#13): sus estaciones van con la ultima lectura buena y se avisa.
 { const FC = (window.PW_DATA || {}).fuentes_carga || {}; const av = document.getElementById("aviso-fuentes"); if (av && (FC.avisos || []).length) { av.textContent = FC.avisos.join(" "); av.hidden = false; } }
@@ -266,14 +266,14 @@ const REG_DETALLE = {}; Object.keys(VIVO_CUT).forEach(c => { REG_DETALLE[c.slice
   cut = String(cut).padStart(5, "0"); const rc = cut.slice(0, 2); const vc = VIVO_CUT[cut], dc = DIST_CUT[cut], h = HIST12[cut]; const L = [`<b>${PW.esc(comuna)}</b>`]; // 1) VEREDICTO explicito de la comuna (alineado con el color del mapa: azul=sin luz / amarillo=con luz)
   if (vc && (vc.clientes || 0) > 0) {
     const pctTxt = vc.pct == null ? null
-      : (vc.pct >= 0.05 ? PW.fmt(vc.pct, 1) : (vc.pct > 0 ? "<0,1" : "0")); L.push(`<b style="color:var(--critical)">SIN LUZ</b> · <b>${PW.fmt(vc.clientes)}</b> clientes sin suministro` +
+      : (vc.pct >= 0.05 ? PW.fmt(vc.pct, 1) : (vc.pct > 0 ? "<0,1" : "0")); L.push(`<b style="color:var(--critical-texto)">SIN LUZ</b> · <b>${PW.fmt(vc.clientes)}</b> clientes sin suministro` +
            (pctTxt != null ? ` (<b>${pctTxt}%</b> de la comuna)` : "")); } else if (dc && (dc.clientes || 0) > 0) {
-    L.push(`<b style="color:var(--critical)">SIN LUZ</b> · corte activo: <b>${PW.fmt(dc.clientes)}</b> clientes` +
+    L.push(`<b style="color:var(--critical-texto)">SIN LUZ</b> · corte activo: <b>${PW.fmt(dc.clientes)}</b> clientes` +
            (dc.outages ? ` · ${PW.fmt(dc.outages)} falla${dc.outages === 1 ? "" : "s"}` : "") +
            (dc.empresa ? ` (${PW.esc(dc.empresa)})` : "")); } else if (regCli[rc] && REG_DETALLE[rc]) {
-    L.push(`<b style="color:var(--good)">CON LUZ</b> · sin corte reportado en esta comuna`); L.push(`<span style="opacity:.75">Su región registra ${PW.fmt(regCli[rc])} clientes sin luz en otras comunas</span>`); } else if (regCli[rc]) {
-    L.push(`<b style="color:var(--warning)">SIN DETALLE COMUNAL</b> · la SEC reporta ${PW.fmt(regCli[rc])} sin luz en la región, sin desglosar comunas (podría incluir esta)`); } else {
-    L.push(`<b style="color:var(--good)">CON LUZ</b> · sin corte reportado ahora`); }
+    L.push(`<b style="color:var(--good-texto)">CON LUZ</b> · sin corte reportado en esta comuna`); L.push(`<span style="opacity:.75">Su región registra ${PW.fmt(regCli[rc])} clientes sin luz en otras comunas</span>`); } else if (regCli[rc]) {
+    L.push(`<b style="color:var(--warning-texto)">SIN DETALLE COMUNAL</b> · la SEC reporta ${PW.fmt(regCli[rc])} sin luz en la región, sin desglosar comunas (podría incluir esta)`); } else {
+    L.push(`<b style="color:var(--good-texto)">CON LUZ</b> · sin corte reportado ahora`); }
   // 2) Historico: cortes en los ultimos 12 meses
   if (h && h.ev12 != null) {
     L.push(`Últimos 12 meses: <b>${PW.fmt(h.ev12)}</b> corte${h.ev12 === 1 ? "" : "s"}` +
@@ -335,7 +335,7 @@ document.getElementById("cv-kpis").innerHTML = [
   { k: "carga", nombre: "Red de carga (puntos)", col: "--s3", on: true },
 ]; const onCap = k => (CAP_CORTES.find(c => c.k === k) || {}).on; let mapaCortes = null; function popupCargaCorte(p) {
   const afx = afectadas.has(_norm(p.com)); return PW.popupEstacion(p) +
-    (afx ? `<div class="pop-detalle" style="color:var(--critical);font-weight:600">Corte activo en ${PW.esc(p.com)}: posiblemente sin servicio.</div>` : "") +
+    (afx ? `<div class="pop-detalle" style="color:var(--critical-texto);font-weight:600">Corte activo en ${PW.esc(p.com)}: posiblemente sin servicio.</div>` : "") +
     `<div class="pop-detalle" style="opacity:0.75; font-size:12px; margin-top:6px;">Datos actualizados: ${D.generado}</div>`; }
 // [FILTRO TERRITORIAL] los selectores Region/Comuna filtran los cargadores del mapa y hacen zoom
 // al territorio (patron 161: poligonos via PW.boundsComunas; limpiar vuelve a Chile).
