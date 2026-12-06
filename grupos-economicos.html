@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Qué grupos económicos están a la vez en la red de carga, las bencineras, la generación y la transmisión eléctrica en Chile, y quién los combina.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261205b">
+<link rel="stylesheet" href="assets/estilo.css?v=261206a">
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/c_integracion.js?v='+_pwv+'">')</script>
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -135,7 +135,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </main>
 
 <script>document.write('<script src="data/c_integracion.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261205b"></script>
+<script src="assets/comun.js?v=261206a"></script>
 <script>
 PW.montarNav("grupos-economicos.html"); const D = window.PW_DATA.c_integracion; const C = PW.color; // eslabones: clave, titulo, unidad, color, formato
 const COLS = [
@@ -156,8 +156,11 @@ function celda(c, v) {
 function badge(n) {
   // C() obligatorio tambien en la ultima rama: sin el se emitia background:--ink-3 (CSS
   // invalido) y el badge quedaba blanco sobre fondo transparente, invisible en el tema claro.
-  const col = n >= 4 ? C("--critical") : (n >= 3 ? C("--s2") : (n >= 2 ? C("--s4") : C("--ink-3"))); return `<span style="display:inline-block;min-width:20px;text-align:center;border-radius:6px;` +
-    `padding:1px 7px;font-weight:700;color:#fff;background:${col}">${n}</span>`; }
+  const col = n >= 4 ? C("--critical") : (n >= 3 ? C("--s2") : (n >= 2 ? C("--s4") : C("--ink-3")));
+  // texto legible sobre cada fondo (auditoria 2026-12-06): blanco solo sobre el rojo (4,8:1); negro sobre naranja y
+  // amarillo (6,2 y 9); sobre el gris terciario, --accion-texto (blanco en claro, negro en oscuro: 5,1 y 5,8)
+  const txt = n >= 4 ? "#fff" : (n >= 2 ? "#0b0b0b" : "var(--accion-texto)"); return `<span style="display:inline-block;min-width:20px;text-align:center;border-radius:6px;` +
+    `padding:1px 7px;font-weight:700;color:${txt};background:${col}">${n}</span>`; }
 const th = `<thead><tr><th>Grupo económico</th>` +
   COLS.map(c => `<th class="num">${c.t}<br><span style="font-weight:400;color:var(--ink-3)">${c.u}</span></th>`).join("") +
   `<th class="num">Sectores</th></tr></thead>`; const rows = D.grupos.map(g =>
@@ -188,7 +191,7 @@ function chipMarcas(n) {
   // invalido, el navegador lo descarta) y el chip quedaba con texto blanco sobre fondo
   // transparente, es decir invisible sobre la tarjeta -- la columna "Marcas" se veia vacia
   // en los grupos de una sola marca (BYD, Tesla, Changan). Fallaba en el tema por defecto.
-  const col = n >= 5 ? C("--critical") : (n >= 2 ? C("--s4") : C("--ink-3")); return `<span class="chip-n" style="background:${col}">${n}</span>`; }
+  const col = n >= 5 ? C("--critical") : (n >= 2 ? C("--s4") : C("--ink-3")); return `<span class="chip-n" style="background:${col};color:${n >= 5 ? "#fff" : (n >= 2 ? "#0b0b0b" : "var(--accion-texto)")}">${n}</span>`; }
 const th = `<thead><tr><th>Grupo económico</th><th>Participación EV</th>` +
   `<th class="num">Marcas</th><th>Marcas que agrupa</th></tr></thead>`; const rows = G.map(g =>
   `<tr${g.n_marcas >= 2 ? ' style="background:color-mix(in srgb, ' + C("--s4") + ' 7%, transparent)"' : ""}>` +
@@ -220,7 +223,7 @@ const D = window.PW_DATA.c_concentracion; const C = PW.color; const NIV = {
     `<span class="hhi-val" style="min-width:44px;text-align:right">${PW.fmt(hhi)}</span>` +
     `<div class="hhi-bar"><span style="width:${w}%;background:${col}"></span></div></div>`; }
 function badge(nivel) {
-  const [txt, cvar] = NIV[nivel] || ["—", "--ink-3"]; return `<span class="nivel" style="background:${C(cvar)}">${txt}</span>`; }
+  const [txt, cvar] = NIV[nivel] || ["—", "--ink-3"]; return `<span class="nivel" style="background:${C(cvar)};color:${cvar === "--critical" ? "#fff" : "var(--ink-1)"}">${txt}</span>`; }
 const th = `<thead><tr><th>Región</th><th>HHI</th>` +
   `<th class="num">Estaciones</th><th class="num">Jugadores</th>` +
   `<th>Líder</th><th class="num">% líder</th><th>Nivel</th></tr></thead>`; const rows = D.regiones.map(r =>
@@ -254,7 +257,7 @@ const th = `<thead><tr><th>Grupo (petrolera)</th>` +
   `<td class="num">${PW.fmt(g.bencineras)}</td>` +
   `<td class="num">${PW.fmt(g.con_carga)}</td>` +
   `<td style="min-width:200px">${comp(g)}</td>` +
-  `<td class="num pctlead" style="color:${g.pct_con_carga > 0 ? C("--s3") : "var(--ink-3)"}">${PW.fmt(g.pct_con_carga, 1)}%</td>` +
+  `<td class="num pctlead" style="color:${g.pct_con_carga > 0 ? "var(--s3-texto)" : "var(--ink-3)"}">${PW.fmt(g.pct_con_carga, 1)}%</td>` +
   `<td class="num">${g.carga_propia > 0 ? PW.fmt(g.carga_propia) : "—"}</td></tr>`).join(""); document.getElementById("pe-tabla").innerHTML = th + "<tbody>" + rows + "</tbody>"; document.getElementById("pe-fuente").textContent = D.nota;
     })();
   }

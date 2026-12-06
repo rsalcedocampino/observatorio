@@ -27,11 +27,11 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Qué cubre y qué no el mercado asegurador chileno para un vehículo eléctrico, verificado contra los condicionados oficiales depositados en la CMF.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261205b">
+<link rel="stylesheet" href="assets/estilo.css?v=261206a">
 <style>
 .celda-cob { text-align: center; font-weight: 600; border-radius: 6px; padding: 3px 6px; display: inline-block; min-width: 54px; font-size: 12px; }
-.cob-si { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good); }
-.cob-no { background: color-mix(in srgb, var(--critical) 14%, transparent); color: var(--critical); }
+.cob-si { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good-texto); }
+.cob-no { background: color-mix(in srgb, var(--critical) 14%, transparent); color: var(--critical-texto); }
 .cob-opcional { background: color-mix(in srgb, var(--warning) 22%, transparent); color: color-mix(in srgb, var(--warning) 70%, var(--ink-1)); }
 .cob-si1 { background: var(--plane); color: var(--ink-3); }
 .hallazgo { border-left: 3px solid var(--s1); padding: 8px 14px; margin: 10px 0; color: var(--ink-2); font-size: 14px; }
@@ -107,7 +107,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </div>
 </main>
 <script>document.write('<script src="data/c_seguros.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261205b"></script>
+<script src="assets/comun.js?v=261206a"></script>
 <script>
 PW.montarNav("seguros.html"); const D = PW_DATA.c_seguros; // El texto decia 58 y la suma de los depositos que grafica la propia pagina da 68.
 {

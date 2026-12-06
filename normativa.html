@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="El marco legal y de metas de la electromovilidad y la energía en Chile: qué está comprometido, qué normas existen y dónde están los vacíos.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261205b">
+<link rel="stylesheet" href="assets/estilo.css?v=261206a">
 <style>
 /* [PROCESO PLANEE] mesas como fichas cortas y documentos en dos columnas (page-local) */
 .pp-mesas { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 6px 0 14px; }
@@ -41,13 +41,13 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 .pp-lista li { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-1); font-size: 13.5px; }
 .pp-lista .pp-anio { color: var(--ink-3); font-size: 12px; }
 .vin { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
-.vin-vinculante { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good); }
+.vin-vinculante { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good-texto); }
 .vin-compromiso { background: color-mix(in srgb, var(--s1) 16%, transparent); color: var(--accion); }
 .vin-indicativa { background: color-mix(in srgb, var(--warning) 22%, transparent); color: color-mix(in srgb, var(--warning) 70%, var(--ink-1)); }
 .vin-politica { background: var(--plane); color: var(--ink-2); }
-.vin-declarativa { background: color-mix(in srgb, var(--critical) 12%, transparent); color: var(--critical); }
-.urg-maxima { color: var(--critical); font-weight: 700; }
-.urg-alta { color: var(--serious); font-weight: 600; }
+.vin-declarativa { background: color-mix(in srgb, var(--critical) 12%, transparent); color: var(--critical-texto); }
+.urg-maxima { color: var(--critical-texto); font-weight: 700; }
+.urg-alta { color: var(--ink-1); font-weight: 600; }
 /* Ruta 2035 — panel interactivo: filtro por categoria + tarjetas desplegables */
 .ruta-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0 2px; }
 .ruta-chips { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -71,7 +71,7 @@ details.ruta-card[open] > summary::after { transform: rotate(90deg); }
 .ruta-card .st { flex: 1; min-width: 0; }
 .ruta-card .t { font-weight: 600; font-size: 13px; line-height: 1.35; }
 .ruta-card .meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
-.ruta-card .cat-lbl { font-size: 10px; font-weight: 700; color: var(--cc, var(--s1)); text-transform: uppercase; letter-spacing: .04em; }
+.ruta-card .cat-lbl { font-size: 10px; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
 .ruta-card .hz { font-size: 11px; color: var(--ink-3); }
 .ruta-card .body { padding: 0 12px 12px 30px; }
 details.ruta-card[open] .body { animation: ruta-in .18s ease; }
@@ -101,7 +101,7 @@ details.ruta-card[open] .body { animation: ruta-in .18s ease; }
 .tl-bar.sel .tl-lab .n, .tl-bar.sel .tl-lab .yr { color: var(--accion); }
 .tl-bar.sel .tl-stack { outline: 2px solid var(--s1); outline-offset: 2px; border-radius: 3px; }
 .tl-bar.vacio .tl-stack { height: 100%; background: none; border: 1.5px dashed var(--critical); border-radius: 6px; opacity: .6; }
-.tl-bar.vacio .tl-lab .n { color: var(--critical); }
+.tl-bar.vacio .tl-lab .n { color: var(--critical-texto); }
 .tl-bar.vacio.sel .tl-stack { outline-color: var(--critical); opacity: 1; }
 .tl-detalle { margin-top: 16px; border: 1px solid var(--border); border-left: 3px solid var(--s1); border-radius: 10px; padding: 12px 14px; background: var(--surface-1); }
 .tl-detalle.vacio { border-left-color: var(--critical); }
@@ -109,7 +109,7 @@ details.ruta-card[open] .body { animation: ruta-in .18s ease; }
 .tl-detalle .cap { color: var(--ink-3); font-size: 11.5px; margin: 0 0 8px; }
 .tl-m { padding: 9px 0; border-top: 1px solid var(--grid); }
 .tl-m:first-of-type { border-top: 0; }
-.tl-m .eje { display: inline-block; font-size: 10.5px; font-weight: 700; color: var(--ec, var(--s1)); background: color-mix(in srgb, var(--ec, var(--s1)) 13%, transparent); border-radius: 999px; padding: 1px 9px; margin-bottom: 4px; }
+.tl-m .eje { display: inline-block; font-size: 10.5px; font-weight: 700; color: var(--ink-1); box-shadow: inset 0 0 0 1px var(--ec, var(--s1)); background: color-mix(in srgb, var(--ec, var(--s1)) 13%, transparent); border-radius: 999px; padding: 1px 9px; margin-bottom: 4px; }
 .tl-m .mt { font-size: 13px; color: var(--ink-1); line-height: 1.4; }
 .tl-m .mm { font-size: 11.5px; color: var(--ink-3); margin-top: 3px; line-height: 1.4; }
 .tl-sf a { cursor: pointer; color: var(--accion); }
@@ -126,8 +126,8 @@ details.ruta-card[open] .body { animation: ruta-in .18s ease; }
 .mtz-cell:hover { filter: brightness(1.06); }
 .mtz-cell.on { outline: 2px solid var(--ink-1); outline-offset: -2px; }
 .mtz-cell .n { font-size: 19px; font-weight: 700; display: block; line-height: 1.1; }
-.mtz-cell.enl { background: color-mix(in srgb, var(--good) 12%, transparent); color: var(--good); }
-.mtz-cell.cre { background: color-mix(in srgb, var(--critical) 12%, transparent); color: var(--critical); }
+.mtz-cell.enl { background: color-mix(in srgb, var(--good) 12%, transparent); color: var(--good-texto); }
+.mtz-cell.cre { background: color-mix(in srgb, var(--critical) 12%, transparent); color: var(--critical-texto); }
 .mtz-cell.mod { background: color-mix(in srgb, var(--warning) 20%, transparent); color: color-mix(in srgb, var(--warning) 75%, var(--ink-1)); }
 .mtz-cell.ope { background: color-mix(in srgb, var(--ink-2) 12%, transparent); color: var(--ink-1); }
 .mtz-cell.cero { opacity: .4; cursor: default; }
@@ -333,7 +333,7 @@ details.ruta-card[open] .body { animation: ruta-in .18s ease; }
   </div>
 </main>
 <script>document.write('<script src="data/c_normativa.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261205b"></script>
+<script src="assets/comun.js?v=261206a"></script>
 <script>
 PW.montarNav("normativa.html"); const D = PW_DATA.c_normativa; // Las cifras del texto se leen del dato: decian 114 documentos y 49 normas mientras el KPI de
 // la misma pantalla mostraba 131 y 59. Escritas a mano se desfasan en cada actualizacion.

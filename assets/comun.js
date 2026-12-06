@@ -1252,12 +1252,13 @@
   // =====================================================================
 
   // [TERRITORIO] bounding box canonico de Chile — MISMO criterio que dentro_chile()
-  // del pipeline (generar_datos.py): lat -56..-17, lon -76..-66. Red de seguridad en
+  // del pipeline (generar_datos.py) ampliado al territorio insular (2026-12-06): lat -56.5..-17,
+  // lon -110..-66, para que se dibujen Rapa Nui, Juan Fernandez y Diego Ramirez. Red de seguridad en
   // el render para que ningun punto con coordenada corrupta se dibuje fuera del pais.
   // No inventa coordenadas: un punto malo simplemente no se mapea.
   function enChile(lat, lon) {
     return lat != null && lon != null && !Number.isNaN(lat) && !Number.isNaN(lon) &&
-      lat >= -56 && lat <= -17 && lon >= -76 && lon <= -66;
+      lat >= -56.5 && lat <= -17 && lon >= -110 && lon <= -66;
   }
 
   // [BASE] fuentes cartograficas homologadas para TODOS los mapas del sitio.
@@ -1413,6 +1414,11 @@
   // el zoom minimo = "todo Chile" (no se puede alejar mas alla del pais) y el paneo no sale
   // del territorio (maxBounds con viscosidad 1). Mismo patron que el mapa de cortes (103).
   const BOUNDS_CHILE = [[-56.0, -76.2], [-17.4, -66.2]];
+  // Paneo: llega hasta las islas del Pacifico. En latitud es el mismo limite de antes (BOUNDS_CHILE con
+  // margen de 12 %); en longitud se abre hasta Rapa Nui y, para que la vista inicial no se corra, el
+  // recuadro queda centrado en la misma longitud que antes (-71.2): por eso tambien se abre al este.
+  // El zoom minimo se sigue calculando con el Chile continental.
+  const BOUNDS_PANEO = [[-60.6, -110.7], [-12.8, -31.7]];
   // ---------- rueda del mouse: que no quede atrapada en el mapa (pedido 723-D)
   // Al bajar por la pagina con la rueda y pasar sobre un mapa, Leaflet hacia zoom y la pagina se
   // quedaba clavada. Se apaga el zoom por rueda y se reimplementa con Ctrl/Cmd, que es lo que ya
@@ -1440,7 +1446,7 @@
 
   function acotarAChile(m) {
     const b = L.latLngBounds(BOUNDS_CHILE);
-    m.setMaxBounds(b.pad(0.12));
+    m.setMaxBounds(L.latLngBounds(BOUNDS_PANEO));
     m.options.maxBoundsViscosity = 1.0;
     let z = m.getBoundsZoom(b);
     if (!isFinite(z) || z < 2) z = 3.5;  // contenedor oculto/sin medida -> fallback seguro
@@ -1727,7 +1733,7 @@
     L.control.layers(bases, overlays, { collapsed: !overlays }).addTo(m);
 
     if (fueraChile) {
-      console.warn(`PW.mapa: ${fueraChile} punto(s) descartado(s) por coordenada fuera de Chile (bbox lat -56..-17, lon -76..-66).`);
+      console.warn(`PW.mapa: ${fueraChile} punto(s) descartado(s) por coordenada fuera de Chile (bbox lat -56.5..-17, lon -110..-66).`);
     }
     // [FOCO] auto-zoom al territorio filtrado (region/comuna): cfg.foco = lista de cuts de comuna.
     // animate:false: el fit corre sincronicamente al crear el mapa (antes de asentar el layout);

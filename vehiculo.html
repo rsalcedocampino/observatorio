@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Busca un modelo electrificado en Chile: su ficha 360 (importación, ventas, batería, autonomía y conectores) y el padrón con certificación CIT, ficha de rescate y seguro EV.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261205b">
+<link rel="stylesheet" href="assets/estilo.css?v=261206a">
 <style>
   #t-modelos tbody tr { cursor: pointer; }
   /* el foco tiene que verse: una fila enfocable sin indicador deja el teclado a ciegas */
@@ -96,7 +96,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </section>
 </main>
 <script>document.write('<script src="data/vehiculo.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261205b"></script>
+<script src="assets/comun.js?v=261206a"></script>
 <script>
 PW.montarNav("vehiculo.html"); const D = PW_DATA.vehiculo; document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + ". " + D.nota; const selT = document.getElementById("f-tipo"); [...new Set(D.modelos.map(m => m.tipo).filter(Boolean))].sort().forEach(t => {
   const o = document.createElement("option"); o.value = t; o.textContent = t; selT.appendChild(o); }); function norm(s) {
@@ -181,9 +181,9 @@ PW.pestanas("pestanas", async (id) => {
     { k: "bateria", titulo: "Batería", num: true, fmt: v => v ? PW.fmt(v, 1) + " kWh" : "—" },
     { k: "autonomia", titulo: "Autonomía", num: true, fmt: v => v ? PW.fmt(v) + " km" : "—" },
     { k: "precio_min", titulo: "Precio", num: true, fmt: (v, f) => v ? (f.precio_max && f.precio_max !== v ? PW.clp(v) + " – " + PW.clp(f.precio_max) : PW.clp(v)) : "—" },
-    { k: "cit", titulo: "CIT", fmt: (v, f) => v ? `<a href="${PW.esc(f.etiqueta_url || '#')}" target="_blank" rel="noopener" class="pill" style="background:var(--good);color:#fff">certificado</a>` : "—" },
+    { k: "cit", titulo: "CIT", fmt: (v, f) => v ? `<a href="${PW.esc(f.etiqueta_url || '#')}" target="_blank" rel="noopener" class="pill" style="background:var(--good-texto);color:var(--accion-texto)">certificado</a>` : "—" },
     { k: "rescate", titulo: "Ficha de rescate", fmt: (v, f) => v ? `<a href="${PW.esc(f.rescate_url)}" target="_blank" rel="noopener">ver PDF</a>` : "—" },
-    { k: "seguro_ev", titulo: "Seguro EV", fmt: v => v ? `<span class="pill" style="background:var(--s3);color:#fff">disponible</span>` : "—" },
+    { k: "seguro_ev", titulo: "Seguro EV", fmt: v => v ? `<span class="pill" style="background:var(--s3-texto);color:var(--accion-texto)">disponible</span>` : "—" },
   ]; let tabP = null; const normP = s => (s || "").toString().normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase(); function filtradas() {
     const q = normP(document.getElementById("f-buscar").value.trim()); const tec = selTec.value; const marca = selMarca.value; const soloRescate = document.getElementById("f-rescate").checked; const soloCit = document.getElementById("f-cit").checked; const soloSeguro = document.getElementById("f-seguro").checked; return D.v.filter(x =>
       (!q || normP(x.marca).includes(q) || normP(x.modelo).includes(q)) &&

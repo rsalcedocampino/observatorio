@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Mapa del registro oficial de infraestructura de recarga declarada a la SEC (EcoCarga), estación por estación, con todas las categorías de uso.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261205b">
+<link rel="stylesheet" href="assets/estilo.css?v=261206a">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
@@ -80,7 +80,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </div>
   </section>
   <section class="tab-content" id="capacidad">
-<h1>Infraestructura de carga (SEC)</h1>
+<h2>Infraestructura de carga (SEC)</h2>
   <p class="sub">El registro <b>oficial</b> del regulador: lo que los operadores declaran a la SEC
   (reporte EcoCarga). Acumulado histórico por categoría de uso, macro-zona, región, clase de potencia
   y tipo de conector. Es distinto de la <a href="operadores.html">red viva</a> (Cargadores y
@@ -142,7 +142,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <p class="fuente" id="ci-fuente"></p>
   </section>
   <section class="tab-content" id="reporte">
-<h1>Reporte Nacional SEC 2026</h1>
+<h2>Reporte Nacional SEC 2026</h2>
   <p class="sub">Dimensiones del <b>Reporte Nacional de Infraestructura de Recarga para Vehículos Eléctricos 2026</b>
   de la SEC (datos 2018-2025) que complementan el registro georreferenciado: <b>fiscalización</b> de la red pública,
   <b>transporte público</b> (buses eléctricos) y <b>compatibilidad</b> vehículo-cargador. Para el registro por estación
@@ -181,7 +181,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </main>
 <script>document.write('<script src="data/carga_mapa.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/privados_rm_sec.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261205b"></script>
+<script src="assets/comun.js?v=261206a"></script>
 <script>
 PW.montarNav("carga-registro-mapa.html"); const D = window.PW_DATA.carga_mapa || {}; const PTS = (D.puntos || []).map(p => ({ ...p, lat: +p.lat, lon: +p.lon }))
   .filter(p => !Number.isNaN(p.lat) && !Number.isNaN(p.lon)); document.getElementById("nota").textContent =
@@ -262,16 +262,12 @@ PW.pestanas("pestanas", async (id) => {
     _hecho.capacidad = true;
     if (!await PW.cargarDatos("infraestructura")) return;
     (function () {
-const D = window.PW_DATA.infraestructura; // Declarar el desvio contra la vista georreferenciada del MISMO registro: esta pagina publica
-// el total oficial de EcoCarga y el mapa publica lo que pudo ubicar, y las dos cifras conviven
-// en el sitio sin que nada dijera por que difieren. Dos instalaciones vigentes no traen
-// coordenada; el resto del desvio no esta conciliado aguas arriba, y decirlo es mas honesto
-// que dejar al lector descubriendo dos numeros para el mismo hecho.
+const D = window.PW_DATA.infraestructura;
 document.getElementById("ci-nota").textContent =
   "Actualización SEC: " + D.actualizacion + ". Estas son las cifras del registro oficial "
   + "completo. La vista georreferenciada del mismo registro (mapa del catastro SEC) muestra "
-  + "menos, porque solo puede ubicar las instalaciones con coordenada: esa diferencia no está "
-  + "conciliada en la fuente y por eso los dos módulos no dan el mismo total."; document.getElementById("ci-kpis").innerHTML = [
+  + "menos porque cuenta estaciones y no instalaciones: varias estaciones agrupan más de un "
+  + "folio del registro. La diferencia no viene de instalaciones sin coordenada."; document.getElementById("ci-kpis").innerHTML = [
   [PW.fmt(D.kpis.instalaciones), "instalaciones", "puntos de carga declarados"],
   [PW.fmt(D.kpis.cargadores), "cargadores", "equipos de carga"],
   [PW.fmt(D.kpis.conectores), "conectores", "tomas de carga"],
