@@ -163,6 +163,7 @@ header.pw nav a.activo, header.pw nav a:hover { background: var(--plane); color:
   z-index: 30;
 }
 .nav-grupo:hover .submenu, .nav-grupo:focus-within .submenu, .nav-grupo.abierto .submenu { display: block; }
+.nav-grupo.cerrado .submenu { display: none !important; }   /* Escape cierra el submenu aunque el mouse o el foco sigan dentro */
 .submenu a { display: flex; align-items: center; gap: 8px; padding: 7px 11px; border-radius: 6px; }
 .submenu a .ic { display: inline-flex; flex: none; color: var(--accion); }
 .submenu a .ic svg { width: 16px; height: 16px; }
@@ -734,3 +735,14 @@ summary:focus-visible, [tabindex]:not([tabindex="-1"]):focus-visible { outline: 
 
 /* Filas de tabla enfocables con teclado (autonomia, vehiculo): el contorno va hacia adentro para que no lo corte el contenedor con scroll. */
 tbody tr[tabindex]:not([tabindex="-1"]):focus-visible { outline: 2px solid var(--accion); outline-offset: -2px; background: var(--plane); }
+
+/* Auditoria 2026-12-06 (tandas A y B): enlaces dentro de texto corrido, siempre subrayados (antes se distinguian solo por el color);
+   enlaces para saltar mapas y tablas largas (visibles solo al enfocarlos). */
+main :is(p, li, dd, figcaption, .nota, .aviso) a:not(.btn):not(.pill):not(.modulo-card):not(.colab-logo):not(.tag) { text-decoration: underline; text-underline-offset: 2px; }
+.saltar-bloque { position: absolute; left: -9999px; top: auto; }
+.saltar-bloque:focus { position: static; display: inline-block; margin: 4px 0; padding: 6px 12px; background: var(--accion); color: var(--accion-texto); border-radius: 6px; font-size: 13.5px; font-weight: 600; text-decoration: none; }
+.fin-bloque { display: block; height: 0; outline: none; }
+
+/* Auditoria 2026-12-06: los 4 atajos de "Empieza por aqui" quedaban 3 + 1 (una tarjeta sola en la segunda fila). */
+@media (min-width: 1000px) { #grid-destacados { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 600px) and (max-width: 999px) { #grid-destacados { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
