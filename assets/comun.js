@@ -322,6 +322,7 @@
   function avisoCookies(forzar) {
     const prev = document.getElementById("pw-cookies"); if (prev) prev.remove();
     if (!forzar && _leerConsent()) return;
+    const volver = forzar ? document.activeElement : null;   // si lo abrio la persona desde el pie, al cerrarlo el foco vuelve ahi
     const b = document.createElement("div");
     b.id = "pw-cookies"; b.className = "pw-cookies"; b.setAttribute("role", "dialog");
     b.setAttribute("aria-label", "Aviso de cookies");
@@ -332,14 +333,38 @@
       (actual ? " Tu elección actual: <b>" + (actual === "si" ? "aceptada" : "rechazada") + "</b>." : "") + "</p>" +
       "<div class='pw-cookies-btn'><button type='button' data-v='no'>Rechazar</button>" +
       "<button type='button' data-v='si' class='primario'>Aceptar</button></div>";
+    const cerrar = () => { b.remove(); if (volver && volver !== document.body && document.contains(volver)) volver.focus(); };
     b.addEventListener("click", e => {
       const v = e.target && e.target.getAttribute && e.target.getAttribute("data-v"); if (!v) return;
       _guardarConsent(v);
       if (v === "si") { if (window.pwCargarMedicion) window.pwCargarMedicion(); }
       else { if (window.gtag) window.gtag("consent", "update", { analytics_storage: "denied" }); _borrarCookiesGa(); }
-      b.remove();
+      cerrar();
     });
-    document.body.appendChild(b);
+    // Teclado (auditoria 2026-12-06): Escape cierra el aviso SIN guardar eleccion (no se mide nada; vuelve a preguntar en la
+    // proxima pagina), y el aviso va PRIMERO en el orden de foco: antes quedaba al final del body y habia que pulsar Tab 143 veces.
+    b.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); cerrar(); } });
+    document.body.insertBefore(b, document.body.firstChild);
+    if (forzar) { const primero = b.querySelector("button"); if (primero) primero.focus(); }
+  }
+
+  // Chips hechos con <span> (capas de mapa y rutas de normativa): se alcanzan con Tab y Enter o Espacio hacen lo mismo que
+  // el clic. Los chips se pintan despues de la carga, asi que un observador marca los nuevos y mantiene aria-pressed al dia.
+  function habilitarChipsTeclado() {
+    const SEL = ".capa-chip, .ruta-chip";
+    const ajustar = el => {
+      if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+      if (!el.hasAttribute("role")) el.setAttribute("role", "button");
+      el.setAttribute("aria-pressed", el.classList.contains("on") ? "true" : "false");
+    };
+    const barrer = raiz => { if (raiz.nodeType !== 1) return; if (raiz.matches(SEL)) ajustar(raiz); raiz.querySelectorAll(SEL).forEach(ajustar); };
+    barrer(document.body);
+    new MutationObserver(ms => ms.forEach(m => {
+      if (m.type === "attributes") { if (m.target.matches(SEL)) ajustar(m.target); } else m.addedNodes.forEach(barrer);
+    })).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    document.addEventListener("keydown", e => {
+      if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(SEL)) { e.preventDefault(); e.target.click(); }
+    });
   }
 
   function montarNav(activa) {
@@ -449,6 +474,7 @@
     const pc = document.getElementById("pw-pie-cookies");
     if (pc) pc.addEventListener("click", () => avisoCookies(true));
     avisoCookies(false);
+    habilitarChipsTeclado();
 
     renderColaboradores(COLABORADORES);   // banda de logos arriba del pie (vacia -> no se muestra)
   }
