@@ -362,7 +362,7 @@ document.getElementById("nota").textContent = "Actualizado " + (D.generado || ""
 document.getElementById("f-vin").addEventListener("input", pintarMetas); pintarMetas(); let tBrechas = null; function pintarBrechas() {
   const f = document.getElementById("f-urg").value; const filas = D.brechas.filter(b => !f || String(b.Urgencia).toLowerCase() === f); const cols = [
     { k: "Brecha", titulo: "Brecha" },
-    { k: "Tipo", titulo: "Tipo", fmt: v => `<span class="pill">${PW.esc(({ vacio_absoluto: "Vacío absoluto", creacion: "Creación", marco_nuevo: "Marco nuevo", se_apoya_en: "Se apoya en", operativa: "Operativa" })[v] || String(v || "—").replace(/_/g, " "))}</span>` },
+    { k: "Tipo", titulo: "Tipo", fmt: v => `<span class="pill">${PW.esc(({ vacio_absoluto: "Vacío absoluto", creacion: "Creación", marco_nuevo: "Marco nuevo", se_apoya_en: "Se apoya en", operativa: "Operativa", actualizacion: "Actualización", conflicto: "Conflicto" })[v] || String(v || "—").replace(/_/g, " "))}</span>` },
     { k: "Urgencia", titulo: "Urgencia", fmt: v => `<span class="urg-${String(v).toLowerCase()}">${String(v).toLowerCase() === "maxima" ? "máxima" : (v || "—")}</span>` },
     { k: "Via", titulo: "Via" },
     { k: "Instrumento_Afectado", titulo: "Instrumento afectado" },
