@@ -94,7 +94,7 @@ PW.barras("g-tipo", {
   items: D.tipo_equipo_12m.map(t => ({
     nombre: ({cargador_completo:"Cargador completo", modulo_potencia:"Módulo de potencia",
               gabinete_potencia:"Gabinete de potencia", dispensador:"Dispensador",
-              cable_accesorio:"Cable/accesorio"})[t.tipo] || t.tipo,
+              cable_accesorio:"Cable/accesorio", portatil_modo2:"Cargador portátil (modo 2)"})[t.tipo] || t.tipo,
     valor: t.cif_usd, extra: PW.fmt(t.unidades) + " unidades",
   })),
   fmtV: usd,

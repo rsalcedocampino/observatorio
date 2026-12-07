@@ -66,6 +66,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <label>Modelo <select id="b-modelo"></select></label>
     <label>Precio de compra por bus (CLP, con IVA) <input id="b-precio" type="text" class="miles" inputmode="numeric"></label>
   </div>
+  <p class="nota" id="b-precio-fuente"></p>
   <div class="filtros">
     <label>Consumo eléctrico propio (kWh/km, opcional) <input id="b-kwh" type="number" min="0" step="0.01"></label>
   </div>
@@ -132,7 +133,8 @@ if (!D || !D.modelos || !D.modelos.length) {
   let tDesglose = null, tModelos = null;
   const modeloSel = () => M.find(m => m.id === g("b-modelo").value) || M[0];
   // Solo reemplaza el precio si la fuente trae uno: si no, se conserva lo que ingresó el usuario.
-  const cargarPrecio = () => { const m = modeloSel(); if (m.precio != null) g("b-precio").value = Math.round(m.precio).toLocaleString("es-CL"); };
+  const cargarPrecio = () => { const m = modeloSel(); if (m.precio != null) g("b-precio").value = Math.round(m.precio).toLocaleString("es-CL");
+    g("b-precio-fuente").textContent = m.precio_fuente ? "Precio por defecto: " + m.precio_fuente : ""; };
 
   // Costos del periodo para un bus. Un costo sin fuente ni entrada cuenta como 0 y se avisa en "faltan".
   // El total solo existe si hay precio y consumo.
