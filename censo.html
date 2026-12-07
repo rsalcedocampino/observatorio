@@ -137,7 +137,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <p class="fuente" id="fuente"></p>
   </section>
   <section class="tab-content" id="electricidad">
-<h1>Electricidad en las viviendas</h1>
+<h2>Electricidad en las viviendas</h2>
   <p class="sub">El <b>desglose de la fuente eléctrica del hogar</b> — red pública, <b>generador
   propio</b>, panel solar, eólica, otra o sin electricidad — por comuna, directo del microdato del
   Censo 2024 (18,5 millones de registros). Complementa el mapa amplio del <a href="censo.html">Censo
@@ -188,7 +188,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </div>
   </section>
   <section class="tab-content" id="proyeccion">
-<h1>Censo proyectado</h1>
+<h2>Censo proyectado</h2>
   <p class="sub">Chile no realiza censos parciales en años intermedios. Para 2025 en adelante, la
     referencia oficial es la <b>proyección de población del INE</b> (Estimaciones y Proyecciones,
     base Censo 2024, publicada el 28-01-2026). La población proyectada es <b>estimada</b> —ajustada
@@ -406,12 +406,15 @@ async function pintarCrecimiento(scopeReg, resaltar) {
     (raiz.dataset.theme !== "light" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); const m = L.map(el, { zoomSnap: 0.5 }).setView([-35.5, -71.3], 4.5); PW.acotarAChile(m); PW.ruedaSegura(m, el); // zoom minimo = todo Chile + paneo acotado (homologado 2026-08-18)
   // base "Calles" (OSM), homologada con el resto de los mapas del sitio (default 2026-08-18)
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-    { attribution: "&copy; OpenStreetMap", maxZoom: 19 }).addTo(m); const CLS = [
-    ["disminuye más de 5%", "#b91c1c", v => v < -5],
-    ["disminuye hasta 5%", "#f87171", v => v < 0],
-    ["crece hasta 5%", "#86efac", v => v < 5],
-    ["crece 5 a 15%", "#22c55e", v => v < 15],
-    ["crece más de 15%", "#15803d", () => true],
+    { attribution: "&copy; OpenStreetMap", maxZoom: 19 }).addTo(m); // Rampa divergente (rojo = decrece, verde = crece). Dos juegos: en modo oscuro los extremos del juego
+  // claro quedaban bajo 3,5:1 contra el fondo (leyenda y barras), asi que se eligen por el flag `oscuro`.
+  const RAMPA = oscuro ? ["#ef4444", "#fca5a5", "#bbf7d0", "#4ade80", "#16a34a"]
+                       : ["#b91c1c", "#f87171", "#86efac", "#22c55e", "#15803d"]; const CLS = [
+    ["disminuye más de 5%", RAMPA[0], v => v < -5],
+    ["disminuye hasta 5%", RAMPA[1], v => v < 0],
+    ["crece hasta 5%", RAMPA[2], v => v < 5],
+    ["crece 5 a 15%", RAMPA[3], v => v < 15],
+    ["crece más de 15%", RAMPA[4], () => true],
   ]; const SIN = oscuro ? "#2c2c2a" : "#e8e7e2"; const colorDe = v => { if (v == null) return SIN; for (const [, c, f] of CLS) if (f(v)) return c; return SIN; }; const borde = oscuro ? "#0d0d0d" : "#ffffff"; L.geoJSON(geo, {
     style: f => ({ fillColor: colorDe((VAR[f.properties.cut] || {}).var ?? null), fillOpacity: 0.8, color: borde, weight: 0.6 }),
     onEachFeature: (f, ly) => {
@@ -426,8 +429,8 @@ async function pintarCrecimiento(scopeReg, resaltar) {
   PW.leyendaMapa("ley-crec", CLS.map(([t, c]) => [t, c]).concat([["sin comparación 2017", SIN]])); // rankings dentro del ambito (region de contexto o pais)
   const filas = D.comunas.filter(c => !scopeReg || c.region === scopeReg)
     .map(c => ({ nombre: c.comuna, v: (VAR[c.cut] || {}).var, extra: c.region })).filter(x => x.v != null); const arriba = filas.slice().sort((a, b) => b.v - a.v).slice(0, 10); const abajo = filas.slice().sort((a, b) => a.v - b.v).filter(x => x.v < 0).slice(0, 10); PW.barras("g-crecen", { items: arriba.map(x => ({ nombre: x.nombre, valor: x.v, extra: x.extra })),
-    fmtV: v => "+" + PW.fmt(v, 1) + "%", color: "#15803d" }); if (abajo.length) PW.barras("g-decrecen", { items: abajo.map(x => ({ nombre: x.nombre, valor: Math.abs(x.v), extra: x.extra })),
-    fmtV: v => "-" + PW.fmt(v, 1) + "%", color: "#b91c1c" }); else document.getElementById("g-decrecen").innerHTML = '<p class="nota">Ninguna comuna decrece en este ámbito.</p>'; }
+    fmtV: v => "+" + PW.fmt(v, 1) + "%", color: RAMPA[4] }); if (abajo.length) PW.barras("g-decrecen", { items: abajo.map(x => ({ nombre: x.nombre, valor: Math.abs(x.v), extra: x.extra })),
+    fmtV: v => "-" + PW.fmt(v, 1) + "%", color: RAMPA[0] }); else document.getElementById("g-decrecen").innerHTML = '<p class="nota">Ninguna comuna decrece en este ámbito.</p>'; }
 
 selAno.addEventListener("input", () => {
   // al salir de 2024 con un indicador que solo existe en 2024, el mapa pasa a "Población (del año)"
