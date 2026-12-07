@@ -731,3 +731,6 @@ body .leaflet-container, body .leaflet-control-zoom a, body .leaflet-bar a, body
    no se veia sobre el fondo oscuro. --accion pasa 4,5:1 en claro y en oscuro; las reglas mas especificas (mapa, pestanas, cookies) siguen mandando. */
 a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible,
 summary:focus-visible, [tabindex]:not([tabindex="-1"]):focus-visible { outline: 2px solid var(--accion); outline-offset: 2px; }
+
+/* Filas de tabla enfocables con teclado (autonomia, vehiculo): el contorno va hacia adentro para que no lo corte el contenedor con scroll. */
+tbody tr[tabindex]:not([tabindex="-1"]):focus-visible { outline: 2px solid var(--accion); outline-offset: -2px; background: var(--plane); }
