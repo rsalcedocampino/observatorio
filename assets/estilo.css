@@ -452,7 +452,7 @@ table.pw tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--plan
 .capa-chip.on { background: var(--surface-1); border-color: var(--c); color: var(--ink-1); font-weight: 600; }
 .capa-chip.off { opacity: .55; }
 
-.grid-modulos { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; margin-top: 16px; }
+.grid-modulos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 14px; margin-top: 16px; }
 .modulo-card {
   background: var(--surface-1);
   border: 1px solid var(--border);
@@ -726,3 +726,8 @@ select, option, input, textarea, button { font-size: 13.5px; }  /* el predetermi
 h3 { font-size: 17px; }  /* el predeterminado (1,17 em = 17,55 px) no esta en la lista; las reglas por clase siguen mandando */
 body .leaflet-control-layers, body .leaflet-control-layers label { font-size: 13.5px; }
 body .leaflet-container, body .leaflet-control-zoom a, body .leaflet-bar a, body .leaflet-control { font-family: inherit; }
+
+/* Auditoria 2026-12-06: foco de teclado visible en los dos modos. El contorno por defecto del navegador (1 px, rgb(16,16,16))
+   no se veia sobre el fondo oscuro. --accion pasa 4,5:1 en claro y en oscuro; las reglas mas especificas (mapa, pestanas, cookies) siguen mandando. */
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible,
+summary:focus-visible, [tabindex]:not([tabindex="-1"]):focus-visible { outline: 2px solid var(--accion); outline-offset: 2px; }

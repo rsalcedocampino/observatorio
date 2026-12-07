@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Dónde un eléctrico promedio se queda sin punto de carga en ruta: distancia entre estaciones con carga DC frente a la autonomía real del catálogo.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261206a">
+<link rel="stylesheet" href="assets/estilo.css?v=261206b">
 <style>
 @media (max-width: 768px) {
   .fila2 { grid-template-columns: 1fr !important; }
@@ -104,7 +104,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </div>
 </main>
 <script>document.write('<script src="data/c_autonomia.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261206a"></script>
+<script src="assets/comun.js?v=261206b"></script>
 <script>
 function initAut() {
   if (typeof PW === "undefined") {
@@ -262,6 +262,13 @@ filtrarPorRegion(); // Exponer funciones y datos globalmente (por si algo extern
 window.filtrarPorRegionGlobal = filtrarPorRegion; window.D_GLOBAL = D; window.K_GLOBAL = K; // Event listener para cambios en filtro
 document.getElementById("filtro-region").addEventListener("change", () => {
   window.filtrarPorRegionGlobal(); }); }  // Cierre de initAut()
-initAut(); </script>
+initAut();
+// Teclado en las filas clicables de las dos tablas (auditoria 2026-12-06): cada fila se alcanza con Tab y Enter o Espacio
+// hacen lo mismo que el clic. PW.tabla repinta las filas, asi que un observador las vuelve a marcar.
+["t-brechas", "t-puntos"].forEach(id => { const c = document.getElementById(id); if (!c) return;
+  const marcar = () => c.querySelectorAll("tbody tr").forEach(r => { r.tabIndex = 0; r.title = "Ver en el mapa"; });
+  new MutationObserver(marcar).observe(c, { childList: true, subtree: true }); marcar();
+  c.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.tagName === "TR") { e.preventDefault(); e.target.click(); } }); });
+</script>
 </body>
 </html>
