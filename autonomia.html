@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Dónde un eléctrico promedio se queda sin punto de carga en ruta: distancia entre estaciones con carga DC frente a la autonomía real del catálogo.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261206c">
+<link rel="stylesheet" href="assets/estilo.css?v=261207a">
 <style>
 @media (max-width: 768px) {
   .fila2 { grid-template-columns: 1fr !important; }
@@ -60,7 +60,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 
   <div style="margin:20px 0;padding:15px;background:var(--surface-2);border-radius:6px;max-width:860px">
     <label style="display:block;margin-bottom:8px;font-weight:500">Filtrar por región:</label>
-    <select id="filtro-region" style="width:100%;max-width:300px;padding:8px;border:1px solid var(--ink-3);border-radius:4px;font-size:14px">
+    <select id="filtro-region" aria-label="Filtrar por región" style="width:100%;max-width:300px;padding:8px;border:1px solid var(--ink-3);border-radius:4px;font-size:14px">
       <option value="">Toda la red (nacional)</option>
       <option value="Arica y Parinacota">Arica y Parinacota</option>
       <option value="Tarapacá">Tarapacá</option>
@@ -104,7 +104,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </div>
 </main>
 <script>document.write('<script src="data/c_autonomia.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261206c"></script>
+<script src="assets/comun.js?v=261207a"></script>
 <script>
 function initAut() {
   if (typeof PW === "undefined") {

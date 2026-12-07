@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Mapa interactivo de la red de carga de Chile: cada punto es una estación, con su operador, conectores, potencia, estado, dirección y horario.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261206c">
+<link rel="stylesheet" href="assets/estilo.css?v=261207a">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
@@ -38,13 +38,13 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </head>
 <body>
 <main>
+  <h1>Red de carga en vivo</h1>
   <div class="tab-nav" id="pestanas" role="tablist">
     <button class="tab-btn activo" data-tab="red">Mapa de la red</button>
     <button class="tab-btn" data-tab="cortes-vivo">Cortes SEC en vivo</button>
   </div>
   <section class="tab-content activo" id="red">
-  <h1>Red de carga en vivo</h1>
-  <p class="sub">Mapa interactivo de la <b>red de carga</b> de Chile: cada punto es una estación, con su
+    <p class="sub">Mapa interactivo de la <b>red de carga</b> de Chile: cada punto es una estación, con su
   operador, conectores, potencia, estado, dirección y horario. Incluye acceso público y
   restringido/privado (flotas, estacionamientos) — marcado en el punto y en su ficha, nunca oculto.
   Filtra por operador, corriente (AC/DC), potencia, región y acceso. Para el registro declarado a la
@@ -125,7 +125,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </main>
 <script>document.write('<script src="data/mapa_carga.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/fuentes_carga.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261206c"></script>
+<script src="assets/comun.js?v=261207a"></script>
 <script>
 // Operadores cuyo feed no responde (#13): sus estaciones van con la ultima lectura buena y se avisa.
 { const FC = (window.PW_DATA || {}).fuentes_carga || {}; const av = document.getElementById("aviso-fuentes"); if (av && (FC.avisos || []).length) { av.textContent = FC.avisos.join(" "); av.hidden = false; } }

@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Busca un modelo electrificado en Chile: su ficha 360 (importación, ventas, batería, autonomía y conectores) y el padrón con certificación CIT, ficha de rescate y seguro EV.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261206c">
+<link rel="stylesheet" href="assets/estilo.css?v=261207a">
 <style>
   #t-modelos tbody tr { cursor: pointer; }
   /* el foco tiene que verse: una fila enfocable sin indicador deja el teclado a ciegas */
@@ -96,7 +96,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </section>
 </main>
 <script>document.write('<script src="data/vehiculo.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261206c"></script>
+<script src="assets/comun.js?v=261207a"></script>
 <script>
 PW.montarNav("vehiculo.html"); const D = PW_DATA.vehiculo; document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + ". " + D.nota; const selT = document.getElementById("f-tipo"); [...new Set(D.modelos.map(m => m.tipo).filter(Boolean))].sort().forEach(t => {
   const o = document.createElement("option"); o.value = t; o.textContent = t; selT.appendChild(o); }); function norm(s) {
@@ -153,9 +153,18 @@ contModelos.addEventListener("click", e => {
 // MutationObserver y no una sola vez; solo observamos childList, y lo que escribimos son
 // atributos, asi que no se realimenta.
 function marcarFilasAccesibles() {
-  contModelos.querySelectorAll("tbody tr").forEach(tr => {
-    if (tr.getAttribute("role") === "button") return; tr.tabIndex = 0; tr.setAttribute("role", "button"); const f = filaDe(tr); if (f) tr.setAttribute("aria-label", "Ver la ficha de " + f.marca + " " + f.modelo); }); }
+  // Auditoria 2026-12-06: antes cada fila era una parada de Tab (mas de mil). Ahora hay UNA parada en la tabla (la fila activa,
+  // tabindex 0) y las flechas, Inicio, Fin, RePag y AvPag mueven el foco entre filas; Enter o Espacio abren la ficha, como antes.
+  const filas = [...contModelos.querySelectorAll("tbody tr")];
+  if (filas.length && !filas.some(r => r.tabIndex === 0)) filas[0].tabIndex = 0;
+  filas.forEach(tr => {
+    if (tr.getAttribute("role") === "button") return; tr.tabIndex = tr.tabIndex === 0 ? 0 : -1; tr.setAttribute("role", "button"); const f = filaDe(tr); if (f) tr.setAttribute("aria-label", "Ver la ficha de " + f.marca + " " + f.modelo); }); }
 new MutationObserver(marcarFilasAccesibles).observe(contModelos, { childList: true, subtree: true }); marcarFilasAccesibles(); contModelos.addEventListener("keydown", e => {
+  const mover = { ArrowDown: 1, ArrowUp: -1, PageDown: 10, PageUp: -10, Home: -1e9, End: 1e9 }[e.key];
+  if (mover !== undefined) {
+    const fs = [...contModelos.querySelectorAll("tbody tr")], act = e.target.closest("tbody tr"); if (!act) return;
+    const i = Math.max(0, Math.min(fs.length - 1, fs.indexOf(act) + mover)); e.preventDefault();
+    fs.forEach(r => r.tabIndex = -1); fs[i].tabIndex = 0; fs[i].focus(); return; }
   if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return; const tr = e.target.closest("tbody tr"); if (!tr) return; e.preventDefault(); // Espacio no debe scrollear la pagina
   const m = filaDe(tr); if (m) mostrarDetalle(m); });
 // [U2, CAMBIOS 1859] padron-ev.html se unio aqui como la pestana "buscador" (padron-ev.html quedo como

@@ -122,7 +122,7 @@
   const SERIES = ["--s1", "--s2", "--s6", "--s3", "--s4", "--s5"];
 
   // ---------- iconos SVG por modulo (monocromos, stroke actual)
-  const IC = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const IC = (d) => `<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const ICONOS = {
     "index.html": IC('<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>'),
     "mapas.html": IC('<path d="M9 3L3 5.5v15L9 18l6 3 6-2.5v-15L15 6z"/><path d="M9 3v15M15 6v15"/>'),
@@ -198,7 +198,14 @@
   ICONOS["cargadores-importacion.html"] = IC('<path d="M8 3v5M16 3v5"/><rect x="6" y="8" width="12" height="7" rx="2"/><path d="M12 15v3"/><path d="M9 18h6"/>');
   ICONOS["curvas-de-carga.html"] = IC('<path d="M4 4v16h16"/><path d="M6 16c1.4-5 3-8 5-8h3c2 0 3.2 3 5 8"/>');
   ICONOS["pois.html"] = IC('<path d="M12 21s-6.5-5.6-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/><path d="M5 7h-2M19 7h2M5 15h-2"/>');
-  function icono(pagina) { return ICONOS[pagina] || ""; }
+  // Iconos por ancla (auditoria 2026-12-06): las 4 opciones de tco.html llevaban el mismo icono de moneda.
+  const ICONOS_ANCLA = {
+    "tco.html#comparador": IC('<path d="M4 7h13M4 7l3-3M4 7l3 3M20 17H7M20 17l-3-3M20 17l-3 3"/>'),
+    "tco.html#recomendar": IC('<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>'),
+    "tco.html#mi-vehiculo": IC('<path d="M3 15l1.6-5.2A2 2 0 0 1 6.5 8h11a2 2 0 0 1 1.9 1.8L21 15v3h-2v1.5h-2.5V18h-9v1.5H5V18H3z"/><circle cx="7.5" cy="14" r="0.8"/><circle cx="16.5" cy="14" r="0.8"/>'),
+    "tco.html#solar": IC('<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>')
+  };
+  function icono(pagina) { return ICONOS_ANCLA[pagina] || ICONOS[String(pagina).split("#")[0]] || ""; }
 
   // ---------- colaboradores (empresas / instituciones): banda de logos ARRIBA del pie.
   // Para agregar uno: deja el archivo en web/assets/colaboradores/ y suma una linea aqui:
@@ -228,7 +235,7 @@
         ? `<a class="colab-logo" href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc(c.nombre)}">${img}</a>`
         : `<span class="colab-logo" title="${esc(c.nombre)}">${img}</span>`;
     }).join("");
-    sec.innerHTML = `<h3>Empresas e instituciones colaboradoras</h3><div class="colab-grid">${chips}</div>`;
+    sec.innerHTML = `<h3 aria-level="2">Empresas e instituciones colaboradoras</h3><div class="colab-grid">${chips}</div>`;
     const f = document.querySelector("footer.pw");
     if (f) document.body.insertBefore(sec, f); else document.body.appendChild(sec);
   }
@@ -367,6 +374,160 @@
     });
   }
 
+
+  // Menu con teclado y estado para lectores de pantalla (auditoria 2026-12-06): el grupo es un boton que despliega y declara
+  // aria-expanded; Enter, Espacio y Flecha abajo lo abren y llevan al primer enlace (Flecha arriba, al ultimo); Escape lo cierra y
+  // devuelve el foco al boton; las flechas recorren los enlaces, Inicio y Fin van al primero y al ultimo, y izquierda y derecha
+  // pasan de un grupo al contiguo. El submenu sigue abriendose con el mouse (:hover) y al enfocar (:focus-within), como antes.
+  function menuTeclado(navEl, toggle) {
+    navEl.id = navEl.id || "pw-nav";
+    toggle.setAttribute("aria-controls", navEl.id);
+    const grupos = [...navEl.querySelectorAll(".nav-grupo")];
+    const boton = g => g.querySelector(":scope > a");
+    const enlaces = g => [...g.querySelectorAll(".submenu a")];
+    const visible = g => !g.classList.contains("cerrado") && g.matches(".abierto, :hover, :focus-within");
+    const sincronizar = () => grupos.forEach(g => boton(g).setAttribute("aria-expanded", visible(g) ? "true" : "false"));
+    grupos.forEach(g => {
+      const b = boton(g), sub = g.querySelector(".submenu");
+      sub.id = sub.id || "pw-sub-" + (grupos.indexOf(g) + 1);
+      b.setAttribute("role", "button"); b.setAttribute("aria-controls", sub.id); b.setAttribute("aria-expanded", "false");
+      sub.setAttribute("role", "group"); sub.setAttribute("aria-label", b.textContent.trim());
+      ["mouseenter", "focusin"].forEach(ev => g.addEventListener(ev, () => { g.classList.remove("cerrado"); sincronizar(); }));
+      ["mouseleave", "focusout"].forEach(ev => g.addEventListener(ev, e => setTimeout(() => {
+        if (!g.matches(":hover, :focus-within")) {
+          g.classList.remove("cerrado");
+          if (!navEl.classList.contains("abierto")) g.classList.remove("abierto");   // en el menu movil el grupo abierto se queda abierto
+        }
+        sincronizar();
+      }, 0)));
+    });
+    const cerrar = (g, devolver) => { g.classList.remove("abierto"); if (devolver) boton(g).focus(); g.classList.add("cerrado"); sincronizar(); };   // el foco primero: al enfocar, focusin quita "cerrado"
+    const abrir = (g, cual) => {
+      g.classList.remove("cerrado"); g.classList.add("abierto"); sincronizar();
+      const l = enlaces(g); if (l.length) (cual === "ultimo" ? l[l.length - 1] : l[0]).focus();
+    };
+    navEl.addEventListener("keydown", e => {
+      const g = e.target.closest && e.target.closest(".nav-grupo"); if (!g) return;
+      const esBoton = e.target === boton(g);
+      if (esBoton && (e.key === "Enter" || e.key === " " || e.key === "ArrowDown")) { e.preventDefault(); abrir(g); }
+      else if (esBoton && e.key === "ArrowUp") { e.preventDefault(); abrir(g, "ultimo"); }
+      else if (e.key === "Escape" && visible(g)) { e.preventDefault(); e.stopPropagation(); cerrar(g, true); }
+      else if (!esBoton && ["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) {
+        const l = enlaces(g); let i = l.indexOf(e.target);
+        i = e.key === "ArrowDown" ? (i + 1) % l.length : e.key === "ArrowUp" ? (i - 1 + l.length) % l.length : e.key === "Home" ? 0 : l.length - 1;
+        e.preventDefault(); l[i].focus();
+      } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        const sig = grupos[(grupos.indexOf(g) + (e.key === "ArrowRight" ? 1 : -1) + grupos.length) % grupos.length];
+        e.preventDefault(); cerrar(g, false); if (esBoton) boton(sig).focus(); else abrir(sig);
+      }
+    });
+    sincronizar();
+  }
+
+  // Accesibilidad que se aplica a lo que se pinta DESPUES de la carga (auditoria 2026-12-06). Una sola pasada con retardo, porque
+  // los graficos, las tablas y los mapas se dibujan despues y se redibujan al filtrar:
+  //  - graficos SVG sin nombre: role="img" y aria-label con el titulo mas cercano; iconos decorativos: aria-hidden
+  //  - tablas sin nombre: aria-label con ese titulo; contenedores .scroll-x que de verdad se desplazan: se alcanzan con teclado
+  //  - mapas con muchos puntos: los marcadores salen del orden de foco (queda la lista alternativa, que ya existia) y se agrega
+  //    un enlace para saltar el mapa; tablas con muchos enlaces: enlace para saltarlas
+  //  - pestañas (.tab-nav): roles, aria-selected al dia y flechas izquierda/derecha, Inicio y Fin
+  function accesibilidadExtra() {
+    let n = 0;
+    const titulos = () => [...document.querySelectorAll("main h1, main h2, main h3, main h4")].filter(h => h.offsetParent !== null);
+    // titulo del bloque que contiene al elemento: el primer h2, h3 o h4 hijo directo de alguno de sus contenedores (tarjeta,
+    // seccion...), de adentro hacia afuera; si no hay ninguno, el h1 de la pagina. No se usa "el encabezado anterior en el
+    // documento": en una pagina con varios bloques podia ser el de otro bloque (visto en generacion.html).
+    const tituloDe = (el, hs) => {
+      const limpia = h => h.textContent.replace(/\s+/g, " ").trim();
+      for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        const h = [...a.children].find(x => /^H[2-4]$/.test(x.tagName) && x.offsetParent !== null && !x.closest("#colaboradores"));
+        if (h) return limpia(h);
+      }
+      const h1 = document.querySelector("main h1");
+      return h1 ? limpia(h1) : (document.title || "").split(" — ")[0];
+    };
+    // resumen de lo escrito dentro del grafico (rotulos y valores), para que quien no lo ve tenga tambien el dato
+    const resumenSvg = s => {
+      const t = [...s.querySelectorAll("text")].map(x => x.textContent.replace(/\s+/g, " ").trim()).filter(Boolean);
+      const j = t.join(", "); return j.length > 700 ? j.slice(0, 700) + "…" : j;
+    };
+    const saltar = (donde, texto, clase) => {
+      const id = "pw-salto-" + (++n);
+      const a = document.createElement("a"); a.href = "#" + id; a.className = "saltar-bloque " + clase; a.textContent = texto;
+      const fin = document.createElement("span"); fin.id = id; fin.tabIndex = -1; fin.className = "fin-bloque";
+      a.addEventListener("click", ev => { ev.preventDefault(); fin.focus(); fin.scrollIntoView({ block: "center" }); });
+      donde.parentNode.insertBefore(a, donde); donde.parentNode.insertBefore(fin, donde.nextSibling);
+    };
+    const pasada = () => {
+      const hs = titulos();
+      // iconos decorativos y graficos
+      document.querySelectorAll("svg:not([data-a11y])").forEach(s => {
+        if (s.closest("header.pw, .leaflet-container")) { s.setAttribute("data-a11y", "1"); return; }
+        const r = s.getBoundingClientRect(); s.setAttribute("data-a11y", "1");
+        if (s.getAttribute("role") || s.getAttribute("aria-label") || s.getAttribute("aria-labelledby") || s.querySelector("title")) return;
+        if (r.width <= 48 && r.height <= 48) { s.setAttribute("aria-hidden", "true"); s.setAttribute("focusable", "false"); }
+        else if (r.width >= 100 && r.height >= 60) {
+          s.setAttribute("role", "img"); s.setAttribute("aria-label", "Gráfico: " + tituloDe(s, hs));
+          const rs = resumenSvg(s); if (rs) s.setAttribute("aria-description", rs);
+        }
+      });
+      // tablas
+      document.querySelectorAll("table:not([data-a11y])").forEach(t => {
+        t.setAttribute("data-a11y", "1");
+        if (!t.querySelector("caption") && !t.getAttribute("aria-label") && !t.getAttribute("aria-labelledby")) t.setAttribute("aria-label", "Tabla: " + tituloDe(t, hs));
+        const filas = t.querySelectorAll("tbody a[href]").length;
+        if (filas > 60 && t.offsetParent !== null) saltar(t.closest(".scroll-x") || t, "Saltar esta tabla (" + filas + " enlaces)", "saltar-tabla");
+      });
+      document.querySelectorAll(".scroll-x").forEach(c => {
+        const sc = c.scrollWidth > c.clientWidth + 1 || c.scrollHeight > c.clientHeight + 1;   // se desplaza a lo ancho o a lo alto
+        if (sc && !c.hasAttribute("tabindex")) { c.tabIndex = 0; c.setAttribute("role", "region"); c.setAttribute("data-a11y-nombre", "Tabla desplazable: " + tituloDe(c, hs)); c.setAttribute("aria-label", c.getAttribute("data-a11y-nombre")); }
+        else if (!sc && c.getAttribute("data-a11y-sc")) { c.removeAttribute("tabindex"); c.removeAttribute("role"); c.removeAttribute("aria-label"); }
+        if (sc) c.setAttribute("data-a11y-sc", "1");
+      });
+      // mapas
+      document.querySelectorAll(".leaflet-container").forEach(m => {
+        const marc = m.querySelectorAll(".leaflet-marker-icon[tabindex='0']");
+        if (marc.length > 25 || m.querySelector("path.leaflet-interactive")) {
+          marc.forEach(x => x.setAttribute("tabindex", "-1"));
+          m.querySelectorAll("path.leaflet-interactive").forEach(x => x.setAttribute("tabindex", "-1"));
+        }
+        if (!m.getAttribute("role")) { m.setAttribute("role", "region"); m.setAttribute("data-a11y-nombre", "Mapa: " + tituloDe(m, hs)); m.setAttribute("aria-label", m.getAttribute("data-a11y-nombre")); }
+        if (!m.hasAttribute("data-a11y-salto") && m.offsetParent !== null) { m.setAttribute("data-a11y-salto", "1"); saltar(m, "Saltar el mapa", "saltar-mapa"); }
+      });
+      // pestañas
+      document.querySelectorAll(".tab-nav").forEach(nav => {
+        const bs = [...nav.querySelectorAll("button")]; if (!bs.length) return;
+        if (!nav.getAttribute("role")) nav.setAttribute("role", "tablist");
+        const usaClase = bs.some(b => b.classList.contains("activo"));   // si la pagina marca la pestaña activa con la clase, esa manda; si ya usa aria-selected, no se toca
+        bs.forEach(b => {
+          if (!b.getAttribute("role")) b.setAttribute("role", "tab");
+          if (usaClase) b.setAttribute("aria-selected", b.classList.contains("activo") ? "true" : "false");
+          else if (!b.hasAttribute("aria-selected")) b.setAttribute("aria-selected", "false");
+        });
+      });
+      // regiones con el mismo nombre (dos tablas bajo un mismo titulo): se numeran, porque los lectores de pantalla las listan por nombre
+      const grupos = {};
+      document.querySelectorAll("[data-a11y-nombre]").forEach(e => { (grupos[e.getAttribute("data-a11y-nombre")] = grupos[e.getAttribute("data-a11y-nombre")] || []).push(e); });
+      Object.keys(grupos).forEach(k => grupos[k].forEach((e, i) => e.setAttribute("aria-label", grupos[k].length > 1 ? k + " (" + (i + 1) + ")" : k)));
+      // colaboradores: el h3 del bloque viene tras un h1 sin h2 en muchas paginas
+      document.querySelectorAll("#colaboradores h3:not([aria-level])").forEach(h => h.setAttribute("aria-level", "2"));
+      const colab = document.getElementById("colaboradores");
+      if (colab && !colab.getAttribute("role")) { colab.setAttribute("role", "region"); colab.setAttribute("aria-label", "Empresas e instituciones colaboradoras"); }
+    };
+    let tm = null;
+    const programar = () => { clearTimeout(tm); tm = setTimeout(pasada, 250); };
+    new MutationObserver(programar).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("resize", programar);
+    document.addEventListener("keydown", e => {
+      const b = e.target.closest && e.target.closest(".tab-nav [role=tab], [role=tablist] [role=tab]");
+      if (e.defaultPrevented || !b || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;   // si la pagina ya maneja las flechas (tco.html), no se duplica
+      const bs = [...b.parentElement.querySelectorAll("[role=tab]")]; let i = bs.indexOf(b);
+      i = e.key === "ArrowRight" ? (i + 1) % bs.length : e.key === "ArrowLeft" ? (i - 1 + bs.length) % bs.length : e.key === "Home" ? 0 : bs.length - 1;
+      e.preventDefault(); bs[i].focus(); bs[i].click();
+    });
+    pasada(); setTimeout(pasada, 1500);
+  }
+
   function montarNav(activa) {
     const h = document.createElement("header");
     h.className = "pw";
@@ -379,7 +540,7 @@
       const sub = items.map(([f, t]) => {
         const [fb, fh] = f.split("#");
         const on = fb === activa && (!fh || "#" + fh === location.hash);
-        const ic = icono(fb);
+        const ic = icono(f);
         return `<a href="${f}" class="${on ? "activo" : ""}">${ic ? `<span class="ic">${ic}</span>` : ""}${t}</a>`;
       }).join("");
       nav += `<div class="nav-grupo"><a class="${contiene ? "activo" : ""}" tabindex="0">${grupo}</a><div class="submenu">${sub}</div></div>`;
@@ -443,6 +604,7 @@
       toggle.setAttribute("aria-label", "Abrir menú");
       navEl.querySelectorAll(".nav-grupo.abierto").forEach(g => g.classList.remove("abierto"));
     });
+    menuTeclado(navEl, toggle);
 
     // icono junto al titulo de la seccion
     const h1 = document.querySelector("main h1");
@@ -475,6 +637,7 @@
     if (pc) pc.addEventListener("click", () => avisoCookies(true));
     avisoCookies(false);
     habilitarChipsTeclado();
+    accesibilidadExtra();
 
     renderColaboradores(COLABORADORES);   // banda de logos arriba del pie (vacia -> no se muestra)
   }

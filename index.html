@@ -37,7 +37,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <link rel="canonical" href="https://observatorio.energiasfuturo.com/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261206c">
+<link rel="stylesheet" href="assets/estilo.css?v=261207a">
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/resumen.js?v='+_pwv+'">')</script>
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -81,25 +81,25 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
       <h3>Tu comuna en una página</h3>
       <p>Elige una región o una comuna y arma su dossier: parque enchufable, red de carga,
       cortes, precios y contexto social, todo cruzado sobre el mismo territorio.</p>
-      <div class="aud"><span class="pill">Reporte Regional</span></div>
+      <div class="aud"><span class="pill">Atajo: Reporte Regional</span></div>
     </a>
     <a class="modulo-card" data-destacado href="mapa-carga.html">
       <h3>Dónde cargar ahora</h3>
       <p>La red de carga pública con el estado de cada punto actualizado cada 15 minutos:
       disponible, ocupado, sin comunicación.</p>
-      <div class="aud"><span class="pill">Red de carga en vivo</span></div>
+      <div class="aud"><span class="pill">Atajo: Red de carga en vivo</span></div>
     </a>
     <a class="modulo-card" data-destacado href="tco.html">
       <h3>Cuánto cuesta tenerlo</h3>
       <p>El costo total de propiedad de un eléctrico contra uno a combustión, con precios de
       energía y combustible reales, no supuestos.</p>
-      <div class="aud"><span class="pill">TCO Vehículos</span></div>
+      <div class="aud"><span class="pill">Atajo: TCO Vehículos</span></div>
     </a>
     <a class="modulo-card" data-destacado href="tracker.html">
       <h3>¿Vamos a llegar?</h3>
       <p>Chile comprometió 100% de ventas de vehículos livianos cero emisiones al 2035. Qué
       dicen las cifras sobre esa meta y qué fuerza legal tiene cada compromiso.</p>
-      <div class="aud"><span class="pill">Meta 2035</span></div>
+      <div class="aud"><span class="pill">Atajo: Meta 2035</span></div>
     </a>
   </div>
 
@@ -453,7 +453,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 
 </main>
 <script>document.write('<script src="data/resumen.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261206c"></script>
+<script src="assets/comun.js?v=261207a"></script>
 <script>
 PW.montarNav("index.html"); // El titular decia "Mas de 25 indicadores" escrito a mano, con el sitio ya en mas de 40 paneles:
 // una cifra que no crece con el sitio lo subdeclara y el lint la venia marcando. Se cuenta del
@@ -497,8 +497,13 @@ document.querySelectorAll("[data-k]").forEach(el => {
   `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); document.getElementById("nota-kpis").textContent =
   "Datos generados el " + PW_DATA.resumen.generado + ". Importaciones publicadas hasta " + k.aduana_ultimo_mes +
   ". Las cifras de carga son la RED VIVA, lo que los operadores transmiten cada 15 minutos, e incluyen las tres categorías de acceso: público, público CON RESTRICCIÓN y privado. El registro declarado a la SEC se ve en Infraestructura de carga y no tiene por qué coincidir."; // icono de cada modulo en su card
-document.querySelectorAll(".modulo-card").forEach(card => {
-  const svg = PW.icono(card.getAttribute("href")); if (svg) card.insertAdjacentHTML("afterbegin", `<span class="ic">${svg}</span>`); }); // buscador de modulos: filtra cards y oculta secciones vacias
+document.querySelectorAll(".modulo-card").forEach((card, i) => {
+  const svg = PW.icono(card.getAttribute("href")); if (svg) card.insertAdjacentHTML("afterbegin", `<span class="ic">${svg}</span>`);
+  // Auditoria 2026-12-06: el nombre del enlace era el titulo MAS el parrafo (hasta 378 caracteres para un lector de pantalla).
+  // Ahora el nombre es el titulo y el parrafo se lee como descripcion; la tarjeta sigue siendo un solo enlace para el mouse.
+  const h = card.querySelector("h3"), p = card.querySelector("p");
+  if (h) { h.id = h.id || "mc-t" + i; card.setAttribute("aria-labelledby", h.id); }
+  if (p) { p.id = p.id || "mc-d" + i; card.setAttribute("aria-describedby", p.id); } }); // buscador de modulos: filtra cards y oculta secciones vacias
 (function () {
   const input = document.getElementById("busca-modulo"); const cont = document.getElementById("cont-modulos"); const cards = [...document.querySelectorAll(".modulo-card:not([data-destacado])")]; const norm = s => (s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase(); function filtrar() {
     const q = norm(input.value.trim()); let visibles = 0; cards.forEach(c => {
