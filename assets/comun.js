@@ -34,7 +34,7 @@
   // vehiculo.html#buscador (uniones U1 y U2). infraestructura.html tampoco: redirige a
   // carga-registro-mapa.html#capacidad.
   const GRUPOS = [
-    ["Mi auto", [
+    ["Vehículos", [
       ["tco.html#comparador", "Comparar eléctrico vs combustión"],
       ["tco.html#recomendar", "Recomiéndame un eléctrico"],
       ["tco.html#mi-vehiculo", "Cuánto ahorro desde mi auto actual"],
