@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="El retrato demográfico y habitacional de Chile según los Censos 2002, 2017 y 2024 del INE, por región y por cada una de las 346 comunas.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261208a">
+<link rel="stylesheet" href="assets/estilo.css?v=261208b">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <style>
@@ -108,7 +108,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <div id="crec-wrap"><div id="mapa-crec"></div></div>
     <div id="ley-crec" class="leyenda"></div>
     <p class="nota">Variación de la población censada por comuna entre el Censo 2017 y el Censo 2024.
-    <b style="color:var(--ink-baja)">Rojo = disminución</b>, <b style="color:var(--ink-alza)">verde = aumento</b>; gris = sin comparación 2017. Respeta el filtro de <b>Región</b>. Pasa el mouse por una comuna
+    <b style="color:var(--div-1)">Naranja = disminución</b>, <b style="color:var(--div-5)">azul = aumento</b>; gris = sin comparación 2017. Respeta el filtro de <b>Región</b>. Pasa el mouse por una comuna
     para ver su población en ambos censos.</p>
     <p class="nota"><b>Sobre la comparación.</b> El Censo 2017 fue "de hecho" (contó a las personas donde pasaron la noche del censo) y el Censo 2024 es "de derecho" (cuenta a los residentes habituales). Este mapa compara la población censada de 2017 con la de 2024, que es la única base disponible por comuna: el INE no publica la población por residencia habitual de 2017 a nivel comunal, solo nacional y regional. Con la población censada, el crecimiento nacional es 5,2%; con la base de residencia habitual que el INE usa para comparar (2017 ajustado a 17.327.192), es 6,7%. Las cifras del mapa no cambian. Fuente: Nota Técnica N° 3, INE, Censo 2024.</p>
     <div class="fila2">
@@ -224,7 +224,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </main>
 
 <script>document.write('<script src="data/censo.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261208a"></script>
+<script src="assets/comun.js?v=261208b"></script>
 <script>
 PW.montarNav("censo.html"); const D = window.PW_DATA.censo; document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + "."; document.getElementById("fuente").textContent = D.nota; // ---------- indices + helpers ----------
 const comByCut = Object.fromEntries(D.comunas.map(c => [c.cut, c])); const cutByComuna = Object.fromEntries(D.comunas.map(c => [c.comuna, c.cut])); const regByName = Object.fromEntries(D.regiones.map(r => [r.region, r])); const VAR = D.variacion || {}; const serieCensada = (D.serie_nacional || []).filter(x => x.tipo === "censado"); const serieByAno = Object.fromEntries(serieCensada.map(x => [String(x.ano), x.poblacion])); const serieRowAno = Object.fromEntries(serieCensada.map(x => [String(x.ano), x])); // fila completa (var_pct, crec_anual)
@@ -396,7 +396,7 @@ let crecArgs = [null, null]; document.getElementById("card-crec").addEventListen
 const selRM = document.getElementById("f-region-mapa"); const selCM = document.getElementById("f-comuna-mapa"); selRM.innerHTML = selR.innerHTML; function sincronizarFiltrosMapa() {
   if (!selRM) return; selRM.value = selR.value; selCM.innerHTML = selC.innerHTML; selCM.value = selC.value; selCM.disabled = selC.disabled; }
 selRM.addEventListener("input", () => { selR.value = selRM.value; selR.dispatchEvent(new Event("input", { bubbles: true })); }); selCM.addEventListener("input", () => { selC.value = selCM.value; selC.dispatchEvent(new Event("input", { bubbles: true })); }); // [CRECIMIENTO 2017→2024] choropleth DIVERGENTE page-local (PW.choropleth es secuencial):
-// rojo = disminución, verde = aumento, gris = sin comparación 2017. Cortes fijos alineados a la
+// naranja = disminución, azul = aumento, gris = sin comparación 2017. Cortes fijos alineados a la
 // distribución real (p10 ≈ -4,4 / mediana ≈ 4,8 / p90 ≈ 16). Nunca se inventa: sin pob_2017 => gris.
 // geo_comunas.js (~4 MB) ya no se carga fijo: se trae bajo demanda (comun.js:cargarGeoComunas) recien
 // al abrir esta tarjeta (por defecto plegada), no en cada carga de la pagina.
@@ -406,10 +406,10 @@ async function pintarCrecimiento(scopeReg, resaltar) {
     (raiz.dataset.theme !== "light" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); const m = L.map(el, { zoomSnap: 0.5 }).setView([-35.5, -71.3], 4.5); PW.acotarAChile(m); PW.ruedaSegura(m, el); // zoom minimo = todo Chile + paneo acotado (homologado 2026-08-18)
   // base "Calles" (OSM), homologada con el resto de los mapas del sitio (default 2026-08-18)
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-    { attribution: "&copy; OpenStreetMap", maxZoom: 19 }).addTo(m); // Rampa divergente (rojo = decrece, verde = crece). Dos juegos: en modo oscuro los extremos del juego
+    { attribution: "&copy; OpenStreetMap", maxZoom: 19 }).addTo(m); // Rampa divergente (naranja = decrece, azul = crece), tokens --div-1..5 de estilo.css. Dos juegos: en modo oscuro los extremos del juego
   // claro quedaban bajo 3,5:1 contra el fondo (leyenda y barras), asi que se eligen por el flag `oscuro`.
-  const RAMPA = oscuro ? ["#ef4444", "#fca5a5", "#bbf7d0", "#4ade80", "#16a34a"]
-                       : ["#b91c1c", "#f87171", "#86efac", "#22c55e", "#15803d"]; const CLS = [
+  const _cs = getComputedStyle(raiz); const _resp = oscuro ? ["#e8845a", "#8a4325", "#5a5326", "#2f6cb8", "#8cbcf2"]
+                                                            : ["#b3470f", "#f0a47c", "#f5efc0", "#8fb8ee", "#1d5fb0"]; const RAMPA = _resp.map((c, i) => _cs.getPropertyValue("--div-" + (i + 1)).trim() || c); const CLS = [
     ["disminuye más de 5%", RAMPA[0], v => v < -5],
     ["disminuye hasta 5%", RAMPA[1], v => v < 0],
     ["crece hasta 5%", RAMPA[2], v => v < 5],
