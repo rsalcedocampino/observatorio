@@ -38,6 +38,13 @@
   --seq-3: #5598e7;
   --seq-4: #256abf;
   --seq-5: #0d366b;
+  /* Escala divergente de 5 tramos (mapa de crecimiento del Censo): naranja = disminuye,
+     azul = crece, centro claro. Medida en el Manual de Marca, cap. 4 seccion 5. */
+  --div-1: #b3470f;
+  --div-2: #f0a47c;
+  --div-3: #f5efc0;
+  --div-4: #8fb8ee;
+  --div-5: #1d5fb0;
   /* Texto semantico. Separado de los colores de dato (mapas y barras) a proposito: el dato se
      pinta sobre tiles claros y no cambia, el TEXTO se pinta sobre la tarjeta y tiene que seguir
      al tema. Mismo tono, distinta luminosidad. Medido sobre la tarjeta de cada tema. */
@@ -73,6 +80,11 @@
     --seq-3: #2f79cf;
     --seq-4: #6fadf0;
     --seq-5: #b3d5fa;
+    --div-1: #e8845a;
+    --div-2: #8a4325;
+    --div-3: #5a5326;
+    --div-4: #2f6cb8;
+    --div-5: #8cbcf2;
     --ink-baja: #f28b82;   /* 7,29 sobre la tarjeta oscura (el #b91c1c daba 2,69) */
     --ink-alza: #6cc58b;   /* 8,29 (el #15803d daba 3,47) */
   }
@@ -105,6 +117,11 @@
   --seq-3: #2f79cf;
   --seq-4: #6fadf0;
   --seq-5: #b3d5fa;
+  --div-1: #e8845a;
+  --div-2: #8a4325;
+  --div-3: #5a5326;
+  --div-4: #2f6cb8;
+  --div-5: #8cbcf2;
   --ink-baja: #f28b82;
   --ink-alza: #6cc58b;
 }
