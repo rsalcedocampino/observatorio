@@ -108,7 +108,7 @@ button.dia-nav:disabled{opacity:.45;cursor:default}
     <div class="tarjeta">
       <h2 style="margin-top:0" id="t-titulo">Todos los días</h2>
       <div id="t-dias"></div>
-      <p class="nota" id="n-tabla">Cada fila es un día completo, con sus 24 horas. El día elegido va en negrita. Haz clic en el título de una columna para ordenar.</p>
+      <p class="nota" id="n-tabla">Cada fila es un día completo, con sus 24 horas. El día elegido va en negrita. Para ordenar, pulsar el título de una columna.</p>
     </div>
     </div>
 
@@ -648,7 +648,7 @@ PW.montarNav("demanda-sen.html");
     const raros = alcance().filter(d => horasDelDia(d.fecha) !== 24).map(d => "el " + fechaLarga(d.fecha) + " (" + horasDelDia(d.fecha) + " horas)");
     el("n-tabla").textContent = "Cada fila es un día completo, con sus 24 horas" +
       (raros.length ? ", salvo " + (raros.length > 1 ? raros.slice(0, -1).join(", ") + " y " + raros[raros.length - 1] : raros[0]) + ", por el cambio de hora" : "") +
-      ". El día elegido va en negrita. Haz clic en el título de una columna para ordenar.";
+      ". El día elegido va en negrita. Para ordenar, pulsar el título de una columna.";
     // la tabla se desplaza por dentro: se lleva el día elegido a la vista
     const caja = el("t-dias").querySelector(".scroll-x"), fila = caja && caja.querySelector("tbody tr b");
     if (fila) {

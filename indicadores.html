@@ -139,7 +139,7 @@ function pintarGrafico() {
   const conDato = valores.filter(v => v != null);
   g("g-titulo").textContent = s.nombre + " (" + s.unidad + ")";
   g("g-acl").textContent = "Serie mensual: " + s.mensual_es + "." + (s.aclaracion ? " " + s.aclaracion : "");
-  if (!conDato.length) { g("g-serie").innerHTML = '<p class="nota">Sin datos en este periodo.</p>'; return; }
+  if (!conDato.length) { g("g-serie").innerHTML = '<p class="nota">No hay datos en este periodo.</p>'; return; }
   // El eje no parte de cero: con el dolar entre 900 y 1.000 la curva quedaria plana arriba.
   const lo = Math.min(...conDato), hi = Math.max(...conDato), aire = (hi - lo) * 0.08 || Math.abs(hi) * 0.05 || 1;
   PW.lineas("g-serie", {

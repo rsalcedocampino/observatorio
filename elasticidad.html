@@ -256,7 +256,7 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
 // region sin distribuidora establecida. Una sola funcion para que no se separen.
 function tablaPNP(subs) {
   const cont = document.getElementById("tabla-pnp");
-  if (!subs || !subs.length) { cont.innerHTML = "<p style='color:var(--ink-2);'>Sin datos para esta selección.</p>"; return; }
+  if (!subs || !subs.length) { cont.innerHTML = "<p style='color:var(--ink-2);'>No hay datos para esta selección. Cambiar la selección.</p>"; return; }
   PW.tabla("tabla-pnp", [
     { k: "subestacion", titulo: "Subestación", num: false },
     { k: "tension", titulo: "Tensión", num: false },
@@ -385,7 +385,7 @@ if (window.PW_DATA && PW_DATA.c_elasticidad_tarifas_pnp) {
 
     // Obtener subestaciones
     const subs = DPNP.subestaciones_por_region_dist[region][dist] || []; if (subs.length === 0) {
-      tablaPnp.innerHTML = "<p style='color:var(--ink-2);'>Sin datos para esta combinación.</p>"; return; }
+      tablaPnp.innerHTML = "<p style='color:var(--ink-2);'>No hay datos para esta combinación. Cambiar la selección.</p>"; return; }
 
     // Construir tabla
     const filas = subs.map(s => ({
@@ -491,7 +491,7 @@ if (window.PW_DATA && PW_DATA.c_elasticidad_tarifas_pnp) {
         const val = s[k]; if (typeof val !== "number" || !(val > 0)) return;
         const c = CARGOS[k] || [k, "", 2];
         filas.push({ segmento: (DT.segmentos_info || {})[seg] || seg, cargo: c[0], valor: val, unidad: c[1], dec: c[2] }); }); });
-    if (!filas.length) { tabla.innerHTML = "<p style='color:var(--ink-2);'>Sin datos para esta combinación.</p>"; return; }
+    if (!filas.length) { tabla.innerHTML = "<p style='color:var(--ink-2);'>No hay datos para esta combinación. Cambiar la selección.</p>"; return; }
     PW.tabla("tabla-tarifa-detalle", [
       { k: "segmento", titulo: "Tipo de cliente", num: false },
       { k: "cargo", titulo: "Cargo", num: false },
