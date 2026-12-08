@@ -129,7 +129,7 @@ const ALM = (function () {
 
 g("kpis").innerHTML = [
   [PW.fmt(T.centrales), "centrales", PW.fmt(T.en_operacion) + " en operación"],
-  [PW.fmt(T.capacidad_operando_mw) + " MW", "capacidad en operación", "potencia instalada del SEN"],
+  [PW.fmt(T.capacidad_operando_mw) + " MW", "capacidad en operación", "potencia instalada del SEN, sin baterías"],
   // La cuenta incluye geotermia, biomasa, biogas e hibridos, y es sobre capacidad (MW), no sobre generacion.
   [PW.fmt(T.pct_renovable, 1) + "%", "de la capacidad en operación es renovable", "solar, eólica, hidro, geotermia y biomasa · en MW"],
   [PW.fmt(T.almacenamiento_mwh) + " MWh", "en almacenamiento", "catalogada, todas las fases"],
