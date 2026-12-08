@@ -227,6 +227,57 @@ details.seccion > summary { padding: 4px 0; }
       <ul id="reco" style="color:var(--ink-2); font-size:14px; line-height:1.7; padding-left:20px; margin-top:10px"></ul>
     </details>
 
+    <details class="tarjeta seccion" id="sec-sim" style="display:none" open>
+      <summary>Simulación de la red de carga pública 2027-2035</summary>
+      <p class="nota" style="margin:8px 0 2px">Cuántos cargadores públicos nuevos, sin contar los que ya existen, pide cada combinación de equipos (portafolio) para atender la demanda proyectada de la región, cuánto cuestan y si sus ingresos alcanzan a pagarlos. Es un ejercicio de simulación, no un plan de obras.</p>
+      <div class="filtros">
+        <label>Escenario de demanda <select id="sim-esc"><option value="base">Base</option><option value="bajo">Bajo</option><option value="alto">Alto</option></select></label>
+        <label>Portafolio <select id="sim-port"></select></label>
+      </div>
+      <div class="kpis" id="kpis-sim" style="margin-top:10px"></div>
+      <h3 style="margin:14px 0 0">Cargadores nuevos acumulados del portafolio, año por año</h3>
+      <div id="g-sim"></div>
+      <div id="t-sim-anual" style="margin-top:10px"></div>
+      <h3 style="margin:14px 0 0">Los portafolios comparados al 2035</h3>
+      <div id="t-sim-port" style="margin-top:6px"></div>
+      <h3 style="margin:14px 0 0">Demanda proyectada de la región</h3>
+      <div id="g-sim-dem"></div>
+      <div id="t-sim-dem" style="margin-top:10px"></div>
+      <p class="nota" id="nota-sim" style="margin:8px 0 0">Montos en dólares. «Costo cubierto» es el ingreso del año 2035 dividido por su costo: sobre 100 % la red se paga sola ese año. Fuente: simulación del Reporte Regional de Energías Futuro.</p>
+    </details>
+
+    <details class="tarjeta seccion" id="sec-negocio" style="display:none">
+      <summary>Negocio de un cargador, por clase de equipo</summary>
+      <p class="nota" style="margin:8px 0 2px">Resultado de un cargador comprado en 2027, con la ocupación y los precios proyectados para la región.</p>
+      <div id="t-neg-oper" style="margin-top:6px"></div>
+      <h3 style="margin:14px 0 0">Ocupación de equilibrio</h3>
+      <p class="nota" style="margin:4px 0 2px">Porcentaje del tiempo que el cargador debe estar en uso para cubrir su operación, y para cubrir además la inversión. Sobre 100 % no se alcanza.</p>
+      <div id="t-neg-eq" style="margin-top:6px"></div>
+      <h3 style="margin:14px 0 0">Resultado de un año según la ocupación</h3>
+      <div class="filtros"><label>Clase de equipo <select id="neg-clase"></select></label></div>
+      <div id="t-neg-unit" style="margin-top:6px"></div>
+      <h3 style="margin:14px 0 0">Costo de entregar cada kWh según la ocupación</h3>
+      <div id="g-neg-curva"></div>
+      <p class="nota" style="margin:4px 0 0">La línea horizontal es el precio neto de venta del caso base: el cargador cubre su costo desde la ocupación en que la curva queda bajo esa línea.</p>
+      <p class="nota" style="margin:8px 0 0">Fuente: modelo de negocio del Reporte Regional de Energías Futuro.</p>
+    </details>
+
+    <details class="tarjeta seccion" id="sec-rutas" style="display:none">
+      <summary>Rutas de la región</summary>
+      <div id="t-rutas" style="margin-top:10px"></div>
+      <p class="nota" style="margin:8px 0 0">Kilómetros dentro de la región. «Estaciones a 5 km» cuenta las estaciones de carga públicas a menos de 5 km del trazado. Fuente: red vial del MOP y red de carga pública.</p>
+    </details>
+
+    <details class="tarjeta seccion" id="sec-com-plan" style="display:none" open>
+      <summary>Carga pública en la comuna: cobertura, demanda al 2035 y sitios</summary>
+      <div class="kpis" id="kpis-com-plan" style="margin-top:10px"></div>
+      <h3 style="margin:14px 0 0">Cargadores nuevos que la demanda de la comuna pide en 2035 (escenario base)</h3>
+      <div id="t-com-plan" style="margin-top:6px"></div>
+      <h3 style="margin:14px 0 0">Mejor sitio de la comuna por clase de cargador</h3>
+      <div id="t-com-sitios" style="margin-top:6px"></div>
+      <p class="nota" style="margin:8px 0 0">Las cuentas por comuna se redondean hacia arriba, así que su suma no coincide con el total de la región. Los puntos de cobertura son lugares, no cargadores. Por comuna solo existe el plan del escenario base al 2035; la serie año por año está en el dossier de la región. Fuente: simulación del Reporte Regional de Energías Futuro.</p>
+    </details>
+
     <details class="tarjeta seccion" id="sec-comunas" open>
       <summary>Comunas de la región</summary>
       <p class="nota" style="margin:8px 0 2px">Toca una comuna para bajar a su dossier.</p>
@@ -488,9 +539,117 @@ let mapaTerr = null; async function renderDossier(rcut, cut) {
   estado.style.display = ""; estado.textContent = "Cargando el dossier del territorio…"; try { await cargarBundle(); } catch (err) { estado.textContent = "No se pudieron cargar los datos del dossier. Reintenta."; return; }
   estado.style.display = "none"; dossier.style.display = ""; document.getElementById("card-nacional").style.display = "none"; const reg = D.regiones.find(r => r.rcut === rcut); const regNombre = reg ? reg.region : ((CENSO_REG[rcut] && CENSO_REG[rcut].region) || rcut); const com = cut ? COM_BY_CUT[String(cut)] : null; const nivelComuna = !!com; const ctx = { rcut, cut: cut ? String(cut) : null, com, regNombre, nivelComuna, filaReg: REG_ESTADO.filas.find(f => f.rcut === rcut) }; document.getElementById("dossier-titulo").textContent = nivelComuna ? com.comuna : regNombre; document.getElementById("dossier-sub").innerHTML = nivelComuna
     ? `Comuna · <a href="#" id="volver-region">${PW.esc(regNombre)}</a> ▸ ${PW.esc(com.comuna)}`
-    : `Región · ${PW.esc(regNombre)}`; const vr = document.getElementById("volver-region"); if (vr) vr.addEventListener("click", e => { e.preventDefault(); seleccionar(rcut, null); }); llenarVeredicto(ctx); llenarFrescura(ctx); llenarEmov(ctx); llenarProyeccion(ctx); llenarMeta(ctx); llenarParqueTrend(ctx); llenarEnergia(ctx); llenarCartera(ctx); llenarPelp(ctx); llenarResiliencia(ctx); llenarCenso(ctx); llenarVivienda(ctx); llenarDistribuciones(ctx); llenarVulnerab(ctx); llenarMapa(ctx); document.getElementById("reco").innerHTML = construirRecos(ctx).map(r => `<li>${r}</li>`).join(""); const secComunas = document.getElementById("sec-comunas"); if (nivelComuna) { secComunas.style.display = "none"; }
+    : `Región · ${PW.esc(regNombre)}`; const vr = document.getElementById("volver-region"); if (vr) vr.addEventListener("click", e => { e.preventDefault(); seleccionar(rcut, null); }); llenarVeredicto(ctx); llenarFrescura(ctx); llenarEmov(ctx); llenarProyeccion(ctx); llenarMeta(ctx); llenarParqueTrend(ctx); llenarEnergia(ctx); llenarCartera(ctx); llenarPelp(ctx); llenarResiliencia(ctx); llenarCenso(ctx); llenarVivienda(ctx); llenarDistribuciones(ctx); llenarVulnerab(ctx); llenarMapa(ctx); llenarSimRR(ctx); document.getElementById("reco").innerHTML = construirRecos(ctx).map(r => `<li>${r}</li>`).join(""); const secComunas = document.getElementById("sec-comunas"); if (nivelComuna) { secComunas.style.display = "none"; }
   else { secComunas.style.display = ""; llenarComunasRegion(ctx); }
   dossier.scrollIntoView({ behavior: "smooth", block: "start" }); }
+
+// ===================== Reporte Regional: simulación, negocio, rutas y detalle comunal =====================
+// Datos por región (rr_sim_<cut>.js y rr_comunas_<cut>.js), pedidos al elegir el territorio. Si el
+// archivo no está publicado, las secciones quedan ocultas y el resto del dossier no cambia.
+const RR_CLASES = ["AC11", "AC22", "DC30", "DC60", "DC120", "DC150"]; const RR_CLASE = { AC11: "AC 11 kW", AC22: "AC 22 kW", DC30: "DC 30 kW", DC60: "DC 60 kW", DC120: "DC 120 kW", DC150: "DC 150 kW" }; const RR_TIPO = { A: "Estación de servicio sin cargador", B: "Ampliación de estación existente", C: "Punto de cobertura", D: "Punto de red de media tensión sin anfitrión" }; const rrUsd = v => v == null || v === "" ? "—" : "US$ " + PW.fmt(Math.round(v)); const rrNum = (v, d) => v == null || v === "" ? "—" : PW.fmt(v, d || 0); const rrPct = (v, d) => v == null || v === "" ? "—" : PW.fmt(v, d == null ? 0 : d) + "%"; let rrTurno = 0; async function llenarSimRR(ctx) {
+  const ids = ["sec-sim", "sec-negocio", "sec-rutas", "sec-com-plan"]; ids.forEach(i => { document.getElementById(i).style.display = "none"; }); const turno = ++rrTurno; const n = (ctx.nivelComuna ? "rr_comunas_" : "rr_sim_") + ctx.rcut; try { await cargarScript(n); } catch (err) { return; }
+  if (turno !== rrTurno) return; const dato = PW_DATA[n]; if (!dato) return; if (ctx.nivelComuna) {
+    const c = dato[String(Number(ctx.cut))] || dato[ctx.cut]; if (!c) return; document.getElementById("sec-com-plan").style.display = ""; pintarComunaRR(c); return; }
+  if ((dato.portafolios || []).length) { document.getElementById("sec-sim").style.display = ""; pintarSimRR(dato); }
+  if ((dato.negocio_operador || []).length) { document.getElementById("sec-negocio").style.display = ""; pintarNegocioRR(dato); }
+  if ((dato.rutas || []).length) { document.getElementById("sec-rutas").style.display = ""; pintarRutasRR(dato); } }
+
+function pintarSimRR(S) {
+  const selE = document.getElementById("sim-esc"), selP = document.getElementById("sim-port"); const ports = [...new Set(S.portafolios.map(p => p.portafolio))].sort((a, b) => parseInt(a.slice(1), 10) - parseInt(b.slice(1), 10)); selP.innerHTML = ports.map(p => `<option value="${PW.esc(p)}">${PW.esc(p)}</option>`).join(""); selP.value = ports[ports.length - 1]; selE.value = "base"; const pinta = () => {
+    const esc = selE.value, port = selP.value, corto = port.split(" ")[0]; const r = S.portafolios.find(p => p.portafolio === port && p.escenario === esc); const serie = ((S.serie_anual || []).find(s => s.portafolio === corto && s.escenario === esc) || {}).filas || []; if (!r) { document.getElementById("kpis-sim").innerHTML = '<p class="nota">No hay datos para esta combinación. Cambiar la selección.</p>'; return; }
+    const brecha = r.brecha_2035_usd; document.getElementById("kpis-sim").innerHTML = kpiHTML([
+      [rrNum(r.unidades_2035), "cargadores nuevos acumulados al 2035", rrNum(r.unidades_2030) + " al 2030 · " + rrNum(r.kw_2035) + " kW instalados"],
+      [rrUsd(r.capex_acum_usd), "inversión acumulada 2027-2035", "compra e instalación de los equipos"],
+      [rrPct(r.cobertura_costo_2035_pct), "del costo de 2035 cubierto por los ingresos", brecha == null ? "" : (brecha > 0 ? "faltan " + rrUsd(brecha) + " ese año" : "sobran " + rrUsd(-brecha) + " ese año")],
+      [rrNum(r.lcoc_sistema_2035_clp_kwh) + " $/kWh", "costo de entregar cada kWh en 2035", rrPct(r.ocupacion_media_2035 == null ? null : r.ocupacion_media_2035 * 100) + " de ocupación media"],
+      [rrNum(r.no_atendida_2035_mwh) + " MWh", "de demanda pública sin atender en 2035", "de " + rrNum(r.energia_publica_2035_mwh) + " MWh proyectados"],
+    ]); if (serie.length) PW.lineas("g-sim", {
+      labels: serie.map(f => String(f["Año"])),
+      series: [{ nombre: "Cargadores nuevos acumulados", valores: serie.map(f => f.unidades_totales), color: PW.color("--s1"), area: true }],
+      alto: 200, fmtY: v => PW.fmt(Math.round(v)) }); else document.getElementById("g-sim").innerHTML = ""; PW.tabla("t-sim-anual", [
+      { k: "Año", titulo: "Año" },
+      { k: "unidades_totales", titulo: "Cargadores nuevos acumulados", num: true, fmt: v => rrNum(v) },
+      { k: "kw_instalados", titulo: "kW instalados", num: true, fmt: v => rrNum(v) },
+      { k: "energia_nuevas_mwh", titulo: "Energía entregada (MWh)", num: true, fmt: v => rrNum(v) },
+      { k: "capex_desembolso_usd", titulo: "Inversión del año", num: true, fmt: rrUsd },
+      { k: "ingreso_usd", titulo: "Ingreso", num: true, fmt: rrUsd },
+      { k: "costo_total_usd", titulo: "Costo", num: true, fmt: rrUsd },
+      { k: "cobertura_costo_pct", titulo: "Costo cubierto", num: true, fmt: v => rrPct(v) },
+    ], serie); PW.tabla("t-sim-port", [
+      { k: "portafolio", titulo: "Portafolio" },
+      { k: "unidades_2035", titulo: "Cargadores nuevos al 2035", num: true, fmt: v => rrNum(v) },
+      { k: "kw_2035", titulo: "kW 2035", num: true, fmt: v => rrNum(v) },
+      { k: "capex_acum_usd", titulo: "Inversión acumulada", num: true, fmt: rrUsd },
+      { k: "cobertura_costo_2035_pct", titulo: "Costo cubierto 2035", num: true, fmt: v => rrPct(v) },
+      { k: "lcoc_sistema_2035_clp_kwh", titulo: "$/kWh 2035", num: true, fmt: v => rrNum(v) },
+      { k: "no_atendida_2035_mwh", titulo: "Sin atender (MWh)", num: true, fmt: v => rrNum(v) },
+    ], S.portafolios.filter(p => p.escenario === esc).sort((a, b) => parseInt(a.portafolio.slice(1), 10) - parseInt(b.portafolio.slice(1), 10))); const dem = (S.demanda_region_anual || []).filter(d => d.escenario === esc).sort((a, b) => a["Año"] - b["Año"]); if (dem.length) {
+      PW.lineas("g-sim-dem", {
+        labels: dem.map(d => String(d["Año"])),
+        series: [{ nombre: "Vehículos enchufables de la región", valores: dem.map(d => d.ev_region_enchufables), color: PW.color("--s3"), area: true }],
+        alto: 180, fmtY: v => PW.fmt(Math.round(v)) }); PW.tabla("t-sim-dem", [
+        { k: "Año", titulo: "Año" },
+        { k: "ev_region_enchufables", titulo: "Vehículos enchufables", num: true, fmt: v => rrNum(v) },
+        { k: "ev_region_livianos", titulo: "De ellos, livianos", num: true, fmt: v => rrNum(v) },
+        { k: "energia_publica_total_mwh", titulo: "Carga pública (MWh)", num: true, fmt: v => rrNum(v) },
+      ], dem); } else { document.getElementById("g-sim-dem").innerHTML = ""; document.getElementById("t-sim-dem").innerHTML = '<p class="nota">No hay datos de demanda para este escenario.</p>'; } }; selE.onchange = pinta; selP.onchange = pinta; pinta(); }
+
+function pintarNegocioRR(S) {
+  const anio = v => v == null || v === "" ? "no lo cubre al 2035" : String(v); PW.tabla("t-neg-oper", [
+    { k: "clase", titulo: "Clase", fmt: v => RR_CLASE[v] || v },
+    { k: "capex_usd", titulo: "Inversión", num: true, fmt: rrUsd },
+    { k: "margen_2027_usd", titulo: "Margen de operación 2027", num: true, fmt: rrUsd },
+    { k: "margen_2035_usd", titulo: "Margen de operación 2035", num: true, fmt: rrUsd },
+    { k: "van_dinamico_usd", titulo: "Valor presente neto", num: true, fmt: rrUsd },
+    { k: "anio_cubre_operacion", titulo: "Año en que cubre su operación", num: true, fmt: anio },
+    { k: "anio_cubre_total", titulo: "Año en que cubre también la inversión", num: true, fmt: anio },
+    { k: "u_eff_2035_pct", titulo: "Ocupación proyectada 2035", num: true, fmt: v => rrPct(v) },
+  ], S.negocio_operador); const eq = v => v == null || v === "" ? "—" : (v > 100 ? "no se alcanza" : rrPct(v, 1)); PW.tabla("t-neg-eq", [
+    { k: "clase", titulo: "Clase", fmt: v => RR_CLASE[v] || v },
+    { k: "u_operativa_base", titulo: "Para cubrir la operación", num: true, fmt: eq },
+    { k: "u_total_base", titulo: "Para cubrir también la inversión", num: true, fmt: eq },
+    { k: "u_total_favorable", titulo: "Inversión, caso favorable", num: true, fmt: eq },
+    { k: "u_total_desfavorable", titulo: "Inversión, caso desfavorable", num: true, fmt: eq },
+  ], S.negocio_equilibrio || []); const selC = document.getElementById("neg-clase"); const clases = RR_CLASES.filter(cl => (S.negocio_unitario || []).some(r => r.clase === cl)); selC.innerHTML = clases.map(cl => `<option value="${cl}">${RR_CLASE[cl]}</option>`).join(""); if (clases.includes("DC60")) selC.value = "DC60"; const pintaClase = () => {
+    const cl = selC.value; PW.tabla("t-neg-unit", [
+      { k: "ocupacion_pct", titulo: "Ocupación", num: true, fmt: v => rrPct(v) },
+      { k: "kwh_anio", titulo: "kWh al año", num: true, fmt: v => rrNum(v) },
+      { k: "ingreso_usd", titulo: "Ingreso", num: true, fmt: rrUsd },
+      { k: "costo_total_usd", titulo: "Costo total", num: true, fmt: rrUsd },
+      { k: "margen_operativo_usd", titulo: "Margen de operación", num: true, fmt: rrUsd },
+      { k: "resultado_usd", titulo: "Resultado con la inversión", num: true, fmt: rrUsd },
+      { k: "lcoc_clp_kwh", titulo: "Costo por kWh ($)", num: true, fmt: v => rrNum(v) },
+    ], (S.negocio_unitario || []).filter(r => r.clase === cl)); const curva = (S.negocio_curva_lcoc || []).filter(r => r.clase === cl).sort((a, b) => a.ocupacion_pct - b.ocupacion_pct); if (curva.length) PW.lineas("g-neg-curva", {
+      labels: curva.map(r => r.ocupacion_pct + "%"),
+      series: [{ nombre: "Costo por kWh ($)", valores: curva.map(r => r.lcoc_clp_kwh), color: PW.color("--s2") }],
+      alto: 200, fmtY: v => PW.fmt(Math.round(v)),
+      lineaY: { v: curva[0].precio_neto_base, texto: "Precio neto base: " + PW.fmt(curva[0].precio_neto_base) + " $/kWh" } }); else document.getElementById("g-neg-curva").innerHTML = ""; }; selC.onchange = pintaClase; if (clases.length) pintaClase(); }
+
+function pintarRutasRR(S) {
+  PW.tabla("t-rutas", [
+    { k: "ruta", titulo: "Ruta" },
+    { k: "clasificacion", titulo: "Clasificación" },
+    { k: "km", titulo: "km", num: true, fmt: v => rrNum(v, 1) },
+    { k: "pavimento_km", titulo: "km pavimentados", num: true, fmt: v => rrNum(v, 1) },
+    { k: "concesionado_km", titulo: "km concesionados", num: true, fmt: v => rrNum(v, 1) },
+    { k: "estaciones_5km", titulo: "Estaciones a 5 km", num: true, fmt: v => rrNum(v) },
+  ], S.rutas.slice().sort((a, b) => (b.km || 0) - (a.km || 0))); }
+
+function pintarComunaRR(c) {
+  const cob = c.cobertura || {}, cor = c.cortes || {}, dem = (c.demanda_base_2035 || [])[0] || {}; const k = []; if (cob.km_carretera != null && cob.km_carretera !== "") k.push([rrNum(cob.km_carretera, 1) + " km", "por carretera al cargador público más cercano", PW.esc(cob.estacion || "") + (cob.comuna_estacion ? " (" + PW.esc(cob.comuna_estacion) + ")" : "")]); if (dem.ev_livianos != null) k.push([rrNum(dem.ev_livianos), "vehículos eléctricos livianos proyectados al 2035", "escenario base"]); if (dem.energia_publica_mwh != null) k.push([rrNum(dem.energia_publica_mwh) + " MWh", "de carga pública proyectada al 2035", "escenario base"]); if (cor.cliente_horas != null && cor.cliente_horas !== "") k.push([rrNum(cor.cliente_horas), "cliente-horas sin energía acumuladas desde 2017", cor.rank_total != null && cor.n_comunas_ranking ? "lugar " + rrNum(cor.rank_total) + " de " + rrNum(cor.n_comunas_ranking) + " comunas del país" + (cor.ch_por_hogar != null ? " · " + rrNum(cor.ch_por_hogar, 1) + " horas por hogar" : "") : ""]); document.getElementById("kpis-com-plan").innerHTML = k.length ? kpiHTML(k) : '<p class="nota">No hay datos de cobertura ni de demanda para esta comuna.</p>'; const suma = (r, pre) => RR_CLASES.reduce((s, cl) => s + (Number(r[pre + cl]) || 0), 0); const detalle = r => RR_CLASES.map(cl => [cl, Number(r["nuevas_energia_" + cl]) || 0]).filter(x => x[1] > 0).map(x => RR_CLASE[x[0]] + ": " + PW.fmt(x[1])).join(" · ") || "ninguno"; const plan = (c.plan_base_2035 || []).map(r => ({ portafolio: r.portafolio, existentes: suma(r, "existente_"), demanda: suma(r, "nuevas_energia_"), cobertura: suma(r, "nodos_"), detalle: detalle(r) })).sort((a, b) => parseInt(a.portafolio.slice(1), 10) - parseInt(b.portafolio.slice(1), 10)); if (plan.length) PW.tabla("t-com-plan", [
+    { k: "portafolio", titulo: "Portafolio" },
+    { k: "existentes", titulo: "Cargadores existentes", num: true, fmt: v => rrNum(v) },
+    { k: "demanda", titulo: "Nuevos por demanda (redondeados por comuna)", num: true, fmt: v => rrNum(v) },
+    { k: "cobertura", titulo: "Puntos de cobertura", num: true, fmt: v => rrNum(v) },
+    { k: "detalle", titulo: "Nuevos por demanda, por clase" },
+  ], plan); else document.getElementById("t-com-plan").innerHTML = '<p class="nota">No hay plan para esta comuna.</p>'; const sitios = c.sitios_mejor_por_clase || []; if (sitios.length) PW.tabla("t-com-sitios", [
+    { k: "clase", titulo: "Clase", fmt: v => RR_CLASE[v] || v },
+    { k: "nombre", titulo: "Sitio" },
+    { k: "tipo", titulo: "Tipo de sitio", fmt: v => RR_TIPO[v] || v },
+    { k: "puntaje", titulo: "Puntaje (0 a 100)", num: true, fmt: v => rrNum(v, 1) },
+    { k: "dist_subestacion_km", titulo: "km a la subestación", num: true, fmt: v => rrNum(v, 1) },
+    { k: "n_sitios_comuna", titulo: "Sitios evaluados en la comuna", num: true, fmt: v => rrNum(v) },
+  ], sitios); else document.getElementById("t-com-sitios").innerHTML = '<p class="nota">No hay sitios evaluados en esta comuna.</p>'; }
 
 function llenarEmov(ctx) {
   const { rcut, nivelComuna, com, filaReg } = ctx; let rows; if (nivelComuna) {
