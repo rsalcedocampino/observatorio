@@ -486,7 +486,7 @@ const RUTA = D.ruta_2035 || { destacados: [], medidas: [] }; const esc = s => (s
       `</div>` +
     `</details>`
   )
-).join("") || `<div class="ruta-vacio">Sin datos de la Ruta 2035 disponibles.</div>`; function filtrarRuta(cat) {
+).join("") || `<div class="ruta-vacio">No hay datos de la Ruta 2035 disponibles.</div>`; function filtrarRuta(cat) {
   let vis = 0; rutaCont.querySelectorAll(".ruta-card").forEach(el => {
     const ok = !cat || el.dataset.cat === cat; el.style.display = ok ? "" : "none"; if (ok) vis++; }); rutaChips.querySelectorAll(".ruta-chip").forEach(ch => ch.classList.toggle("on", ch.dataset.cat === cat)); rutaCount.textContent = "Mostrando " + vis + " de " + RUTA.destacados.length + " puntos de la ruta."; }
 rutaChips.addEventListener("click", e => {

@@ -124,7 +124,7 @@ details.seccion > summary { padding: 4px 0; }
   </div>
 
   <!-- 3. BANNER DE CARGA -->
-  <div class="tarjeta" id="dossier-estado" style="display:none">Cargando dossier del territorio…</div>
+  <div class="tarjeta" id="dossier-estado" style="display:none">Cargando el dossier del territorio…</div>
 
   <!-- 4. DOSSIER DEL TERRITORIO -->
   <section id="dossier" style="display:none">
@@ -485,7 +485,7 @@ let mapaNac = null; async function dibujarMapaNacional() {
   ]); document.getElementById("cont-nacional").textContent = pts.length + " estaciones de carga, " + ptsSolar.length + " plantas solares y " + ptsBess.length + " proyectos de almacenamiento en todo el país. Elige una región para ver su dossier."; }
 let mapaTerr = null; async function renderDossier(rcut, cut) {
   const dossier = document.getElementById("dossier"); const estado = document.getElementById("dossier-estado"); if (!rcut) { dossier.style.display = "none"; document.getElementById("card-nacional").style.display = ""; if (mapaNac) mapaNac.invalidateSize(); return; }
-  estado.style.display = ""; estado.textContent = "Cargando dossier del territorio…"; try { await cargarBundle(); } catch (err) { estado.textContent = "No se pudieron cargar los datos del dossier. Reintenta."; return; }
+  estado.style.display = ""; estado.textContent = "Cargando el dossier del territorio…"; try { await cargarBundle(); } catch (err) { estado.textContent = "No se pudieron cargar los datos del dossier. Reintenta."; return; }
   estado.style.display = "none"; dossier.style.display = ""; document.getElementById("card-nacional").style.display = "none"; const reg = D.regiones.find(r => r.rcut === rcut); const regNombre = reg ? reg.region : ((CENSO_REG[rcut] && CENSO_REG[rcut].region) || rcut); const com = cut ? COM_BY_CUT[String(cut)] : null; const nivelComuna = !!com; const ctx = { rcut, cut: cut ? String(cut) : null, com, regNombre, nivelComuna, filaReg: REG_ESTADO.filas.find(f => f.rcut === rcut) }; document.getElementById("dossier-titulo").textContent = nivelComuna ? com.comuna : regNombre; document.getElementById("dossier-sub").innerHTML = nivelComuna
     ? `Comuna · <a href="#" id="volver-region">${PW.esc(regNombre)}</a> ▸ ${PW.esc(com.comuna)}`
     : `Región · ${PW.esc(regNombre)}`; const vr = document.getElementById("volver-region"); if (vr) vr.addEventListener("click", e => { e.preventDefault(); seleccionar(rcut, null); }); llenarVeredicto(ctx); llenarFrescura(ctx); llenarEmov(ctx); llenarProyeccion(ctx); llenarMeta(ctx); llenarParqueTrend(ctx); llenarEnergia(ctx); llenarCartera(ctx); llenarPelp(ctx); llenarResiliencia(ctx); llenarCenso(ctx); llenarVivienda(ctx); llenarDistribuciones(ctx); llenarVulnerab(ctx); llenarMapa(ctx); document.getElementById("reco").innerHTML = construirRecos(ctx).map(r => `<li>${r}</li>`).join(""); const secComunas = document.getElementById("sec-comunas"); if (nivelComuna) { secComunas.style.display = "none"; }
@@ -560,7 +560,7 @@ function renderCortes() {
   }); document.getElementById("cortes-sub").textContent = sub + " Serie del territorio elegido (SEC, cliente-horas = clientes × horas sin energía)."; }
 
 function llenarCenso(ctx) {
-  const rec = ctx.nivelComuna ? CENSO_COM[ctx.cut] : CENSO_REG[ctx.rcut]; const el = document.getElementById("kpis-socio"); if (!rec) { el.innerHTML = '<p class="nota">Sin datos del Censo para este territorio.</p>'; document.getElementById("t-censo-mas").innerHTML = ""; document.getElementById("nota-socio").textContent = ""; return; }
+  const rec = ctx.nivelComuna ? CENSO_COM[ctx.cut] : CENSO_REG[ctx.rcut]; const el = document.getElementById("kpis-socio"); if (!rec) { el.innerHTML = '<p class="nota">No hay datos del Censo para este territorio.</p>'; document.getElementById("t-censo-mas").innerHTML = ""; document.getElementById("nota-socio").textContent = ""; return; }
   el.innerHTML = kpiHTML([
     [PW.fmt(rec.poblacion), "habitantes (Censo 2024)", PW.fmt(rec.edad_promedio, 1) + " años de edad promedio"],
     [PW.fmt(rec.pct_65_mas, 1) + "%", "de 65 años o más", "envejecimiento " + PW.fmt(rec.indice_envejecimiento, 0)],
@@ -571,7 +571,7 @@ function llenarCenso(ctx) {
   ]); document.getElementById("nota-socio").innerHTML = "Fuente: <a href=\"censo.html\">Censo 2024</a> (INE), por " + (ctx.nivelComuna ? "comuna" : "región") + "."; const filas = []; CENSO_GRUPOS.forEach(g => g.items.forEach(it => { const v = rec[it.k]; if (v != null) filas.push({ grupo: g.grupo, indicador: it.label, valor: PW.fmt(v, it.dec) + (it.suf || "") }); })); PW.tabla("t-censo-mas", [{ k: "grupo", titulo: "Grupo" }, { k: "indicador", titulo: "Indicador" }, { k: "valor", titulo: "Valor", fmt: v => v }], filas, { max: 60 }); }
 
 function llenarVivienda(ctx) {
-  const rec = ctx.nivelComuna ? CENSO_COM[ctx.cut] : CENSO_REG[ctx.rcut]; const ce = ctx.nivelComuna ? CENSOELEC_COM[ctx.cut] : null; const el = document.getElementById("kpis-vivienda"); if (!rec) { el.innerHTML = '<p class="nota">Sin datos.</p>'; return; }
+  const rec = ctx.nivelComuna ? CENSO_COM[ctx.cut] : CENSO_REG[ctx.rcut]; const ce = ctx.nivelComuna ? CENSOELEC_COM[ctx.cut] : null; const el = document.getElementById("kpis-vivienda"); if (!rec) { el.innerHTML = '<p class="nota">No hay datos para este territorio.</p>'; return; }
   el.innerHTML = kpiHTML([
     ce ? [PW.fmt(ce.pct_red, 1) + "%", "viviendas con electricidad de red", PW.fmt(ce.viviendas) + " viviendas"]
        : [PW.fmt(rec.pct_electricidad_red, 1) + "%", "viviendas con electricidad de red", ""],
@@ -623,7 +623,7 @@ function llenarVulnerab(ctx) {
       [PW.fmt(v.pilar_precio, 0), "pilar precio (25%)", "precio de la energía"],
       [PW.fmt(v.pilar_social, 0), "pilar social (35%)", "sin luz · hacinamiento · escolaridad · edad"],
     ]); tAltas.innerHTML = ""; } else {
-    const vr = VULN_REG[ctx.rcut]; if (!vr) { el.innerHTML = '<p class="nota">Sin datos.</p>'; tAltas.innerHTML = ""; return; }
+    const vr = VULN_REG[ctx.rcut]; if (!vr) { el.innerHTML = '<p class="nota">No hay datos para este territorio.</p>'; tAltas.innerHTML = ""; return; }
     el.innerHTML = kpiHTML([
       [PW.fmt(vr.indice, 1) + " / 100", "vulnerabilidad energética (región)", "promedio ponderado por población"],
       [vr.altas.length + " de " + vr.comunas.length, "comunas con índice ≥ 60", "vulnerabilidad alta" + (vr.sinCortes ? " · " + vr.sinCortes + (vr.sinCortes === 1 ? " comuna sin dato de cortes" : " comunas sin dato de cortes") : "")],

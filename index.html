@@ -113,7 +113,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </div>
 
   <h2 id="mi-auto">Vehículos</h2>
-  <div class="grid-modulos">
+  <div class="grid-modulos" data-busca="mi auto">
     <a class="modulo-card" href="tco.html">
       <h3>Costo total de propiedad</h3>
       <p>Lo que cuesta tener un vehículo eléctrico frente a uno a combustión en cinco años: compra, energía, mantención, seguro, permiso e impuesto verde.</p>
@@ -471,7 +471,7 @@ document.querySelectorAll(".modulo-card").forEach((card, i) => {
 (function () {
   const input = document.getElementById("busca-modulo"); const cont = document.getElementById("cont-modulos"); const cards = [...document.querySelectorAll(".modulo-card:not([data-destacado])")]; const norm = s => (s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase(); function filtrar() {
     const q = norm(input.value.trim()); let visibles = 0; cards.forEach(c => {
-      const ok = !q || norm(c.textContent).includes(q); c.style.display = ok ? "" : "none"; if (ok) visibles++; });
+      const ok = !q || norm(c.textContent + " " + (c.parentElement.dataset.busca || "")).includes(q); c.style.display = ok ? "" : "none"; if (ok) visibles++; });
     // La fila de entrada se esconde mientras haya consulta: es un atajo para quien no
     // sabe por donde empezar, y estorba a quien ya sabe que busca.
     { const _d = document.getElementById("grid-destacados"), _h = document.getElementById("empieza");
