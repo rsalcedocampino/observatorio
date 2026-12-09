@@ -198,6 +198,7 @@
   ICONOS["cargadores-importacion.html"] = IC('<path d="M8 3v5M16 3v5"/><rect x="6" y="8" width="12" height="7" rx="2"/><path d="M12 15v3"/><path d="M9 18h6"/>');
   ICONOS["curvas-de-carga.html"] = IC('<path d="M4 4v16h16"/><path d="M6 16c1.4-5 3-8 5-8h3c2 0 3.2 3 5 8"/>');
   ICONOS["pois.html"] = IC('<path d="M12 21s-6.5-5.6-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/><path d="M5 7h-2M19 7h2M5 15h-2"/>');
+  ICONOS["blog.html"] = IC('<path d="M5 4h11l3 3v13H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/>');
   // Iconos por ancla (auditoria 2026-12-06): las 4 opciones de tco.html llevaban el mismo icono de moneda.
   const ICONOS_ANCLA = {
     "tco.html#comparador": IC('<path d="M4 7h13M4 7l3-3M4 7l3 3M20 17H7M20 17l-3-3M20 17l-3 3"/>'),
@@ -533,6 +534,7 @@
     h.className = "pw";
     let nav = `<a href="index.html" class="${activa === "index.html" ? "activo" : ""}">Inicio</a>`;
     nav += `<a href="mapas.html" class="${activa === "mapas.html" ? "activo" : ""}">Mapas</a>`;
+    nav += `<a href="blog.html" class="${activa === "blog.html" ? "activo" : ""}">Blog</a>`;
     GRUPOS.forEach(([grupo, items]) => {
       // los items pueden traer ancla ("tco.html#solar"): el archivo base decide la pagina activa
       // y el ancla decide cual item del submenu se marca (pestañas dentro de una misma pagina)
