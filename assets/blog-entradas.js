@@ -22,14 +22,16 @@ window.PW_BLOG = [
       "El 2 de diciembre, pv magazine Latinoamérica informó que siete proyectos solares con almacenamiento obtuvieron aprobación ambiental en octubre. La noticia muestra cómo puede avanzar la cartera en una etapa previa a la construcción y a la entrada efectiva en operación.",
       "La cifra operativa es la que sirve para saber qué funciona hoy. La página bess-cortes.html la desglosa por estado y por región."
     ],
-    enlace: { url: "bess-cortes.html", texto: "Ver almacenamiento BESS y cortes" } },
+    enlace: { url: "bess-cortes.html", texto: "Ver almacenamiento BESS y cortes" },
+    imagen: { archivo: "entrada-02-almacenamiento-catastro.jpg", alt: "Hileras de contenedores azules de baterías junto a un campo solar, con el sol poniéndose tras las montañas", pie: "Ilustración generada para el Observatorio." } },
   { fecha: "2026-12-08", tipo: "noticia", titulo: "El registro SEC contabiliza 8.207 cargadores y 12.072 conectores",
     texto: [
       "A octubre de 2026, el registro oficial de la Superintendencia de Electricidad y Combustibles, consultado por el Observatorio a través del reporte EcoCarga, contabilizaba 4.876 instalaciones, 8.207 cargadores y 12.072 conectores, con 323,3 MW de potencia instalada declarada. Un cargador puede tener más de un conector, por lo que cada cifra responde a una pregunta distinta sobre la infraestructura. Desde el Observatorio, el registro oficial de carga sirve para dimensionar lo declarado por los operadores, mientras que la planificación de una recarga requiere consultar el estado operativo, la compatibilidad y la disponibilidad del punto en ese momento.",
       "El 3 de diciembre, InfoByData identificó 1.670 puntos de carga de acceso público en 690 ubicaciones al revisar el mapa de la SEC. El mapa cuenta puntos conectados a la plataforma, por lo que no es el mismo universo que el registro anual de la SEC.",
       "El 10 de noviembre, Diario Financiero informó que Copelec y Enel inauguraron en Chillán Viejo una estación para transporte pesado con diez puntos de carga, con hasta 600 kW de potencia en una sola unidad. El caso ilustra el valor de mirar la potencia junto con el número de puntos."
     ],
-    enlace: { url: "carga-registro-mapa.html#capacidad", texto: "Ver el registro oficial de carga" } },
+    enlace: { url: "carga-registro-mapa.html#capacidad", texto: "Ver el registro oficial de carga" },
+    imagen: { archivo: "entrada-03-registro-sec.jpg", alt: "Cargador de pared blanco con dos cables en el muro de una plaza con árboles, bancas y una fuente", pie: "Ilustración generada para el Observatorio." } },
   { fecha: "2026-12-08", tipo: "noticia", titulo: "CCS2 registra 22,9 vehículos importados por conector público",
     texto: [
       "En los 24 meses hasta octubre de 2026, el Observatorio registró 14.534 vehículos importados con CCS2 frente a 634 conectores públicos instalados, una razón de 22,9 vehículos por conector, frente a 1,7 en CHAdeMO. Para Tipo 2, el cruce contabilizó 15.928 vehículos y 1.468 conectores, con una cobertura general del 63,4 % de los eléctricos a batería e híbridos enchufables importados. La mayor presión relativa se observa en CCS2 dentro del universo medido, aunque el cruce de flota y conectores combina carga en corriente alterna y continua y deja abierta la pregunta por el uso efectivo en cada ubicación.",
@@ -43,26 +45,30 @@ window.PW_BLOG = [
       "El 7 de diciembre, InfoByData estimó que viajar de Santiago a La Serena en un EV con carga rápida costaba unos $27.200 en electricidad. El cálculo supone un precio de $440 por kWh y 470 km solo de ida, con un modelo específico. Ilustra cuánto pesa la tarifa de recarga en un trayecto concreto.",
       "El 2 de diciembre, Cooperativa informó que ENAP estimó una baja de $33,5 por litro para las gasolinas de 93 y 97 octanos desde el día siguiente. La variación ilustra por qué conviene actualizar el precio de la bencina al comparar el gasto por kilómetro."
     ],
-    enlace: { url: "tco.html", texto: "Comparar costo de uso" } },
+    enlace: { url: "tco.html", texto: "Comparar costo de uso" },
+    imagen: { archivo: "entrada-04-costo-uso-5-anos.jpg", alt: "Dos autos vistos desde atrás en una carretera entre cerros, uno blanco y uno gris", pie: "Ilustración generada para el Observatorio." } },
   { fecha: "2026-12-08", tipo: "noticia", titulo: "La bencina de 93 octanos presentó una brecha de $964 por litro entre estaciones",
     texto: [
       "Al 7 de diciembre de 2026, el Observatorio registró un promedio nacional de $1.560 por litro de bencina de 93 octanos entre las 1.790 estaciones con precio publicado en Bencina en Línea, de la Comisión Nacional de Energía. Los extremos del catálogo fueron $935 y $1.899 por litro, con una diferencia de $964. Desde el Observatorio, la comparación más útil para el gasto mensual se hace entre estaciones de la ruta habitual, usando el precio publicado en bomba como referencia para el gasto de cada carga de combustible.",
       "El 2 de diciembre, Cooperativa informó que ENAP estimó una disminución de $33,5 por litro para la gasolina de 93 octanos desde el día siguiente. La estimación aporta contexto al movimiento general del combustible, mientras que el valor al público se consulta por estación.",
       "El 3 de diciembre, Sur Viajes informó promedios de $1.513 en la Región Metropolitana y $1.664 en Aysén, según la CNE, entre las estaciones que habían actualizado sus precios hasta las 11:40. La comparación regional muestra por qué el promedio nacional puede alejarse del precio disponible en una ruta concreta."
     ],
-    enlace: { url: "combustible.html", texto: "Ver precios por estación" } },
+    enlace: { url: "combustible.html", texto: "Ver precios por estación" },
+    imagen: { archivo: "entrada-05-bencina-93.jpg", alt: "Estación de servicio al atardecer, con surtidores bajo una marquesina y montañas al fondo", pie: "Ilustración generada para el Observatorio." } },
   { fecha: "2026-12-08", tipo: "noticia", titulo: "La solar fotovoltaica lidera la potencia instalada del parque en operación",
     texto: [
       "El parque de generación del Observatorio, elaborado con datos del Coordinador Eléctrico Nacional y ACERA, suma 40.901 MW en centrales operativas, excluidas las baterías, con 13.676 MW solares fotovoltaicos y 12.208 MW térmicos. La solar encabeza el desglose por tecnología y, junto con la eólica, la hidráulica, la geotermia y la biomasa, integra el 70,2 % renovable de la capacidad en operación. Desde el Observatorio, ese liderazgo se mide en potencia instalada, mientras que el aporte efectivo depende de la energía generada en cada hora y del almacenamiento disponible para entregar después del atardecer parte de la producción solar diurna.",
       "El 2 de diciembre, pv magazine Latinoamérica informó que la CNE registró 13.122 MW fotovoltaicos en operación comercial al cierre de octubre. Es otro corte y otro criterio que el parque del Observatorio, por lo que las dos cifras no se suman ni se comparan directamente.",
       "La potencia dice cuánto puede entregar una central en un momento. La energía dice cuánto entrega en un período. Por eso la solar se lee junto con el almacenamiento."
     ],
-    enlace: { url: "generacion.html", texto: "Ver parque de generación" } },
+    enlace: { url: "generacion.html", texto: "Ver parque de generación" },
+    imagen: { archivo: "entrada-06-solar.jpg", alt: "Campo de paneles solares fotovoltaicos en un paisaje desértico, con cerros al fondo", pie: "Ilustración generada para el Observatorio." } },
   { fecha: "2026-12-08", tipo: "noticia", titulo: "Almacenamiento en operación, qué cuentan los 41 sistemas y los 59 proyectos",
     texto: [
       "Al 8 de diciembre, el parque de generación del Observatorio contabiliza 14.442 MWh en 41 sistemas operativos, de los cuales 29 son dedicados y 12 están instalados junto a plantas solares. El catastro BESS registra 59 proyectos en operación y 14.443 MWh, con una diferencia de 1 MWh. Desde el Observatorio, ambas cifras son válidas dentro de su metodología: los 41 corresponden a sistemas y los 59, a proyectos, por lo que cualquier comparación debe identificar la unidad de recuento y expresar por separado la capacidad de almacenamiento.",
       "El 23 de noviembre, el Coordinador Eléctrico Nacional comunicó la publicación de los informes de parámetros operacionales del sistema BESS Chaca, proyecto NUP 4359. El documento identifica el sistema y su número de proyecto, un ejemplo de las referencias que se usan para seguir una misma instalación.",
       "El 7 de diciembre, REDIMIN informó que las baterías cubrieron cerca de una quinta parte de la demanda eléctrica de las 20:00 horas entre septiembre y noviembre, según el Coordinador Eléctrico Nacional. Ese indicador describe el aporte en una hora concreta y complementa los recuentos de sistemas, proyectos y capacidad almacenada."
     ],
-    enlace: { url: "generacion.html", texto: "Ver parque de generación" } }
+    enlace: { url: "generacion.html", texto: "Ver parque de generación" },
+    imagen: { archivo: "entrada-07-almacenamiento-operacion.jpg", alt: "Contenedores blancos de almacenamiento junto a un campo solar, con torres de alta tensión al atardecer", pie: "Ilustración generada para el Observatorio." } }
 ];
