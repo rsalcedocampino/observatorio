@@ -1,1 +1,1 @@
-{"esquema":"ia-v1","id":"estado_conectores_ahora","nivel":"nacional","fecha_corte":"2026-12-09 09:28","filas":[{"nivel":"nacional","codigo":"CL","nombre":"Chile","periodo":"2026-12-09 09:28","valores":{"conectores_disponibles":1065,"conectores_con_estado":2499}}]}
+{"esquema":"ia-v1","id":"estado_conectores_ahora","nivel":"nacional","fecha_corte":"2026-12-09 10:45","filas":[{"nivel":"nacional","codigo":"CL","nombre":"Chile","periodo":"2026-12-09 10:45","valores":{"conectores_disponibles":1034,"conectores_con_estado":2499}}]}
