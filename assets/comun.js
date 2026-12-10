@@ -37,7 +37,7 @@
     ["Vehículos", [
       ["tco.html#comparador", "Comparar eléctrico vs combustión"],
       ["tco.html#recomendar", "Recomiéndame un eléctrico"],
-      ["tco.html#mi-vehiculo", "Cuánto ahorro desde mi auto actual"],
+      ["tco.html#mi-vehiculo", "Cuánto ahorro desde mi vehículo actual"],
       ["tco.html#solar", "Cargar con paneles solares"],
       ["costo.html", "Bencina vs enchufe en mi comuna"],
       ["combustible.html", "Precio de combustible por estación"],
@@ -53,7 +53,7 @@
       ["carga-registro-mapa.html", "Registro oficial de carga (SEC)"],
       ["operadores.html", "Ranking de operadores"],
       ["autonomia.html", "Tramos sin carga en ruta"],
-      ["conectores-red.html", "Conectores: autos que llegan vs red instalada"],
+      ["conectores-red.html", "Conectores: vehículos que llegan vs red instalada"],
       ["duales.html", "Bencineras con cargador"],
     ]],
     ["Mercado", [
@@ -67,7 +67,7 @@
       ["tco-buses.html", "Costo total de un bus urbano"],
       ["camiones.html", "Camiones y comerciales eléctricos"],
       ["motos-electricas.html", "Motos eléctricas"],
-      ["mercado-internacional.html", "Mercado Internacional"],
+      ["mercado-internacional.html", "Mercado internacional"],
       ["marcos-almacenamiento.html", "Marcos normativos de almacenamiento"],
     ]],
     ["Energía", [
@@ -100,7 +100,7 @@
       ["bodegaje.html", "Almacenamiento de baterías y sustancias peligrosas"],
     ]],
     ["Territorio", [
-      ["reporte-regional.html", "Reporte Regional"],
+      ["reporte-regional.html", "Reporte regional"],
       ["vulnerabilidad.html", "Vulnerabilidad energética"],
       ["censo.html", "Censo 2024 y proyección"],
       ["pois.html", "Puntos de interés y servicios"],
@@ -130,25 +130,25 @@
     "radar.html": IC('<path d="M3 15h18l-2 4H5z"/><path d="M7 15V9h4v6M11 9l6-3v9"/>'),
     "tracker.html": IC('<path d="M5 21V4"/><path d="M5 4h13l-2.5 3.5L18 11H5"/>'),
     "vehiculo.html": IC('<path d="M4 15l1.5-5.5C5.8 8.6 6.6 8 7.5 8h9c.9 0 1.7.6 2 1.5L20 15"/><rect x="3" y="14" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18.5" r="1.4"/><circle cx="16.5" cy="18.5" r="1.4"/>'),
-    "operadores.html": IC('<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>'),
+    "operadores.html": IC('<path d="M3 20h18"/><rect x="9" y="7" width="6" height="13"/><rect x="3" y="12" width="6" height="8"/><rect x="15" y="15" width="6" height="5"/>'),
     // clave de icono compartida, no una pagina: sitios.html se fusiono hace tiempo en
     // operadores.html. Se la nombra "_pin" para que no parezca una entrada de navegacion rota.
     "_pin": IC('<path d="M12 21s-6.5-5.6-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>'),
     "costo.html": IC('<circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M14.8 8.7c-.6-.9-1.6-1.4-2.8-1.4-1.7 0-3 .9-3 2.3 0 2.9 6 1.7 6 4.6 0 1.4-1.3 2.3-3 2.3-1.2 0-2.2-.5-2.8-1.4"/>'),
     "horas.html": IC('<circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2.5"/>'),
     "riesgo.html": IC('<path d="M12 3L2.5 20h19z"/><path d="M12 9.5v5M12 17.6v.4"/>'),
-    "baterias.html": IC('<rect x="3" y="8" width="16" height="10" rx="2"/><path d="M21 11.5v3M6.5 11l-1.5 3h3l-1.5 3"/>'),
+    "baterias.html": IC('<rect x="3" y="8" width="16" height="10" rx="2"/><path d="M21 11.5v3M8 13h6M11 10v6"/>'),
     "rescate.html": IC('<path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6z"/><path d="M12 8.5v5M9.5 11h5"/>'),
   };
   // paginas de cruces: reutilizan iconos afines
-  ICONOS["rotacion.html"] = ICONOS["radar.html"];
-  ICONOS["elasticidad.html"] = ICONOS["costo.html"];
-  ICONOS["buses.html"] = ICONOS["vehiculo.html"];
-  ICONOS["camiones.html"] = ICONOS["vehiculo.html"];
-  ICONOS["motos-electricas.html"] = ICONOS["vehiculo.html"];
+  ICONOS["rotacion.html"] = IC('<path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>');
+  ICONOS["elasticidad.html"] = IC('<path d="M4 4v16h16"/><path d="M7 7c2.5 6 6 8 12 9"/><circle cx="11" cy="12.6" r="1"/>');
+  ICONOS["buses.html"] = IC('<rect x="4" y="3.5" width="16" height="14" rx="2.5"/><path d="M4 10.5h16M8 17.5V20M16 17.5V20"/><circle cx="8" cy="14" r=".8"/><circle cx="16" cy="14" r=".8"/>');
+  ICONOS["camiones.html"] = IC('<path d="M2.5 6h11v10h-11z"/><path d="M13.5 9h4l3.5 3.5V16h-7.5z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>');
+  ICONOS["motos-electricas.html"] = IC('<circle cx="6" cy="16.5" r="3"/><circle cx="18" cy="16.5" r="3"/><path d="M6 16.5l3-6h5l4 6M14 10.5l-1-3h3M9 10.5H7"/>');
   ICONOS["padron-ev.html"] = ICONOS["vehiculo.html"];
-  ICONOS["especificaciones-ev.html"] = ICONOS["vehiculo.html"];
-  ICONOS["homologaciones.html"] = ICONOS["vehiculo.html"];
+  ICONOS["especificaciones-ev.html"] = IC('<path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/>');
+  ICONOS["homologaciones.html"] = IC('<circle cx="12" cy="10" r="6"/><path d="M9.5 10l2 2 3.5-3.5"/><path d="M8.5 15.5L7 21l5-2.5 5 2.5-1.5-5.5"/>');
   ICONOS["mercado-internacional.html"] = IC('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>');
   ICONOS["marcos-almacenamiento.html"] = IC('<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>');
   ICONOS["inversion.html"] = IC('<path d="M3 17l5-5 3 3 4-4.5"/><path d="M15 10.5h4v4"/><path d="M3 21h18"/>');
@@ -161,28 +161,28 @@
   ICONOS["vertimiento.html"] = IC('<path d="M2 20c4 0 4-7 7-7h6c3 0 3 7 7 7"/><path d="M9 13c0-4 1.5-6 3-6s3 2 3 6" stroke-dasharray="2 2"/>');
   ICONOS["combustible.html"] = IC('<path d="M5 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16H4"/><path d="M14 8h2.5a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 0 3 0V8l-2.5-2.5"/><path d="M7 8h5"/>');
   ICONOS["permisos.html"] = IC('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 15V9h3a2 2 0 0 1 0 4H8"/>');
-  ICONOS["duales.html"] = ICONOS["costo.html"];
-  ICONOS["ventas.html"] = ICONOS["radar.html"];
+  ICONOS["duales.html"] = IC('<path d="M5 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16H4"/><path d="M16.5 8l-2.5 4h3l-2.5 4"/>');
+  ICONOS["ventas.html"] = IC('<path d="M4 20v-7M10 20V9M16 20v-6M22 20H2"/><path d="M4 8l5-4 4 3 7-4"/>');
   ICONOS["autonomia.html"] = ICONOS["_pin"];
-  ICONOS["conectores-red.html"] = ICONOS["operadores.html"];
+  ICONOS["conectores-red.html"] = IC('<path d="M3 12h5M16 12h5"/><rect x="8" y="8" width="3" height="8" rx="1"/><rect x="13" y="8" width="3" height="8" rx="1"/>');
   ICONOS["tco.html"] = ICONOS["costo.html"];
-  ICONOS["tco-buses.html"] = ICONOS["tco.html"];
+  ICONOS["tco-buses.html"] = IC('<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>');
   ICONOS["resiliencia.html"] = ICONOS["riesgo.html"];
   ICONOS["probabilidad-cortes.html"] = ICONOS["riesgo.html"];
-  ICONOS["red-electrica.html"] = ICONOS["operadores.html"];
+  ICONOS["red-electrica.html"] = IC('<path d="M12 3l-4 18M12 3l4 18M9 9h6M8 15h8M10 6.5h4"/><path d="M3 9h5M16 9h5"/>');
   ICONOS["censo-electricidad.html"] = ICONOS["_pin"];
   ICONOS["normativa.html"] = IC('<path d="M12 3v18M5 21h14"/><path d="M5 7h14M7 7l-3 6h6zM17 7l-3 6h6z"/>');
   ICONOS["reporte-energetico.html"] = IC('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M12 10l-2 4h3l-1 4"/>');
   ICONOS["eficiencia-livianos-2025.html"] = IC('<path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.2"/><path d="M6.4 10.4l1.2 1.2M12 7.4v1.6M17.6 10.4l-1.2 1.2"/>');
-  ICONOS["bodegaje.html"] = ICONOS["normativa.html"];
-  ICONOS["acuerdo-electromovilidad.html"] = ICONOS["normativa.html"];
+  ICONOS["bodegaje.html"] = IC('<path d="M3 10l9-6 9 6v10H3z"/><path d="M8 20v-6h8v6M8 17h8"/>');
+  ICONOS["acuerdo-electromovilidad.html"] = IC('<path d="M8 3h7l4 4v11H8z"/><path d="M5 6v15h11"/><path d="M11 12l2 2 3-3.5"/>');
   ICONOS["seguros.html"] = IC('<path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6z"/><path d="M12 8v7M14.6 9.8c-.5-.7-1.4-1.2-2.6-1.2-1.4 0-2.5.8-2.5 1.9 0 2.4 5 1.4 5 3.8 0 1.1-1.1 1.9-2.5 1.9-1.2 0-2.1-.5-2.6-1.2"/>');
-  ICONOS["seguros-energia.html"] = ICONOS["seguros.html"];
-  ICONOS["vulnerabilidad.html"] = ICONOS["riesgo.html"];
-  ICONOS["bess-cortes.html"] = ICONOS["baterias.html"];
-  ICONOS["demanda-ev.html"] = ICONOS["operadores.html"];
+  ICONOS["seguros-energia.html"] = IC('<path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6z"/><path d="M12.8 7.5L9.5 12.5h3l-1 4 3.3-5h-3z"/>');
+  ICONOS["vulnerabilidad.html"] = IC('<path d="M3 11l9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M12 12.5v3.5M12 18.3v.2"/>');
+  ICONOS["bess-cortes.html"] = IC('<rect x="3" y="8" width="16" height="10" rx="2"/><path d="M21 11.5v3M6.5 11l-1.5 3h3l-1.5 3"/>');
+  ICONOS["demanda-ev.html"] = IC('<path d="M3 15l1.6-5A2 2 0 0 1 6.5 8h11a2 2 0 0 1 1.9 1.8L21 15v3H3z"/><path d="M12.7 9.5L10 13h3l-.7 3 3-3.8h-3z"/>');
   ICONOS["demanda-sen.html"] = IC('<path d="M4 4v16h16"/><path d="M7 15c1.6 0 2-6 4-6s2 6 4 6 2.2-8 4.5-8"/>');
-  ICONOS["pelp.html"] = ICONOS["tracker.html"];
+  ICONOS["pelp.html"] = IC('<path d="M3 18c4-9 7 2 10-5s5-5 8-8"/><circle cx="3.5" cy="18" r="1.3"/><circle cx="21" cy="5" r="1.3"/>');
   ICONOS["integracion.html"] = IC('<path d="M6 3v6a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3v6"/><circle cx="6" cy="3" r="1.6"/><circle cx="18" cy="21" r="1.6"/><circle cx="18" cy="9" r="1.6"/><circle cx="6" cy="15" r="1.6"/>');
   ICONOS["concentracion.html"] = IC('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>');
   ICONOS["grupoauto.html"] = IC('<circle cx="12" cy="6" r="2.6"/><circle cx="6" cy="17" r="2.6"/><circle cx="18" cy="17" r="2.6"/><path d="M12 8.5v3.5M12 12l-4.4 2.8M12 12l4.4 2.8"/>');
@@ -532,9 +532,9 @@
   function montarNav(activa) {
     const h = document.createElement("header");
     h.className = "pw";
-    let nav = `<a href="index.html" class="${activa === "index.html" ? "activo" : ""}">Inicio</a>`;
-    nav += `<a href="mapas.html" class="${activa === "mapas.html" ? "activo" : ""}">Mapas</a>`;
-    nav += `<a href="blog.html" class="${activa === "blog.html" ? "activo" : ""}">Blog</a>`;
+    let nav = `<a href="index.html" class="${activa === "index.html" ? "activo" : ""}"${activa === "index.html" ? ' aria-current="page"' : ""}>Inicio</a>`;
+    nav += `<a href="mapas.html" class="${activa === "mapas.html" ? "activo" : ""}"${activa === "mapas.html" ? ' aria-current="page"' : ""}>Mapas</a>`;
+    nav += `<a href="blog.html" class="${activa === "blog.html" ? "activo" : ""}"${activa === "blog.html" ? ' aria-current="page"' : ""}>Blog</a>`;
     GRUPOS.forEach(([grupo, items]) => {
       // los items pueden traer ancla ("tco.html#solar"): el archivo base decide la pagina activa
       // y el ancla decide cual item del submenu se marca (pestañas dentro de una misma pagina)
@@ -543,7 +543,7 @@
         const [fb, fh] = f.split("#");
         const on = fb === activa && (!fh || "#" + fh === location.hash);
         const ic = icono(f);
-        return `<a href="${f}" class="${on ? "activo" : ""}">${ic ? `<span class="ic">${ic}</span>` : ""}${t}</a>`;
+        return `<a href="${f}" class="${on ? "activo" : ""}"${on ? ' aria-current="page"' : ""}>${ic ? `<span class="ic">${ic}</span>` : ""}${t}</a>`;
       }).join("");
       nav += `<div class="nav-grupo"><a class="${contiene ? "activo" : ""}" tabindex="0">${grupo}</a><div class="submenu">${sub}</div></div>`;
     });
