@@ -60,6 +60,13 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <p class="nota" id="cont-sub"></p>
   </div>
 
+  <div class="tarjeta" id="sec-inventario" hidden>
+    <h2 style="margin-top:0">Inventario de subestaciones del Coordinador</h2>
+    <p class="nota" id="nota-inventario"></p>
+    <div id="t-inventario"></div>
+    <p class="nota" id="cont-inventario"></p>
+  </div>
+
   <div class="tarjeta">
     <h2 style="margin-top:0">Transmisión por región</h2>
     <p class="nota">Líneas de transmisión que tocan cada región, por rango de tensión (fuente:
@@ -96,6 +103,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </div>
 </main>
 <script>document.write('<script src="data/c_redelec.js?v='+_pwv+'"><\/script>')</script>
+<script>document.write('<script src="data/c_subestaciones_inv.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/geo_lineas.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/c_transmision_region.js?v='+_pwv+'"><\/script>')</script>
 <script src="assets/comun.js?v=261208c"></script>
@@ -136,6 +144,47 @@ function popupSub(s) {
     fila("Estado", PW.estadoProyecto(s.est)) +
     PW.waze(s.lat, s.lon) +
     `</div>`; }
+// Inventario de InfoTecnica del Coordinador: capa opcional (apagada) en el mapa y tabla debajo. Sigue el filtro
+// de territorio y el buscador; no trae tension, asi que el filtro de kV no la toca.
+const INV = (window.PW_DATA.c_subestaciones_inv || {}); const invFilas = INV.filas || []; function invFiltradas(q) {
+  return invFilas.filter(s =>
+    (!filtroTerr.rcut || s.rcut === filtroTerr.rcut) &&
+    (!filtroTerr.com || s.com === filtroTerr.com) &&
+    (!q || norm(s.n).includes(q) || norm(s.prop).includes(q))); }
+function popupInv(s) {
+  const fila = (etq, val) => val ? `<div class="pop-linea"><span>${etq}</span><div>${val}</div></div>` : ""; const n = v => (v ? PW.fmt(v) : null); const trafos = [s.t2 ? PW.fmt(s.t2) + " de dos devanados" : "", s.t3 ? PW.fmt(s.t3) + " de tres devanados" : ""].filter(Boolean).join(", "); return `<div class="pop-est">` +
+    `<div class="pop-titulo">${PW.esc(s.n)}</div>` +
+    `<div class="pop-sub">${PW.esc(s.com || "Sin comuna")} · inventario del Coordinador</div>` +
+    fila("Propietario", s.prop ? PW.esc(s.prop) : null) +
+    fila("Potencia de transformación", s.mva ? PW.fmt(s.mva, 1) + " MVA" : null) +
+    fila("Transformadores", trafos) +
+    fila("Barras", n(s.ba)) + fila("Paños", n(s.pa)) + fila("Celdas", n(s.ce)) +
+    fila("Medidores", n(s.me)) + fila("Bancos", n(s.bn)) + fila("Transformadores de corriente", n(s.tc)) +
+    fila("Servicios auxiliares", n(s.sa)) + fila("Zigzag", n(s.zz)) + fila("Intercomunicadores", n(s.ic)) +
+    fila("Instalaciones de cliente", n(s.cl)) +
+    PW.waze(s.lat, s.lon) +
+    `</div>`; }
+function capaInventario(q) {
+  if (!invFilas.length) return []; const ptsInv = invFiltradas(q).filter(s => s.lat != null).map(s => ({
+    lat: s.lat, lon: s.lon, r: 5, color: PW.color("--s5"),
+    tip: s.n + (s.mva ? " — " + PW.fmt(s.mva, 1) + " MVA" : ""),
+    popup: popupInv(s),
+  })); return [{ nombre: "Inventario del Coordinador", puntos: ptsInv, visible: false, color: PW.color("--s5") }]; }
+function pintarInventario(q) {
+  if (!invFilas.length) return; const sel = invFiltradas(q); document.getElementById("sec-inventario").hidden = false; document.getElementById("nota-inventario").textContent =
+    INV.fuente + " " + INV.nota + " Corte del " + (INV.generado || "").slice(0, 10) + ". En el mapa es la capa «Inventario del Coordinador» del selector de capas."; PW.tabla("t-inventario", [
+    { k: "n", titulo: "Subestación" },
+    { k: "prop", titulo: "Propietario" },
+    { k: "com", titulo: "Comuna" },
+    { k: "mva", titulo: "MVA", num: true, fmt: v => (v ? PW.fmt(v, 1) : "") },
+    { k: "trafos", titulo: "Transformadores", num: true },
+    { k: "ba", titulo: "Barras", num: true },
+    { k: "pa", titulo: "Paños", num: true },
+    { k: "me", titulo: "Medidores", num: true },
+    { k: "mapa", titulo: "En el mapa" },
+  ], sel.map(s => ({ ...s, mva: s.mva || 0, trafos: s.t2 + s.t3, mapa: s.lat != null ? "Sí" : (s.rev ? "Coordenada en revisión" : "Sin coordenada") })), { max: 25, orden: "mva" }); const sinPunto = sel.filter(s => s.lat == null).length; document.getElementById("cont-inventario").textContent =
+    PW.fmt(sel.length) + " subestaciones de " + PW.fmt(invFilas.length) + " · " + PW.fmt(Math.round(sel.reduce((a, s) => a + (s.mva || 0), 0))) + " MVA de transformación" +
+    (sinPunto ? " · " + PW.fmt(sinPunto) + " sin punto en el mapa (sin coordenada válida o con coordenada en revisión)." : "."); }
 let filtroTerr = { rcut: null, com: null }; async function pintarSub() {
   if (filtroTerr.com && !cutDeComuna) { await PW.cargarGeoComunas(); construirCutDeComuna(); }
   const kvMin = +document.getElementById("f-kv").value || 0; const q = norm(document.getElementById("f-busca-sub").value.trim()); const sel = D.subestaciones.filter(s =>
@@ -151,7 +200,7 @@ let filtroTerr = { rcut: null, com: null }; async function pintarSub() {
     popup: popupSub(s),
   })); if (mapaSub) { mapaSub.remove(); mapaSub = null; }
   mapaSub = PW.mapa("mapa-sub", {
-    capas: [{ nombre: "Subestaciones", puntos: pts }],
+    capas: [{ nombre: "Subestaciones", puntos: pts }].concat(capaInventario(q)),
     centro: [-35.5, -71.5], zoom: 5, alto: 460,
   }); if (mapaSub && pts.length && (filtroTerr.rcut || filtroTerr.com)) {
     mapaSub.fitBounds(L.latLngBounds(pts.map(p => [p.lat, p.lon])).pad(0.2), { animate: false }); }
@@ -188,7 +237,7 @@ let filtroTerr = { rcut: null, com: null }; async function pintarSub() {
     PW.fmt(pts.length) + " subestaciones de " + PW.fmt(D.subestaciones.length) +
     " · " + PW.fmt(Math.round(mvaTot)) + " MVA" + (sinMva ? " (" + PW.fmt(sinMva) + " sin capacidad informada)" : "") +
     " · " + troncal + " troncales (220 kV+)" +
-    (window.PW_DATA.geo_lineas ? " · trazados de líneas y ductos en el selector de capas (arriba a la derecha)." : "."); }
+    (window.PW_DATA.geo_lineas ? " · trazados de líneas y ductos en el selector de capas (arriba a la derecha)." : "."); pintarInventario(q); }
 PW.filtrosTerritorio("filtros-mapa",
   D.subestaciones.map(s => ({ rcut: s.rcut, reg: s.rcut, com: s.com })).map(x => ({
     ...x, reg: (D.conexion_regiones.find(r => r.rcut === x.rcut) || {}).region || x.rcut,
@@ -202,6 +251,7 @@ PW.leyendaMapa("ley-sub", [
   ["Menos de 66 kV", PW.color("--s3")],
   ["Sin dato de tensión", PW.color("--ink-3")],
   ["Tamaño = capacidad (MVA)", PW.color("--ink-3")],
+  ["Inventario del Coordinador (capa opcional)", PW.color("--s5")],
 ]); PW.tabla("t-conexion", [
   { k: "region", titulo: "Región" },
   { k: "estaciones", titulo: "Estaciones de carga", num: true },
