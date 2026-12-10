@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Compara el costo real de un vehículo eléctrico frente a uno a combustión: compra, energía, mantención, seguro, permiso de circulación e impuesto verde.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261208c">
+<link rel="stylesheet" href="assets/estilo.css?v=261210a">
 <style>
 .pestanas { display: flex; gap: 2px; flex-wrap: wrap; margin: 16px 0 4px; border-bottom: 1px solid var(--border); }
 .pestanas button { background: none; border: 0; padding: 8px 14px; font: inherit; color: var(--ink-2); cursor: pointer; border-radius: 8px 8px 0 0; border-bottom: 2px solid transparent; margin-bottom: -1px; }
@@ -198,7 +198,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </main>
 
 <script>document.write('<script src="data/c_tco.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261208c"></script>
+<script src="assets/comun.js?v=261210a"></script>
 <script>document.write('<script src="assets/franja-macro.js?v='+_pwv+'"><\/script>')</script>
 <script>
 PW.montarNav("tco.html"); let D = PW_DATA.c_tco; let V = D.v, P0 = D.p, E0 = D.e; const g = id => document.getElementById(id); // [MILES] los campos de dinero (clase "miles") son type=text y muestran puntos de miles; // numIn les quita los puntos antes de parsear (los campos con decimales, p.ej. km/kWh, NO llevan la clase).
@@ -406,7 +406,7 @@ BUILD["recomendar"] = function () {
       { k: "tcoN", titulo: "TCO " + P.ny + " años", num: true, fmt: PW.clp },
       { k: "porkm", titulo: "Costo/km", num: true, fmt: PW.clp },
       { k: "puntaje", titulo: "Puntaje", num: true, fmt: v => PW.fmt(v) },
-      { k: "eu", titulo: "Etiqueta oficial", fmt: v => v ? `<a href="${PW.esc(v)}" target="_blank" rel="noopener">ver</a>` : "—" },
+      { k: "eu", titulo: "Etiqueta oficial", fmt: v => v ? `<a href="${PW.esc(v)}" target="_blank" rel="noopener">Ver etiqueta</a>` : "—" },
     ]; if (tRc) tRc.actualizar(filas, cols); else tRc = PW.tabla("t-rc", cols, filas, { orden: "anio", asc: false, max: 150 }); }; ["rc-pmax", "rc-km", "rc-kwh", "rc-ny"].forEach(id => g(id).addEventListener("input", render)); ["rc-uso", "rc-cb", "rc-anio"].forEach(id => g(id).addEventListener("change", render)); DRAW["recomendar"] = render; render(); }; // ================= 4. SIMULADOR SOLAR =================
 BUILD["solar"] = function () {
   let ev = null, tSo = null; const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]; const ESTAC = [1.25, 1.18, 1.02, 0.85, 0.68, 0.6, 0.66, 0.8, 0.98, 1.14, 1.24, 1.3]; // perfil relativo de sol
