@@ -57,20 +57,6 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <div id="ch-parque"></div>
   </div>
 
-  <div class="tarjeta" id="tarjeta-proy">
-    <h2>Proyección 2025 <span class="pill" style="background:var(--warning);color:#1a1a1a;border-color:transparent">ESTIMACIÓN</span></h2>
-    <div class="aviso-borrador" id="aviso-proy">No es dato oficial. El INE aún no publica 2025
-    (último año oficial: <span id="proy-ano-base"></span>); esta es una estimación de trabajo
-    basada en la tendencia del parque y en las ventas de vehículos electrificados de 2025. Se
-    reemplaza por la cifra real apenas el INE la publique.</div>
-    <div class="capas-panel" id="proy-chips"></div>
-    <div class="filtros"><label>Región <select id="proy-region"></select></label></div>
-    <div id="proy-chart"></div>
-    <div class="leyenda" id="proy-leyenda"></div>
-      <p class="nota" id="proy-ajuste"></p>
-    <p class="nota" id="proy-metodo"></p>
-  </div>
-
   <div class="tarjeta" id="tarjeta-sim2026">
     <h2>Simulación 2026: la flota eléctrica <span class="pill" style="background:var(--warning);color:#1a1a1a;border-color:transparent">SIMULACIÓN</span></h2>
     <div class="aviso-borrador" id="sim26-aviso"></div>
@@ -113,89 +99,42 @@ g("ano-ult").textContent = T.ano; g("ano-reg").textContent = T.ano; g("ano-tipo"
   labels,
   series: [{ nombre: "Parque motorizado", valores: S.map(x => x.motorizados) }],
   fmtY: v => (v >= 1e6 ? PW.fmt(v / 1e6, 1) + " M" : PW.fmt(Math.round(v))),
-}); // ---------- Proyección 2025 (ESTIMACIÓN) ----------
-// Insumo de la sesión "Permisos de Circulación" (CAMBIOS 558): metodo, backtest y reconciliacion
-// (suma de regiones = nacional, salvo "no motorizados" que la fuente regional no desglosa)
-// documentados en Permisos de Circulacion\proyeccion\README.md, ya verificados antes de integrar.
-// Grafico propio (no PW.lineas): necesita un abanico de 3 escenarios punteados desde el ultimo
-// dato real hasta 2025, toggleables por separado -- PW.lineas() no tiene ese patron y agregarlo
-// ahi por un solo modulo no valia la pena; se porto el SVG ya armado y probado del insumo.
-(function () {
-  const PY = D.proyeccion; const aviso = g("aviso-proy"); if (!PY) {
-    aviso.innerHTML = "Falta el insumo de proyección " +
-      "(<code>Permisos de Circulacion\\proyeccion\\permisos_proy.js</code>) al generar los datos. " +
-      "Ver CAMBIOS (558)."; return; }
-  g("proy-ano-base").textContent = PY.anioBase; const ESC_COLOR = { baja: "--s4", central: "--s1", alta: "--s6" }; const ESC_NOMBRE = { baja: "Baja", central: "Central", alta: "Alta" }; const escOn = new Set(["baja", "central", "alta"]); const XMIN = 2008, XMAX = 2025; const selReg = g("proy-region"); selReg.innerHTML = '<option value="">Nacional (total)</option>' +
-    PY.orden.map(r => `<option value="${PW.esc(r)}">${PW.esc(r)}</option>`).join(""); g("proy-chips").innerHTML = Object.keys(ESC_COLOR).map(e =>
-    `<span class="capa-chip on" data-esc="${e}" style="--c:${PW.color(ESC_COLOR[e])}">` +
-    `<span class="dot"></span>${ESC_NOMBRE[e]} ${PY.growth[e]}</span>`).join(""); g("proy-chips").querySelectorAll(".capa-chip").forEach(chip => chip.addEventListener("click", () => {
-    const e = chip.dataset.esc; if (escOn.has(e)) { escOn.delete(e); chip.classList.replace("on", "off"); }
-    else { escOn.add(e); chip.classList.replace("off", "on"); }
-    pintarProyeccion(); })); selReg.addEventListener("change", pintarProyeccion); function niceCeil(x) {
-    const p = Math.pow(10, Math.floor(Math.log10(x))); const n = x / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
-  function panelSVG(o) {
-    const sx = a => o.x + (a - XMIN) / (XMAX - XMIN) * o.w; const sy = v => o.y + o.h - v / o.ymax * o.h; const fmt = o.ymax >= 1e6 ? (v => PW.fmt(v / 1e6, 1) + " M") : o.ymax >= 1e3 ? (v => (v / 1e3).toFixed(0) + "k") : (v => "" + Math.round(v)); let s = `<text x="${o.x}" y="${o.y - 11}" font-size="14" font-weight="700" fill="${PW.color("--ink-1")}">${PW.esc(o.title)}</text>`; for (let i = 0; i <= 5; i++) {
-      const v = o.ymax * i / 5, yy = sy(v); s += `<line x1="${o.x}" y1="${yy.toFixed(1)}" x2="${o.x + o.w}" y2="${yy.toFixed(1)}" stroke="${PW.color("--grid")}"/>`; s += `<text x="${o.x - 8}" y="${(yy + 4).toFixed(1)}" font-size="10.5" fill="${PW.color("--ink-3")}" text-anchor="end">${fmt(v)}</text>`; }
-    for (let a = XMIN; a <= XMAX; a++) if (a % 2 === 0 || a === XMAX)
-      s += `<text x="${sx(a).toFixed(1)}" y="${o.y + o.h + 16}" font-size="10" fill="${PW.color("--ink-3")}" text-anchor="middle">${a}</text>`; s += `<polyline points="${o.serie.map(([a, v]) => sx(a).toFixed(1) + "," + sy(v).toFixed(1)).join(" ")}" fill="none" stroke="${PW.color("--ink-2")}" stroke-width="2.4"/>`; o.serie.forEach(([a, v]) => s += `<circle cx="${sx(a).toFixed(1)}" cy="${sy(v).toFixed(1)}" r="2.3" fill="${PW.color("--ink-2")}"/>`); const [la, lv0] = o.serie[o.serie.length - 1], xa = sx(la), xb = sx(XMAX); const lv = o.ancla != null ? o.ancla : lv0; if (o.ancla != null && o.ancla !== lv0) {
-      s += `<circle cx="${xa.toFixed(1)}" cy="${sy(lv).toFixed(1)}" r="4" fill="${PW.color("--surface-1")}" stroke="${PW.color("--ink-1")}" stroke-width="1.8"/>`;
-      s += `<text x="${(xa - 8).toFixed(1)}" y="${(sy(lv) + 16).toFixed(1)}" font-size="10.5" fill="${PW.color("--ink-2")}" text-anchor="end">${la} ajustado ${PW.fmt(lv)}</text>`; } escOn.forEach(e => {
-      const v = o.proj[e], c = PW.color(ESC_COLOR[e]); s += `<line x1="${xa.toFixed(1)}" y1="${sy(lv).toFixed(1)}" x2="${xb.toFixed(1)}" y2="${sy(v).toFixed(1)}" stroke="${c}" stroke-width="2.2" stroke-dasharray="6 4"/>`; s += `<circle cx="${xb.toFixed(1)}" cy="${sy(v).toFixed(1)}" r="4.5" fill="${c}" stroke="${PW.color("--surface-1")}" stroke-width="1.5"/>`; }); return s; }
-  function pintarProyeccion() {
-    const v = selReg.value, esNac = !v; const Dp = esNac ? PY.nacional : PY.regiones[v]; const nom = esNac ? "Nacional" : v; const m1 = esNac ? "Parque total" : "Motorizados"; const ymax1 = niceCeil(Math.max(...Dp.serie1.map(p => p[1]).concat(Object.values(Dp.band1))) * 1.05); const ymax2 = niceCeil(Math.max(...Dp.serie2.map(p => p[1]).concat(Object.values(Dp.band2))) * 1.05); g("proy-chart").innerHTML = `<svg viewBox="0 0 920 600">` +
-      panelSVG({ x: 74, y: 52, w: 780, h: 200, ymax: ymax1, serie: Dp.serie1, proj: Dp.band1, title: m1 + " — " + nom }) +
-      panelSVG({ x: 74, y: 360, w: 780, h: 200, ymax: ymax2, serie: Dp.serie2, proj: Dp.band2, title: "Eléctricos e híbridos — " + nom,
-        ancla: (!esNac && Dp.elecExceso) ? Dp.elec2024Ajustado : null }) +
-      `</svg>`; { const na = g("proy-ajuste"); if (na) na.innerHTML = (!esNac && Dp.elecExceso) ? "En " + PW.esc(nom) + " el INE registra " + PW.fmt(Dp.serie2[Dp.serie2.length - 1][1]) +
-        " eléctricos e híbridos en " + Dp.serie2[Dp.serie2.length - 1][0] + ", pero " + PW.fmt(Dp.elecExceso) + " son inscripciones atípicas (probablemente de flotas; causa no verificada). " +
-        "La proyección parte de la base ajustada, " + PW.fmt(Dp.elec2024Ajustado) + " (punto hueco), y esas inscripciones se cuentan en una línea nacional aparte" +
-        (PY.flotaAtipicas ? " (" + PW.fmt(PY.flotaAtipicas.electrico_2024) + " en todo el país; [SUPUESTO] constantes en 2025)" : "") + "." : ""; } g("proy-leyenda").innerHTML = [...escOn].map(e =>
-      `<span style="--c:${PW.color(ESC_COLOR[e])}">${ESC_NOMBRE[e]} ${PY.growth[e]}: ` +
-      `${m1} ${PW.fmt(Dp.band1[e])} · Eléctrico e híbrido ${PW.fmt(Dp.band2[e])}</span>`).join("") ||
-      `<span>Selecciona un escenario.</span>`; }
-  // El metodo de la columna electrica lo declara el insumo de #23 (`metodoElectrico`) desde su
-  // recalibracion; sin esa clave queda el texto del metodo anterior (captura 0,80-1,00).
-  const _base = "Método: total del parque por tendencia (crecimiento central " + PY.growth.central + "; banda " +
-    PY.growth.baja + " / " + PY.growth.alta + "). ";
-  const _reg = "Por región, Nacional muestra el parque total; cada región muestra motorizados (la fuente regional " +
-    "no desglosa no motorizados).";
-  g("proy-metodo").textContent = PY.metodoElectrico
-    ? _base + PY.metodoElectrico.trim() + " " + _reg
-    : _base + "Columna eléctrica e híbrida anclada en las ventas de electrificados 2025 con tasa de captura histórica " +
-      "(0,80–1,00). " + _reg + " Cuando el INE publique 2025, esta sección se reemplaza por el dato real."; pintarProyeccion(); })();
+}); 
 // ---------- Simulación 2026: flota eléctrica (SIMULACIÓN, no dato oficial) ----------
-// Insumo de #23 (D.proyeccion.sim2026, CAMBIOS 3015): simulación de la flota eléctrica e híbrida
-// 2026 desde las ventas ANAC y los ingresos de importación (Aduana). Es SOLO el eléctrico y NO se
-// mezcla con la proyección 2025 de arriba (parque total y su banda). Contrato y unidades en
-// Permisos de Circulacion\proyeccion\README.md. Si falta la clave, la tarjeta se oculta sola.
+// Insumo de la sesión "Permisos de Circulación" (D.proyeccion.sim2026). Historia REAL del INE 2008-2025 (línea sólida) y la
+// simulación del cierre 2026 (punteada, solo 2025 -> 2026) desde las ventas ANAC y los ingresos de
+// importación (Aduana), calibrada contra el salto real 2024 -> 2025. Es SOLO el eléctrico e híbrido.
+// Contrato y unidades en Permisos de Circulacion\proyeccion\README.md. Si falta la clave, la tarjeta
+// se oculta sola. La estimación que hubo para 2025 (Z.proy2025) no se muestra: decisión del usuario
+// del 2026-12-10 (la página lleva el dato real hasta 2025 y la simulación 2026).
 (function () {
   const Z = (D.proyeccion || {}).sim2026, card = g("tarjeta-sim2026");
-  if (!Z) { if (card) card.style.display = "none"; return; }
+  if (!Z || Z.real2025 == null) { if (card) card.style.display = "none"; return; }
   const serie = Z.serieElec || [];
-  const base = Z.base2024, cen2025 = Z.ref2025.central, aMes = Z.aMesUltimo.central, cierre = Z.cierre.central;
+  const base = Z.base2024, real2025 = Z.real2025, aMes = Z.aMesUltimo.central, cierre = Z.cierre.central;
   const mesNom = Z.mesUltimoNombre || ("mes " + Z.mesUltimo);
   g("sim26-aviso").innerHTML =
-    "<b>Es una simulación</b>, no dato oficial ni el parque del INE. Combina las <b>ventas de " +
-    "vehículos electrificados</b> (ANAC) y los <b>ingresos por importación</b> (Aduana), y proyecta " +
-    "el cierre de 2026 con el crecimiento observado este año (alrededor de " + PW.esc(Z.crecimientoYoY) +
-    " interanual). Es <b>solo la flota eléctrica e híbrida</b>: no se mezcla con la proyección 2025 " +
-    "de arriba, que estima el parque total y su banda.";
+    "<b>Es una simulación</b> solo para <b>2026</b>, no dato oficial ni el parque del INE. La historia " +
+    "hasta <b>2025 es dato real del INE</b>; 2026 se proyecta con las <b>ventas de vehículos " +
+    "electrificados</b> (ANAC) y los <b>ingresos por importación</b> (Aduana), con el crecimiento " +
+    "interanual observado (alrededor de " + PW.esc(Z.crecimientoYoY) + "). Es <b>solo la flota " +
+    "eléctrica e híbrida</b>, no el parque total.";
   g("sim26-cards").innerHTML = [
-    [PW.fmt(base), "eléctricos e híbridos en 2024", "último dato real del INE"],
-    [PW.fmt(cen2025), "proyección 2025", "estimación del padrón (central)"],
+    [PW.fmt(base), "eléctricos e híbridos en 2024", "dato real del INE"],
+    [PW.fmt(real2025), "eléctricos e híbridos en 2025", "último dato real del INE"],
     [PW.fmt(aMes), "a " + mesNom + " de 2026", "con ventas reales del año"],
     [PW.fmt(cierre), "cierre 2026 estimado", "proyectando noviembre y diciembre"],
   ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join("");
-  // Grafico: historia real del INE (linea solida, 2008-2024) y la simulacion 2026 como serie aparte
+  // Grafico: historia real del INE (linea solida, 2008-2025) y la simulacion 2026 como serie aparte
   // y punteada que arranca del ultimo dato real; asi no se confunde lo real con lo simulado.
   const anios = serie.map(p => p[0]).concat([2025, 2026]);
-  const real = serie.map(p => p[1]).concat([null, null]);
-  const sim = serie.map(() => null); sim[sim.length - 1] = base; sim.push(cen2025, cierre);
+  const real = serie.map(p => p[1]).concat([real2025, null]);
+  const sim = serie.map(() => null); sim.push(real2025, cierre);
   PW.lineas("sim26-chart", {
     labels: anios.map(String),
     series: [
       { nombre: "Registro INE (real)", valores: real, color: PW.color("--ink-2"), bordesEstructurales: true },
-      { nombre: "Simulación (cierre)", valores: sim, color: PW.color("--s1"), dash: true, bordesEstructurales: true },
+      { nombre: "Simulación (cierre 2026)", valores: sim, color: PW.color("--s1"), dash: true, bordesEstructurales: true },
     ],
     fmtY: v => PW.fmt(Math.round(v)),
   });
@@ -209,7 +148,7 @@ g("ano-ult").textContent = T.ano; g("ano-reg").textContent = T.ano; g("ano-tipo"
   ];
   const filasSim = [
     { hito: "2024 (real, INE)", baja: null, central: base, alta: null },
-    { hito: "2025 (proyección padrón)", baja: Z.ref2025.baja, central: Z.ref2025.central, alta: Z.ref2025.alta },
+    { hito: "2025 (real, INE)", baja: null, central: real2025, alta: null },
     { hito: "2026 a " + mesNom + " (ventas reales)", baja: Z.aMesUltimo.baja, central: Z.aMesUltimo.central, alta: Z.aMesUltimo.alta },
     { hito: "2026 cierre estimado", baja: Z.cierre.baja, central: Z.cierre.central, alta: Z.cierre.alta },
   ];
