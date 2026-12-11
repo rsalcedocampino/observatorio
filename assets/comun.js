@@ -903,7 +903,7 @@
     const wrap = document.createElement("div");
     wrap.className = "chart-wrap";
     el.appendChild(wrap);
-    const W = el.clientWidth || 640, H = cfg.alto || 260;
+    const W = el.clientWidth || 640, H = cfg.alto || (W >= 900 ? 340 : 260);   // PC ancho: mas alto, no franja baja
     const m = { t: 14, r: 12, b: 26, l: 52 };
     const labels = cfg.labels, series = cfg.series;
     const todos = series.flatMap(s => s.valores).filter(v => v != null);
@@ -1928,7 +1928,7 @@
     // [CONTROLES] un solo selector: capas base (Mapa/Satélite/Relieve/Calles) siempre
     // disponibles como radios, mas los overlays de puntos/lineas como checkboxes si hay.
     const overlays = (!cfg.sinSelector && Object.keys(control).length > 1) ? control : null;
-    L.control.layers(bases, overlays, { collapsed: !overlays }).addTo(m);
+    L.control.layers(bases, overlays, { collapsed: !overlays || window.innerWidth < 600 }).addTo(m);   // celular: capas cerradas, no tapan el mapa
 
     if (fueraChile) {
       console.warn(`PW.mapa: ${fueraChile} punto(s) descartado(s) por coordenada fuera de Chile (bbox lat -56.5..-17, lon -110..-66).`);
