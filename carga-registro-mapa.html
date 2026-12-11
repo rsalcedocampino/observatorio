@@ -186,7 +186,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <script>
 PW.montarNav("carga-registro-mapa.html"); const D = window.PW_DATA.carga_mapa || {}; const PTS = (D.puntos || []).map(p => ({ ...p, lat: +p.lat, lon: +p.lon }))
   .filter(p => !Number.isNaN(p.lat) && !Number.isNaN(p.lon)); document.getElementById("nota").textContent =
-  "Fuente: registro SEC (reporte EcoCarga)" + (D.actualizacion ? ", snapshot " + D.actualizacion : "") +
+  "Fuente: registro SEC (reporte EcoCarga)" + (D.generado ? ", captura " + D.generado.slice(0, 10).split("-").reverse().join("-") : "") +
   ". Georreferenciación y comuna geográfica generadas " + (D.generado || "—") + "." +
   // [SIN COORDENADA] registros vigentes que la SEC entrega sin coordenada: no se pueden dibujar.
   ((D.sin_coordenada && D.sin_coordenada.registros > 0 && D.sin_coordenada.cargadores > 0)
@@ -265,7 +265,7 @@ PW.pestanas("pestanas", async (id) => {
     (function () {
 const D = window.PW_DATA.infraestructura;
 document.getElementById("ci-nota").textContent =
-  "Actualización SEC: " + D.actualizacion + ". Estas son las cifras del registro oficial "
+  "Captura SEC: " + (D.generado ? D.generado.slice(0, 10).split("-").reverse().join("-") : D.actualizacion) + ". Estas son las cifras del registro oficial "
   + "completo. La vista georreferenciada del mismo registro (mapa del catastro SEC) muestra "
   + "menos porque cuenta estaciones y no instalaciones: varias estaciones agrupan más de un "
   + "folio del registro. La diferencia no viene de instalaciones sin coordenada."; document.getElementById("ci-kpis").innerHTML = [
