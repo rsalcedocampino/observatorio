@@ -66,24 +66,27 @@
     st.id = "franja-macro-css";
     st.textContent =
       ".franja-macro[hidden]{display:none}" +
-      ".franja-macro{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:12px 0 4px;font-size:12.5px}" +
-      ".franja-macro .fm-t{align-self:center;color:var(--ink-3);font-weight:600;margin-right:2px}" +
-      ".franja-macro a.fm-c{display:flex;flex-direction:column;gap:1px;padding:6px 11px;border:1px solid var(--border);" +
-      "border-radius:8px;background:var(--surface-1);color:var(--ink-1);text-decoration:none;min-width:0}" +
+      ".franja-macro{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin:18px 0 10px;font-size:12.5px}" +
+      ".franja-macro .fm-t{align-self:center;color:var(--ink-3);font-weight:600;margin-right:6px}" +
+      ".franja-macro a.fm-c{display:flex;flex-direction:column;gap:4px;padding:10px 16px;border:1px solid var(--border);" +
+      "border-radius:8px;background:var(--surface-1);color:var(--ink-1);text-decoration:none;min-width:118px}" +
       ".franja-macro a.fm-c:hover{border-color:var(--ink-3)}" +
       ".franja-macro a.fm-c:focus-visible,.franja-macro a.fm-mas:focus-visible{outline:2px solid var(--accion);outline-offset:2px}" +
       ".franja-macro .fm-n{color:var(--ink-2)}" +
       ".franja-macro .fm-v{font-size:14.5px;font-weight:700}" +
       ".franja-macro .fm-f{color:var(--ink-3);font-size:11.5px}" +
       ".franja-macro .fm-viejo{color:var(--ink-baja);font-weight:600}" +
-      ".franja-macro a.fm-mas{align-self:center;color:var(--accion);font-weight:600}" +
-      ".franja-macro .fm-nota{flex-basis:100%;color:var(--ink-3);font-size:11.5px;margin:0}" +
+      ".franja-macro a.fm-mas{align-self:center;color:var(--accion);font-weight:600;margin-left:6px}" +
+      ".franja-macro .fm-nota{flex-basis:100%;color:var(--ink-3);font-size:11.5px;margin:2px 0 0}" +
       // En telefono el rotulo va en su propia linea: asi no le quita lugar a los indicadores en
       // la primera fila (medido a 375 px el 2026-10-12: tres indicadores bajan de 181 a 153 px).
       // y los nombres largos se cambian por su version corta (inversion.html pasa de dos filas
       // de indicadores a una).
       ".franja-macro .fm-corto{display:none}" +
-      "@media (max-width:520px){.franja-macro .fm-t{flex-basis:100%;margin:0}" +
+      // El espacio amplio de las fichas (2026-12-10) es para pantalla ancha; en telefono se conserva el
+      // compacto, que es el que deja tres indicadores en una fila a 375 px.
+      "@media (max-width:520px){.franja-macro{gap:8px;margin:12px 0 4px}.franja-macro .fm-t{flex-basis:100%;margin:0}" +
+      ".franja-macro a.fm-c{gap:1px;padding:6px 11px;min-width:0}.franja-macro a.fm-mas{margin-left:0}" +
       ".franja-macro .fm-largo{display:none}.franja-macro .fm-corto{display:inline}}";
     document.head.appendChild(st);
   }
