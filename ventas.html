@@ -23,11 +23,11 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Ventas de vehículos EV — Energías Futuro</title>
+<title>Ventas de vehículos eléctricos — Energías Futuro</title>
 <meta name="description" content="Cuánto se vende, de qué tecnología y qué marca lidera: el pulso mensual del mercado de vehículos electrificados livianos y medianos en Chile.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261210a">
+<link rel="stylesheet" href="assets/estilo.css?v=261210b">
 <style>
   .part { display: flex; align-items: center; gap: 9px; }
   .part .n { min-width: 92px; text-align: right; font-variant-numeric: tabular-nums; }
@@ -40,7 +40,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </head>
 <body>
 <main>
-  <h1>Ventas de vehículos EV</h1>
+  <h1>Ventas de vehículos eléctricos</h1>
   <p class="sub">Cuánto se vende, de qué tecnología y qué marca lidera: el pulso mensual del
   mercado de vehículos electrificados livianos y medianos en Chile, desde 2010, homologado.
   Buses y camiones eléctricos tienen su propio módulo: <a href="buses.html">Buses eléctricos</a>.</p>
@@ -94,7 +94,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </main>
 
 <script>document.write('<script src="data/c_ventas.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261210a"></script>
+<script src="assets/comun.js?v=261210b"></script>
 <script>
 PW.montarNav("ventas.html"); const D = PW_DATA.c_ventas; const K = D.kpis; document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + "."; const lider = D.marcas[0]; const varTxt = K.var_mes_pct == null ? "sin dato el mes anterior" :
   (K.var_mes_pct >= 0 ? "+" : "") + PW.fmt(K.var_mes_pct, 1) + "% vs. mes anterior"; document.getElementById("kpis").innerHTML = [

@@ -184,6 +184,8 @@ header.pw nav a.activo, header.pw nav a:hover { background: var(--plane); color:
 .submenu a { display: flex; align-items: center; gap: 8px; padding: 7px 11px; border-radius: 6px; }
 .submenu a .ic { display: inline-flex; flex: none; color: var(--accion); }
 .submenu a .ic svg { width: 16px; height: 16px; }
+.submenu .sub-t { display: block; padding: 8px 11px 2px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.submenu .sub-t:first-child { padding-top: 2px; }
 
 /* ---------- boton hamburguesa: oculto en desktop, visible bajo el breakpoint mobile ---------- */
 .nav-toggle {
