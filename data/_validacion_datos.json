@@ -11,7 +11,7 @@
       "reparto_tematico"
     ],
     "bytes": 3945,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "ac_sin_carga.js": {
     "filas": 190,
@@ -21,7 +21,7 @@
       "sinCargador"
     ],
     "bytes": 17780,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "baterias.js": {
     "filas": 312,
@@ -43,7 +43,7 @@
       "ultimo_mes"
     ],
     "bytes": 44387,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "brechas.js": {
     "filas": 73,
@@ -59,7 +59,7 @@
       "region"
     ],
     "bytes": 10230,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "calculadora.js": {
     "filas": 346,
@@ -76,7 +76,7 @@
       "total_carg"
     ],
     "bytes": 47390,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "cargadores_importacion.js": {
     "filas": 92,
@@ -93,7 +93,7 @@
       "ultimo_mes"
     ],
     "bytes": 8763,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "carga_mapa.js": {
     "filas": 4712,
@@ -108,7 +108,7 @@
       "sin_coordenada"
     ],
     "bytes": 1110394,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "censo.js": {
     "filas": 346,
@@ -131,7 +131,7 @@
       "variacion"
     ],
     "bytes": 562237,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "combustible.js": {
     "filas": 1789,
@@ -143,7 +143,7 @@
       "totales"
     ],
     "bytes": 287862,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "conectores_anual.js": {
     "filas": 9,
@@ -165,7 +165,7 @@
       "unidad"
     ],
     "bytes": 813,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "coords_region.js": {
     "filas": 2,
@@ -189,7 +189,7 @@
       "Ñuble"
     ],
     "bytes": 613,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "cortes.js": {
     "filas": 15,
@@ -207,8 +207,8 @@
       "vivo",
       "vivo_estado"
     ],
-    "bytes": 42131,
-    "timestamp": "2026-12-11 00:45"
+    "bytes": 40503,
+    "timestamp": "2026-12-11 02:45"
   },
   "costo.js": {
     "filas": 311,
@@ -221,7 +221,7 @@
       "nota"
     ],
     "bytes": 63032,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_autonomia.js": {
     "filas": 290,
@@ -234,7 +234,7 @@
       "puntos"
     ],
     "bytes": 42446,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_bencina93_serie.js": {
     "filas": 56,
@@ -248,7 +248,7 @@
       "por_region"
     ],
     "bytes": 1019026,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_besscortes.js": {
     "filas": 20,
@@ -261,7 +261,7 @@
       "top_comunas"
     ],
     "bytes": 3965,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_bodegaje.js": {
     "filas": 1162,
@@ -273,7 +273,7 @@
       "v"
     ],
     "bytes": 365121,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_buses.js": {
     "filas": 107,
@@ -290,7 +290,7 @@
       "ventas_categoria"
     ],
     "bytes": 11145,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_camiones.js": {
     "filas": 46,
@@ -317,7 +317,7 @@
       "tramo_fuente"
     ],
     "bytes": 12229,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_carga_modelos.js": {
     "filas": 537,
@@ -333,7 +333,7 @@
       "rango_dc_kw"
     ],
     "bytes": 86231,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_cartera.js": {
     "filas": 0,
@@ -347,7 +347,7 @@
       "regiones"
     ],
     "bytes": 81539,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_ccge.js": {
     "filas": 1869,
@@ -358,7 +358,7 @@
       "v"
     ],
     "bytes": 143144,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_censoelec.js": {
     "filas": 345,
@@ -372,7 +372,7 @@
       "nota"
     ],
     "bytes": 61482,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_co2.js": {
     "filas": 17,
@@ -386,7 +386,7 @@
       "unidad"
     ],
     "bytes": 817,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_combustible_importado.js": {
     "filas": 10,
@@ -400,7 +400,7 @@
       "unidad"
     ],
     "bytes": 5577,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_concentracion.js": {
     "filas": 16,
@@ -412,7 +412,7 @@
       "regiones"
     ],
     "bytes": 2898,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_conectred.js": {
     "filas": 7,
@@ -428,7 +428,7 @@
       "ventana"
     ],
     "bytes": 1515,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_curva_general.js": {
     "filas": 22,
@@ -450,7 +450,7 @@
       "por_modelo"
     ],
     "bytes": 28089,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_demanda.js": {
     "filas": 16,
@@ -464,7 +464,7 @@
       "supuestos"
     ],
     "bytes": 1832,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_distribucion.js": {
     "filas": 346,
@@ -475,7 +475,7 @@
       "generado"
     ],
     "bytes": 54587,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_duales.js": {
     "filas": 190,
@@ -487,7 +487,7 @@
       "pares"
     ],
     "bytes": 36486,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_elasticidad.js": {
     "filas": 56,
@@ -499,7 +499,7 @@
       "participacion"
     ],
     "bytes": 3316,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_elasticidad_regional_preliminar.js": {
     "filas": 16,
@@ -511,7 +511,7 @@
       "resumen_nacional"
     ],
     "bytes": 4765,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_elasticidad_tarifas_pnp.js": {
     "filas": 8,
@@ -526,7 +526,7 @@
       "vigencia"
     ],
     "bytes": 6912,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_especificaciones_ev.js": {
     "filas": 104,
@@ -541,7 +541,7 @@
       "pruebas"
     ],
     "bytes": 46154,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_ev_2025.js": {
     "filas": 16,
@@ -551,7 +551,7 @@
       "regiones"
     ],
     "bytes": 3747,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_ev_proyeccion.js": {
     "filas": 16,
@@ -571,7 +571,7 @@
       "totales"
     ],
     "bytes": 5363,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_fichacober.js": {
     "filas": 30,
@@ -589,7 +589,7 @@
       "ventana"
     ],
     "bytes": 2688,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_gd.js": {
     "filas": 17,
@@ -603,7 +603,7 @@
       "total"
     ],
     "bytes": 2258,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_genmix.js": {
     "filas": 29,
@@ -618,7 +618,7 @@
       "unidad"
     ],
     "bytes": 2809,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_grupoauto.js": {
     "filas": 41,
@@ -633,7 +633,7 @@
       "unidades_sin_detalle"
     ],
     "bytes": 4007,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_homologaciones.js": {
     "filas": 350,
@@ -651,7 +651,7 @@
       "ultimo"
     ],
     "bytes": 40698,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_horaverde.js": {
     "filas": 2,
@@ -663,7 +663,7 @@
       "perfiles"
     ],
     "bytes": 2928,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_integracion.js": {
     "filas": 73,
@@ -675,7 +675,7 @@
       "totales"
     ],
     "bytes": 5974,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_normativa.js": {
     "filas": 141,
@@ -700,7 +700,7 @@
       "ruta_2035"
     ],
     "bytes": 358051,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_padron_ev.js": {
     "filas": 866,
@@ -712,7 +712,7 @@
       "v"
     ],
     "bytes": 560523,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_parqueterr.js": {
     "filas": 10,
@@ -725,7 +725,7 @@
       "region"
     ],
     "bytes": 28732,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_pelp.js": {
     "filas": 21,
@@ -744,7 +744,7 @@
       "real"
     ],
     "bytes": 5431,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_pelp_territorio.js": {
     "filas": 4,
@@ -760,7 +760,7 @@
       "tecnologias"
     ],
     "bytes": 35575,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_pelp_transmision.js": {
     "filas": 3,
@@ -775,7 +775,7 @@
       "por_region"
     ],
     "bytes": 3121,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_pesados.js": {
     "filas": 0,
@@ -788,7 +788,7 @@
       "ventas"
     ],
     "bytes": 6288,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_petroleras.js": {
     "filas": 33,
@@ -800,7 +800,7 @@
       "totales"
     ],
     "bytes": 3929,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_probcortes.js": {
     "filas": 326,
@@ -813,7 +813,7 @@
       "regiones"
     ],
     "bytes": 78571,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_redelec.js": {
     "filas": 1011,
@@ -828,7 +828,7 @@
       "subestaciones"
     ],
     "bytes": 230553,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_resiliencia.js": {
     "filas": 60,
@@ -841,8 +841,8 @@
       "generado",
       "nota"
     ],
-    "bytes": 10835,
-    "timestamp": "2026-12-11 00:45"
+    "bytes": 10837,
+    "timestamp": "2026-12-11 02:45"
   },
   "c_rotacion.js": {
     "filas": 78,
@@ -856,7 +856,7 @@
       "nota"
     ],
     "bytes": 9994,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_seguros.js": {
     "filas": 270,
@@ -874,7 +874,7 @@
       "valores"
     ],
     "bytes": 88781,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_seguros_energia.js": {
     "filas": 44,
@@ -888,7 +888,7 @@
       "sin_fuente"
     ],
     "bytes": 25426,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_subestaciones_inv.js": {
     "filas": 1276,
@@ -903,7 +903,7 @@
       "total"
     ],
     "bytes": 299783,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_tarifas_bt.js": {
     "filas": 16,
@@ -924,7 +924,7 @@
       "vigencia_por_distribuidor"
     ],
     "bytes": 291245,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_tarifas_bt_hist.js": {
     "filas": 24,
@@ -940,7 +940,7 @@
       "unidades"
     ],
     "bytes": 74997,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_tco.js": {
     "filas": 3805,
@@ -953,7 +953,7 @@
       "v"
     ],
     "bytes": 2094898,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_tco_buses.js": {
     "filas": 9,
@@ -966,7 +966,7 @@
       "supuestos"
     ],
     "bytes": 10308,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_transmision_region.js": {
     "filas": 16,
@@ -978,7 +978,7 @@
       "total_lineas"
     ],
     "bytes": 1330,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_valorparque.js": {
     "filas": 343,
@@ -995,7 +995,7 @@
       "tipos_ultimo_anio"
     ],
     "bytes": 612766,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_ventas.js": {
     "filas": 3680,
@@ -1018,7 +1018,7 @@
       "top_modelos"
     ],
     "bytes": 326292,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_vertimiento.js": {
     "filas": 40,
@@ -1038,7 +1038,7 @@
       "sin_region"
     ],
     "bytes": 15848,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "c_vulnerab.js": {
     "filas": 346,
@@ -1052,7 +1052,7 @@
       "pesos"
     ],
     "bytes": 98477,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "demanda_sen_indice.js": {
     "filas": 343,
@@ -1062,7 +1062,7 @@
       "meta"
     ],
     "bytes": 38973,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "edad_nacional.js": {
     "filas": 19,
@@ -1073,7 +1073,7 @@
       "n"
     ],
     "bytes": 822,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "ficha_comunal.js": {
     "filas": 346,
@@ -1090,8 +1090,8 @@
       "pr",
       "r"
     ],
-    "bytes": 71609,
-    "timestamp": "2026-12-11 00:45"
+    "bytes": 71479,
+    "timestamp": "2026-12-11 02:45"
   },
   "fuentes_carga.js": {
     "filas": 2,
@@ -1104,7 +1104,7 @@
       "nota"
     ],
     "bytes": 559,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "generacion.js": {
     "filas": 2095,
@@ -1117,7 +1117,7 @@
       "totales"
     ],
     "bytes": 514911,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "geo_comunas.js": {
     "filas": 345,
@@ -1130,7 +1130,7 @@
       "type"
     ],
     "bytes": 4112249,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "geo_concesiones.js": {
     "filas": 25,
@@ -1142,7 +1142,7 @@
       "type"
     ],
     "bytes": 994350,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "geo_lineas.js": {
     "filas": 1283,
@@ -1155,7 +1155,7 @@
       "type"
     ],
     "bytes": 429006,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "horas.js": {
     "filas": 24,
@@ -1179,8 +1179,8 @@
       "por_semana",
       "semanas_disponibles"
     ],
-    "bytes": 144309,
-    "timestamp": "2026-12-11 00:45"
+    "bytes": 144307,
+    "timestamp": "2026-12-11 02:45"
   },
   "iea_latam.js": {
     "filas": 5,
@@ -1197,7 +1197,7 @@
       "url"
     ],
     "bytes": 1181,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "infraestructura.js": {
     "filas": 94,
@@ -1216,7 +1216,7 @@
       "zonas"
     ],
     "bytes": 8224,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "inversion.js": {
     "filas": 117,
@@ -1228,7 +1228,7 @@
       "totales"
     ],
     "bytes": 102033,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "livianos_2025.js": {
     "filas": 1410,
@@ -1240,7 +1240,7 @@
       "resumen"
     ],
     "bytes": 409974,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "macro.js": {
     "filas": 131,
@@ -1255,7 +1255,7 @@
       "series"
     ],
     "bytes": 21248,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "mapa.js": {
     "filas": 1706,
@@ -1269,8 +1269,8 @@
       "nota",
       "solar"
     ],
-    "bytes": 1275909,
-    "timestamp": "2026-12-11 00:45"
+    "bytes": 1275918,
+    "timestamp": "2026-12-11 02:45"
   },
   "mapa_bess.js": {
     "filas": 418,
@@ -1281,7 +1281,7 @@
       "nota"
     ],
     "bytes": 147152,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "mapa_carga.js": {
     "filas": 704,
@@ -1291,8 +1291,8 @@
       "generado",
       "nota"
     ],
-    "bytes": 281245,
-    "timestamp": "2026-12-11 00:45"
+    "bytes": 281254,
+    "timestamp": "2026-12-11 02:45"
   },
   "mapa_centrales.js": {
     "filas": 1139,
@@ -1303,7 +1303,7 @@
       "meta"
     ],
     "bytes": 506888,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "motos_electricas.js": {
     "filas": 11,
@@ -1316,7 +1316,7 @@
       "totales"
     ],
     "bytes": 3058,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "operadores.js": {
     "filas": 22,
@@ -1329,7 +1329,7 @@
       "rango_historico_utc"
     ],
     "bytes": 7407,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "operatividad_red.js": {
     "filas": 5,
@@ -1349,7 +1349,7 @@
       "operatividad_pct"
     ],
     "bytes": 2332,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "permisos.js": {
     "filas": 18,
@@ -1364,7 +1364,7 @@
       "totales"
     ],
     "bytes": 20650,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "pois.js": {
     "filas": 11279,
@@ -1387,7 +1387,7 @@
       "zoit"
     ],
     "bytes": 3157425,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "postes_index.js": {
     "filas": 0,
@@ -1741,7 +1741,7 @@
       "16305"
     ],
     "bytes": 31605,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "privados_rm_sec.js": {
     "filas": 48,
@@ -1755,7 +1755,7 @@
       "totales"
     ],
     "bytes": 5111,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "radar.js": {
     "filas": 142,
@@ -1770,7 +1770,7 @@
       "ultimo_mes"
     ],
     "bytes": 68246,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "reporte_sec.js": {
     "filas": 0,
@@ -1785,7 +1785,7 @@
       "transporte_publico"
     ],
     "bytes": 3561,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "rescate.js": {
     "filas": 623,
@@ -1796,7 +1796,7 @@
       "vehiculos"
     ],
     "bytes": 712215,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "resumen.js": {
     "filas": 0,
@@ -1808,7 +1808,7 @@
       "nota"
     ],
     "bytes": 1869,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "riesgo.js": {
     "filas": 3287,
@@ -1828,7 +1828,7 @@
       "sin_region"
     ],
     "bytes": 816071,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "sec_data.js": {
     "filas": 24,
@@ -1845,8 +1845,8 @@
       "tipos",
       "total_nacional"
     ],
-    "bytes": 13198,
-    "timestamp": "2026-12-11 00:45"
+    "bytes": 11864,
+    "timestamp": "2026-12-11 02:45"
   },
   "sitios.js": {
     "filas": 346,
@@ -1861,7 +1861,7 @@
       "sin_ine"
     ],
     "bytes": 124887,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "solar_region.js": {
     "filas": 14,
@@ -1871,7 +1871,7 @@
       "mw"
     ],
     "bytes": 339,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "top_comunas_labels.js": {
     "filas": 20,
@@ -1884,7 +1884,7 @@
       "region"
     ],
     "bytes": 2012,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "tracker.js": {
     "filas": 92,
@@ -1906,7 +1906,7 @@
       "ventas_tecnologia"
     ],
     "bytes": 51689,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "vehiculo.js": {
     "filas": 1189,
@@ -1918,7 +1918,7 @@
       "nota"
     ],
     "bytes": 361383,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "ventas.js": {
     "filas": 0,
@@ -1932,7 +1932,7 @@
       "ultimo_mes"
     ],
     "bytes": 7539,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   },
   "ventas_marca.js": {
     "filas": 0,
@@ -2012,6 +2012,6 @@
       "ZNA"
     ],
     "bytes": 19956,
-    "timestamp": "2026-12-11 00:45"
+    "timestamp": "2026-12-11 02:45"
   }
 }
