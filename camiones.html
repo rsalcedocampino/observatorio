@@ -23,18 +23,18 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Camiones cero y baja emisión — Energías Futuro</title>
+<title>Camiones y comerciales eléctricos — Energías Futuro</title>
 <meta name="description" content="Camiones eléctricos y a GNL en Chile: cuántos son, su parte del mercado y si la carga rápida les sirve. Más los vehículos comerciales eléctricos.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261210a">
+<link rel="stylesheet" href="assets/estilo.css?v=261210b">
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/c_conectred.js?v='+_pwv+'">')</script>
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
 <main>
-  <h1>Camiones cero y baja emisión</h1>
+  <h1>Camiones y comerciales eléctricos</h1>
   <p class="sub">Cuántos camiones eléctricos y a gas natural licuado (GNL) circulan en Chile, en
   qué tramos de peso, qué parte del mercado representan y si la carga rápida pública les sirve.
   Aparte van los vehículos comerciales eléctricos: furgones y camiones chicos. El transporte de
@@ -147,7 +147,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </main>
 <script>document.write('<script src="data/c_camiones.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/c_pesados.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261210a"></script>
+<script src="assets/comun.js?v=261210b"></script>
 <script>
 PW.montarNav("camiones.html"); const D = (window.PW_DATA && PW_DATA.c_camiones) || {}; const R = D.resumen || {}, RED = D.red_dc || {}; const kpi = d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2] || ""}</div></div>`; document.getElementById("nota").textContent =
   "Ventas hasta " + ((D.cobertura || {}).ventas_hasta || "—").slice(0, 7) +

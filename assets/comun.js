@@ -30,74 +30,80 @@
   // el 06-11 (CAMBIOS 1859): se separa "Inversion" de "Mercado", los rotulos se acortan y, dentro
   // de cada grupo, el orden es el de una decision (cuanto cuesta, que modelo, como lo uso, como lo
   // protejo). Sin la union U3 (no elegida), baterias y cargadores de Aduana siguen con entrada propia.
+  // Desde el 10-12 (decision del usuario, #62) los items con ruta vacia ["", "Titulo"] son subtitulos del submenu
+  // y la familia Aduana (radar, baterias, cargadores) va junta en "Inversion y comercio".
   // fichacober.html y padron-ev.html ya no estan: son redirecciones a rescate.html#cobertura y
   // vehiculo.html#buscador (uniones U1 y U2). infraestructura.html tampoco: redirige a
   // carga-registro-mapa.html#capacidad.
   const GRUPOS = [
     ["Vehículos", [
+      ["", "Calcular"],
       ["tco.html#comparador", "Comparar eléctrico vs combustión"],
       ["tco.html#recomendar", "Recomiéndame un eléctrico"],
       ["tco.html#mi-vehiculo", "Cuánto ahorro desde mi vehículo actual"],
       ["tco.html#solar", "Cargar con paneles solares"],
       ["costo.html", "Bencina vs enchufe en mi comuna"],
-      ["combustible.html", "Precio de combustible por estación"],
+      ["", "Elegir"],
       ["vehiculo.html", "Modelos eléctricos: buscador y ficha"],
       ["especificaciones-ev.html", "Especificaciones técnicas"],
+      ["seguros.html", "Seguros para vehículos eléctricos"],
+      ["rescate.html", "Fichas de rescate"],
+      ["", "Usar"],
       ["curvas-de-carga.html", "Cuánto demora una carga"],
       ["horas.html", "Mejor hora para cargar"],
-      ["seguros.html", "Seguros para tu eléctrico"],
-      ["rescate.html", "Fichas de rescate"],
+      ["combustible.html", "Precio de combustible por estación"],
     ]],
     ["Red de carga", [
       ["mapa-carga.html", "Red de carga en vivo"],
       ["carga-registro-mapa.html", "Registro oficial de carga (SEC)"],
       ["operadores.html", "Ranking de operadores"],
       ["autonomia.html", "Tramos sin carga en ruta"],
-      ["conectores-red.html", "Conectores: vehículos que llegan vs red instalada"],
+      ["conectores-red.html", "Conectores frente a la red instalada"],
       ["duales.html", "Bencineras con cargador"],
     ]],
     ["Mercado", [
       ["ventas.html", "Ventas de vehículos eléctricos"],
-      ["permisos.html", "Parque vehicular (INE)"],
-      ["homologaciones.html", "Homologaciones: los modelos que vienen"],
-      ["radar.html", "Importaciones de vehículos (Aduana)"],
+      ["permisos.html", "Parque de vehículos (INE)"],
+      ["homologaciones.html", "Radar de homologaciones"],
       ["rotacion.html", "Rotación de inventario por marca"],
-      ["elasticidad.html", "Bencina y adopción de eléctricos"],
+      ["elasticidad.html", "Bencina y adopción de EV"],
+      ["mercado-internacional.html", "Mercado internacional"],
+      ["", "Buses, camiones y motos"],
       ["buses.html", "Buses eléctricos"],
       ["tco-buses.html", "Costo total de un bus urbano"],
       ["camiones.html", "Camiones y comerciales eléctricos"],
       ["motos-electricas.html", "Motos eléctricas"],
-      ["mercado-internacional.html", "Mercado internacional"],
-      ["marcos-almacenamiento.html", "Marcos normativos de almacenamiento"],
     ]],
     ["Energía", [
-      ["riesgo.html", "Cortes de luz"],
+      ["riesgo.html", "Cortes de suministro eléctrico"],
       ["bess-cortes.html", "Almacenamiento (BESS) y cortes"],
-      ["generacion.html", "Generación y emisiones"],
+      ["generacion.html", "Generación y almacenamiento"],
       ["mapa-centrales.html", "Un día del sistema eléctrico"],
       ["vertimiento.html", "Vertimiento renovable"],
       ["red-electrica.html", "Red eléctrica y potencial renovable"],
       ["demanda-sen.html", "Demanda eléctrica del país"],
-      ["demanda-ev.html", "Demanda eléctrica de los eléctricos"],
+      ["demanda-ev.html", "Demanda eléctrica de los EV"],
       ["pelp.html", "Chile frente a su plan energético (PELP)"],
     ]],
-    ["Inversión", [
+    ["Inversión y comercio", [
+      ["", "Inversión y finanzas"],
       ["inversion.html", "Inversión y financiamiento verde"],
-      // seguros-energia (parques solares, eolicos y BESS) estuvo por error en "Mi auto" (decision del
-      // usuario en #17, 31-10).
       ["seguros-energia.html", "Seguros para proyectos de energía"],
       ["grupos-economicos.html", "Grupos económicos"],
       ["indicadores.html", "Indicadores económicos"],
-      ["baterias.html", "Importación de baterías de litio"],
-      ["cargadores-importacion.html", "Importación de cargadores"],
+      ["", "Comercio exterior (Aduana)"],
+      ["radar.html", "Importaciones de vehículos"],
+      ["baterias.html", "Importaciones de baterías de litio"],
+      ["cargadores-importacion.html", "Importaciones de cargadores EV"],
     ]],
     ["Normativa", [
       ["tracker.html", "Meta 2035: ¿vamos a llegar?"],
       ["normativa.html", "Metas y marco legal"],
       ["acuerdo-electromovilidad.html", "Acuerdo de Electromovilidad 2026"],
-      ["reporte-energetico.html", "Empresas obligadas a reportar energía (CCGE)"],
-      ["eficiencia-livianos-2025.html", "Estándar de eficiencia de livianos 2025"],
-      ["bodegaje.html", "Almacenamiento de baterías y sustancias peligrosas"],
+      ["marcos-almacenamiento.html", "Marcos normativos de almacenamiento"],
+      ["reporte-energetico.html", "Reporte energético 2026 (CCGE)"],
+      ["eficiencia-livianos-2025.html", "Eficiencia de livianos nuevos 2025"],
+      ["bodegaje.html", "Bodegaje de sustancias peligrosas"],
     ]],
     ["Territorio", [
       ["reporte-regional.html", "Reporte regional"],
@@ -534,12 +540,12 @@
     h.className = "pw";
     let nav = `<a href="index.html" class="${activa === "index.html" ? "activo" : ""}"${activa === "index.html" ? ' aria-current="page"' : ""}>Inicio</a>`;
     nav += `<a href="mapas.html" class="${activa === "mapas.html" ? "activo" : ""}"${activa === "mapas.html" ? ' aria-current="page"' : ""}>Mapas</a>`;
-    nav += `<a href="blog.html" class="${activa === "blog.html" ? "activo" : ""}"${activa === "blog.html" ? ' aria-current="page"' : ""}>Blog</a>`;
     GRUPOS.forEach(([grupo, items]) => {
       // los items pueden traer ancla ("tco.html#solar"): el archivo base decide la pagina activa
       // y el ancla decide cual item del submenu se marca (pestañas dentro de una misma pagina)
       const contiene = items.some(([f]) => f.split("#")[0] === activa);
       const sub = items.map(([f, t]) => {
+        if (!f) return `<span class="sub-t">${t}</span>`;
         const [fb, fh] = f.split("#");
         const on = fb === activa && (!fh || "#" + fh === location.hash);
         const ic = icono(f);
@@ -547,6 +553,7 @@
       }).join("");
       nav += `<div class="nav-grupo"><a class="${contiene ? "activo" : ""}" tabindex="0">${grupo}</a><div class="submenu">${sub}</div></div>`;
     });
+    nav += `<a href="blog.html" class="${activa === "blog.html" ? "activo" : ""}"${activa === "blog.html" ? ' aria-current="page"' : ""}>Blog</a>`;
     h.innerHTML = `<a href="index.html" class="marca"><img src="assets/lockup-energias-futuro.svg" alt="Energías Futuro" width="150" height="44"></a>` +
       `<button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>` +
       `<nav>${nav}</nav>` +

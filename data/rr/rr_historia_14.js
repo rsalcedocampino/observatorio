@@ -1,15 +1,15 @@
 window.PW_DATA = window.PW_DATA || {};
 window.PW_DATA["rr_historia_14"] = {
- "generado": "2026-11-15T22:14:21",
+ "generado": "2026-12-10T23:02:41",
  "region_cut": "14",
- "region": "Los Rios",
+ "region": "Los Ríos",
  "series": {
   "cortes_cliente_horas": {
    "unidad": "cliente-horas",
    "fuente": "Cortes de Energia",
    "datos": {
     "inicio": "2017-01",
-    "fin": "2026-10",
+    "fin": "2026-11",
     "datos": [
      {
       "mes": "2017-01",
@@ -450,6 +450,10 @@ window.PW_DATA["rr_historia_14"] = {
      {
       "mes": "2026-10",
       "valor": 268958.0
+     },
+     {
+      "mes": "2026-11",
+      "valor": 455508.0
      }
     ],
     "huecos": [
@@ -461,7 +465,8 @@ window.PW_DATA["rr_historia_14"] = {
      "2019-04",
      "2019-05",
      "2019-06"
-    ]
+    ],
+    "sin_vigentes": []
    }
   },
   "combustible_bencina93": {
@@ -469,7 +474,7 @@ window.PW_DATA["rr_historia_14"] = {
    "fuente": "Precio combustible",
    "datos": {
     "inicio": "2012-05",
-    "fin": "2026-10",
+    "fin": "2026-11",
     "datos": [
      {
       "mes": "2012-05",
@@ -1166,9 +1171,14 @@ window.PW_DATA["rr_historia_14"] = {
      {
       "mes": "2026-10",
       "valor": 1583.6
+     },
+     {
+      "mes": "2026-11",
+      "valor": 1621.1
      }
     ],
-    "huecos": []
+    "huecos": [],
+    "sin_vigentes": []
    }
   },
   "infraestructura_cargadores": {
@@ -1289,7 +1299,6 @@ window.PW_DATA["rr_historia_14"] = {
      "2019-07",
      "2019-08",
      "2019-09",
-     "2019-10",
      "2019-11",
      "2019-12",
      "2020-01",
@@ -1350,6 +1359,9 @@ window.PW_DATA["rr_historia_14"] = {
      "2026-04",
      "2026-07",
      "2026-09"
+    ],
+    "sin_vigentes": [
+     "2019-10"
     ]
    }
   },
@@ -1358,7 +1370,7 @@ window.PW_DATA["rr_historia_14"] = {
    "fuente": "Generacion (vertimiento)",
    "datos": {
     "inicio": "2025-07",
-    "fin": "2026-09",
+    "fin": "2026-10",
     "datos": [
      {
       "mes": "2025-07",
@@ -1419,9 +1431,14 @@ window.PW_DATA["rr_historia_14"] = {
      {
       "mes": "2026-09",
       "valor": 3960.869
+     },
+     {
+      "mes": "2026-10",
+      "valor": 3080.361
      }
     ],
-    "huecos": []
+    "huecos": [],
+    "sin_vigentes": []
    }
   },
   "generacion_mwh_2025": {
@@ -1480,7 +1497,8 @@ window.PW_DATA["rr_historia_14"] = {
       "valor": 68606.5
      }
     ],
-    "huecos": []
+    "huecos": [],
+    "sin_vigentes": []
    }
   },
   "parque_electrico_anual": {
@@ -1488,7 +1506,7 @@ window.PW_DATA["rr_historia_14"] = {
    "fuente": "Permisos de Circulacion (INE)",
    "datos": {
     "inicio": "2017",
-    "fin": "2024",
+    "fin": "2025",
     "datos": [
      {
       "anio": "2017",
@@ -1521,6 +1539,15 @@ window.PW_DATA["rr_historia_14"] = {
      {
       "anio": "2024",
       "valor": 291.0
+     },
+     {
+      "anio": "2025",
+      "valor": 482.0
+     },
+     {
+      "anio": "2026",
+      "valor": 810.0,
+      "proyeccion": true
      }
     ],
     "huecos": []
@@ -1550,7 +1577,8 @@ window.PW_DATA["rr_historia_14"] = {
       "valor": 41.5484
      }
     ],
-    "huecos": []
+    "huecos": [],
+    "sin_vigentes": []
    }
   },
   "cargadores_ocupacion_pct": {
@@ -1577,13 +1605,14 @@ window.PW_DATA["rr_historia_14"] = {
       "valor": 2.3292
      }
     ],
-    "huecos": []
+    "huecos": [],
+    "sin_vigentes": []
    }
   }
  },
  "ventas_nacional": {
   "inicio": "2010-12",
-  "fin": "2026-09",
+  "fin": "2026-10",
   "datos": [
    {
     "mes": "2010-12",
@@ -1651,39 +1680,39 @@ window.PW_DATA["rr_historia_14"] = {
    },
    {
     "mes": "2023-04",
-    "valor": 669.0
+    "valor": 647.0
    },
    {
     "mes": "2023-05",
-    "valor": 645.0
+    "valor": 612.0
    },
    {
     "mes": "2023-06",
-    "valor": 873.0
+    "valor": 850.0
    },
    {
     "mes": "2023-07",
-    "valor": 707.0
+    "valor": 692.0
    },
    {
     "mes": "2023-08",
-    "valor": 1190.0
+    "valor": 1148.0
    },
    {
     "mes": "2023-09",
-    "valor": 1051.0
+    "valor": 1034.0
    },
    {
     "mes": "2023-10",
-    "valor": 1128.0
+    "valor": 1110.0
    },
    {
     "mes": "2023-11",
-    "valor": 1204.0
+    "valor": 1191.0
    },
    {
     "mes": "2023-12",
-    "valor": 1108.0
+    "valor": 1088.0
    },
    {
     "mes": "2024-01",
@@ -1695,7 +1724,7 @@ window.PW_DATA["rr_historia_14"] = {
    },
    {
     "mes": "2024-03",
-    "valor": 1281.0
+    "valor": 1276.0
    },
    {
     "mes": "2024-04",
@@ -1707,7 +1736,7 @@ window.PW_DATA["rr_historia_14"] = {
    },
    {
     "mes": "2024-06",
-    "valor": 1307.0
+    "valor": 1945.0
    },
    {
     "mes": "2024-07",
@@ -1735,7 +1764,7 @@ window.PW_DATA["rr_historia_14"] = {
    },
    {
     "mes": "2025-01",
-    "valor": 2041.0
+    "valor": 2029.0
    },
    {
     "mes": "2025-02",
@@ -1767,7 +1796,7 @@ window.PW_DATA["rr_historia_14"] = {
    },
    {
     "mes": "2025-09",
-    "valor": 3598.0
+    "valor": 3595.0
    },
    {
     "mes": "2025-10",
@@ -1779,7 +1808,7 @@ window.PW_DATA["rr_historia_14"] = {
    },
    {
     "mes": "2025-12",
-    "valor": 4401.0
+    "valor": 4347.0
    },
    {
     "mes": "2026-01",
@@ -1816,6 +1845,10 @@ window.PW_DATA["rr_historia_14"] = {
    {
     "mes": "2026-09",
     "valor": 6155.0
+   },
+   {
+    "mes": "2026-10",
+    "valor": 5013.0
    }
   ],
   "huecos": [
@@ -1951,7 +1984,8 @@ window.PW_DATA["rr_historia_14"] = {
    "2022-09",
    "2022-10",
    "2022-11"
-  ]
+  ],
+  "sin_vigentes": []
  },
  "ventas_por_region": "No existe: ninguna fuente publica ventas por region."
 };

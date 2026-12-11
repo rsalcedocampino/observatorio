@@ -23,11 +23,11 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Brechas de autonomía — Energías Futuro</title>
+<title>Tramos sin carga en ruta — Energías Futuro</title>
 <meta name="description" content="Dónde un eléctrico promedio se queda sin punto de carga en ruta: distancia entre estaciones con carga DC frente a la autonomía real del catálogo.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261210a">
+<link rel="stylesheet" href="assets/estilo.css?v=261210b">
 <style>
 @media (max-width: 768px) {
   .fila2 { grid-template-columns: 1fr !important; }
@@ -51,7 +51,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </head>
 <body>
 <main>
-  <h1>Brechas de autonomía</h1>
+  <h1>Tramos sin carga en ruta</h1>
   <p class="sub">¿En qué tramos de ruta un eléctrico promedio se queda sin dónde cargar?
   Comparamos la distancia entre estaciones con carga DC con la autonomía real del catálogo, para
   ver dónde falta infraestructura para viajar. El criterio es la corriente, no la potencia: también
@@ -104,7 +104,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </div>
 </main>
 <script>document.write('<script src="data/c_autonomia.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261210a"></script>
+<script src="assets/comun.js?v=261210b"></script>
 <script>
 function initAut() {
   if (typeof PW === "undefined") {
