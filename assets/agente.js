@@ -2925,8 +2925,10 @@ function indiciosNormativos(q, crudo = q) {
 // Pistas debiles: palabras que tambien se dicen de otras cosas («obligatorio», «incentivo», «patente») o nombres propios de una norma («retrofit», «interoperabilidad»);
 // solo valen si ademas calzan bien con una norma del catalogo.
 const PISTAS_DEBILES = /\b(obligatori\w+|prohibid\w+|permitid\w+|exig\w+|incentiv\w+|subsidi\w+|beneficio\w*|exencion\w*|impuesto\w*|patente|permiso de circulacion|permisos de circulacion|se puede|esta permitido|copropiedad|interoperabilidad|retrofit|v2g|generacion distribuida|transicion energetica|cambio climatico|descontaminacion|estabilizacion tarifaria|licitacion|licitaciones|homologacion|euro 6|euro vi|norma euro|ndc|tarifa electrica|tarifas electricas|tarifari\w+|valor agregado de distribucion|planee|plan nacional de eficiencia|bases de licitacion|bases definitivas|sustancias peligrosas)\b/;
+// «tarifa electrica» y «tarifas electricas» son de las tarifas del indicador (BT1 a BT4), no de una norma: sin quitarlas, esta pista debil las mandaba a normas.
+const TARIFA_ELECTRICA = /\btarifas? electricas?\b/g;
 function indiciosDebiles(q) {
-  return PISTAS_DEBILES.test(q);
+  return PISTAS_DEBILES.test(q.replace(TARIFA_ELECTRICA, ""));
 }
 
 // Las pistas de una frase, para que nlu.js decida cuando mirar este tema: `fuerte` (palabras o numeros propios de leyes), `debil`, y `temprana`: una pregunta de
@@ -5838,7 +5840,6 @@ function crearDialogo(env) {
     const ultimoReal = Number(((ind.periodo_defecto || {}).nacional || "").slice(0, 4));
     // contrato nuevo del modulo (#23, 2026-10-24): las proyecciones regionales ya son las del parque AJUSTADO (sin las inscripciones atipicas de flotas, que van como una linea aparte en el total del pais);
     // el indicador lo dice en sus propias notas y la proyeccion ya no hereda la sobrestimacion de la cifra del INE (la medida de la flota delata el contrato nuevo)
-    const ajustada = proy.medidas.some((m) => m.id === "flota_atipicas_proyectada");
     const terr = await obtenerTerritorios(env);
     const objetivos = new Map();           // codigo -> { args }
     const regionesDeComunas = [];          // las regiones de las comunas que se muestran: sus proyecciones NO se muestran (otro nivel), se ofrece pedirlas
@@ -5871,7 +5872,7 @@ function crearDialogo(env) {
         filas: ids.map((id) => [med.get(id).nombre, vTxt(f.valores[id], med.get(id))]),
       };
       // la proyeccion parte de la cifra del INE de ese pais o region: si esa cifra lleva la advertencia de flotas inscritas en comunas atipicas, la proyeccion la hereda y se dice
-      const sobrestima = !ajustada && r.avisos.some((a) => /inscripciones atípicas de flotas/.test(a) && (o.args.entidad === "Chile" ? /^El total nacional/.test(a) : a.startsWith(`${f.nombre} incluye`)));
+      const sobrestima = !ids.includes("parque_electrico_base_ajustada") && r.avisos.some((a) => /inscripciones atípicas de flotas/.test(a) && (o.args.entidad === "Chile" ? /^El total nacional/.test(a) : a.startsWith(`${f.nombre} incluye`)));
       const heredada = sobrestima ? [`La proyección de ${f.nombre} parte de esa cifra del INE, que incluye inscripciones atípicas de flotas de empresas: también sobrestima los vehículos que circularán.`] : [];
       const nota = { tipo: "avisos", verificar: true, items: [...rp.avisos, ...heredada] };
       if (cifrasSinRespaldo([tarjeta, nota], rp).length) continue;               // red de seguridad: ninguna cifra sin respaldo
