@@ -765,3 +765,45 @@ main :is(p, li, dd, figcaption, .nota, .aviso) a:not(.btn):not(.pill):not(.modul
 /* Auditoria 2026-12-06: los 4 atajos de "Empieza por aqui" quedaban 3 + 1 (una tarjeta sola en la segunda fila). */
 @media (min-width: 1000px) { #grid-destacados { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 600px) and (max-width: 999px) { #grid-destacados { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- mejoras de PC y celular (decision del usuario, 2026-12-10; #62) ---------- */
+/* Piso de 12 px: etiquetas, insignias, pies de tarjeta y notas que estaban entre 10 y 11,5 px.
+   Va con `main :is(...)` para ganarle a las reglas de cada pagina (misma especificidad que
+   `.ruta-card .hz`, mas el `main`). Texto dentro de SVG no entra: ya se midio en 11 y 12 px. */
+main :is(.kpi .d, .pill, .badge-fase, .badge-est, .hbadge, .vin, .prel, .etq-prel, .nw, .ind .u, .ind .f,
+  .blog-filtro .num, .ruta-chip .num, .ruta-card .cat-lbl, .ruta-card .hz, .ruta-card .h, .tl-leyenda,
+  .tl-lab .yr, .tl-detalle .cap, .tl-m .eje, .tl-m .mm, .mtz-h, .mtz-det-item .via, .re-field .k,
+  .paso-grupo .pg-tit, .paso-num, .capa-grupo-tit, .capa-chip .num, .lista-normas a.pdf, .ev-corr,
+  .pop-est .pop-detalle) { font-size: 12px; }
+
+/* PC grande: el contenido pasa de 1180 a 1320 px (a 1440 px quedaban 130 px libres por lado). */
+@media (min-width: 1500px) {
+  main, footer.pw, .colaboradores { max-width: 1320px; }
+}
+
+/* Tablas con scroll lateral: sombra en el borde donde hay mas columnas (se ve solo si hay scroll). */
+@media (max-width: 900px) {
+  .scroll-x {
+    background:
+      linear-gradient(to right, var(--surface-1) 30%, rgba(255, 255, 255, 0)) 0 0 / 36px 100% no-repeat local,
+      linear-gradient(to left, var(--surface-1) 30%, rgba(255, 255, 255, 0)) 100% 0 / 36px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, .22), rgba(0, 0, 0, 0)) 0 0 / 12px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, .22), rgba(0, 0, 0, 0)) 100% 0 / 12px 100% no-repeat scroll;
+  }
+}
+
+/* Celular: banda libre al pie para que el boton flotante del asistente no tape la ultima fila ni
+   la ultima columna al llegar al final; titulo de la portada mas chico y, en la portada, las
+   cifras pasan despues de «Empieza por aqui» (antes ocupaban cuatro pantallas). */
+@media (max-width: 640px) {
+  main { padding-bottom: 96px; }
+  .hero h1 { font-size: 26px; }
+  main:has(> #empieza) { display: flex; flex-direction: column; }
+  main:has(> #empieza) > * { order: 2; }
+  main:has(> #empieza) > .hero,
+  main:has(> #empieza) > .filtros,
+  main:has(> #empieza) > #empieza,
+  main:has(> #empieza) > #grid-destacados { order: 0; }
+  main:has(> #empieza) > #kpis,
+  main:has(> #empieza) > #nota-kpis { order: 1; }
+}
