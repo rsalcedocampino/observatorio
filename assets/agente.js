@@ -5296,6 +5296,9 @@ async function armar(env, cat, ind, e) {
         } else if (ind.niveles.includes("region") && t.region_codigo) {
           objetivos.push({ nombre: t.region });
           notas.push(`No tengo este dato por comuna: te muestro la región de ${t.nombre} (${t.region}).`);
+        } else if (t.tipo === "comuna") {
+          // la comuna no tiene el dato (las tarifas llegan a distribuidora y región): lo dice, para que no se lea como el de la comuna (decision del usuario, 2026-12-11)
+          notas.push(`No tengo este dato por comuna: no es la tarifa de ${t.nombre}. Te muestro lo que sí se publica.`);
         }
       }
     }
@@ -5827,6 +5830,24 @@ function crearDialogo(env) {
     return { resultados, errores, notas };
   }
 
+  // La proyeccion del pais o de una region parte de la cifra del INE. Si esa cifra trae la advertencia de inscripciones atipicas de flotas y la proyeccion no trae su base ajustada
+  // (contrato viejo del modulo), la proyeccion lo hereda y se dice. La advertencia sale del parque real del INE de la misma entidad, no de la respuesta de la proyeccion.
+  async function herenciaDeFlotas(rp) {
+    const fp = rp.filas[0];
+    if (rp.filas.some((f) => f.valores && f.valores.parque_electrico_base_ajustada !== undefined)) return null;
+    const args = fp.nivel === "nacional" ? {} : { entidad: fp.codigo, nivel: "region" };
+    if (!["nacional", "region"].includes(fp.nivel)) return null;
+    let ine;
+    try { ine = await consultar(env, { indicador: "parque_ev_ine", ...args }, { interno: true }); } catch (e) {
+      if (e instanceof ErrorConsulta) return null;
+      throw e;
+    }
+    const f = ine.filas.find((x) => (x.nota || "").includes("inscripciones atípicas de flotas"));
+    if (!f) return null;
+    if (!(fp.nivel === "nacional" ? /^El total nacional/.test(f.nota) : f.nota.startsWith(`${f.nombre} incluye`))) return null;
+    return `La proyección de ${f.nombre} parte de esa cifra del INE, que incluye inscripciones atípicas de flotas de empresas: también sobrestima los vehículos que circularán.`;
+  }
+
   // Junto al parque real del INE (llega a 2024) se muestra la proyeccion propia del año siguiente que publica el sitio (indicador proyeccion_parque), si la hay para ese pais o esa region: pedido
   // del usuario, 2026-10-23. No se calcula nada: son las filas publicadas, con su nota («Ojo»). Un ranking, un año anterior o la ficha de un territorio no la llevan. Si algo no cuadra (una cifra
   // sin respaldo, un indicador que falta), simplemente no se agrega.
@@ -6094,6 +6115,11 @@ function crearDialogo(env) {
       } else {
         if (!interp.ficha) agregarOjoClave(delGrupo, id, r);       // los pocos «Ojo» que mas confunden (decision del usuario, 2026-10-25); la ficha de un territorio es un resumen y no los lleva
         bloques.push(...delGrupo);
+        // la proyeccion del pais o de una region que parte de la cifra del INE con flotas: la nota va aunque la pregunta sea por el año proyectado (decision del usuario, 2026-12-11)
+        if (id === "proyeccion_parque" && !interp.ficha && r.filas[0]) {
+          const herencia = await herenciaDeFlotas(r);
+          if (herencia) bloques.push({ tipo: "avisos", verificar: true, items: [herencia] });
+        }
         // las ventas mensuales de una familia: la variacion de cada mes, el total de 12 meses y la diferencia entre dos meses (excepcion autorizada por el usuario; calculos.js)
         if (INDICADORES_MENSUALES_DE_VENTAS.has(id) && !interp.ficha) bloques.push(...await calculosDeLaRespuesta(ind, consultas, r, delGrupo));
         // el parque real del INE llega a 2024: junto a el, la proyeccion propia del año siguiente que publica el sitio (la ficha de un territorio es un resumen y no la lleva)
