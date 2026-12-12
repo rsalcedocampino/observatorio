@@ -55,7 +55,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <a href="#capacidad">Capacidad de carga instalada</a>.</p>
   <p class="nota" id="nota"></p>
   <p class="nota" id="priv-aviso" hidden></p>
-  <p class="nota">Cada estación se dibuja con la categoría que tienen más de sus cargadores. Frente a la tabla de <a href="#capacidad">Capacidad instalada</a>, que cuenta por instalación, el mapa suma 5 cargadores privados, resta 11 públicos y suma 6 de transporte público (corrida del 30 de noviembre). Los totales coinciden: 8.207 cargadores.</p>
+  <p class="nota">Cada estación se dibuja con la categoría que tienen más de sus cargadores. El mapa suma <span id="mapa-cargadores"></span> cargadores. Frente a la tabla de <a href="#capacidad">Capacidad instalada</a>, que cuenta por instalación, la cifra por categoría puede diferir.</p>
 
   <div class="kpis" id="kpis"></div>
 
@@ -185,7 +185,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <script src="assets/comun.js?v=261211a"></script>
 <script>
 PW.montarNav("carga-registro-mapa.html"); const D = window.PW_DATA.carga_mapa || {}; const PTS = (D.puntos || []).map(p => ({ ...p, lat: +p.lat, lon: +p.lon }))
-  .filter(p => !Number.isNaN(p.lat) && !Number.isNaN(p.lon)); document.getElementById("nota").textContent =
+  .filter(p => !Number.isNaN(p.lat) && !Number.isNaN(p.lon)); document.getElementById("mapa-cargadores").textContent = PW.fmt((D.kpis || {}).cargadores || 0); document.getElementById("nota").textContent =
   "Fuente: registro SEC (reporte EcoCarga)" + (D.generado ? ", captura " + D.generado.slice(0, 10).split("-").reverse().join("-") : "") +
   ". Georreferenciación y comuna geográfica generadas " + (D.generado || "—") + "." +
   // [SIN COORDENADA] registros vigentes que la SEC entrega sin coordenada: no se pueden dibujar.
