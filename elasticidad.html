@@ -132,7 +132,29 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
       <p class="nota">Análisis descriptivo de correlación entre tarifa de potencia y stock de EVs por región (2024-2026).
       <span style="color:#d32f2f; font-weight:bold;"> PRELIMINAR:</span> el análisis causal requiere ventas mensuales por región, que hoy no se publican.</p>
       <p class="nota" id="nota-elasticidad-regional" style="font-size:0.85rem; color:var(--ink-2);"></p>
+      <p id="filtro-periodo-tarifa" style="display:none; margin:.6rem 0">
+        <label for="sel-periodo-tarifa">Periodo de la tarifa de potencia:</label>
+        <select id="sel-periodo-tarifa"></select>
+        <span class="nota" id="periodo-tarifa-detalle"></span>
+      </p>
       <div id="t-elasticidad-regional"></div>
+      <div id="reajuste-mensual-tarifa" style="display:none; margin-top:1rem">
+        <h3 style="margin-bottom:.3rem">Reajuste mensual de la tarifa de potencia</h3>
+        <p class="nota" id="reajuste-mensual-nota" style="font-size:0.85rem; color:var(--ink-2);"></p>
+        <p style="margin:.6rem 0">
+          <label for="sel-mes-reajuste">Mes:</label>
+          <select id="sel-mes-reajuste"></select>
+          <span class="nota" id="reajuste-mensual-detalle"></span>
+        </p>
+        <div id="t-reajuste-mensual"></div>
+        <p class="nota" id="reajuste-mensual-fuente" style="font-size:0.85rem; color:var(--ink-2);"></p>
+        <div id="calculo-regional-tarifa" style="display:none; margin-top:1rem">
+          <h3 style="margin-bottom:.3rem">Cálculo propio por región</h3>
+          <p class="nota" id="calculo-regional-detalle"></p>
+          <div id="t-calculo-regional"></div>
+          <p class="nota" id="calculo-regional-metodo" style="font-size:0.85rem; color:var(--ink-2);"></p>
+        </div>
+      </div>
       <p class="nota" style="margin-top:1rem; font-size:0.85rem; color:var(--ink-2);">
         <span id="fuente-elasticidad-regional">Fuente: INE Cuadro 4 (stock 2024, real) + tarifas de potencia de referencia (sin fuente oficial verificada).</span>
         Caveat: Tarifa × Stock muestra correlación, no causalidad (requiere ventas mensuales por región).
@@ -228,6 +250,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <script>document.write('<script src="data/c_tarifas_bt_hist.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/c_ev_proyeccion.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/c_elasticidad_regional_preliminar.js?v='+_pwv+'"><\/script>')</script>
+<script>document.write('<script src="data/c_tarifa_potencia_periodos.js?v='+_pwv+'"><\/script>')</script>
 <script>
 // El texto decia 64.8% y el propio dato de esta pagina da 64,9%. Se calcula en vez de
 // escribirse: RM sobre el total de las 16 regiones del mismo array que alimenta la tabla.
@@ -710,17 +733,116 @@ function cargarElasticidadRegional() {
   const hayV = vBev != null && vPhev != null;
   { const fe = document.getElementById("fuente-elasticidad-regional"); const ft = (M.fuentes || {}).tarifa_potencia; const sinT = ERp.regiones.filter(r => r.tarifa_potencia_kwm == null).length; if (fe && ft) fe.textContent = "Fuente: INE Cuadro 4 (stock 2024, real). Tarifa de potencia: " + ft + "." + (hayV ? " Ventas enero a junio de 2026, nacionales: ANAC, Registro de Aduana y Representantes de Marca." : "") + (sinT ? " " + sinT + " regiones no tienen valor en esa fuente y van sin dato." : ""); }
   if (nota && hayV) nota.textContent += " Ventas nacionales de enero a junio de 2026: " + PW.fmt(vBev) + " eléctricos (BEV) y " + PW.fmt(vPhev) + " híbridos enchufables (PHEV). No hay ventas por región con fuente verificable, por eso la tabla no las muestra.";
-  const filas_elasticidad = ERp.regiones.map(r => ({
-    region: CANON[String(r.cut).padStart(2, "0")] || r.region,
-    tarifa: r.tarifa_potencia_kwm,
-    stock_2024: r.stock_2024,
-    pct_nacional: r.pct_stock_nacional == null ? "—" : r.pct_stock_nacional.toFixed(1),
-  })); PW.tabla("t-elasticidad-regional", [
-    { k: "region", titulo: "Región", num: false },
-    { k: "tarifa", titulo: "Tarifa Potencia ($/kW/mes)", num: true, fmt: v => PW.fmt(v, 2) },
-    { k: "stock_2024", titulo: "Stock 2024 (Real)", num: true, fmt: v => v == null ? "—" : PW.fmt(v) },
-    { k: "pct_nacional", titulo: "% Parque", num: false },
-  ], filas_elasticidad, { max: 20 }); }
+  // Periodos de la tarifa de potencia (c_tarifa_potencia_periodos, de la sesion de precios de energia): un valor por
+  // region y por decreto, con su vigencia, ordenados por fecha. Con el dato, el selector deja revisar cada periodo y
+  // abre en el ultimo, que es el vigente; la columna de cambio compara con el periodo anterior. Sin el dato (o si viene
+  // vacio) la tabla queda como antes, con la tarifa del archivo preliminar.
+  const TP = (((window.PW_DATA || {}).c_tarifa_potencia_periodos || {}).periodos || []).filter(p => p && p.desde && p.regiones);
+  const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const fechaTxt = s => { const p = String(s || "").split("-"); return p.length === 3 ? Number(p[2]) + " de " + MESES[Number(p[1]) - 1] + " de " + p[0] : ""; };
+  const dibujarRegional = i => {
+    const P = TP[i] || null, A = i > 0 ? TP[i - 1] : null;
+    const filas_elasticidad = ERp.regiones.map(r => {
+      const c = String(r.cut).padStart(2, "0");
+      const t = P ? (P.regiones[c] == null ? null : P.regiones[c]) : r.tarifa_potencia_kwm;
+      const a = A && A.regiones[c] != null ? A.regiones[c] : null;
+      return {
+        region: CANON[c] || r.region,
+        tarifa: t,
+        cambio: t != null && a ? 100 * (t - a) / a : null,
+        stock_2024: r.stock_2024,
+        pct_nacional: r.pct_stock_nacional == null ? "—" : r.pct_stock_nacional.toFixed(1),
+      }; });
+    const cols = [
+      { k: "region", titulo: "Región", num: false },
+      { k: "tarifa", titulo: "Tarifa Potencia ($/kW/mes)", num: true, fmt: v => v == null ? "—" : PW.fmt(v, 2) },
+    ];
+    if (P) cols.push({ k: "cambio", titulo: "Cambio frente al periodo anterior", num: true,
+      fmt: v => v == null ? "—" : (v > 0 ? "+" : "") + PW.fmt(v, 1) + "%" });
+    cols.push({ k: "stock_2024", titulo: "Stock 2024 (Real)", num: true, fmt: v => v == null ? "—" : PW.fmt(v) },
+      { k: "pct_nacional", titulo: "% Parque", num: false });
+    PW.tabla("t-elasticidad-regional", cols, filas_elasticidad, { max: 20 });
+    if (!P) return;
+    const vigente = i === TP.length - 1;
+    document.getElementById("periodo-tarifa-detalle").textContent = vigente
+      ? "Precio vigente desde el " + fechaTxt(P.desde) + "."
+      : "Rigió del " + fechaTxt(P.desde) + " al " + fechaTxt(P.hasta) + ". No es el precio vigente.";
+    const fe = document.getElementById("fuente-elasticidad-regional");
+    const sinT = filas_elasticidad.filter(f => f.tarifa == null).length;
+    if (fe) fe.textContent = "Fuente: INE Cuadro 4 (stock 2024, real). Tarifa de potencia: " + (P.fuente || "sin fuente declarada")
+      + "; promedio simple de las subestaciones de 220 kV de cada región."
+      + (hayV ? " Ventas enero a junio de 2026, nacionales: ANAC, Registro de Aduana y Representantes de Marca." : "")
+      + (sinT ? " " + sinT + " regiones no tienen valor en esa fuente y van sin dato." : "");
+  };
+  if (TP.length) {
+    const sel = document.getElementById("sel-periodo-tarifa");
+    sel.innerHTML = "";
+    TP.forEach((p, i) => { const o = document.createElement("option"); o.value = String(i);
+      o.textContent = i === TP.length - 1 ? "Desde el " + fechaTxt(p.desde) + " (vigente)"
+        : fechaTxt(p.desde) + " al " + fechaTxt(p.hasta);
+      sel.appendChild(o); });
+    sel.value = String(TP.length - 1);
+    sel.addEventListener("change", () => dibujarRegional(Number(sel.value)));
+    document.getElementById("filtro-periodo-tarifa").style.display = "";
+    dibujarRegional(TP.length - 1);
+  } else { dibujarRegional(-1); }
+  // Reajuste mensual: la CNE lo publica solo para sus nodos de referencia, no por region ni por subestacion. Se muestra
+  // tal cual (base del decreto, precio reajustado y su diferencia), en cuadro aparte, y abre en el ultimo mes publicado.
+  // Sin la clave `mensual` el cuadro no aparece.
+  const TPD = (window.PW_DATA || {}).c_tarifa_potencia_periodos || {};
+  const MM = (TPD.mensual || []).filter(m => m && m.mes && m.nodos);
+  if (MM.length) {
+    const mesTxt = s => { const p = String(s).split("-"); return MESES[Number(p[1]) - 1] + " de " + p[0]; };
+    const selM = document.getElementById("sel-mes-reajuste");
+    const dibujarMes = i => {
+      const m = MM[i];
+      PW.tabla("t-reajuste-mensual", [
+        { k: "nodo", titulo: "Punto de referencia", num: false },
+        { k: "sistema", titulo: "Zona", num: false },
+        { k: "base", titulo: "Base del decreto ($/kW/mes)", num: true, fmt: v => v == null ? "—" : PW.fmt(v, 2) },
+        { k: "reajustado", titulo: "Precio reajustado ($/kW/mes)", num: true, fmt: v => v == null ? "—" : PW.fmt(v, 2) },
+        { k: "dif", titulo: "Reajuste sobre la base", num: true, fmt: v => v == null ? "—" : (v > 0 ? "+" : "") + PW.fmt(v, 2) + "%" },
+      ], Object.keys(m.nodos).map(n => { const x = m.nodos[n]; return { nodo: n, sistema: x.sistema || "—", base: x.base,
+        reajustado: x.reajustado, dif: x.base && x.reajustado != null ? 100 * (x.reajustado - x.base) / x.base : null }; }),
+        { buscador: false });
+      document.getElementById("reajuste-mensual-detalle").textContent = (i === MM.length - 1 ? "Último mes publicado. " : "")
+        + (m.decreto ? "Base: Decreto " + m.decreto + "." : "");
+      // Calculo propio por region para el mismo mes (clave `calculo_regional`): NO es publicacion de la CNE. Cada mes
+      // declara su tipo; los que no son oficiales se rotulan como estimacion. La base es la del decreto que el mes cita.
+      const R = (TPD.calculo_regional || []).find(x => x && x.mes === m.mes && x.regiones);
+      const caja = document.getElementById("calculo-regional-tarifa");
+      if (!R) { caja.style.display = "none"; return; }
+      const oficial = /^oficial/.test(R.tipo || "");
+      const dBase = R.decreto_base || m.decreto || "";
+      const B = (TP.find(p => p.decreto === dBase) || {}).regiones || {};
+      PW.tabla("t-calculo-regional", [
+        { k: "region", titulo: "Región", num: false },
+        { k: "base", titulo: "Base del decreto ($/kW/mes)", num: true, fmt: v => v == null ? "—" : PW.fmt(v, 2) },
+        { k: "valor", titulo: (oficial ? "Precio del mes" : "Precio estimado del mes") + " ($/kW/mes)", num: true, fmt: v => v == null ? "—" : PW.fmt(v, 2) },
+        { k: "dif", titulo: "Diferencia sobre la base", num: true, fmt: v => v == null ? "—" : (v > 0 ? "+" : "") + PW.fmt(v, 2) + "%" },
+      ], Object.keys(R.regiones).sort().map(c => { const v = R.regiones[c], b = B[c] == null ? null : B[c]; return {
+        region: CANON[c] || c, base: b, valor: v, dif: b && v != null ? 100 * (v - b) / b : null }; }), { buscador: false });
+      document.getElementById("calculo-regional-detalle").textContent = oficial
+        ? "Este mes usa valores oficiales por subestación, promediados por región." + (dBase ? " Base: Decreto " + dBase + "." : "")
+        : "Estimación propia, no es publicación de la CNE." + (dBase ? " Base: Decreto " + dBase + "." : "");
+      // Si el mes trae su propia nota de base, reemplaza la frase generica de la base (dice lo mismo con mas detalle).
+      if (R.nota_base) document.getElementById("calculo-regional-detalle").textContent = (oficial
+        ? "Este mes usa valores oficiales por subestación, promediados por región. "
+        : "Estimación propia, no es publicación de la CNE. ") + R.nota_base;
+      const C = TPD.calculo_regional_control || {};
+      document.getElementById("calculo-regional-metodo").textContent = [TPD.calculo_regional_metodo, TPD.aviso_base_julio_noviembre, TPD.nota_subestaciones, (C.lectura || C.nota) ? "Control: " + (C.lectura || C.nota) : ""].filter(Boolean).join(" ");
+      caja.style.display = "";
+    };
+    selM.innerHTML = "";
+    MM.forEach((m, i) => { const o = document.createElement("option"); o.value = String(i);
+      o.textContent = mesTxt(m.mes).replace(/^./, c => c.toUpperCase()); selM.appendChild(o); });
+    selM.value = String(MM.length - 1);
+    selM.addEventListener("change", () => dibujarMes(Number(selM.value)));
+    document.getElementById("reajuste-mensual-nota").textContent = [TPD.nota_base_reajuste, TPD.aviso_desfase].filter(Boolean).join(" ");
+    document.getElementById("reajuste-mensual-fuente").textContent = TPD.fuente_mensual ? "Fuente: " + TPD.fuente_mensual : "";
+    document.getElementById("reajuste-mensual-tarifa").style.display = "";
+    dibujarMes(MM.length - 1);
+  } }
 
 // Llamar elasticidad regional
 if (document.readyState === 'loading') {

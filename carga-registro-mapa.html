@@ -55,7 +55,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <a href="#capacidad">Capacidad de carga instalada</a>.</p>
   <p class="nota" id="nota"></p>
   <p class="nota" id="priv-aviso" hidden></p>
-  <p class="nota">Cada estación se dibuja con la categoría que tienen más de sus cargadores. El mapa suma <span id="mapa-cargadores"></span> cargadores. Frente a la tabla de <a href="#capacidad">Capacidad instalada</a>, que cuenta por instalación, la cifra por categoría puede diferir.</p>
+  <p class="nota">Cada estación se dibuja con la categoría que tienen más de sus cargadores. El mapa suma <span id="mapa-cargadores"></span> cargadores. Frente a la tabla de <a href="#capacidad">Capacidad instalada</a>, que cuenta por instalación, la diferencia por categoría es: <span id="mapa-dif-cat"></span>.</p>
 
   <div class="kpis" id="kpis"></div>
 
@@ -192,6 +192,17 @@ PW.montarNav("carga-registro-mapa.html"); const D = window.PW_DATA.carga_mapa ||
   ((D.sin_coordenada && D.sin_coordenada.registros > 0 && D.sin_coordenada.cargadores > 0)
     ? " El mapa no incluye " + PW.fmt(D.sin_coordenada.cargadores) + (D.sin_coordenada.cargadores === 1 ? " cargador vigente que la SEC informa" : " cargadores vigentes que la SEC informa") + " sin coordenada; la pestaña de capacidad instalada sí " + (D.sin_coordenada.cargadores === 1 ? "lo cuenta." : "los cuenta.")
     : ""); const kpiHTML = d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2] || ""}</div></div>`; // color por categoria
+PW.cargarDatos("infraestructura").then(ok => {
+  if (!ok) return;
+  const cap = {};
+  ((window.PW_DATA.infraestructura || {}).categorias || []).forEach(c => { cap[c.cat] = c.cargadores; });
+  const mapa = {};
+  PTS.forEach(p => { mapa[p.cat] = (mapa[p.cat] || 0) + (+p.ncar || 0); });
+  const ETIQ = { "Privado": "privados", "Publico": "públicos", "Cargador de transporte publico": "de transporte público", "Electroterminal": "electroterminales" };
+  const partes = Object.keys(ETIQ).filter(k => cap[k] !== undefined).map(k => ({ k, d: (mapa[k] || 0) - cap[k] })).filter(x => x.d !== 0)
+    .map(x => Math.abs(x.d) + " " + ETIQ[x.k] + (x.d > 0 ? " más" : " menos"));
+  document.getElementById("mapa-dif-cat").textContent = partes.length ? partes.join(", ") : "coincide en todas las categorías";
+});
 const COLC = {
   "Publico": PW.color("--s2"),
   "Privado": PW.color("--s5"),
