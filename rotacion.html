@@ -62,7 +62,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <script>
 PW.montarNav("rotacion.html"); const D = PW_DATA.c_rotacion; document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + ". " + D.nota; const sel = document.getElementById("f-marca"); D.marcas.forEach(m => { const o = document.createElement("option"); o.value = m.marca; o.textContent = m.marca; sel.appendChild(o); }); function pintar() {
   const m = D.marcas.find(x => x.marca === sel.value) || D.marcas[0]; document.getElementById("t-serie").textContent =
-    m.marca + " — lag de máxima correlación: " + (m.lag_meses != null ? m.lag_meses + " meses (r=" + m.correlacion + ")" : "sin dato"); PW.lineas("g-serie", {
+    m.marca + " — lag de máxima correlación: " + (m.lag_meses != null ? m.lag_meses + (m.lag_meses === 1 ? " mes" : " meses") + " (r=" + m.correlacion + ")" : "sin dato"); PW.lineas("g-serie", {
     labels: D.meses,
     series: [
       { nombre: "Importado", valores: m.serie.imp },
