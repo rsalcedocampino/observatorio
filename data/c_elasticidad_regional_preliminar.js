@@ -1,6 +1,6 @@
 /* Elasticidad Regional Preliminar: Tarifa Potencia × Stock EV
-   Fuente: INE Cuadro 4 + CNE precio de nudo de potencia de corto plazo (RE 247 Tabla 17, DS 4T/2026)
-   Generado: generar_elasticidad_regional.py */
+   Fuente: INE Cuadro 4 + CNE precio de nudo de potencia de corto plazo (Decreto 16T/2026, DO 10-dic-2026, CVE 2913370)
+   Generado: generar_elasticidad_regional.py (salida en salida_web) */
 
 window.ElasticidadRegional = {
   "metadata": {
@@ -9,7 +9,7 @@ window.ElasticidadRegional = {
     "tipo": "Análisis Descriptivo (sin causalidad)",
     "fuentes": {
       "stock_2024": "INE Cuadro 4 (real)",
-      "tarifa_potencia": "CNE, precio de nudo de potencia de corto plazo, subestaciones 220 kV (RE 247 Tabla 17; DS 4T/2026; reajustado al 1-abr-2026); promedio simple por región; unidad CLP/kW-mes",
+      "tarifa_potencia": "CNE, precio de nudo de potencia de corto plazo, subestaciones 220 kV. Decreto 16T/2026, «Fija precios de nudo para suministros de electricidad», Diario Oficial 10-dic-2026, CVE 2913370, tabla 1.1; rige desde el 1-oct-2026; promedio simple por región; unidad CLP/kW-mes",
       "ventas_h1_2026": "Planilla de ventas Venta Vehiculos EV (ANAC, Registro de Aduana y Representantes de Marca): BEV y PHEV, ene-jun 2026. Sin desglose por región"
     },
     "nota": "Preliminar. Esperando CSV mensual de ANAC para análisis causal completo.",
@@ -24,7 +24,7 @@ window.ElasticidadRegional = {
     {
       "cut": "01",
       "region": "Tarapacá",
-      "tarifa_potencia_kwm": 8604.91,
+      "tarifa_potencia_kwm": 8855.34,
       "stock_2024": 303,
       "pct_stock_nacional": 0.9,
       "ventas_h1_2026_estimadas": null
@@ -32,7 +32,7 @@ window.ElasticidadRegional = {
     {
       "cut": "02",
       "region": "Antofagasta",
-      "tarifa_potencia_kwm": 8532.15,
+      "tarifa_potencia_kwm": 8762.4,
       "stock_2024": 605,
       "pct_stock_nacional": 1.79,
       "ventas_h1_2026_estimadas": null
@@ -40,7 +40,7 @@ window.ElasticidadRegional = {
     {
       "cut": "03",
       "region": "Atacama",
-      "tarifa_potencia_kwm": 8511.16,
+      "tarifa_potencia_kwm": 8515.27,
       "stock_2024": 247,
       "pct_stock_nacional": 0.73,
       "ventas_h1_2026_estimadas": null
@@ -48,7 +48,7 @@ window.ElasticidadRegional = {
     {
       "cut": "04",
       "region": "Coquimbo",
-      "tarifa_potencia_kwm": 8654.28,
+      "tarifa_potencia_kwm": 8808.78,
       "stock_2024": 918,
       "pct_stock_nacional": 2.71,
       "ventas_h1_2026_estimadas": null
@@ -56,7 +56,7 @@ window.ElasticidadRegional = {
     {
       "cut": "05",
       "region": "Valparaíso",
-      "tarifa_potencia_kwm": 8649.55,
+      "tarifa_potencia_kwm": 8895.21,
       "stock_2024": 2515,
       "pct_stock_nacional": 7.43,
       "ventas_h1_2026_estimadas": null
@@ -64,7 +64,7 @@ window.ElasticidadRegional = {
     {
       "cut": "06",
       "region": "O'Higgins",
-      "tarifa_potencia_kwm": 8767.81,
+      "tarifa_potencia_kwm": 9233.22,
       "stock_2024": 976,
       "pct_stock_nacional": 2.88,
       "ventas_h1_2026_estimadas": null
@@ -120,7 +120,7 @@ window.ElasticidadRegional = {
     {
       "cut": "13",
       "region": "Metropolitana",
-      "tarifa_potencia_kwm": 8795.58,
+      "tarifa_potencia_kwm": 9175.64,
       "stock_2024": 21971,
       "pct_stock_nacional": 64.9,
       "ventas_h1_2026_estimadas": null
@@ -136,7 +136,7 @@ window.ElasticidadRegional = {
     {
       "cut": "15",
       "region": "Arica y Parinacota",
-      "tarifa_potencia_kwm": 8717.93,
+      "tarifa_potencia_kwm": 8954.25,
       "stock_2024": 56,
       "pct_stock_nacional": 0.17,
       "ventas_h1_2026_estimadas": null
