@@ -5303,7 +5303,9 @@ async function armar(env, cat, ind, e) {
       }
     }
     if (!objetivos.length) {
-      notas.push(ind.niveles.includes("nacional") ? "Este indicador solo está publicado a nivel nacional: te muestro eso." : `Este indicador solo está publicado por ${ind.niveles.join(", ")}.`);
+      // las claves de nivel van en ASCII (categoria, tecnologia): el texto que ve la persona lleva tildes
+      const NIVEL_TEXTO = { nacional: "nacional", region: "región", comuna: "comuna", marca: "marca", modelo: "modelo", categoria: "categoría", tecnologia: "tecnología", operador: "operador" };
+      notas.push(ind.niveles.includes("nacional") ? "Este indicador solo está publicado a nivel nacional: te muestro eso." : `Este indicador solo está publicado por ${ind.niveles.map((n) => NIVEL_TEXTO[n] || n).join(", ")}.`);
       consultas.push({ ...base });
     } else {
       for (const u of objetivos.slice(0, 3)) consultas.push({ ...(u.destino ? baseParaIndicador(base, ind, u.destino, notas, "comuna") : base), entidad: u.nombre, ...(u.indicador ? { indicador: u.indicador } : {}) });
