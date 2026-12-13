@@ -44,7 +44,7 @@ window.PW_DATA.c_obras_art102 = {
       "tipo": "Aumento de capacidad de una línea de 66 kV (cambio de conductor) para evacuar un parque fotovoltaico con almacenamiento.",
       "tension_kv": "66",
       "comuna": "Marchihue",
-      "region": "OHiggins",
+      "region": "O'Higgins",
       "rcut": "06204",
       "promotor": "CGE Transmisión S.A.",
       "capacidad": "De 39,4 MVA a al menos 95 MVA, para evacuar 90 MW.",
