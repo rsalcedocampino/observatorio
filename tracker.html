@@ -85,7 +85,7 @@ h2.pregunta { margin-top: 40px; border-bottom: 1px solid var(--grid); padding-bo
   <div class="kpis" id="kpis"></div>
   <div class="tarjeta">
     <div id="g-part"></div>
-    <p class="nota">Un punto por año. A la izquierda de "Hoy": lo que pasó (promedio anual).
+    <p class="nota">Un punto por año. A la izquierda de "Hoy": lo que pasó. Hasta 2024 es el dato de diciembre de cada año; no hay datos de enero a noviembre de 2024. Desde 2025 es el promedio de los meses publicados.
     A la derecha: la línea naranja es lo que EXIGE la meta y la punteada es lo que PASARÍA si
     el ritmo actual continua (curva S logística ajustada a los últimos 36 meses; la llegada
     con extrapolación lineal simple se muestra en las tarjetas de arriba).</p>
@@ -239,7 +239,7 @@ const part = D.participacion.map(p => ({ ym: p.ym.slice(0, 7), v: p.enchufables 
       : (pendiente > 0 ? +Math.min(100, ult.v + pendiente * (a - xUlt)).toFixed(1) : null); }); PW.lineas("g-part", {
     labels: anios.map(String),
     series: [
-      { nombre: "Real (promedio anual)", valores: real, area: true, bordesEstructurales: true },
+      { nombre: "Real (dic. hasta 2024; prom. mensual desde 2025)", valores: real, area: true, bordesEstructurales: true },
       { nombre: "Requerida para la meta", valores: req, color: PW.color("--s2"), bordesEstructurales: true },
       { nombre: "Si seguimos así", valores: proy, color: PW.color("--s4"), dash: true, bordesEstructurales: true },
     ],

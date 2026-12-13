@@ -1,22 +1,24 @@
 window.PW_DATA = window.PW_DATA || {};
 window.PW_DATA.privados_rm_sec = {
-  "generado": "2026-11-27",
-  "fuente": "Registro IRVE SEC - captura 2026-11",
-  "nota": "Cargadores privados en el Registro SEC sin presencia en la red pública en línea. Sin potencia en esta captura.",
+  "generado": "2026-12-12",
+  "captura": "2026-12-11",
+  "datos_fecha": "2026-10-30",
+  "fuente": "Registro IRVE SEC - captura 2026-12-11",
+  "nota": "Cargadores privados en el Registro SEC sin presencia en la red pública en línea. Sin potencia en esta captura. Criterio: se excluyen los conectores con misma dirección, operador y tipo que un punto público de la red en línea (58 conectores).",
   "totales": {
-    "folios_sec": 2749,
-    "cargadores": 3532,
-    "conectores": 3801,
+    "folios_sec": 2796,
+    "cargadores": 3680,
+    "conectores": 4002,
     "comunas": 48
   },
   "por_tipo_conector": [
     {
       "tipo": "AC-Tipo 2 (Menneke)",
-      "conectores": 3550
+      "conectores": 3744
     },
     {
       "tipo": "CCS Tipo 2",
-      "conectores": 129
+      "conectores": 132
     },
     {
       "tipo": "AC-Tipo 1 (SAE J1772)",
@@ -24,11 +26,15 @@ window.PW_DATA.privados_rm_sec = {
     },
     {
       "tipo": "GB/T DC",
-      "conectores": 50
+      "conectores": 52
     },
     {
       "tipo": "CHAdeMO",
       "conectores": 6
+    },
+    {
+      "tipo": "Sin dato en el registro SEC",
+      "conectores": 2
     },
     {
       "tipo": "GB/T AC",
@@ -38,48 +44,48 @@ window.PW_DATA.privados_rm_sec = {
   "por_comuna": [
     {
       "comuna": "Las Condes",
-      "cargadores": 626,
-      "conectores": 639
-    },
-    {
-      "comuna": "Colina",
-      "cargadores": 417,
-      "conectores": 424
+      "cargadores": 627,
+      "conectores": 678
     },
     {
       "comuna": "Lo Barnechea",
-      "cargadores": 413,
-      "conectores": 422
+      "cargadores": 443,
+      "conectores": 454
+    },
+    {
+      "comuna": "Colina",
+      "cargadores": 418,
+      "conectores": 425
     },
     {
       "comuna": "Vitacura",
-      "cargadores": 289,
-      "conectores": 324
+      "cargadores": 364,
+      "conectores": 399
     },
     {
       "comuna": "Pudahuel",
-      "cargadores": 183,
-      "conectores": 202
+      "cargadores": 184,
+      "conectores": 203
     },
     {
       "comuna": "Maipú",
-      "cargadores": 155,
-      "conectores": 165
-    },
-    {
-      "comuna": "Penalolén",
-      "cargadores": 140,
-      "conectores": 141
+      "cargadores": 154,
+      "conectores": 164
     },
     {
       "comuna": "Providencia",
-      "cargadores": 125,
+      "cargadores": 132,
+      "conectores": 153
+    },
+    {
+      "comuna": "Peñalolén",
+      "cargadores": 139,
       "conectores": 140
     },
     {
       "comuna": "Santiago",
-      "cargadores": 80,
-      "conectores": 136
+      "cargadores": 78,
+      "conectores": 127
     },
     {
       "comuna": "Renca",
@@ -88,38 +94,38 @@ window.PW_DATA.privados_rm_sec = {
     },
     {
       "comuna": "Quilicura",
-      "cargadores": 89,
-      "conectores": 104
+      "cargadores": 90,
+      "conectores": 105
     },
     {
-      "comuna": "Huechuraba",
-      "cargadores": 96,
+      "comuna": "La Reina",
+      "cargadores": 97,
       "conectores": 101
     },
     {
-      "comuna": "Nunoa",
+      "comuna": "Ñuñoa",
       "cargadores": 90,
       "conectores": 100
     },
     {
-      "comuna": "La Florida",
-      "cargadores": 90,
-      "conectores": 93
+      "comuna": "Huechuraba",
+      "cargadores": 94,
+      "conectores": 99
     },
     {
-      "comuna": "La Reina",
-      "cargadores": 89,
-      "conectores": 89
+      "comuna": "La Florida",
+      "cargadores": 92,
+      "conectores": 95
     },
     {
       "comuna": "San Bernardo",
-      "cargadores": 69,
-      "conectores": 76
+      "cargadores": 70,
+      "conectores": 77
     },
     {
       "comuna": "Puente Alto",
-      "cargadores": 57,
-      "conectores": 59
+      "cargadores": 59,
+      "conectores": 61
     },
     {
       "comuna": "Lampa",
@@ -127,14 +133,19 @@ window.PW_DATA.privados_rm_sec = {
       "conectores": 58
     },
     {
+      "comuna": "Estación Central",
+      "cargadores": 37,
+      "conectores": 48
+    },
+    {
       "comuna": "Cerrillos",
-      "cargadores": 44,
-      "conectores": 46
+      "cargadores": 43,
+      "conectores": 45
     },
     {
       "comuna": "Macul",
-      "cargadores": 38,
-      "conectores": 39
+      "cargadores": 42,
+      "conectores": 43
     },
     {
       "comuna": "Independencia",
@@ -142,18 +153,18 @@ window.PW_DATA.privados_rm_sec = {
       "conectores": 37
     },
     {
-      "comuna": "Estación Central",
-      "cargadores": 34,
-      "conectores": 37
-    },
-    {
-      "comuna": "Conchalí",
-      "cargadores": 24,
-      "conectores": 25
+      "comuna": "San Joaquín",
+      "cargadores": 31,
+      "conectores": 35
     },
     {
       "comuna": "Buin",
       "cargadores": 24,
+      "conectores": 24
+    },
+    {
+      "comuna": "Conchalí",
+      "cargadores": 23,
       "conectores": 24
     },
     {
@@ -162,18 +173,18 @@ window.PW_DATA.privados_rm_sec = {
       "conectores": 19
     },
     {
-      "comuna": "San Joaquín",
-      "cargadores": 16,
-      "conectores": 18
-    },
-    {
-      "comuna": "La Granja",
-      "cargadores": 11,
-      "conectores": 13
+      "comuna": "Recoleta",
+      "cargadores": 14,
+      "conectores": 14
     },
     {
       "comuna": "Talagante",
-      "cargadores": 12,
+      "cargadores": 13,
+      "conectores": 13
+    },
+    {
+      "comuna": "La Granja",
+      "cargadores": 10,
       "conectores": 12
     },
     {
@@ -182,24 +193,14 @@ window.PW_DATA.privados_rm_sec = {
       "conectores": 12
     },
     {
-      "comuna": "Tiltil",
-      "cargadores": 10,
-      "conectores": 10
-    },
-    {
       "comuna": "Quinta Normal",
       "cargadores": 10,
       "conectores": 10
     },
     {
-      "comuna": "Recoleta",
+      "comuna": "Til Til",
       "cargadores": 10,
       "conectores": 10
-    },
-    {
-      "comuna": "El Bosque",
-      "cargadores": 9,
-      "conectores": 9
     },
     {
       "comuna": "Calera de Tango",
@@ -207,7 +208,7 @@ window.PW_DATA.privados_rm_sec = {
       "conectores": 9
     },
     {
-      "comuna": "Isla de Maipo",
+      "comuna": "El Bosque",
       "cargadores": 9,
       "conectores": 9
     },
@@ -217,23 +218,28 @@ window.PW_DATA.privados_rm_sec = {
       "conectores": 9
     },
     {
-      "comuna": "Penaflor",
-      "cargadores": 8,
-      "conectores": 8
-    },
-    {
       "comuna": "San Miguel",
+      "cargadores": 9,
+      "conectores": 9
+    },
+    {
+      "comuna": "Isla de Maipo",
       "cargadores": 8,
       "conectores": 8
     },
     {
-      "comuna": "María Pinto",
-      "cargadores": 4,
-      "conectores": 7
+      "comuna": "Peñaflor",
+      "cargadores": 8,
+      "conectores": 8
     },
     {
       "comuna": "La Cisterna",
       "cargadores": 7,
+      "conectores": 7
+    },
+    {
+      "comuna": "María Pinto",
+      "cargadores": 4,
       "conectores": 7
     },
     {
@@ -253,8 +259,8 @@ window.PW_DATA.privados_rm_sec = {
     },
     {
       "comuna": "Paine",
-      "cargadores": 4,
-      "conectores": 4
+      "cargadores": 5,
+      "conectores": 5
     },
     {
       "comuna": "Lo Espejo",
@@ -267,12 +273,12 @@ window.PW_DATA.privados_rm_sec = {
       "conectores": 2
     },
     {
-      "comuna": "Pedro Aguirre Cerda",
+      "comuna": "La Pintana",
       "cargadores": 2,
       "conectores": 2
     },
     {
-      "comuna": "La Pintana",
+      "comuna": "Pedro Aguirre Cerda",
       "cargadores": 2,
       "conectores": 2
     }

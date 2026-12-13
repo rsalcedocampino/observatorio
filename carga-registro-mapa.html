@@ -422,7 +422,12 @@ const C = D.compatibilidad || {}; PW.tabla("rp-t-compat", [
     { k: "cargadores", titulo: "Cargadores", num: true, fmt: v => PW.fmt(v) },
     { k: "conectores", titulo: "Conectores", num: true, fmt: v => PW.fmt(v) },
   ], (P.por_comuna || []).slice(0, 10));
-  document.getElementById("priv-rm-fuente").textContent = "Fuente: " + (P.fuente || "Registro SEC") + (P.generado ? ". Generado " + P.generado + "." : ".");
+  // Pie: fecha de captura (si la fuente no la trae ya) y fecha a la que corresponden los datos; sin esas claves, la de generacion.
+  const fPriv = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? m[3] + "-" + m[2] + "-" + m[1] : (s || ""); };
+  const fuentePriv = P.fuente || "Registro SEC";
+  document.getElementById("priv-rm-fuente").textContent = "Fuente: " + fuentePriv
+    + (P.captura && fuentePriv.indexOf(P.captura) < 0 ? ". Captura del " + fPriv(P.captura) : "")
+    + (P.datos_fecha ? ". Datos al " + fPriv(P.datos_fecha) + "." : (P.generado ? ". Generado " + P.generado + "." : "."));
   caja.hidden = false;
   const av = document.getElementById("priv-aviso");
   if (av) {
