@@ -77,6 +77,13 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <p class="nota" id="cont-transmision-region"></p>
   </div>
 
+  <div class="tarjeta" id="sec-obras-art102" hidden>
+    <h2 style="margin-top:0">Obras de transmisión en trámite (artículo 102)</h2>
+    <p class="nota" id="nota-obras-art102"></p>
+    <div id="t-obras-art102"></div>
+    <p class="nota" id="fuente-obras-art102"></p>
+  </div>
+
   <div class="fila2">
     <div class="tarjeta">
       <h2 style="margin-top:0">Conexión de la red de carga por región</h2>
@@ -106,7 +113,46 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <script>document.write('<script src="data/c_subestaciones_inv.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/geo_lineas.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/c_transmision_region.js?v='+_pwv+'"><\/script>')</script>
+<script>document.write('<script src="data/c_obras_art102.js?v='+_pwv+'"><\/script>')</script>
 <script src="assets/comun.js?v=261211a"></script>
+<script>
+// [OBRAS ART. 102] Tabla de obras de transmision en tramite (c_obras_art102).
+// Son tramites, no construccion: lo dice la nota del dato, que se muestra tal cual. Sin el dato la tarjeta no aparece.
+(function () {
+  const O = (window.PW_DATA || {}).c_obras_art102; const obras = (O && O.obras) || [];
+  if (!obras.length) return;
+  const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const REG = { "OHiggins": "O'Higgins" }; // el kit territorio escribe la region sin apostrofe; en pantalla va con el
+  const fecha = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? m[3] + "-" + m[2] + "-" + m[1] : (s || "—"); };
+  const mes = s => { const m = /^(\d{4})-(\d{2})$/.exec(s || ""); return m ? MESES[Number(m[2]) - 1] + " de " + m[1] : (s || "—"); };
+  const sinDato = s => !s || /^sin dato/i.test(s);
+  PW.tabla("t-obras-art102", [
+    { k: "obra", titulo: "Obra", num: false },
+    { k: "tension", titulo: "Tensión (kV)", num: false },
+    { k: "lugar", titulo: "Comuna y región", num: false },
+    { k: "promotor", titulo: "Promotor", num: false },
+    { k: "capacidad", titulo: "Para qué", num: false },
+    { k: "ingreso", titulo: "Ingreso", num: false },
+    { k: "entrada", titulo: "Entrada en operación prevista", num: false },
+    { k: "inversion", titulo: "Inversión", num: false },
+    { k: "estado", titulo: "Estado del trámite", num: false },
+  ], obras.map(o => { const r = REG[o.region] || o.region; const conf = /por confirmar/i.test(o.inversion_nota || ""); return {
+    obra: o.nombre + (o.nup ? " (NUP " + o.nup + ")" : ""),
+    tension: o.tension_kv || "—",
+    lugar: sinDato(o.comuna) ? (sinDato(r) ? "Sin dato en la fuente" : r + " (comuna sin dato en la fuente)") : o.comuna + ", " + r,
+    promotor: o.promotor || "—",
+    capacidad: o.capacidad || "—",
+    ingreso: fecha(o.fecha_ingreso),
+    entrada: mes(o.entrada_operacion),
+    inversion: o.inversion_usd == null ? "Cifra por confirmar" : "USD " + PW.fmt(o.inversion_usd) + (conf ? " (por confirmar)" : ""),
+    estado: o.estado || "—",
+  }; }), { buscador: false, max: 20 });
+  document.getElementById("nota-obras-art102").textContent = O.nota || "";
+  document.getElementById("fuente-obras-art102").textContent = (O.fuente ? "Fuente: " + O.fuente : "")
+    + (O.generado ? " Actualizado el " + fecha(String(O.generado).slice(0, 10)) + "." : "");
+  document.getElementById("sec-obras-art102").hidden = false;
+})();
+</script>
 <script>
 PW.montarNav("red-electrica.html"); const D = PW_DATA.c_redelec; document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + ". " + D.nota; const K = D.kpis; document.getElementById("kpis").innerHTML = [
   [PW.fmt(K.subestaciones), "subestaciones", PW.fmt(K.mva_total) + " MVA de capacidad"],
