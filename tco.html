@@ -24,7 +24,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Costo total de propiedad (TCO) — Energías Futuro</title>
-<meta name="description" content="Compara el costo real de un vehículo eléctrico frente a uno a combustión: compra, energía, mantención, seguro, permiso de circulación e impuesto verde.">
+<meta name="description" content="Compara el costo real de un vehículo eléctrico frente a uno a combustión: compra, energía, mantención, permiso de circulación e impuesto verde.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/estilo.css?v=261211a">
@@ -54,7 +54,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <main>
   <h1>Costo total de propiedad</h1>
   <p class="sub">Compara el costo real de tener un vehículo eléctrico frente a uno a combustión a lo
-  largo de los años: compra, energía, mantención, seguro, permiso de circulación e impuesto verde.
+  largo de los años: compra, energía, mantención, permiso de circulación e impuesto verde.
   <span class="pill">Maestro TCO</span></p>
   <div class="franja-macro" data-claves="usd,cny,uf"></div>
   <p class="nota" id="nota"></p>
@@ -133,7 +133,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <div class="fila2">
       <div class="tarjeta"><h2 style="margin-top:0">Ahorro anual del top 10</h2><div id="g-mv"></div></div>
       <div class="tarjeta"><h2 style="margin-top:0">Cómo elegir</h2>
-        <p class="nota">El ahorro anual compara energía, mantención, seguro y permiso de cada eléctrico
+        <p class="nota">El ahorro anual compara energía, mantención y permiso de cada eléctrico
         contra tu auto actual, con tus km/año. El <b>payback</b> es la diferencia de precio de compra
         dividida por ese ahorro anual: menos años = te conviene antes. Un payback mayor que los años que
         piensas tener el auto significa que no alcanzas a recuperar el sobreprecio.</p></div>
@@ -234,17 +234,16 @@ function co2kgAnio(v, P) {
   return comb; }
 // [SIN DEPRECIACION] a pedido del usuario (2026-08-19), el TCO NO considera la depreciacion
 // (precio de compra menos valor residual) ni el capex: es el costo de USO acumulado
-// (energia + mantencion + seguro + permiso + impuesto verde). Aplica a las 4 pestañas.
+// (energia + mantencion + permiso + impuesto verde). Aplica a las 4 pestañas.
 function tco(v, E, P) {
   const eA = costoEnergiaAnio(v, E, P); const c = {
     energia: eA * P.ny,
     mant: (v.ma || 0) * P.ny,
-    seguro: (v.sg || 0) * P.ny,
     permiso: permisoTotal(v, P),
     ivpv: (v.iv || 0) * P.utm,
-  }; const total = c.energia + c.mant + c.seguro + c.permiso + c.ivpv; return { total, mensual: total / (P.ny * 12), porKm: total / (kmAnio(P) * P.ny), c, energiaAnio: eA }; }
+  }; const total = c.energia + c.mant + c.permiso + c.ivpv; return { total, mensual: total / (P.ny * 12), porKm: total / (kmAnio(P) * P.ny), c, energiaAnio: eA }; }
 function curvaAcum(v, E, P) {
-  const opex = costoEnergiaAnio(v, E, P) + (v.ma || 0) + (v.sg || 0) + permisoTotal(v, P) / P.ny; const iv = (v.iv || 0) * P.utm; const arr = []; for (let t = 0; t <= P.ny; t++) arr.push(opex * t + iv); return arr; }
+  const opex = costoEnergiaAnio(v, E, P) + (v.ma || 0) + permisoTotal(v, P) / P.ny; const iv = (v.iv || 0) * P.utm; const arr = []; for (let t = 0; t <= P.ny; t++) arr.push(opex * t + iv); return arr; }
 // Equilibrio con la diferencia de precio de compra: mismo criterio que el payback de Mi vehículo.
 function breakevenConCompra(evC, iceC, difPrecio) { for (let t = 0; t < evC.length; t++) if (evC[t] + difPrecio <= iceC[t]) return t; return null; }
 
@@ -324,7 +323,7 @@ const BUILD = {}; BUILD["comparador"] = function () {
     const P = Object.assign({}, P0); P.kmm = Math.max(100, numIn("c-km", P0.kmm * 12)) / 12; P.ny = Math.max(1, Math.round(numIn("c-ny", P0.ny))); const pk = Math.max(0, numIn("c-kwh", E0.e_rm)), pl = Math.max(0, numIn("c-litro", E0.b93)); const E = Object.assign({}, E0, { e_rm: pk, e_norte: pk, e_sur: pk, b93: pl, b95: pl, b97: pl, die: E0.die }); return { E, P }; }; const permAnualDe = v => Math.round(v.p5 > 0 ? v.p5 / 5 : (v.b21 ? P0.pev : P0.pice) * (v.p1 || 0)); const prefill = (px, v, esEv) => {
     if (!v) return; g(px + "-ma").value = fmtMiles(v.ma || 0); g(px + "-pm").value = fmtMiles(permAnualDe(v)); g(px + "-cons").value = esEv ? (v.ke || "") : (v.kl || ""); }; // Vehículo "efectivo": clona el seleccionado y aplica los valores que el usuario editó a mano.
   const efectivo = (v, px, esEv) => {
-    if (!v) return v; const e = Object.assign({}, v); e.sg = 0; // seguro fuera del comparador e.ma = Math.max(0, numIn(px + "-ma", v.ma)); const pa = Math.max(0, numIn(px + "-pm", permAnualDe(v))); e.p5 = pa * 5; e.p1 = pa; // edición directa del permiso/año -> permisoTotal = pa*ny
+    if (!v) return v; const e = Object.assign({}, v); e.ma = Math.max(0, numIn(px + "-ma", v.ma)); const pa = Math.max(0, numIn(px + "-pm", permAnualDe(v))); e.p5 = pa * 5; e.p1 = pa; // edición directa del permiso/año -> permisoTotal = pa*ny
     const cons = Math.max(0.1, numIn(px + "-cons", esEv ? v.ke : v.kl)); if (esEv) e.ke = cons; else e.kl = cons; return e; }; const render = () => {
     if (!ev || !ice) {
       g("k-comp").innerHTML = ""; g("v-comp").textContent = "Selecciona un eléctrico y un combustión para ver la comparación."; g("g-acum").innerHTML = ""; g("g-desglose").innerHTML = ""; if (tComp) tComp.actualizar([]); return; }
@@ -363,13 +362,13 @@ const BUILD = {}; BUILD["comparador"] = function () {
       { k: "ev", titulo: "Eléctrico", num: true, fmt: PW.clp },
       { k: "ice", titulo: "Combustión", num: true, fmt: PW.clp },
       { k: "dif", titulo: "Diferencia", num: true, fmt: (v) => (v >= 0 ? `<span class="estado-ok">${PW.clp(v)}</span>` : `<span class="estado-mal">${PW.clp(v)}</span>`) },
-    ]; if (tComp) tComp.actualizar(filas); else tComp = PW.tabla("t-comp", cols, filas, { buscador: false }); }; const fijar = (mkS, mdS, yrS, v) => { mkS.value = v.mk; mkS.onchange(); mdS.value = v.md; mdS.onchange(); yrS.value = "i" + v._i; yrS.onchange(); }; selVeh(POOL_EV, g("ev-mk"), g("ev-md"), g("ev-yr"), v => { ev = v; prefill("ev", v, true); render(); }); selVeh(POOL_ICE, g("ice-mk"), g("ice-md"), g("ice-yr"), v => { ice = v; prefill("ice", v, false); render(); }); // Default sensato: BEV puro de precio mediano vs gasolina puro de OTRA marca (evita "Alfa vs Alfa" y PHEV/MHEV como default)
-  const _bevs = POOL_EV.filter(v => v.tp === "BEV").sort((a, b) => a.pr - b.pr); const evDef = _bevs[Math.floor(_bevs.length / 2)]; if (evDef) fijar(g("ev-mk"), g("ev-md"), g("ev-yr"), evDef); const _ices = POOL_ICE.filter(v => v.tp === "ICE" && !v.ds && (!evDef || v.mk !== evDef.mk)).sort((a, b) => a.pr - b.pr); const iceDef = _ices[Math.floor(_ices.length / 2)] || POOL_ICE[0]; if (iceDef) fijar(g("ice-mk"), g("ice-md"), g("ice-yr"), iceDef); const AJUSTES = ["ev-ma", "ev-pm", "ev-cons", "ice-ma", "ice-pm", "ice-cons"]; ["c-km", "c-ny", "c-kwh", "c-litro"].concat(AJUSTES).forEach(id => g(id).addEventListener("input", render)); g("ev-reset").addEventListener("click", () => { prefill("ev", ev, true); render(); }); g("ice-reset").addEventListener("click", () => { prefill("ice", ice, false); render(); }); DRAW["comparador"] = render; render(); }; // ================= 2. DESDE MI VEHICULO =================
+    ]; if (tComp) tComp.actualizar(filas); else tComp = PW.tabla("t-comp", cols, filas, { buscador: false }); }; const fijar = (mkS, mdS, yrS, v) => { mkS.value = v.mk; mkS.onchange(); mdS.value = v.md; mdS.onchange(); yrS.value = "i" + v._i; yrS.onchange(); }; selVeh(POOL_EV, g("ev-mk"), g("ev-md"), g("ev-yr"), v => { ev = v; prefill("ev", v, true); render(); }); selVeh(POOL_ICE, g("ice-mk"), g("ice-md"), g("ice-yr"), v => { ice = v; prefill("ice", v, false); render(); }); // Default sensato: BEV puro de precio mediano vs el combustión puro de OTRA marca, del mismo cuerpo, mismo año y precio más cercano (vehículos similares)
+  const _bevs = POOL_EV.filter(v => v.tp === "BEV").sort((a, b) => a.pr - b.pr); const evDef = _bevs[Math.floor(_bevs.length / 2)]; if (evDef) fijar(g("ev-mk"), g("ev-md"), g("ev-yr"), evDef); const _ices = POOL_ICE.filter(v => v.tp === "ICE" && !v.ds && evDef && v.cb === evDef.cb && v.yr === evDef.yr && v.mk !== evDef.mk).sort((a, b) => Math.abs(a.pr - evDef.pr) - Math.abs(b.pr - evDef.pr)); const iceDef = _ices[0] || POOL_ICE[0]; if (iceDef) fijar(g("ice-mk"), g("ice-md"), g("ice-yr"), iceDef); const AJUSTES = ["ev-ma", "ev-pm", "ev-cons", "ice-ma", "ice-pm", "ice-cons"]; ["c-km", "c-ny", "c-kwh", "c-litro"].concat(AJUSTES).forEach(id => g(id).addEventListener("input", render)); g("ev-reset").addEventListener("click", () => { prefill("ev", ev, true); render(); }); g("ice-reset").addEventListener("click", () => { prefill("ice", ice, false); render(); }); DRAW["comparador"] = render; render(); }; // ================= 2. DESDE MI VEHICULO =================
 BUILD["mi-vehiculo"] = function () {
   let mio = null, tMv = null; const render = () => {
     const P = Object.assign({}, P0); P.kmm = Math.max(100, numIn("mv-km", P0.kmm * 12)) / 12; P.ny = Math.max(1, Math.round(numIn("mv-ny", P0.ny))); const pk = numIn("mv-kwh", E0.e_rm), pl = Math.max(0, numIn("mv-litro", E0.b93)); const E = Object.assign({}, E0, { e_rm: pk, e_norte: pk, e_sur: pk, b93: pl, b95: pl, b97: pl, die: E0.die }); const pmax = numIn("mv-pmax", 0); if (!mio) { g("k-mv").innerHTML = ""; g("g-mv").innerHTML = ""; if (tMv) tMv.actualizar([]); return; }
-    const tMio = tco(mio, E, P); const opexMio = costoEnergiaAnio(mio, E, P) + (mio.ma || 0) + (mio.sg || 0) + permisoTotal(mio, P) / P.ny; let cand = POOL_EV.filter(v => !pmax || (v.pr || 0) <= pmax).map(v => {
-      const opexEv = costoEnergiaAnio(v, E, P) + (v.ma || 0) + (v.sg || 0) + permisoTotal(v, P) / P.ny; const ahorro = opexMio - opexEv; const difCompra = (v.pr || 0) + P0.wb - (mio.pr || 0); const payback = difCompra <= 0 ? 0 : (ahorro > 0 ? difCompra / ahorro : Infinity); return { modelo: v.mk + " " + v.md + " " + v.yr, precio: v.pr, autonomia: v.au, energia: costoEnergiaAnio(v, E, P), ahorro, payback: isFinite(payback) ? payback : null, dif: difCompra }; }); cand.sort((a, b) => b.ahorro - a.ahorro); const positivos = cand.filter(c => c.ahorro > 0).length; const mejor = cand[0]; g("k-mv").innerHTML =
+    const tMio = tco(mio, E, P); const opexMio = costoEnergiaAnio(mio, E, P) + (mio.ma || 0) + permisoTotal(mio, P) / P.ny; let cand = POOL_EV.filter(v => !pmax || (v.pr || 0) <= pmax).map(v => {
+      const opexEv = costoEnergiaAnio(v, E, P) + (v.ma || 0) + permisoTotal(v, P) / P.ny; const ahorro = opexMio - opexEv; const difCompra = (v.pr || 0) + P0.wb - (mio.pr || 0); const payback = difCompra <= 0 ? 0 : (ahorro > 0 ? difCompra / ahorro : Infinity); return { modelo: v.mk + " " + v.md + " " + v.yr, precio: v.pr, autonomia: v.au, energia: costoEnergiaAnio(v, E, P), ahorro, payback: isFinite(payback) ? payback : null, dif: difCompra }; }); cand.sort((a, b) => b.ahorro - a.ahorro); const positivos = cand.filter(c => c.ahorro > 0).length; const mejor = cand[0]; g("k-mv").innerHTML =
       kpi(PW.clp(tMio.total), "TCO de mi auto", "a " + P.ny + " años") +
       kpi(PW.fmt(positivos), "EVs que te ahorran", "de " + cand.length + " evaluados") +
       (mejor ? kpi(PW.clp(mejor.ahorro), "Mayor ahorro anual", mejor.modelo, "estado-ok") : "") +
