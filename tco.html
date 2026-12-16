@@ -110,7 +110,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
         considerar el precio de compra ni la depreciación. El cruce marca desde cuándo el eléctrico
         acumula menos costo de uso.</p></div>
       <div class="tarjeta"><h2 style="margin-top:0">Desglose del TCO eléctrico</h2><div id="g-desglose"></div>
-        <p class="nota">Cómo se reparte el costo total del eléctrico a los años elegidos. La comparación por partida contra el combustión está en la tabla de abajo.</p></div>
+        <p class="nota">Cómo se reparte el costo de uso del eléctrico a los años elegidos (energía, mantención, seguro, permiso e impuesto verde), sin el precio de compra. La comparación por partida contra el combustión está en la tabla de abajo.</p></div>
     </div>
     <div class="tarjeta"><h2 style="margin-top:0">Comparativa por partida</h2><div id="t-comp"></div></div>
   </section>
@@ -330,14 +330,14 @@ const BUILD = {}; BUILD["comparador"] = function () {
     const cons = Math.max(0.1, numIn(px + "-cons", esEv ? v.ke : v.kl)); if (esEv) e.ke = cons; else e.kl = cons; return e; }; const render = () => {
     if (!ev || !ice) {
       g("k-comp").innerHTML = ""; g("v-comp").textContent = "Selecciona un eléctrico y un combustión para ver la comparación."; g("g-acum").innerHTML = ""; g("g-desglose").innerHTML = ""; if (tComp) tComp.actualizar([]); return; }
-    const { E, P } = envP(); const eEv = efectivo(ev, "ev", true), eIce = efectivo(ice, "ice", false); const te = tco(eEv, E, P), ti = tco(eIce, E, P); const dif = ti.total - te.total; const evC = curvaAcum(eEv, E, P), iceC = curvaAcum(eIce, E, P); const difPrecio = (eEv.pr || 0) + P0.wb - (eIce.pr || 0); const be = breakevenConCompra(evC, iceC, difPrecio); g("k-comp").innerHTML =
-      kpi(PW.clp(te.total), "Costo de uso eléctrico", "a " + P.ny + " años") +
-      kpi(PW.clp(ti.total), "Costo de uso combustión", "a " + P.ny + " años") +
+    const { E, P } = envP(); const eEv = efectivo(ev, "ev", true), eIce = efectivo(ice, "ice", false); const te = tco(eEv, E, P), ti = tco(eIce, E, P); const compraEv = (eEv.pr || 0) + P0.wb, compraIce = eIce.pr || 0; const totEv = te.total + compraEv, totIce = ti.total + compraIce; const dif = totIce - totEv; const evC = curvaAcum(eEv, E, P), iceC = curvaAcum(eIce, E, P); const difPrecio = (eEv.pr || 0) + P0.wb - (eIce.pr || 0); const be = breakevenConCompra(evC, iceC, difPrecio); g("k-comp").innerHTML =
+      kpi(PW.clp(totEv), "Costo total eléctrico", "compra + uso, a " + P.ny + " años") +
+      kpi(PW.clp(totIce), "Costo total combustión", "compra + uso, a " + P.ny + " años") +
       kpi(PW.clp(Math.abs(dif)), dif >= 0 ? "Ahorro del EV" : "Sobrecosto del EV", "a " + P.ny + " años", dif >= 0 ? "estado-ok" : "estado-mal") +
       kpi(be == null ? "no aplica" : (be === 0 ? "inmediato" : be + (be === 1 ? " año" : " años")), "Punto de equilibrio", "incluye la diferencia de precio") +
       kpi(PW.clp((te.energiaAnio + (eEv.ma || 0)) / (P.kmm * 12)), "Operación/km eléctrico", "energía + mantención") +
       kpi(PW.clp((ti.energiaAnio + (eIce.ma || 0)) / (P.kmm * 12)), "Operación/km combustión", "energía + mantención"); const co2ev = co2kgAnio(eEv, P) * P.ny, co2ic = co2kgAnio(eIce, P) * P.ny; g("v-comp").innerHTML = "En " + P.ny + " años el eléctrico " +
-      (dif >= 0 ? "ahorra <b>" + PW.clp(dif) + "</b> en costo de uso" : "cuesta <b>" + PW.clp(-dif) + "</b> más en costo de uso") +
+      (dif >= 0 ? "ahorra <b>" + PW.clp(dif) + "</b> en costo total (compra + uso)" : "cuesta <b>" + PW.clp(-dif) + "</b> más en costo total (compra + uso)") +
       " y evita <b>" + PW.fmt(Math.max(0, co2ic - co2ev)) + " kg</b> de CO2 (" +
       PW.fmt(Math.max(0, (co2ic - co2ev) / (P.arbol_kg || 21))) + " árboles-año equivalentes)." +
       ((cargaTxt(eEv) || eEv.eu || eEv.nm) ? "<br><span class=\"nota\">Eléctrico: " +
@@ -360,7 +360,7 @@ const BUILD = {}; BUILD["comparador"] = function () {
       labels: part.map(p => p[0]),
       valores: part.map(p => te.c[p[1]]),
       alto: 250, fmtV: PW.clp, fmtY: PW.clp,
-    }); const filas = part.map(p => ({ partida: p[0], ev: te.c[p[1]], ice: ti.c[p[1]], dif: ti.c[p[1]] - te.c[p[1]] })); filas.push({ partida: "Total", ev: te.total, ice: ti.total, dif: dif }); const cols = [
+    }); const filas = part.map(p => ({ partida: p[0], ev: te.c[p[1]], ice: ti.c[p[1]], dif: ti.c[p[1]] - te.c[p[1]] })); filas.push({ partida: "Precio de compra (EV incluye cargador de casa)", ev: compraEv, ice: compraIce, dif: compraIce - compraEv }); filas.push({ partida: "Total", ev: totEv, ice: totIce, dif: dif }); const cols = [
       { k: "partida", titulo: "Partida" },
       { k: "ev", titulo: "Eléctrico", num: true, fmt: PW.clp },
       { k: "ice", titulo: "Combustión", num: true, fmt: PW.clp },
