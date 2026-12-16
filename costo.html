@@ -193,7 +193,7 @@ PW.montarNav("costo.html"); // Mapa de precios con filtros (territorio + combust
     Object.entries(NOMBRES).map(([k, v]) => `<option value="${k}">${v}</option>`).join("") +
     `</select></label>
     <label>Marca <select id="f-marca"><option value="">Todas</option>` +
-    marcas.map(m => `<option>${m}</option>`).join("") + `</select></label>`); ["f-tipo", "f-comb", "f-marca"].forEach(id => document.getElementById(id).addEventListener("input", pintar)); pintar(); })(); const D = PW_DATA.costo; document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + ". " + D.nota; const dl = document.getElementById("lista-comunas"); D.comunas.forEach(c => { const o = document.createElement("option"); o.value = c.comuna; dl.appendChild(o); }); const TARIFA_CASA = 150; // $/kWh referencia domestica
+    marcas.map(m => `<option>${m}</option>`).join("") + `</select></label>`); ["f-tipo", "f-comb", "f-marca"].forEach(id => document.getElementById(id).addEventListener("input", pintar)); pintar(); })(); const D = PW_DATA.costo; document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + ". " + D.nota; const dl = document.getElementById("lista-comunas"); D.comunas.forEach(c => { const o = document.createElement("option"); o.value = c.comuna; dl.appendChild(o); }); const TARIFA_CASA = 262; // $/kWh referencia domestica: mediana nacional de las 328 comunas, BT1 tramo 1 hasta 350 kWh/mes (data/c_tarifas_bt.js)
 
 function calc(c, kml, kmkwh) {
   return {
@@ -210,7 +210,7 @@ let tab = null; function refrescar() {
     [base.comuna, sel ? "comuna seleccionada" : "sin comuna elegida", sel ? sel.region : "promedios nacionales"],
     [r.bencina != null ? PW.clp(r.bencina) : "—", "100 km en bencina 93", base.p93 != null ? "$" + PW.fmt(base.p93) + "/L " + (sel ? "en la comuna" : "promedio país") : "sin estaciones con precio"],
     [r.ev_publico != null ? PW.clp(r.ev_publico) : "—", "100 km en EV (carga en la red)", base.pkwh != null ? "$" + PW.fmt(base.pkwh) + "/kWh " + (sel ? "promedio de la comuna" : "promedio país") : "sin precio publicado"],
-    [PW.clp(r.ev_casa), "100 km en EV (casa, ref.)", "$" + TARIFA_CASA + "/kWh referencia BT1"],
+    [PW.clp(r.ev_casa), "100 km en EV (casa, ref.)", "$" + TARIFA_CASA + "/kWh referencia BT1 (mediana nacional)"],
     [ahorro != null ? ahorro + "%" : "—", "ahorro EV público vs bencina", ""],
     [D.nacional.nudo_clp_kwh != null ? PW.clp(D.nacional.nudo_clp_kwh) : "—",
       "precio nudo energía (mayorista)",
