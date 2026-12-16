@@ -24,7 +24,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>TCO de buses urbanos — Energías Futuro</title>
-<meta name="description" content="Costo total de un bus urbano eléctrico frente a uno diésel para un operador de ruta fija: energía, mantención, seguro, permiso y depreciación.">
+<meta name="description" content="Costo total de un bus urbano eléctrico frente a uno diésel para un operador de ruta fija: energía, mantención, permiso y depreciación.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/estilo.css?v=261211a">
@@ -41,7 +41,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <main>
   <h1>Costo total de un bus urbano</h1>
   <p class="sub">Para un operador de ruta fija: cuánto cuesta, en su vida útil, un bus urbano eléctrico
-  frente a uno diésel. Suma energía, mantención, seguro, permiso y depreciación. Los supuestos de la ruta
+  frente a uno diésel. Suma energía, mantención, permiso y depreciación. Los supuestos de la ruta
   se pueden cambiar.</p>
   <p class="nota" id="nota"></p>
   <p class="faltan" id="sin-datos" hidden>No hay datos de buses cargados. Vuelve a intentarlo más tarde.</p>
@@ -72,7 +72,6 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </div>
   <div class="filtros">
     <label>Mantención (CLP por km) <input id="b-mant" type="text" class="miles" inputmode="numeric"></label>
-    <label>Seguro anual (CLP) <input id="b-seguro" type="text" class="miles" inputmode="numeric"></label>
     <label>Permiso de circulación anual (CLP) <input id="b-permiso" type="text" class="miles" inputmode="numeric"></label>
   </div>
   <div class="filtros">
@@ -128,7 +127,7 @@ if (!D || !D.modelos || !D.modelos.length) {
   g("b-tarifa").value = S.tarifa_deposito; g("b-perd").value = S.perdidas_pct; g("b-res").value = S.residual_pct;
   g("b-iva").checked = !!S.iva_recuperable;
   g("b-modelo").innerHTML = M.map(m => `<option value="${PW.esc(m.id)}">${PW.esc(m.marca + " " + m.modelo + (m.version ? " (" + m.version + ")" : ""))}</option>`).join("");
-  ["b-precio", "b-mant", "b-seguro", "b-permiso"].forEach(id => miles(g(id)));
+  ["b-precio", "b-mant", "b-permiso"].forEach(id => miles(g(id)));
 
   let tDesglose = null, tModelos = null;
   const modeloSel = () => M.find(m => m.id === g("b-modelo").value) || M[0];
@@ -149,7 +148,7 @@ if (!D || !D.modelos || !D.modelos.length) {
     const kwhAnio = kwh ? kmAnio * kwh * (1 + perd / 100) : null;
     const energiaAnio = kwhAnio == null ? null : kwhAnio * tarifa;
     const mantAnio = (numIn("b-mant", 0)) * kmAnio;
-    const fijosAnio = numIn("b-seguro", 0) + numIn("b-permiso", 0);
+    const fijosAnio = numIn("b-permiso", 0);
     const depreciacion = precioNeto == null ? null : precioNeto * (1 - resPct);
     const total = (energiaAnio == null || depreciacion == null) ? null : (energiaAnio + mantAnio + fijosAnio) * anios + depreciacion;
     return {
@@ -165,7 +164,6 @@ if (!D || !D.modelos || !D.modelos.length) {
     if (precio == null) f.push("precio de compra");
     if (kwhOver == null && !m.kwh_km) f.push("consumo eléctrico (kWh/km)");
     if (numIn("b-mant", null) == null) f.push("mantención por km");
-    if (numIn("b-seguro", null) == null) f.push("seguro anual");
     if (numIn("b-permiso", null) == null) f.push("permiso anual");
     return f;
   }
@@ -188,7 +186,7 @@ if (!D || !D.modelos || !D.modelos.length) {
     const filas = [
       { c: "Energía (carga en depósito)", v: r.energiaAnio == null ? null : r.energiaAnio * r.anios },
       { c: "Mantención", v: r.mantAnio * r.anios },
-      { c: "Seguro y permiso", v: r.fijosAnio * r.anios },
+      { c: "Permiso", v: r.fijosAnio * r.anios },
       { c: "Depreciación neta (precio neto menos residual)", v: r.depreciacion },
       { c: "Total del período", v: r.total },
     ].map(x => ({ ...x, a: x.v == null ? null : x.v / r.anios }));
