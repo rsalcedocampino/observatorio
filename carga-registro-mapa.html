@@ -427,7 +427,8 @@ const C = D.compatibilidad || {}; PW.tabla("rp-t-compat", [
   const fuentePriv = P.fuente || "Registro SEC";
   document.getElementById("priv-rm-fuente").textContent = "Fuente: " + fuentePriv
     + (P.captura && fuentePriv.indexOf(P.captura) < 0 ? ". Captura del " + fPriv(P.captura) : "")
-    + (P.datos_fecha ? ". Datos al " + fPriv(P.datos_fecha) + "." : (P.generado ? ". Generado " + P.generado + "." : "."));
+    + (P.datos_fecha ? ". Datos al " + fPriv(P.datos_fecha) + "." : (P.generado ? ". Generado " + P.generado + "." : "."))
+    + ((/Criterio:.*$/.exec(P.nota || "") || [""])[0] ? " " + /Criterio:.*$/.exec(P.nota)[0] : "");
   caja.hidden = false;
   const av = document.getElementById("priv-aviso");
   if (av) {
