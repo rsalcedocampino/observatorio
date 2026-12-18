@@ -543,7 +543,13 @@ if (window.PW_DATA && PW_DATA.c_elasticidad_tarifas_pnp) {
   const selSegH = document.getElementById("sel-seg-hist");
   const selCargoH = document.getElementById("sel-cargo-hist");
   const listaMeses = xs => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " y " + xs[xs.length - 1];
-  if (DH && DH.nota) document.getElementById("nota-tarifa-hist").textContent = DH.nota;
+  // Avisos por distribuidora y mes (p. ej. un pliego ilegible que se excluye de la serie): van tras la nota.
+  const MESES_AV = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const avisosH = DH && Array.isArray(DH.avisos) ? DH.avisos.map(a => {
+    const [aa, mm] = String(a.mes || "").split("-"), nm = MESES_AV[Number(mm) - 1];
+    return `${a.distribuidora}, ${nm ? nm + " " + aa : a.mes}: ${a.texto}`;
+  }) : [];
+  if (DH && DH.nota) document.getElementById("nota-tarifa-hist").textContent = DH.nota + (avisosH.length ? " " + avisosH.join(". ") + "." : "");
 
   function serieHist() {
     const region = selRegion.value, dist = selDist.value;
