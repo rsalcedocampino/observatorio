@@ -220,8 +220,8 @@ const SEM = {}; function pintarSemaforo() {
 
 // ---------- 1. participacion: real + requerida + proyecciones
 const part = D.participacion.map(p => ({ ym: p.ym.slice(0, 7), v: p.enchufables })); function refrescarPart() {
-  const meta = +document.getElementById("meta-pct").value || 100; const metaAnio = +document.getElementById("meta-anio").value || 2035; const ult = part[part.length - 1]; const xUlt = ymAnum(ult.ym); // lineal: pendiente 24 meses
-  const hace24 = part[Math.max(0, part.length - 25)]; const pendiente = (ult.v - hace24.v) / (xUlt - ymAnum(hace24.ym) || 1); // pts/año
+  const meta = +document.getElementById("meta-pct").value || 100; const metaAnio = +document.getElementById("meta-anio").value || 2035; const ult = part[part.length - 1]; const xUlt = ymAnum(ult.ym); // lineal: pendiente sobre el punto de la serie más cercano a 24 meses atrás (la serie es anual hasta 2024-12 y mensual después: se rotula con los meses reales)
+  const hace24 = part.slice(0, -1).reduce((b, p) => Math.abs(ymAnum(p.ym) - (xUlt - 2)) < Math.abs(ymAnum(b.ym) - (xUlt - 2)) ? p : b, part[0]); const mesesPend = Math.round((xUlt - ymAnum(hace24.ym)) * 12); const pendiente = (ult.v - hace24.v) / (xUlt - ymAnum(hace24.ym) || 1); // pts/año
   const llegadaLin = pendiente > 0.05 ? xUlt + (meta - ult.v) / pendiente : null; // logistica: ajuste sobre ultimos 36 meses en espacio logit
   const base36 = part.slice(-36).filter(p => p.v > 0.15 && p.v < 99); let llegadaLog = null, proyLogFn = null; if (base36.length >= 12) {
     const fit = ajusteLineal(base36.map(p => [ymAnum(p.ym), logit(p.v)])); if (fit.b > 0.001) {
@@ -249,7 +249,7 @@ const part = D.participacion.map(p => ({ ym: p.ym.slice(0, 7), v: p.enchufables 
     max: Math.max(meta, 20), alto: 320,
   }); const creceReq = (meta - ult.v) / ((metaAnio + 11 / 12 - xUlt) || 1); document.getElementById("kpis").innerHTML = [
     [PW.fmt(ult.v, 1) + "%", "participación enchufable hoy", "mes " + ult.ym],
-    [PW.fmt(pendiente, 1) + " pts/año", "ritmo real (24 meses)", "se requieren " + PW.fmt(creceReq, 1)],
+    [PW.fmt(pendiente, 1) + " pts/año", "ritmo real (" + mesesPend + " meses)", "se requieren " + PW.fmt(creceReq, 1)],
     [fmtAnio(llegadaLin), "llegada proyectada (lineal)", "meta " + meta + "% — objetivo " + metaAnio],
     [fmtAnio(llegadaLog), "llegada proyectada (curva S)", "ajuste logístico 36 meses"],
   ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); const llegadaRef = llegadaLog != null ? llegadaLog : llegadaLin; const [, colorS, textoS] = estadoMeta(llegadaRef, metaAnio); const esOfP = OF && meta === 100 && metaAnio === 2035; SEM.part = {
