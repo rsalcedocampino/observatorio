@@ -70,5 +70,12 @@ window.PW_BLOG = [
       "El 7 de diciembre, REDIMIN informó que las baterías cubrieron cerca de una quinta parte de la demanda eléctrica de las 20:00 horas entre septiembre y noviembre, según el Coordinador Eléctrico Nacional. Ese indicador describe el aporte en una hora concreta y complementa los recuentos de sistemas, proyectos y capacidad almacenada."
     ],
     enlace: { url: "generacion.html", texto: "Ver parque de generación" },
-    imagen: { archivo: "entrada-07-almacenamiento-operacion.jpg", alt: "Contenedores blancos de almacenamiento junto a un campo solar, con torres de alta tensión al atardecer", pie: "Ilustración generada para el Observatorio." } }
+    imagen: { archivo: "entrada-07-almacenamiento-operacion.jpg", alt: "Contenedores blancos de almacenamiento junto a un campo solar, con torres de alta tensión al atardecer", pie: "Ilustración generada para el Observatorio." } },
+  { fecha: "2026-12-21", tipo: "noticia", id: "tendencia-meta-2035", titulo: "Tendencia hacia la meta 2035",
+    texto: [
+      "Chile comprometió que en 2035 el 100 % de las ventas de vehículos livianos nuevos sea cero emisiones. El tracker del Observatorio sigue la participación de los vehículos enchufables en esas ventas. En octubre de 2026 llegó a 6,23 %.",
+      "Entre diciembre de 2024 y octubre de 2026, la participación subió 4,36 puntos en 22 meses. El ritmo es de 2,4 puntos por año. El cálculo usa meses reales desde la última cifra anual.",
+      "La serie y el cálculo se pueden revisar en la página del tracker. Fuente: Observatorio EV, tracker de la meta 2035."
+    ],
+    enlace: { url: "tracker.html", texto: "Meta 2035: ¿vamos a llegar?" } }
 ];
