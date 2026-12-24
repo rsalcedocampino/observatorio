@@ -67,6 +67,10 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 
   <!-- ============ 1. COMPARADOR ============ -->
   <section id="tab-comparador" role="tabpanel" aria-labelledby="tb-comparador">
+    <div class="filtros" id="c-seg-wrap" hidden>
+      <label>Segmento <select id="c-seg"></select></label>
+    </div>
+    <p class="nota" id="c-seg-nota" hidden></p>
     <div class="filtros">
       <label>EV — marca <select id="ev-mk"></select></label>
       <label>modelo <select id="ev-md"></select></label>
@@ -157,6 +161,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
           <option value="carretera">Carretera</option>
         </select></label>
       <label>Carrocería <select id="rc-cb"></select></label>
+      <label id="rc-seg-wrap" hidden>Segmento <select id="rc-seg"></select><small id="rc-seg-nota" style="display:block"></small></label>
       <label>Región <select id="rc-reg"></select></label>
       <label>$/kWh (valor manual) <input type="number" id="rc-kwh" value="180" min="1"></label>
       <label>Años <input type="number" id="rc-ny" value="5" min="1" max="15"></label>
@@ -213,21 +218,32 @@ const numIn = (id, def) => { const el = g(id); if (!el) return def; const x = pa
     const d = el.value.replace(/\D/g, ""); el.value = d ? fmtMiles(+d) : ""; }); }); g("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + ". " + (D.nota || ""); // -------- pools --------
 const _esPoolEv = x => x.pr > 0 && ((x.tp === "BEV" && x.ke > 0) || (x.tp === "PHEV" && x.ke > 0 && x.kl > 0)); const _esPoolIce = x => x.pr > 0 && (x.tp === "ICE" || x.tp === "HEV" || x.tp === "MHEV") && x.kl > 0; let POOL_EV = V.filter(_esPoolEv); let POOL_ICE = V.filter(_esPoolIce); // -------- motor de cálculo TCO --------
 // Tarifa BT1 por región ($/kWh hasta 350 kWh/mes, mediana de las comunas con el último dato disponible; PW_DATA.c_tco.tarifas_region, de #08 vía generar_cruces.py). Elegir la región llena el campo kWh; el campo sigue siendo editable (valor manual).
+const COMB_REG = {}; // diésel regional por pestaña ("c", "mv"); sin dato de la región, vale el nacional
 function armarTarifa(px, E) { const tr = (window.PW_DATA && PW_DATA.c_tco && PW_DATA.c_tco.tarifas_region) || {}; const reg = g(px + "-reg"), com = g(px + "-com"), kwh = g(px + "-kwh"); kwh.value = Math.round(E.e_rm); if (!reg) return;
   const cods = Object.keys(tr).sort(); reg.innerHTML = cods.map(c => `<option value="${c}"${c === "13" ? " selected" : ""}>${PW.esc(tr[c].nombre)} (mediana ${PW.fmt(tr[c].mediana, 0)})</option>`).join("");
   if (com) com.closest("label").hidden = true; // ya no hay selector de comuna: la tarifa es la mediana de la región
   const aviso = document.createElement("small"); aviso.style.display = "block"; reg.insertAdjacentElement("afterend", aviso); // aviso de la región (textContent, nunca HTML)
-  const elegir = () => { const t = tr[reg.value]; if (!t) return; kwh.value = Math.round(t.mediana); aviso.textContent = t.aviso ? "Aviso: " + t.aviso : ""; kwh.dispatchEvent(new Event("input")); };
+  const cr = (window.PW_DATA && PW_DATA.c_tco && PW_DATA.c_tco.combustible_region) || {}; const lit = g(px + "-litro");
+  const elegir = () => { const t = tr[reg.value]; if (!t) return; kwh.value = Math.round(t.mediana); let av = t.aviso ? "Aviso: " + t.aviso : "";
+    const c = cr[reg.value]; if (c && lit) { lit.value = fmtMiles(c.b93); COMB_REG[px] = c.die; av += (av ? (/[.]$/.test(av) ? " " : ". ") : "") + "Combustible de la región (mediana CNE): bencina 93 $" + fmtMiles(c.b93) + "/L, diésel $" + fmtMiles(c.die) + "/L" + (c.n_bajo ? " (pocas estaciones)" : "") + "."; lit.dispatchEvent(new Event("input")); } else { delete COMB_REG[px]; }
+    aviso.textContent = av; kwh.dispatchEvent(new Event("input")); };
   reg.addEventListener("change", elegir); elegir(); }
 const kmAnio = P => P.kmm * 12; function energiaKwhAnio(v, P) { return v.ke > 0 ? (kmAnio(P) / v.ke) * (1 + P.pc / 100) : 0; }
 function litrosAnio(v, P) { return v.kl > 0 ? kmAnio(P) / v.kl : 0; }
 function costoEnergiaAnio(v, E, P) {
-  const elec = energiaKwhAnio(v, P) * E.e_rm; const comb = litrosAnio(v, P) * (v.ds ? E.die : (E[P.oct] || E.b93)); if (v.tp === "BEV") return elec; if (v.tp === "PHEV") return P.uf * elec + (1 - P.uf) * comb; return comb; }
+  const elec = energiaKwhAnio(v, P) * E.e_rm; const comb = litrosAnio(v, P) * (v.ds ? E.die : (E[P.oct] || E.b93)); if (v.tp === "BEV") return elec; if (v.tp === "PHEV") return v.pm ? elec + comb : P.uf * elec + (1 - P.uf) * comb; /* pm=1: km/L y km/kWh ponderados WLTP, ya mezclan ambas energías: se suman completas (DECISIONES 375) */ return comb; }
+// Calendario del SII para eléctricos e híbridos enchufables (Ley 21.505; decisión del usuario 21-dic-2026, DECISIONES 372):
+// el permiso de cada año se paga con la fracción que fija la fecha de pago, no la antigüedad del auto. Se cobra 25 % hasta
+// ene-2027, 50 % hasta ene-2029, 75 % hasta ene-2031 y 100 % desde feb-2031. El horizonte parte en 2026 (DECISIONES 315).
+// p1 = permiso anual base, sin exención (en toda fila b21, p5 = 1,25 x p1).
+const PERM_ANIO0 = 2026; const fracPermiso = y => y <= 2026 ? 0.25 : (y <= 2028 ? 0.5 : (y <= 2030 ? 0.75 : 1));
 function permisoTotal(v, P) {
-  if (v.p5 > 0) return v.p5 / 5 * P.ny; // p5 = suma real a 5 años (ya incorpora el beneficio Ley 21.505); tarifa anual = p5/5, consistente para todo N
+  if (v.pfix) return (v.p5 > 0 ? v.p5 / 5 : (v.p1 || 0)) * P.ny; // valor anual escrito por la persona: se repite todos los años
+  if (v.b21 && v.p1 > 0) { let t = 0; for (let i = 0; i < P.ny; i++) t += v.p1 * fracPermiso(PERM_ANIO0 + i); return t; }
+  if (v.p5 > 0) return v.p5 / 5 * P.ny; // p5 = suma real a 5 años; tarifa anual = p5/5, consistente para todo N
   const f = v.b21 ? P.pev : P.pice; return (v.p1 || 0) * f * P.ny; }
 function co2kgAnio(v, P) {
-  const elec = energiaKwhAnio(v, P) * (P.fred / 1000); const comb = (v.co || 0) * kmAnio(P) / 1000; if (v.tp === "BEV") return elec; if (v.tp === "PHEV") return P.uf * elec + (1 - P.uf) * comb; // coherente con el split energético
+  const elec = energiaKwhAnio(v, P) * (P.fred / 1000); const comb = (v.co || 0) * kmAnio(P) / 1000; if (v.tp === "BEV") return elec; if (v.tp === "PHEV") return v.pm ? elec + comb : P.uf * elec + (1 - P.uf) * comb; // pm=1: co ya ponderado, más la electricidad completa; si no, coherente con el split energético
   return comb; }
 // [SIN DEPRECIACION] a pedido del usuario (2026-08-19), el TCO NO considera la depreciacion
 // (precio de compra menos valor residual) ni el capex: es el costo de USO acumulado
@@ -258,6 +274,10 @@ function modelos(pool, mk) { return [...new Set(pool.filter(x => x.mk === mk).ma
 // pasa a listar una entrada por FILA con un indice estable y desambigua por precio cuando el
 // anio se repite. Agrupar por modelo_id NO sirve aqui: el mismo id cubre vehiculos distintos
 // (jmc:vigus = "VIGUS" y "VIGUS EV", combustion y electrico).
+const SEG_ORD = ["Auto", "SUV", "Camioneta", "Comercial"]; // lista cerrada (DECISIONES 392); Minibus = Comercial (406)
+const segLista = () => SEG_ORD.filter(s => V.some(v => v.sc === s));
+const segCobertura = () => V.length ? V.filter(v => v.sc).length / V.length * 100 : 0;
+const segNota = () => "Segmento disponible para el " + PW.fmt(segCobertura(), 1) + " % de los vehículos; al elegir uno, los que no tienen segmento quedan fuera. No es la carrocería: son campos distintos.";
 let _tcoIdx = 0; function marcarPool(pool) { pool.forEach(v => { if (v._i == null) v._i = _tcoIdx++; }); }
 // Valor del vehículo elegido (precio de lista); en EV se agrega el cargador de casa. Se pinta bajo el selector, en un <p> creado la primera vez.
 function valorVehTxt(v, esEv) { return !v ? "" : "<b>Valor del vehículo: " + PW.clp(v.pr || 0) + "</b> (precio de lista, confianza " + confLabel(v) + rngTxt(v) + ")" + (esEv ? " &middot; más cargador de casa " + PW.clp(P0.wb) + " = compra " + PW.clp((v.pr || 0) + P0.wb) : ""); }
@@ -268,6 +288,7 @@ function kpi(v, l, d, cls) { return `<div class="kpi"><div class="v ${cls || ""}
 // por CUALQUIERA (incluido el año primero): cada selector muestra solo las opciones compatibles
 // con lo ya elegido en los otros dos; si la combinación deja un único vehículo, se completa solo.
 function selVeh(pool, mkS, mdS, yrS, cb, auto) {
+  const todo = pool; // pool completo: filtrar() lo reduce por segmento sin perder la numeracion _i
   // sel.yr vuelve a ser el ANIO: es lo que facetan marca y modelo. sel.vi es el indice de la
   // fila elegida, que es lo unico que distingue dos variantes del mismo (marca, modelo, anio).
   // Mezclar ambos en sel.yr colapsaba los otros selectores a una sola opcion (probado).
@@ -287,6 +308,7 @@ function selVeh(pool, mkS, mdS, yrS, cb, auto) {
           (repetido[v.yr] > 1 && v.pr ? PW.esc(" · " + PW.clp(v.pr)) : "") + `</option>`).join("")
       : [...new Set(filasYr.map(v => v.yr))].sort((a, b) => b - a)
           .map(a => `<option value="a${a}">${PW.esc(String(a))}</option>`).join("")); mkS.value = sel.mk; mdS.value = sel.md; yrS.value = detalle ? (sel.vi ? "i" + sel.vi : "") : (sel.yr ? "a" + sel.yr : ""); }
+  function filtrar(fn) { pool = fn ? todo.filter(fn) : todo; sel.mk = ""; sel.md = ""; sel.yr = ""; sel.vi = ""; pinta(); cb(null); }
   function emite(autoOK) {
     let v = null; if (sel.mk && sel.md && sel.vi) v = pool.find(x => String(x._i) === sel.vi) || null; else if (autoOK) {
       // completa solo tras una SELECCIÓN del usuario (nunca tras limpiar una faceta,
@@ -306,6 +328,7 @@ function selVeh(pool, mkS, mdS, yrS, cb, auto) {
     const mks = [...new Set(pool.map(v => v.mk))].sort((a, b) => a.localeCompare(b, "es")); if (mks.length) {
       sel.mk = mks[0]; const mds = [...new Set(pool.filter(v => v.mk === sel.mk).map(v => v.md))].sort((a, b) => a.localeCompare(b, "es")); sel.md = mds[0] || ""; const fy = pool.filter(v => v.mk === sel.mk && v.md === sel.md).slice().sort((a, b) => b.yr - a.yr); sel.yr = fy.length ? String(fy[0].yr) : ""; sel.vi = fy.length ? String(fy[0]._i) : ""; pinta(); emite(true); }
   }
+  return { filtrar };
 }
 
 // ================= pestañas =================
@@ -320,10 +343,10 @@ g("tabs").addEventListener("click", e => { const b = e.target.closest("button[ro
   const i = TABS.indexOf(document.activeElement.id.slice(3)); if (i < 0) return; let j = i; if (e.key === "ArrowRight") j = (i + 1) % TABS.length; else if (e.key === "ArrowLeft") j = (i - 1 + TABS.length) % TABS.length; else if (e.key === "Home") j = 0; else if (e.key === "End") j = TABS.length - 1; else return; e.preventDefault(); const b = g("tb-" + TABS[j]); b.focus(); mostrar(TABS[j]); }); // ================= 1. COMPARADOR =================
 const BUILD = {}; BUILD["comparador"] = function () {
   let ev = null, ice = null, tComp = null; const envP = () => {
-    const P = Object.assign({}, P0); P.kmm = Math.max(100, numIn("c-km", P0.kmm * 12)) / 12; P.ny = Math.max(1, Math.round(numIn("c-ny", P0.ny))); const pk = Math.max(0, numIn("c-kwh", E0.e_rm)), pl = Math.max(0, numIn("c-litro", E0.b93)); const E = Object.assign({}, E0, { e_rm: pk, e_norte: pk, e_sur: pk, b93: pl, b95: pl, b97: pl, die: E0.die }); return { E, P }; }; const permAnualDe = v => Math.round(v.p5 > 0 ? v.p5 / 5 : (v.b21 ? P0.pev : P0.pice) * (v.p1 || 0)); const prefill = (px, v, esEv) => {
+    const P = Object.assign({}, P0); P.kmm = Math.max(100, numIn("c-km", P0.kmm * 12)) / 12; P.ny = Math.max(1, Math.round(numIn("c-ny", P0.ny))); const pk = Math.max(0, numIn("c-kwh", E0.e_rm)), pl = Math.max(0, numIn("c-litro", E0.b93)); const E = Object.assign({}, E0, { e_rm: pk, e_norte: pk, e_sur: pk, b93: pl, b95: pl, b97: pl, die: COMB_REG.c || E0.die }); return { E, P }; }; const permAnualDe = v => Math.round(permisoTotal(Object.assign({}, v, { pfix: false }), P0) / P0.ny); const prefill = (px, v, esEv) => {
     if (!v) return; g(px + "-ma").value = fmtMiles(v.ma || 0); g(px + "-pm").value = fmtMiles(permAnualDe(v)); g(px + "-cons").value = esEv ? (v.ke || "") : (v.kl || ""); }; // Vehículo "efectivo": clona el seleccionado y aplica los valores que el usuario editó a mano.
   const efectivo = (v, px, esEv) => {
-    if (!v) return v; const e = Object.assign({}, v); e.ma = Math.max(0, numIn(px + "-ma", v.ma)); const pa = Math.max(0, numIn(px + "-pm", permAnualDe(v))); e.p5 = pa * 5; e.p1 = pa; // edición directa del permiso/año -> permisoTotal = pa*ny
+    if (!v) return v; const e = Object.assign({}, v); e.ma = Math.max(0, numIn(px + "-ma", v.ma)); const pa = Math.max(0, numIn(px + "-pm", permAnualDe(v))); e.pfix = pa !== permAnualDe(v); if (e.pfix) { e.p5 = pa * 5; e.p1 = pa; } // si la persona cambió el permiso/año, se repite ese valor todos los años (pfix); si no, sigue el calendario del SII
     const cons = Math.max(0.1, numIn(px + "-cons", esEv ? v.ke : v.kl)); if (esEv) e.ke = cons; else e.kl = cons; return e; }; const render = () => {
     if (!ev || !ice) {
       g("k-comp").innerHTML = ""; g("v-comp").textContent = "Selecciona un eléctrico y un combustión para ver la comparación."; g("g-acum").innerHTML = ""; g("g-desglose").innerHTML = ""; if (tComp) tComp.actualizar([]); return; }
@@ -364,11 +387,12 @@ const BUILD = {}; BUILD["comparador"] = function () {
       { k: "dif", titulo: "Diferencia", num: true, fmt: (v) => (v >= 0 ? `<span class="estado-ok">${PW.clp(v)}</span>` : `<span class="estado-mal">${PW.clp(v)}</span>`) },
     ]; if (tComp) tComp.actualizar(filas); else tComp = PW.tabla("t-comp", cols, filas, { buscador: false }); }; const fijar = (mkS, mdS, yrS, v) => { mkS.value = v.mk; mkS.onchange(); mdS.value = v.md; mdS.onchange(); yrS.value = "i" + v._i; yrS.onchange(); }; // Valor del vehículo elegido (precio de lista); en EV se agrega el cargador de casa. El usuario elige: ya no hay vehículos preseleccionados (pedido 2026-12-16).
   const valorTxt = (v, esEv) => !v ? "" : "<b>Valor del vehículo: " + PW.clp(v.pr || 0) + "</b> (precio de lista, confianza " + confLabel(v) + rngTxt(v) + ")" + (esEv ? " &middot; más cargador de casa " + PW.clp(P0.wb) + " = compra " + PW.clp((v.pr || 0) + P0.wb) : ""); const pintaValor = (px, v, esEv) => { g(px + "-valor").innerHTML = valorTxt(v, esEv); };
-  selVeh(POOL_EV, g("ev-mk"), g("ev-md"), g("ev-yr"), v => { ev = v; prefill("ev", v, true); pintaValor("ev", v, true); render(); }); selVeh(POOL_ICE, g("ice-mk"), g("ice-md"), g("ice-yr"), v => { ice = v; prefill("ice", v, false); pintaValor("ice", v, false); render(); });
+  const sEv = selVeh(POOL_EV, g("ev-mk"), g("ev-md"), g("ev-yr"), v => { ev = v; prefill("ev", v, true); pintaValor("ev", v, true); render(); }); const sIce = selVeh(POOL_ICE, g("ice-mk"), g("ice-md"), g("ice-yr"), v => { ice = v; prefill("ice", v, false); pintaValor("ice", v, false); render(); });
+  const segL = segLista(); if (segL.length) { g("c-seg-wrap").hidden = false; g("c-seg-nota").hidden = false; g("c-seg-nota").textContent = segNota(); g("c-seg").innerHTML = `<option value="">Todos</option>` + opts(segL); g("c-seg").addEventListener("change", () => { const s = g("c-seg").value; const f = s ? (v => v.sc === s) : null; sEv.filtrar(f); sIce.filtrar(f); }); }
   const AJUSTES = ["ev-ma", "ev-pm", "ev-cons", "ice-ma", "ice-pm", "ice-cons"]; armarTarifa("c", E0); ["c-km", "c-ny", "c-kwh", "c-litro"].concat(AJUSTES).forEach(id => g(id).addEventListener("input", render)); g("ev-reset").addEventListener("click", () => { prefill("ev", ev, true); render(); }); g("ice-reset").addEventListener("click", () => { prefill("ice", ice, false); render(); }); DRAW["comparador"] = render; render(); }; // ================= 2. DESDE MI VEHICULO =================
 BUILD["mi-vehiculo"] = function () {
   let mio = null, tMv = null; const render = () => {
-    const P = Object.assign({}, P0); P.kmm = Math.max(100, numIn("mv-km", P0.kmm * 12)) / 12; P.ny = Math.max(1, Math.round(numIn("mv-ny", P0.ny))); const pk = numIn("mv-kwh", E0.e_rm), pl = Math.max(0, numIn("mv-litro", E0.b93)); const E = Object.assign({}, E0, { e_rm: pk, e_norte: pk, e_sur: pk, b93: pl, b95: pl, b97: pl, die: E0.die }); const pmax = numIn("mv-pmax", 0); if (!mio) { g("k-mv").innerHTML = ""; g("g-mv").innerHTML = ""; if (tMv) tMv.actualizar([]); return; }
+    const P = Object.assign({}, P0); P.kmm = Math.max(100, numIn("mv-km", P0.kmm * 12)) / 12; P.ny = Math.max(1, Math.round(numIn("mv-ny", P0.ny))); const pk = numIn("mv-kwh", E0.e_rm), pl = Math.max(0, numIn("mv-litro", E0.b93)); const E = Object.assign({}, E0, { e_rm: pk, e_norte: pk, e_sur: pk, b93: pl, b95: pl, b97: pl, die: COMB_REG.mv || E0.die }); const pmax = numIn("mv-pmax", 0); if (!mio) { g("k-mv").innerHTML = ""; g("g-mv").innerHTML = ""; if (tMv) tMv.actualizar([]); return; }
     const tMio = tco(mio, E, P); const opexMio = costoEnergiaAnio(mio, E, P) + (mio.ma || 0) + permisoTotal(mio, P) / P.ny; let cand = POOL_EV.filter(v => !pmax || (v.pr || 0) <= pmax).map(v => {
       const opexEv = costoEnergiaAnio(v, E, P) + (v.ma || 0) + permisoTotal(v, P) / P.ny; const ahorro = opexMio - opexEv; const difCompra = (v.pr || 0) + P0.wb - (mio.pr || 0); const payback = difCompra <= 0 ? 0 : (ahorro > 0 ? difCompra / ahorro : Infinity); return { modelo: v.mk + " " + v.md + " " + v.yr, precio: v.pr, autonomia: v.au, energia: costoEnergiaAnio(v, E, P), ahorro, payback: isFinite(payback) ? payback : null, dif: difCompra }; }); cand.sort((a, b) => b.ahorro - a.ahorro); const positivos = cand.filter(c => c.ahorro > 0).length; const mejor = cand[0]; g("k-mv").innerHTML =
       kpi(PW.clp(tMio.total), "TCO de mi auto", "a " + P.ny + " años") +
@@ -384,10 +408,10 @@ BUILD["mi-vehiculo"] = function () {
       { k: "dif", titulo: "Dif. compra", num: true, fmt: PW.clp },
     ]; if (tMv) tMv.actualizar(cand); else tMv = PW.tabla("t-mv", cols, cand, { orden: "ahorro", max: 60 }); }; selVeh(POOL_ICE, g("mv-mk"), g("mv-md"), g("mv-yr"), v => { mio = v; pintaValorVeh("mv", v, false); render(); }); ["mv-km", "mv-kwh", "mv-litro", "mv-ny", "mv-pmax"].forEach(id => g(id).addEventListener("input", render)); armarTarifa("mv", E0); DRAW["mi-vehiculo"] = render; render(); }; // ================= 3. RECOMIENDAME UN EV =================
 BUILD["recomendar"] = function () {
-  let tRc = null; const cbs = [...new Set(POOL_EV.map(v => v.cb).filter(Boolean))].sort(); g("rc-cb").innerHTML = `<option value="">Todas</option>` + opts(cbs, cap); const aniosRc = [...new Set(POOL_EV.map(v => v.yr).filter(Boolean))].sort((a, b) => b - a); g("rc-anio").innerHTML = `<option value="">Todos</option>` +
+  let tRc = null; const cbs = [...new Set(POOL_EV.map(v => v.cb).filter(Boolean))].sort(); g("rc-cb").innerHTML = `<option value="">Todas</option>` + opts(cbs, cap); { const sl = segLista(); if (sl.length) { g("rc-seg-wrap").hidden = false; g("rc-seg").innerHTML = `<option value="">Todos</option>` + opts(sl); g("rc-seg-nota").textContent = "Disponible para el " + PW.fmt(segCobertura(), 1) + " % de los vehículos."; } } const aniosRc = [...new Set(POOL_EV.map(v => v.yr).filter(Boolean))].sort((a, b) => b - a); g("rc-anio").innerHTML = `<option value="">Todos</option>` +
     aniosRc.map(y => `<option value="${y}">${y}</option>`).join(""); g("rc-anio").value = aniosRc.includes(2026) ? "2026" : String(aniosRc[0] || ""); const render = () => {
-    const P = Object.assign({}, P0); P.kmm = Math.max(100, numIn("rc-km", P0.kmm * 12)) / 12; P.ny = Math.max(1, Math.round(numIn("rc-ny", P0.ny))); const pk = numIn("rc-kwh", E0.e_rm); const E = Object.assign({}, E0, { e_rm: pk, e_norte: pk, e_sur: pk }); const pmax = numIn("rc-pmax", 0), cb = g("rc-cb").value, uso = g("rc-uso").value; const anioSel = g("rc-anio").value; const okAnio = v => anioSel === "" ? true : (v.yr === +anioSel); let cand = POOL_EV.filter(v => (!pmax || (v.pr || 0) <= pmax) && (!cb || v.cb === cb) && okAnio(v) && v.tp === "BEV")
-      .map(v => ({ v, tco: tco(v, E, P).total, au: v.au || 0 })); if (!cand.length) cand = POOL_EV.filter(v => (!pmax || (v.pr || 0) <= pmax) && (!cb || v.cb === cb) && okAnio(v)).map(v => ({ v, tco: tco(v, E, P).total, au: v.au || 0 })); if (cand.length) {
+    const P = Object.assign({}, P0); P.kmm = Math.max(100, numIn("rc-km", P0.kmm * 12)) / 12; P.ny = Math.max(1, Math.round(numIn("rc-ny", P0.ny))); const pk = numIn("rc-kwh", E0.e_rm); const E = Object.assign({}, E0, { e_rm: pk, e_norte: pk, e_sur: pk }); const pmax = numIn("rc-pmax", 0), cb = g("rc-cb").value, seg = g("rc-seg").value, uso = g("rc-uso").value; const anioSel = g("rc-anio").value; const okAnio = v => anioSel === "" ? true : (v.yr === +anioSel); let cand = POOL_EV.filter(v => (!pmax || (v.pr || 0) <= pmax) && (!cb || v.cb === cb) && (!seg || v.sc === seg) && okAnio(v) && v.tp === "BEV")
+      .map(v => ({ v, tco: tco(v, E, P).total, au: v.au || 0 })); if (!cand.length) cand = POOL_EV.filter(v => (!pmax || (v.pr || 0) <= pmax) && (!cb || v.cb === cb) && (!seg || v.sc === seg) && okAnio(v)).map(v => ({ v, tco: tco(v, E, P).total, au: v.au || 0 })); if (cand.length) {
       const tMin = Math.min(...cand.map(c => c.tco)), tMax = Math.max(...cand.map(c => c.tco)); const aMax = Math.max(...cand.map(c => c.au), 1); cand.forEach(c => {
         const nT = tMax > tMin ? 1 - (c.tco - tMin) / (tMax - tMin) : 1; const nA = c.au / aMax; const usoW = uso === "carretera" ? nA : (uso === "ciudad" ? nT : 0.5 * nT + 0.5 * nA); c.puntaje = Math.round((0.6 * nT + 0.25 * nA + 0.15 * usoW) * 100); }); cand.sort((a, b) => b.puntaje - a.puntaje); }
     const filas = cand.map(c => ({ modelo: c.v.mk + " " + c.v.md, anio: c.v.yr, precio: c.v.pr, conf: confLabel(c.v), prensa: c.v.pp, autonomia: c.v.au, cdc: c.v.pdc, remolque: c.v.rem, tcoN: c.tco, porkm: tco(c.v, E, P).porKm, puntaje: c.puntaje, eu: c.v.eu, nm: c.v.nm })); g("k-rc").innerHTML =
@@ -424,12 +448,12 @@ BUILD["recomendar"] = function () {
       { k: "porkm", titulo: "Costo/km", num: true, fmt: PW.clp },
       { k: "puntaje", titulo: "Puntaje", num: true, fmt: v => PW.fmt(v) },
       { k: "eu", titulo: "Etiqueta oficial", fmt: v => v ? `<a href="${PW.esc(v)}" target="_blank" rel="noopener">Ver etiqueta</a>` : "—" },
-    ]; if (tRc) tRc.actualizar(filas, cols); else tRc = PW.tabla("t-rc", cols, filas, { orden: "anio", asc: false, max: 150 }); }; armarTarifa("rc", E0); ["rc-pmax", "rc-km", "rc-kwh", "rc-ny"].forEach(id => g(id).addEventListener("input", render)); ["rc-uso", "rc-cb", "rc-anio"].forEach(id => g(id).addEventListener("change", render)); DRAW["recomendar"] = render; render(); }; // ================= 4. SIMULADOR SOLAR =================
+    ]; if (tRc) tRc.actualizar(filas, cols); else tRc = PW.tabla("t-rc", cols, filas, { orden: "anio", asc: false, max: 150 }); }; armarTarifa("rc", E0); ["rc-pmax", "rc-km", "rc-kwh", "rc-ny"].forEach(id => g(id).addEventListener("input", render)); ["rc-uso", "rc-cb", "rc-seg", "rc-anio"].forEach(id => g(id).addEventListener("change", render)); DRAW["recomendar"] = render; render(); }; // ================= 4. SIMULADOR SOLAR =================
 BUILD["solar"] = function () {
   let ev = null, tSo = null; const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]; const ESTAC = [1.25, 1.18, 1.02, 0.85, 0.68, 0.6, 0.66, 0.8, 0.98, 1.14, 1.24, 1.3]; // perfil relativo de sol
   const render = () => {
     const P = Object.assign({}, P0); P.kmm = Math.max(100, numIn("so-km", P0.kmm * 12)) / 12; P.hsp = numIn("so-zona", P0.hsp); const np = Math.max(1, Math.round(numIn("so-np", 6))); const cpanel = Math.max(0, numIn("so-cp", 320000)); const pk = numIn("so-kwh", E0.e_rm); if (!ev) { g("k-so").innerHTML = ""; g("g-so-mes").innerHTML = ""; g("g-so-pb").innerHTML = ""; if (tSo) tSo.actualizar([]); return; }
-    const consumoAnual = energiaKwhAnio(ev, P) * (ev.tp === "PHEV" ? P.uf : 1); // en PHEV solo la fracción eléctrica se carga
+    const consumoAnual = energiaKwhAnio(ev, P) * (ev.tp === "PHEV" && !ev.pm ? P.uf : 1); // en PHEV sostenimiento solo la fracción eléctrica se carga; en ponderado (pm=1) el consumo eléctrico ya es el real
     const consumoMes = consumoAnual / 12; const genPanelAnual = P.ppanel * P.hsp * P.pr_solar * 365; // kWh/año por panel
     const genAnual = genPanelAnual * np; const cubierto = Math.min(1, consumoAnual > 0 ? genAnual / consumoAnual : 0); const ahorroAnual = Math.min(genAnual, consumoAnual) * pk; const inversion = np * cpanel; const payback = ahorroAnual > 0 ? inversion / ahorroAnual : null; const co2Evit = Math.min(genAnual, consumoAnual) * (P.fred / 1000); g("k-so").innerHTML =
       kpi(PW.fmt(genAnual) + " kWh", "Generación anual", np + " paneles · HSP " + PW.fmt(P.hsp, 1)) +
