@@ -1,6 +1,6 @@
 window.PW_DATA = window.PW_DATA || {};
 window.PW_DATA["rr_historia_11"] = {
- "generado": "2026-12-10T23:02:41",
+ "generado": "2026-12-12T14:00:47",
  "region_cut": "11",
  "region": "Aysén",
  "series": {
@@ -1355,14 +1355,14 @@ window.PW_DATA["rr_historia_11"] = {
   },
   "vertimiento_mwh": {
    "unidad": "MWh",
-   "fuente": "Generacion (vertimiento)",
+   "fuente": "Generación (vertimiento)",
    "datos": {
     "sin_dato": true
    }
   },
   "generacion_mwh_2025": {
    "unidad": "MWh",
-   "fuente": "Generacion (CEN 2025)",
+   "fuente": "Generación (CEN 2025)",
    "datos": {
     "sin_dato": true,
     "nota": "sin centrales en 2025"
@@ -1370,7 +1370,7 @@ window.PW_DATA["rr_historia_11"] = {
   },
   "parque_electrico_anual": {
    "unidad": "vehiculos",
-   "fuente": "Permisos de Circulacion (INE)",
+   "fuente": "Permisos de circulación (INE)",
    "datos": {
     "inicio": "2009",
     "fin": "2025",
