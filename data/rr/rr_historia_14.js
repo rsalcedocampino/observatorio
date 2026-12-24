@@ -1,6 +1,6 @@
 window.PW_DATA = window.PW_DATA || {};
 window.PW_DATA["rr_historia_14"] = {
- "generado": "2026-12-10T23:02:41",
+ "generado": "2026-12-12T14:00:47",
  "region_cut": "14",
  "region": "Los Ríos",
  "series": {
@@ -1367,7 +1367,7 @@ window.PW_DATA["rr_historia_14"] = {
   },
   "vertimiento_mwh": {
    "unidad": "MWh",
-   "fuente": "Generacion (vertimiento)",
+   "fuente": "Generación (vertimiento)",
    "datos": {
     "inicio": "2025-07",
     "fin": "2026-10",
@@ -1443,7 +1443,7 @@ window.PW_DATA["rr_historia_14"] = {
   },
   "generacion_mwh_2025": {
    "unidad": "MWh",
-   "fuente": "Generacion (CEN 2025)",
+   "fuente": "Generación (CEN 2025)",
    "datos": {
     "inicio": "2025-01",
     "fin": "2025-12",
@@ -1503,7 +1503,7 @@ window.PW_DATA["rr_historia_14"] = {
   },
   "parque_electrico_anual": {
    "unidad": "vehiculos",
-   "fuente": "Permisos de Circulacion (INE)",
+   "fuente": "Permisos de circulación (INE)",
    "datos": {
     "inicio": "2017",
     "fin": "2025",

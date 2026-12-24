@@ -1,6 +1,6 @@
 window.PW_DATA = window.PW_DATA || {};
 window.PW_DATA["rr_historia_12"] = {
- "generado": "2026-12-10T23:02:41",
+ "generado": "2026-12-12T14:00:47",
  "region_cut": "12",
  "region": "Magallanes",
  "series": {
@@ -1353,14 +1353,14 @@ window.PW_DATA["rr_historia_12"] = {
   },
   "vertimiento_mwh": {
    "unidad": "MWh",
-   "fuente": "Generacion (vertimiento)",
+   "fuente": "Generación (vertimiento)",
    "datos": {
     "sin_dato": true
    }
   },
   "generacion_mwh_2025": {
    "unidad": "MWh",
-   "fuente": "Generacion (CEN 2025)",
+   "fuente": "Generación (CEN 2025)",
    "datos": {
     "inicio": "2025-01",
     "fin": "2025-06",
@@ -1394,7 +1394,7 @@ window.PW_DATA["rr_historia_12"] = {
   },
   "parque_electrico_anual": {
    "unidad": "vehiculos",
-   "fuente": "Permisos de Circulacion (INE)",
+   "fuente": "Permisos de circulación (INE)",
    "datos": {
     "inicio": "2008",
     "fin": "2025",
