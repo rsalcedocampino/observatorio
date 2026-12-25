@@ -2641,6 +2641,82 @@
 
   window.PW = { montarNav, avisoCookies, fmt, clp, horaChile, pct, esc, lineas, barras, columnas, tabla, color, mapa, choropleth, boundsComunas, leyendaMapa, waze, enChile, filtrosTerritorio, icono, popupEstacion, estadoProyecto, lineaEnTerritorio, multiLinea, capaComunaOnDemand, recargarSiFaltaCampo, bandaTension, estiloTransmision, leyendaTransmision, renderColaboradores, acotarAChile, fitTerritorio, cargarGeoComunas, completarSerie, anchoTexto, ruedaSegura, pestanas, cargarDatos };
 })();
+// [CONTRASTE AUTOMATICO] (25-dic-2026). Los colores de fondo que llegan del DATO (celdas de calor, chips) se
+// calculan en la pagina y nadie los puede revisar de antemano: un fondo naranja con texto blanco da 2,9:1.
+// Este pase corrige SOLO lo que falla: en cada elemento con `style="background..."` y sin color de texto propio,
+// si el texto no llega a 4,5:1 (3:1 si es grande) sobre el fondo efectivo, lo pasa a negro o blanco, el que mas
+// contraste de. No toca lo que ya cumple, ni lo que trae su color inline, ni los mapas. Se repite al cambiar de
+// tema y cuando la pagina agrega contenido. Lo vigila auditar_contraste.py.
+(function () {
+  var cv = document.createElement("canvas"); cv.width = cv.height = 1;
+  var cx = cv.getContext("2d", { willReadFrequently: true });
+  var cache = {};
+  function rgba(css) {
+    if (cache[css]) return cache[css];
+    cx.clearRect(0, 0, 1, 1); cx.fillStyle = "#000"; cx.fillStyle = css; cx.fillRect(0, 0, 1, 1);
+    var d = cx.getImageData(0, 0, 1, 1).data, a = d[3];
+    var r = a > 0 && a < 255 ? [Math.min(255, Math.round(d[0] * 255 / a)), Math.min(255, Math.round(d[1] * 255 / a)), Math.min(255, Math.round(d[2] * 255 / a)), a / 255] : [d[0], d[1], d[2], a / 255];
+    return (cache[css] = r);
+  }
+  function sobre(f, b) {
+    var a = f[3] + b[3] * (1 - f[3]); if (a === 0) return [0, 0, 0, 0];
+    return [0, 1, 2].map(function (i) { return (f[i] * f[3] + b[i] * b[3] * (1 - f[3])) / a; }).concat([a]);
+  }
+  function lum(c) {
+    var v = c.slice(0, 3).map(function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  }
+  function razon(a, b) { var l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); }
+  function fondoEfectivo(el) {
+    var oscuro = matchMedia("(prefers-color-scheme: dark)").matches;
+    var fondos = [];
+    for (var e = el; e && e.nodeType === 1; e = e.parentElement) {
+      var b = rgba(getComputedStyle(e).backgroundColor); if (b[3] > 0) fondos.push(b);
+    }
+    var f = oscuro ? [0, 0, 0, 1] : [255, 255, 255, 1];
+    for (var i = fondos.length - 1; i >= 0; i--) f = sobre(fondos[i], f);
+    return f;
+  }
+  var NEGRO = [0, 0, 0, 1], BLANCO = [255, 255, 255, 1];
+  function pase() {
+    var els = document.querySelectorAll('[style*="background"]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.hasAttribute("data-ac")) { el.setAttribute("style", el.getAttribute("data-ac-st") || ""); el.removeAttribute("data-ac"); el.removeAttribute("data-ac-st"); }
+      var st = el.getAttribute("style") || "";
+      if (/(^|;)\s*color\s*:/.test(st) || !(el.textContent || "").trim() || el.closest(".leaflet-container")) continue;
+      var cs = getComputedStyle(el);
+      if (cs.backgroundImage && cs.backgroundImage !== "none") continue;
+      var fondo = fondoEfectivo(el), fg = rgba(cs.color);
+      fg = sobre(fg, fondo);
+      var fs = parseFloat(cs.fontSize), peso = parseInt(cs.fontWeight, 10) || 400;
+      var umbral = (fs >= 24 || (fs >= 18.66 && peso >= 700)) ? 3 : 4.5;
+      if (razon(fg, fondo) >= umbral) continue;
+      var rn = razon(NEGRO, fondo), rb = razon(BLANCO, fondo), usaNegro = rn >= rb;
+      var mejor = usaNegro ? rn : rb;
+      el.setAttribute("data-ac-st", st); el.setAttribute("data-ac", "1");
+      if (mejor < umbral + 0.05) {
+        // Fondo de luminosidad media: ni negro ni blanco llegan. Se aclara u oscurece el fondo lo minimo necesario.
+        var base = fondo, pol = usaNegro ? BLANCO : NEGRO, nuevo = base;
+        for (var k = 1; k <= 20; k++) { nuevo = sobre([pol[0], pol[1], pol[2], k * 0.02], base); if (razon(usaNegro ? NEGRO : BLANCO, nuevo) >= umbral + 0.05) break; }
+        el.style.backgroundColor = "rgb(" + Math.round(nuevo[0]) + "," + Math.round(nuevo[1]) + "," + Math.round(nuevo[2]) + ")";
+      }
+      el.style.color = usaNegro ? "#000000" : "#ffffff";
+    }
+  }
+  var t = null;
+  function pronto() { clearTimeout(t); t = setTimeout(pase, 120); }
+  function arrancar() {
+    pase();
+    new MutationObserver(function (m) {
+      for (var i = 0; i < m.length; i++) { if (m[i].type === "childList" || m[i].target === document.documentElement) { pronto(); return; } }
+    }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-theme"] });
+    var mq = matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", pronto);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arrancar); else arrancar();
+  window.addEventListener("load", pronto);
+})();
 // [ASISTENTE DE DATOS] (#71, publicado con la palabra del usuario el 2026-10-25). Carga solo el cargador
 // chico del boton (assets/agente-boton.js); el asistente completo (agente.js) se baja al tocarlo. Sin
 // ia_catalogo.json publicado el boton no aparece. No se abre solo, no tapa el aviso de cookies y no envia
