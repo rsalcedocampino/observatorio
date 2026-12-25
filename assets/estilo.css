@@ -50,6 +50,13 @@
      al tema. Mismo tono, distinta luminosidad. Medido sobre la tarjeta de cada tema. */
   --ink-baja: #b91c1c;   /* 6,30 sobre la tarjeta clara */
   --ink-alza: #15803d;   /* 4,89 */
+  /* Texto sobre tinte: las insignias, celdas y etiquetas de color (fondo = color al 12-24 % sobre la tarjeta) llevan
+     SU texto en estos cuatro tokens, que dan 4,5:1 o mas sobre el tinte en cada tema. No usar --good, --warning,
+     --critical ni --s1 como color de texto. Lo vigila auditar_contraste.py (25-dic-2026). */
+  --tx-bueno: #005f00;
+  --tx-aviso: #6b4700;
+  --tx-critico: #a82424;
+  --tx-accion: #18559c;
   /* ---- Cap. 11 del Manual de Marca (22-dic-2026): tokens nuevos ---- */
   --campo-borde: #8a897f;      /* borde de campos: 3,43 sobre la tarjeta y 3,34 sobre el plano (el --axis daba 1,75) */
   --sombra-1: 0 2px 10px rgba(0, 0, 0, 0.14);   /* tooltip, lista de mapa */
@@ -98,6 +105,10 @@
     --div-5: #8cbcf2;
     --ink-baja: #f28b82;   /* 7,29 sobre la tarjeta oscura (el #b91c1c daba 2,69) */
     --ink-alza: #6cc58b;   /* 8,29 (el #15803d daba 3,47) */
+    --tx-bueno: #a3e6a3;
+    --tx-aviso: #ffe08a;
+    --tx-critico: #ffb3b1;
+    --tx-accion: #b9d6f8;
     --campo-borde: #6f6e68;  /* 3,41 sobre la tarjeta oscura y 3,80 sobre el plano (el --axis daba 1,48) */
   }
 }
@@ -136,6 +147,10 @@
   --div-5: #8cbcf2;
   --ink-baja: #f28b82;
   --ink-alza: #6cc58b;
+  --tx-bueno: #a3e6a3;
+  --tx-aviso: #ffe08a;
+  --tx-critico: #ffb3b1;
+  --tx-accion: #b9d6f8;
   --campo-borde: #6f6e68;
 }
 
@@ -885,3 +900,17 @@ main:has(> #empieza) > .grid-modulos:has(> .modulo-card:only-child) { grid-templ
    En pantallas angostas deja de empujarse y baja a la izquierda con el resto. */
 .hero .ctas a.solicitar { margin-left: auto; }
 @media (max-width: 760px) { .hero .ctas a.solicitar { margin-left: 0; } }
+
+/* ---------- color de texto: una sola fuente para todo el sitio (25-dic-2026) ---------- */
+/* Las paginas definian estos colores cada una en su <style>, y varias quedaron bajo 4,5:1 (insignias de vinculacion,
+   celdas de cobertura y de matriz, etiquetas de operador). Aqui se fijan una vez, con mas especificidad que los
+   estilos de pagina, asi que valen aunque una pagina traiga su propia copia. Medido con auditar_contraste.py. */
+main :is(.vin-vinculante, .cob-si, .mtz-cell.enl) { color: var(--tx-bueno); }
+main :is(.vin-indicativa, .mtz-cell.mod) { color: var(--tx-aviso); }
+main :is(.vin-declarativa, .mtz-cell.cre) { color: var(--tx-critico); }
+main :is(.vin-compromiso, .hbadge.op) { color: var(--tx-accion); }
+/* Celda en cero de la matriz de normativa: antes opacity .4 (texto casi invisible); ahora neutra y legible. */
+main .mtz-cell.cero { opacity: 1; background: var(--surface-1); color: var(--ink-3); }
+/* Capa apagada del panel de mapas: antes opacity .55 sobre el texto; ahora el texto va en --ink-3 y se atenua el punto. */
+main .capa-chip.off { opacity: 1; color: var(--ink-3); }
+main .capa-chip.off .dot { opacity: .45; }
