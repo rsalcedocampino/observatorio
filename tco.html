@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Compara el costo real de un vehículo eléctrico frente a uno a combustión: compra, energía, mantención, permiso de circulación e impuesto verde.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261223a">
+<link rel="stylesheet" href="assets/estilo.css?v=261225a">
 <style>
 .pestanas { display: flex; gap: 2px; flex-wrap: wrap; margin: 16px 0 4px; border-bottom: 1px solid var(--border); }
 .pestanas button { background: none; border: 0; padding: 8px 14px; font: inherit; color: var(--ink-2); cursor: pointer; border-radius: 8px 8px 0 0; border-bottom: 2px solid transparent; margin-bottom: -1px; }
@@ -210,7 +210,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <script>document.write('<script src="data/c_tco.js?v='+_pwv+'"><\/script>')</script>
 <script>window.PW_DATA = window.PW_DATA || {}</script>
 <script>document.write('<script src="data/c_tarifas_bt.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261223a"></script>
+<script src="assets/comun.js?v=261225a"></script>
 <script>
 PW.montarNav("tco.html"); let D = PW_DATA.c_tco; let V = D.v, P0 = D.p, E0 = D.e; const g = id => document.getElementById(id); // [MILES] los campos de dinero (clase "miles") son type=text y muestran puntos de miles; // numIn les quita los puntos antes de parsear (los campos con decimales, p.ej. km/kWh, NO llevan la clase).
 const numIn = (id, def) => { const el = g(id); if (!el) return def; const x = parseFloat(el.classList.contains("miles") ? el.value.replace(/\./g, "") : el.value); return isFinite(x) ? x : def; }; const fmtMiles = n => (isFinite(n) ? Math.round(n).toLocaleString("es-CL") : ""); const precargarSupuestos = () => { const fijar = (ids, v) => ids.forEach(id => { const el = g(id); if (el) el.value = v; }); fijar(["c-km", "mv-km", "rc-km", "so-km"], Math.round(P0.kmm * 12)); fijar(["c-kwh", "mv-kwh", "rc-kwh", "so-kwh"], Math.round(E0.e_rm)); fijar(["c-litro", "mv-litro"], fmtMiles(E0.b93)); }; precargarSupuestos(); document.querySelectorAll("input.miles").forEach(el => {

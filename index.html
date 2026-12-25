@@ -37,7 +37,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <link rel="canonical" href="https://observatorio.energiasfuturo.com/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261223a">
+<link rel="stylesheet" href="assets/estilo.css?v=261225a">
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/resumen.js?v='+_pwv+'">')</script>
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -58,7 +58,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
       <a href="#inversion">Inversión</a>
       <a href="#normativa">Normativa</a>
       <a href="#territorio">Territorio</a>
-      <a class="solicitar" href="conectar-ia.html#contacto">Contacto - IA</a>
+      <a class="solicitar" href="conectar-ia.html#contacto"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contacto - IA</a>
     </div>
   </div>
 
@@ -417,7 +417,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 
 </main>
 <script>document.write('<script src="data/resumen.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261223a"></script>
+<script src="assets/comun.js?v=261225a"></script>
 <script>
 PW.montarNav("index.html"); // El titular decia "Mas de 25 indicadores" escrito a mano, con el sitio ya en mas de 40 paneles:
 // una cifra que no crece con el sitio lo subdeclara y el lint la venia marcando. Se cuenta del
@@ -435,6 +435,9 @@ PW.montarNav("index.html"); // El titular decia "Mas de 25 indicadores" escrito 
 // un numero viejo sino otra METRICA -- hoy hay 651 estaciones, 2.242 conectores y ~1.600
 // cargadores, y ninguno era 912. Por eso la pildora ahora dice "estaciones de carga", que es
 // lo que el dato cuenta. Si falta la clave queda el guion del HTML, nunca un numero inventado.
+const MESES_ES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const mesTxt = iso => { const m = /^(\d{4})-(\d{2})/.exec(iso || ""); return m ? MESES_ES[+m[2] - 1] + " de " + m[1] : (iso || ""); };
+const diaTxt = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ""); return m ? (+m[3]) + " de " + MESES_ES[+m[2] - 1] + " de " + m[1] : (iso || ""); };
 const maxSi = (hoy, max, base) => (max != null && max !== hoy)
   ? base + " · máx registrado " + PW.fmt(max) : base;
 document.querySelectorAll("[data-k]").forEach(el => {
@@ -451,15 +454,15 @@ document.querySelectorAll("[data-k]").forEach(el => {
   // Cada subtexto describe la MISMA cifra de su tarjeta (pedido del usuario, 08-11): el del
   // precio llevaba la potencia media, que se calcula sobre todos los conectores y no sobre los
   // que tienen precio; y decia "carga publica" cuando el promedio incluye conectores restringidos.
-  [PW.fmt(k.ventas_ytd), "vehículos de cero y bajas emisiones vendidos en " + k.ventas_ultimo_mes.slice(0,4), "enchufables, híbridos y microhíbridos, con buses y camiones · enero a " + k.ventas_ultimo_mes.slice(0,7)],
-  [PW.fmt(k.ventas_ytd_electricos), "vehículos eléctricos vendidos en " + k.ventas_ultimo_mes.slice(0,4), "100 % eléctricos, con buses y camiones · enero a " + k.ventas_ultimo_mes.slice(0,7)],
-  [PW.fmt(k.ventas_ytd_bev), "vehículos 100 % eléctricos (BEV) vendidos en " + k.ventas_ultimo_mes.slice(0,4), "enero a " + k.ventas_ultimo_mes.slice(0,7)],
-  [PW.fmt(k.ventas_ytd_phev), "híbridos enchufables vendidos en " + k.ventas_ultimo_mes.slice(0,4), "incluye rango extendido enchufable · enero a " + k.ventas_ultimo_mes.slice(0,7)],
+  [PW.fmt(k.ventas_ytd), "vehículos de cero y bajas emisiones vendidos en " + k.ventas_ultimo_mes.slice(0,4), "enchufables, híbridos y microhíbridos, con buses y camiones · enero a " + mesTxt(k.ventas_ultimo_mes)],
+  [PW.fmt(k.ventas_ytd_electricos), "vehículos eléctricos vendidos en " + k.ventas_ultimo_mes.slice(0,4), "100 % eléctricos, con buses y camiones · enero a " + mesTxt(k.ventas_ultimo_mes)],
+  [PW.fmt(k.ventas_ytd_bev), "vehículos 100 % eléctricos (BEV) vendidos en " + k.ventas_ultimo_mes.slice(0,4), "enero a " + mesTxt(k.ventas_ultimo_mes)],
+  [PW.fmt(k.ventas_ytd_phev), "híbridos enchufables vendidos en " + k.ventas_ultimo_mes.slice(0,4), "incluye rango extendido enchufable · enero a " + mesTxt(k.ventas_ultimo_mes)],
   ["$" + PW.fmt(k.pkwh_nacional), "precio medio del kWh en la red de carga", "promedio simple de " + PW.fmt(k.pkwh_n) + " conectores con precio publicado"],
-  [PW.fmt(k.pct_renovable_dia, 1) + "%", "de la generación fue renovable", "solar, eólica, hidro, geotermia y biomasa · día " + k.fecha_generacion_dia],
+  [PW.fmt(k.pct_renovable_dia, 1) + "%", "de la generación fue renovable", "solar, eólica, hidro, geotermia y biomasa · día " + diaTxt(k.fecha_generacion_dia)],
 ]; document.getElementById("kpis").innerHTML = defs.map(d =>
   `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); document.getElementById("nota-kpis").textContent =
-  "Datos generados el " + PW_DATA.resumen.generado + ". Importaciones publicadas hasta " + k.aduana_ultimo_mes +
+  "Datos generados el " + diaTxt(PW_DATA.resumen.generado) + (/\d{2}:\d{2}/.exec(PW_DATA.resumen.generado || "") ? ", " + /\d{2}:\d{2}/.exec(PW_DATA.resumen.generado)[0] : "") + ". Importaciones publicadas hasta " + mesTxt(k.aduana_ultimo_mes) +
   ". Las cifras de carga son la RED VIVA, lo que los operadores transmiten cada 15 minutos, e incluyen las tres categorías de acceso: público, público CON RESTRICCIÓN y privado. El registro declarado a la SEC se ve en Infraestructura de carga y no tiene por qué coincidir."; // icono de cada modulo en su card
 document.querySelectorAll(".modulo-card").forEach((card, i) => {
   const svg = PW.icono(card.getAttribute("href")); if (svg) card.insertAdjacentHTML("afterbegin", `<span class="ic">${svg}</span>`);
