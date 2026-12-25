@@ -867,3 +867,21 @@ main :is(.kpi .d, .pill, .badge-fase, .badge-est, .hbadge, .vin, .prel, .etq-pre
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
   .modulo-card:hover, .hero .ctas a:hover, .colab-logo:hover { transform: none; }
 }
+
+/* ---------- portada: mejoras de estructura (decision 415 del 25-dic-2026, reporte de #26) ---------- */
+/* Todo va acotado a la portada (#kpis, main:has(> #empieza)): .kpis y h2 se usan en otras 35 paginas. */
+/* 1) Fila de KPI: cuatro por fila en PC (4+4), dos en tablet y celular; ancho uniforme. */
+#kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#kpis .kpi { min-width: 0; }
+@media (max-width: 1049px) { #kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 5) Descripcion de cada KPI: de 12 a 13 px. */
+main #kpis .kpi .d { font-size: 13px; }
+/* 3) Titulo de seccion de la portada: mas grande y separado por una linea fina. */
+main:has(> #empieza) > h2 { font-size: 22px; margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); }
+main:has(> #empieza) > h2#empieza { border-top: 0; padding-top: 0; }
+/* 4) Una sola tarjeta en una grilla de cuatro columnas: ocupa el ancho completo. */
+main:has(> #empieza) > .grid-modulos:has(> .modulo-card:only-child) { grid-template-columns: minmax(0, 1fr); }
+/* 7) «Contacto - IA» es una accion y no una seccion: va aparte, al borde derecho de la fila, con icono.
+   En pantallas angostas deja de empujarse y baja a la izquierda con el resto. */
+.hero .ctas a.solicitar { margin-left: auto; }
+@media (max-width: 760px) { .hero .ctas a.solicitar { margin-left: 0; } }
