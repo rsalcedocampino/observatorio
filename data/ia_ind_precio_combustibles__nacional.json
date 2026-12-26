@@ -1,1 +1,1 @@
-{"esquema":"ia-v1","id":"precio_combustibles","nivel":"nacional","fecha_corte":"2026-12-25","filas":[{"nivel":"nacional","codigo":"CL","nombre":"Chile","periodo":"2026-12-25","valores":{"bencina_93":1564,"diesel":1470},"granularidad":"corte del sitio"}]}
+{"esquema":"ia-v1","id":"precio_combustibles","nivel":"nacional","fecha_corte":"2026-12-26","filas":[{"nivel":"nacional","codigo":"CL","nombre":"Chile","periodo":"2026-12-26","valores":{"bencina_93":1564,"diesel":1470},"granularidad":"corte del sitio"}]}
