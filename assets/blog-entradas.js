@@ -77,5 +77,12 @@ window.PW_BLOG = [
       "Entre diciembre de 2024 y octubre de 2026, la participación subió 4,36 puntos en 22 meses. El ritmo es de 2,4 puntos por año. El cálculo usa meses reales desde la última cifra anual.",
       "La serie y el cálculo se pueden revisar en la página del tracker. Fuente: Observatorio EV, tracker de la meta 2035."
     ],
-    enlace: { url: "tracker.html", texto: "Meta 2035: ¿vamos a llegar?" } }
+    enlace: { url: "tracker.html", texto: "Meta 2035: ¿vamos a llegar?" } },
+  { fecha: "2026-12-22", tipo: "noticia", id: "buses-electricos-2026", titulo: "Buses eléctricos: 42,5 % de las ventas de enero a octubre de 2026",
+    texto: [
+      "De enero a octubre de 2026 se vendieron 1.069 buses nuevos en Chile. De ellos, 454 fueron eléctricos: 42,5 %. Fuente: ANAC, Cero y Bajas Emisiones y Mercado Automotor.",
+      "En el mismo periodo de 2025, la participación era de 51,0 % (1.701 de 3.335). Bajaron ambas cifras: el total de buses vendidos pasó de 3.335 a 1.069, y los eléctricos, de 1.701 a 454.",
+      "La carga de transporte se concentra en una región. La Región Metropolitana tiene 1.180 de los 1.431 cargadores de transporte público que registra la SEC: 82,5 %. La serie por categoría de servicio y por marca está en la página de buses."
+    ],
+    enlace: { url: "buses.html", texto: "Ver ventas de buses eléctricos" } }
 ];

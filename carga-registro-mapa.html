@@ -122,7 +122,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <div class="tarjeta">
       <h2 style="margin-top:0">Por clase de potencia</h2>
       <div id="ci-g-pot"></div>
-      <p class="nota" id="ci-nota-pot">Foto de la red pública (EcoCarga).</p>
+      <p class="nota" id="ci-nota-pot">Conectores públicos con potencia declarada, según la red viva de Cargadores (cruce por folio).</p>
     </div>
     <div class="tarjeta">
       <h2 style="margin-top:0">Por tipo de conector</h2>
@@ -321,7 +321,7 @@ const SERIE = PW.completarSerie(D.serie, "ym", "mes", "arrastrar"); PW.lineas("c
 }); { // la nota sale del dato: la clase que domina y la fecha de la foto (antes fija, con 4 clases que ya no existen)
   const tp = D.por_potencia.reduce((s, p) => s + p.n, 0), top = [...D.por_potencia].sort((a, b) => b.n - a.n)[0];
   const fd = D.dimensiones_generado ? " al " + D.dimensiones_generado.slice(0, 10).split("-").reverse().join("-") : "";
-  if (top && tp) document.getElementById("ci-nota-pot").textContent = "Foto de la red pública (EcoCarga)" + fd + ". Domina la carga " +
+  if (top && tp) document.getElementById("ci-nota-pot").textContent = "Conectores públicos con potencia declarada, según la red viva de Cargadores (cruce por folio)" + fd + ". Domina la carga " +
     top.clase.toLowerCase() + ": " + PW.fmt(100 * top.n / tp, 0) + "% de " + PW.fmt(tp) + " conectores."; } PW.barras("ci-g-con", {
   items: D.por_conector.map(c => ({ nombre: c.tipo, valor: c.n })),
   fmtV: v => PW.fmt(v),

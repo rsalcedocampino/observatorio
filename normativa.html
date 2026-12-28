@@ -41,11 +41,11 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 .pp-lista li { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-1); font-size: 13.5px; }
 .pp-lista .pp-anio { color: var(--ink-3); font-size: 12px; }
 .vin { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
-.vin-vinculante { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good-texto); }
-.vin-compromiso { background: color-mix(in srgb, var(--s1) 16%, transparent); color: var(--accion); }
-.vin-indicativa { background: color-mix(in srgb, var(--warning) 22%, transparent); color: color-mix(in srgb, var(--warning) 70%, var(--ink-1)); }
+.vin-vinculante { background: color-mix(in srgb, var(--good) 18%, transparent); color: color-mix(in srgb, var(--good-texto) 70%, var(--ink-1)); }
+.vin-compromiso { background: color-mix(in srgb, var(--s1) 16%, transparent); color: color-mix(in srgb, var(--accion) 70%, var(--ink-1)); }
+.vin-indicativa { background: color-mix(in srgb, var(--warning) 22%, transparent); color: var(--warning-texto); }
 .vin-politica { background: var(--plane); color: var(--ink-2); }
-.vin-declarativa { background: color-mix(in srgb, var(--critical) 12%, transparent); color: var(--critical-texto); }
+.vin-declarativa { background: color-mix(in srgb, var(--critical) 12%, transparent); color: color-mix(in srgb, var(--critical-texto) 70%, var(--ink-1)); }
 .urg-maxima { color: var(--critical-texto); font-weight: 700; }
 .urg-alta { color: var(--ink-1); font-weight: 600; }
 /* Ruta 2035 — panel interactivo: filtro por categoria + tarjetas desplegables */
@@ -128,7 +128,7 @@ details.ruta-card[open] .body { animation: ruta-in .18s ease; }
 .mtz-cell .n { font-size: 19px; font-weight: 700; display: block; line-height: 1.1; }
 .mtz-cell.enl { background: color-mix(in srgb, var(--good) 12%, transparent); color: var(--good-texto); }
 .mtz-cell.cre { background: color-mix(in srgb, var(--critical) 12%, transparent); color: var(--critical-texto); }
-.mtz-cell.mod { background: color-mix(in srgb, var(--warning) 20%, transparent); color: color-mix(in srgb, var(--warning) 75%, var(--ink-1)); }
+.mtz-cell.mod { background: color-mix(in srgb, var(--warning) 20%, transparent); color: var(--warning-texto); }
 .mtz-cell.ope { background: color-mix(in srgb, var(--ink-2) 12%, transparent); color: var(--ink-1); }
 .mtz-cell.cero { opacity: .4; cursor: default; }
 .mtz-detalle { margin-top: 14px; }
@@ -460,7 +460,7 @@ document.getElementById("busca-norma").addEventListener("input", pintarNormas); 
     ? `<a href="${PW.esc(r.Enlace)}" target="_blank" rel="noopener" title="Ver el instrumento en su fuente oficial">${PW.esc(v)}</a>` : PW.esc(v) : undefined })) : [], D.internacional, {}); let tCifras = null; function pintarCifras() {
   const q = norm(document.getElementById("busca-cifra").value); const filas = D.cifras.filter(c => !q || norm(c.Indicador + " " + c.Fuente).includes(q)); const cols = [
     { k: "Indicador", titulo: "Indicador" },
-    { k: "Valor", titulo: "Valor", num: true, fmt: (v, r) => v == null ? "—" : v + " " + (r.Unidad || "") },
+    { k: "Valor", titulo: "Valor", num: true, fmt: (v, r) => v == null ? "—" : (typeof v === "number" ? PW.fmt(v, 3) : String(v).replace(/\d+(?:\.\d+)?/g, n => PW.fmt(+n, 3))) + " " + (r.Unidad || "") },
     { k: "Año", titulo: "Año" },
     { k: "Fuente", titulo: "Fuente" },
   ]; if (tCifras) tCifras.actualizar(filas); else tCifras = PW.tabla("t-cifras", cols, filas, { max: 30, buscador: false }); }
