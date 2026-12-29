@@ -112,9 +112,9 @@ function llenarModelos() {
   const mk = g("f-marca").value; llenar("f-modelo", VEH.filter(v => !mk || v.marca === mk).map(v => v.modelo), "Todos"); }
 llenarModelos(); const cols = [
   { k: "marca", titulo: "Marca" },
-  { k: "modelo", titulo: "Modelo" },
+  { k: "modelo", titulo: "Modelo", fmt: (v, f) => (f.alias || []).length ? `${v}<br><small>En venta como ${f.alias.join(", ")}</small>`+ (f.aviso ? `<small style="display:block;min-width:190px"><b>Ojo:</b> ${f.aviso}</small>` : "") : v },
   { k: "descripcion", titulo: "Descripcion" },
-  { k: "tecnologia", titulo: "Tecnología", fmt: v => v ? `<span class="pill">${v}</span>` : "—" },
+  { k: "tecnologia", titulo: "Tecnología", fmt: v => v ? `<span class="pill">${v}</span><br><small>${({BEV: "eléctrico", PHEV: "híbrido enchufable", HEV: "híbrido", EREV: "eléctrico con extensor", FCEV: "hidrógeno"})[v] || ""}</small>` : "—" },
   { k: "tipo", titulo: "Tipo" },
   { k: "anios", titulo: "Años", fmt: v => Array.isArray(v) ? v.join(", ") : (v || "—") },
   { k: "documentos", titulo: "Documentos", fmt: v => (v || []).filter(d => d.url || d.url_respaldo).map((d, i) => {
@@ -127,7 +127,7 @@ llenarModelos(); const cols = [
     (!md || v.modelo === md) &&
     (!anio || (v.anios || []).map(String).includes(anio)) &&
     (!fte || (v.fuentes || []).includes(fte)) &&
-    (!q || norm(v.marca + " " + v.modelo + " " + (v.descripcion || "")).includes(q))); g("contador").textContent =
+    (!q || norm(v.marca + " " + v.modelo + " " + (v.descripcion || "") + " " + (v.alias || []).join(" ")).includes(q))); g("contador").textContent =
     filas.length + " vehículos, " + filas.reduce((a, v) => a + (v.documentos || []).length, 0) + " documentos"; if (tab) tab.actualizar(filas); else tab = PW.tabla("t-fichas", cols, filas, { orden: "marca", asc: true, max: 600, buscador: false }); }
 g("f-marca").addEventListener("input", () => { llenarModelos(); refrescar(); }); ["busca", "f-tec", "f-tipo", "f-modelo", "f-anio", "f-fuente"].forEach(id => g(id).addEventListener("input", refrescar)); refrescar();
 // [U1, CAMBIOS 1859] fichacober.html se unio aqui: su contenido es la pestana "cobertura" y se
