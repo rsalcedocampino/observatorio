@@ -248,7 +248,7 @@ const part = D.participacion.map(p => ({ ym: p.ym.slice(0, 7), v: p.enchufables 
     fmtV: v => PW.fmt(v, 1) + "%", fmtY: v => Math.round(v) + "%",
     max: Math.max(meta, 20), alto: 320,
   }); const creceReq = (meta - ult.v) / ((metaAnio + 11 / 12 - xUlt) || 1); document.getElementById("kpis").innerHTML = [
-    [PW.fmt(ult.v, 1) + "%", "participación enchufable hoy", "mes " + ult.ym],
+    [PW.fmt(ult.v, 1) + "%", "participación enchufable hoy", "acumulado del año a " + ult.ym],
     [PW.fmt(pendiente, 1) + " pts/año", "ritmo real (" + mesesPend + " meses)", "se requieren " + PW.fmt(creceReq, 1)],
     [fmtAnio(llegadaLin), "llegada proyectada (lineal)", "meta " + meta + "% — objetivo " + metaAnio],
     [fmtAnio(llegadaLog), "llegada proyectada (curva S)", "ajuste logístico 36 meses"],

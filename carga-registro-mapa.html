@@ -191,6 +191,10 @@ PW.montarNav("carga-registro-mapa.html"); const D = window.PW_DATA.carga_mapa ||
   // [SIN COORDENADA] registros vigentes que la SEC entrega sin coordenada: no se pueden dibujar.
   ((D.sin_coordenada && D.sin_coordenada.registros > 0 && D.sin_coordenada.cargadores > 0)
     ? " El mapa no incluye " + PW.fmt(D.sin_coordenada.cargadores) + (D.sin_coordenada.cargadores === 1 ? " cargador vigente que la SEC informa" : " cargadores vigentes que la SEC informa") + " sin coordenada; la pestaña de capacidad instalada sí " + (D.sin_coordenada.cargadores === 1 ? "lo cuenta." : "los cuenta.")
+    : "") +
+  // [ESTACION DE PRUEBA] explica la diferencia de CARGADORES con el registro; la de conectores tiene ademas otra causa.
+  ((D.excluidos_prueba && D.excluidos_prueba.cargadores > 0)
+    ? " El mapa excluye " + PW.fmt(D.excluidos_prueba.instalaciones) + (D.excluidos_prueba.instalaciones === 1 ? " estación" : " estaciones") + " de prueba del registro de la SEC (" + PW.fmt(D.excluidos_prueba.cargadores) + (D.excluidos_prueba.cargadores === 1 ? " cargador" : " cargadores") + "); la pestaña de capacidad instalada, que muestra las cifras oficiales, sí " + (D.excluidos_prueba.cargadores === 1 ? "lo cuenta." : "los cuenta.")
     : ""); const kpiHTML = d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2] || ""}</div></div>`; // color por categoria
 PW.cargarDatos("infraestructura").then(ok => {
   if (!ok) return;

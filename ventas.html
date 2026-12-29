@@ -103,7 +103,7 @@ PW.montarNav("ventas.html"); const D = PW_DATA.c_ventas; const K = D.kpis; docum
   [PW.fmt(K.total_enchufables_historico), "enchufables vendidos", "histórico desde 2010, livianos y medianos"],
   [PW.fmt(K.unidades_ultimo_mes), "unidades en " + K.ultimo_mes.slice(0, 7),
     varTxt + " · livianos y medianos"],
-  [PW.fmt(K.participacion_ultimo_pct, 1) + "%", "participación de mercado", "enchufables sobre el total del segmento"],
+  [PW.fmt(K.participacion_ultimo_pct, 1) + "%", "participación de mercado", "enchufables sobre el total del segmento, acumulado del año a " + K.ultimo_mes.slice(0, 7)],
   // El pct del lider se calcula sobre el detalle por marca, que arranca despues que la serie
   // historica del KPI de al lado (32.534 desde 2010 contra 26.370 con detalle). Decir solo
   // "15,2%" al lado de ese 32.534 se lee como participacion historica y no lo es.
