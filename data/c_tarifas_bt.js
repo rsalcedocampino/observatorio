@@ -14,7 +14,7 @@ window.PW_DATA.c_tarifas_bt = {
   "luz-osorno": "2026-12-01",
   "saesa": "2026-12-01"
  },
- "nota": "Tarifas del último pliego publicado de cada distribuidora (Chilquinta, CGE con sus filiales, Enel, Saesa, Frontel, Luz Osorno, Edelaysén, Edelmag, EEPA, Coopelan y COOPREL; el mes de cada una figura junto a su fuente), red aérea, con IVA salvo el cargo por servicio público. Cada región es el promedio simple de sus comunas, sin ponderar por clientes. BT4 es una referencia industrial (promedio de todas las redes en CGE y Enel; en las demás, el BT4 de su propio pliego). Una comuna atendida por dos distribuidoras aparece en ambas y no se promedian entre sí. En Magallanes solo están las 5 localidades del pliego de Edelmag (Punta Arenas, Natales, Torres del Paine, Porvenir y Cabo de Hornos); Porvenir y Cabo de Hornos no pagan IVA por ley. Para la tarifa de un suministro concreto, consulte el pliego de su distribuidora.",
+ "nota": "Tarifas del último pliego publicado de cada distribuidora (Chilquinta, CGE con sus filiales, Enel, Saesa, Frontel, Luz Osorno, Edelaysén, Edelmag, EEPA, Coopelan y COOPREL; el mes de cada una figura junto a su fuente), red aérea, con IVA salvo el cargo por servicio público. Cada región es el promedio simple de sus comunas, sin ponderar por clientes. BT4 es una referencia industrial (promedio de las redes que publica el pliego en CGE y Enel; en Til Til y, desde diciembre de 2026, en Lo Barnechea, promedio de sus dos zonas; en las demás, el BT4 de su propio pliego). Una comuna atendida por dos distribuidoras aparece en ambas y no se promedian entre sí. En Magallanes solo están las 5 localidades del pliego de Edelmag (Punta Arenas, Natales, Torres del Paine, Porvenir y Cabo de Hornos); Porvenir y Cabo de Hornos no pagan IVA por ley. Para la tarifa de un suministro concreto, consulte el pliego de su distribuidora.",
  "unidades": {
   "cargo_fijo_clp_mes": "$/cliente/mes",
   "variable_clp_kwh_tramo1": "$/kWh (consumo hasta 350 kWh)",
@@ -883,8 +883,8 @@ window.PW_DATA.c_tarifas_bt = {
      "potencia_leida_parcial_punta_clp_kw": 12726.0
     },
     "BT4": {
-     "potencia_contratada_clp_kw": 4724.0,
-     "energia_clp_kwh": 161.36
+     "potencia_contratada_clp_kw": 5410.0,
+     "energia_clp_kwh": 161.35
     }
    }
   },
@@ -8839,7 +8839,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -8864,7 +8864,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -8889,7 +8889,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -8914,7 +8914,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -8964,7 +8964,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -8989,7 +8989,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9014,7 +9014,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9039,7 +9039,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9064,7 +9064,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9089,7 +9089,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9139,7 +9139,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9164,7 +9164,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9189,8 +9189,8 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12460.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
-    "energia_clp_kwh": 162.04
+    "potencia_contratada_clp_kw": 5060.0,
+    "energia_clp_kwh": 162.09
    }
   },
   "13116": {
@@ -9214,7 +9214,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9239,7 +9239,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9264,7 +9264,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9289,7 +9289,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9314,7 +9314,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9339,7 +9339,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9364,7 +9364,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9389,7 +9389,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9414,7 +9414,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9439,7 +9439,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9464,7 +9464,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9489,7 +9489,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9514,7 +9514,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 153.27
    }
   },
@@ -9539,7 +9539,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9564,7 +9564,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9589,7 +9589,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9614,7 +9614,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9760,7 +9760,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 16275.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 9690.0,
+    "potencia_contratada_clp_kw": 10359.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9785,7 +9785,7 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 12486.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 4379.0,
+    "potencia_contratada_clp_kw": 5079.0,
     "energia_clp_kwh": 162.04
    }
   },
@@ -9810,8 +9810,8 @@ window.PW_DATA.c_tarifas_bt = {
     "potencia_leida_parcial_punta_clp_kw": 16659.0
    },
    "BT4": {
-    "potencia_contratada_clp_kw": 10434.0,
-    "energia_clp_kwh": 148.27
+    "potencia_contratada_clp_kw": 10757.0,
+    "energia_clp_kwh": 147.97
    }
   },
   "13401": {

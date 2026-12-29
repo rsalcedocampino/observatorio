@@ -3,7 +3,7 @@
 window.EV2025Data = {
   "metadata": {
     "titulo": "Tarifas de electricidad por región y stock eléctrico e híbrido 2024 (INE, registro municipal)",
-    "fecha_generacion": "2026-12-06",
+    "fecha_generacion": "2026-12-29",
     "vigencia_tarifas": "2026-12-01",
     "total_2024_real": 33853,
     "cobertura_regiones": 16,
@@ -98,7 +98,7 @@ window.EV2025Data = {
       "region_cut": "13",
       "region": "Metropolitana",
       "stock_2024": 21971,
-      "tarifa_potencia_clp_kw": 5097.0,
+      "tarifa_potencia_clp_kw": 5517.7,
       "tarifa_energia_clp_kwh": 158.4
     },
     {
