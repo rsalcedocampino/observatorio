@@ -757,7 +757,7 @@ function cargarElasticidadRegional() {
         tarifa: t,
         cambio: t != null && a ? 100 * (t - a) / a : null,
         stock_2025: r.stock_2025,
-        pct_nacional: r.pct_stock_nacional == null ? "—" : r.pct_stock_nacional.toFixed(1),
+        pct_nacional: r.pct_stock_nacional == null ? "—" : r.pct_stock_nacional.toFixed(1).replace(".", ","),
       }; });
     const cols = [
       { k: "region", titulo: "Región", num: false },

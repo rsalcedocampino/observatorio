@@ -60,6 +60,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <div id="g-serie"></div>
     <p class="nota" id="nota-serie">Enchufables = BEV + PHEV/PEREV (se cargan de la red). No
     enchufables = HEV/EREV, MHEV y FCEV: se electrifican pero no se enchufan.</p>
+    <p class="nota" id="nota-anual"></p>
     <p class="nota" id="nota-hueco" style="display:none;color:var(--warning-texto)"></p>
     <p class="nota">Los filtros de marca y tecnología usan el detalle desde
     <span id="detalle-desde"></span> (cuando la fuente empieza a desglosar por marca) y también
@@ -141,17 +142,30 @@ if (!DET.length) {
     (!tec || r.tecnologia === tec) &&
     (!marca || r.marca === marca)); }
 
+const porAnio = {}; D.meses.forEach(m => { porAnio[m.slice(0, 4)] = (porAnio[m.slice(0, 4)] || 0) + 1; });
+const primerAnioMensual = Object.keys(porAnio).sort().find(a => porAnio[a] > 1) || "0000";
+const esMensual = m => m.slice(0, 4) >= primerAnioMensual;
+const iMes = D.meses.map((m, i) => i).filter(i => esMensual(D.meses[i]));
+const notaAnual = "Antes de " + primerAnioMensual + " la fuente entrega solo totales anuales, que no se dibujan junto a los meses. Enchufables por año: " +
+  D.meses.map((m, i) => esMensual(m) ? null : m.slice(0, 4) + ": " + PW.fmt(D.serie_enchufable[i])).filter(Boolean).join("; ") + ".";
+
+const det2021 = (D.detalle || []).filter(r => r.mes.startsWith("2021") && (r.tecnologia === "BEV" || r.tecnologia === "PHEV + PEREV")).reduce((s, r) => s + r.cantidad, 0);
+const tot2021 = D.serie_enchufable[D.meses.findIndex(m => m.startsWith("2021"))];
+const notaDet = det2021 && tot2021 && det2021 !== tot2021 ? " En 2021 el detalle por marca no cuadra con el total anual publicado (" + PW.fmt(tot2021) + " enchufables); la diferencia no está explicada. Se descartan las filas repetidas de la fuente y el detalle no incluye sus cantidades negativas." : "";
+
 function pintarSerie() {
   const anio = selAnio.value, tec = selTec.value, marca = selMarca.value; const tituloEl = document.getElementById("t-serie"); if (!anio && !tec && !marca) {
     tituloEl.textContent = "Ventas mensuales: enchufables vs. no enchufables"; PW.lineas("g-serie", {
-      labels: D.meses,
+      labels: iMes.map(i => D.meses[i]),
       series: [
-        { nombre: "Enchufables (BEV+PHEV)", valores: D.serie_enchufable },
-        { nombre: "No enchufables (HEV/MHEV/FCEV)", valores: D.serie_no_enchufable, color: PW.color("--s3") },
+        { nombre: "Enchufables (BEV+PHEV)", valores: iMes.map(i => D.serie_enchufable[i]) },
+        { nombre: "No enchufables (HEV/MHEV/FCEV)", valores: iMes.map(i => D.serie_no_enchufable[i]), color: PW.color("--s3") },
       ],
       fmtY: v => PW.fmt(v), fmtV: v => PW.fmt(v) + " unid.", alto: 280,
-    }); document.getElementById("nota-hueco").style.display = "none"; return; }
-  const partes = [marca, tec ? BUCKET_LABEL[tec] : null, anio].filter(Boolean); tituloEl.textContent = "Ventas mensuales — " + partes.join(" · "); const labels = (anio ? D.meses.filter(m => m.startsWith(anio)) : D.meses.filter(m => !detalleDesde || m >= detalleDesde)); const filas = detalleFiltrado(); // meses sin ninguna fila de detalle: null (corta la linea) en vez de 0 (que diria "sin venta"
+    }); document.getElementById("nota-hueco").style.display = "none"; document.getElementById("nota-anual").textContent = notaAnual + notaDet; return; }
+  const partes = [marca, tec ? BUCKET_LABEL[tec] : null, anio].filter(Boolean); tituloEl.textContent = "Ventas mensuales — " + partes.join(" · "); const anual = anio && anio < primerAnioMensual; const labels = (anio ? D.meses.filter(m => m.startsWith(anio)) : D.meses.filter(m => esMensual(m) && (!detalleDesde || m >= detalleDesde)));
+  if (anual) tituloEl.textContent = "Total anual — " + partes.join(" · ");
+  document.getElementById("nota-anual").textContent = anual ? "La fuente entrega para " + anio + " solo el total del año." + (anio === "2021" ? notaDet : "") : ""; const filas = detalleFiltrado(); // meses sin ninguna fila de detalle: null (corta la linea) en vez de 0 (que diria "sin venta"
   // cuando en realidad la fuente no trae desglose por marca ese mes -- ver MESES_SIN_DETALLE).
   let series; if (tec) {
     const porMes = {}; filas.forEach(r => { porMes[r.mes] = (porMes[r.mes] || 0) + r.cantidad; }); series = [{ nombre: marca || BUCKET_LABEL[tec],
