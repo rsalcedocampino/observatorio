@@ -387,7 +387,7 @@ const CENSO_GRUPOS = [
 ]; // ===================== proyeccion nacional + ranking (16 regiones) =====================
 function ymAnum(ym) { const [a, m] = ym.split("-").map(Number); return a + (m - 1) / 12; }
 const vMes = D.ventas_enchufables.map(x => ({ ym: x.ym.slice(0, 7), u: x.unidades })); function parqueProyectado2035() {
-  const DEM = window.PW_DATA.c_demanda; if (!DEM) return null; const desde25 = vMes.filter(x => x.ym >= "2025-01").reduce((s, x) => s + x.u, 0); const parqueHoy = DEM.kpis.parque_ev + desde25; const u12 = vMes.slice(-12).reduce((s, x) => s + x.u, 0); const u24a12 = vMes.slice(-24, -12).reduce((s, x) => s + x.u, 0); const crecAnual = u12 - u24a12; const xHoy = ymAnum(vMes[vMes.length - 1].ym); let p = parqueHoy, ventas = u12; for (let a = Math.ceil(xHoy); a <= 2035; a++) { ventas = Math.max(0, ventas + crecAnual); p += ventas; }
+  const DEM = window.PW_DATA.c_demanda; if (!DEM) return null; const anioVentas = (+D.anio_parque || 2025) + 1; const ventasPost = vMes.filter(x => x.ym >= anioVentas + "-01").reduce((s, x) => s + x.u, 0); const parqueHoy = DEM.kpis.parque_ev + ventasPost; const u12 = vMes.slice(-12).reduce((s, x) => s + x.u, 0); const u24a12 = vMes.slice(-24, -12).reduce((s, x) => s + x.u, 0); const crecAnual = u12 - u24a12; const xHoy = ymAnum(vMes[vMes.length - 1].ym); let p = parqueHoy, ventas = u12; for (let a = Math.ceil(xHoy); a <= 2035; a++) { ventas = Math.max(0, ventas + crecAnual); p += ventas; }
   return Math.round(p); }
 
 let REG_ESTADO = null, tabReg = null, tabEnergia = null; (function poblarFiltroRegTabla() {
@@ -739,7 +739,7 @@ function pintarTablaRR(cambioTabla) {
 function llenarEmov(ctx) {
   const { rcut, nivelComuna, com, filaReg } = ctx; let rows; if (nivelComuna) {
     const sinEV = com.ev_parque == null; const p2035c = sinEV ? null : Math.round(REG_ESTADO.p2035Nac * (com.ev_parque / Math.max(REG_ESTADO.parqueNacHoy, 1))); const nec = sinEV ? null : Math.round(p2035c / RATIO_OFICIAL); const faltan = sinEV ? null : Math.max(0, nec - (com.cargadores || 0)); const val = VALOR_COM[ctx.cut]; rows = [
-      [sinEV ? "sin dato" : PW.fmt(com.ev_parque), "vehículos enchufables", sinEV ? "el INE no trae registro de esta comuna" : "INE " + (D.anio_parque || "")],
+      [sinEV ? "sin dato" : PW.fmt(com.ev_parque), "vehículos eléctricos registrados", sinEV ? "el INE no trae registro de esta comuna" : "INE " + (D.anio_parque || "") + " (puede incluir híbridos)"],
       val && val.pct_electrico != null ? [PW.fmt(val.pct_electrico, 1) + "%", "del parque es eléctrico", PW.fmt(val.total) + " vehículos totales"] : null,
       [PW.fmt(com.cargadores || 0), "cargadores de acceso público", (com.cargadores_restr ? PW.fmt(com.cargadores_restr) + " de acceso restringido · " : "") + com.estaciones + " estaciones · " + PW.fmt(com.conectores) + " conectores"],
       [com.ev_por_cargador != null ? PW.fmt(com.ev_por_cargador, 1) : "sin red", "EV por cargador", ""],
@@ -747,7 +747,7 @@ function llenarEmov(ctx) {
       [sinEV ? "sin dato" : PW.fmt(p2035c), "parque proyectado 2035", sinEV ? "sin parque de partida no se proyecta" : "faltarían ~" + PW.fmt(faltan) + " puntos de carga"],
     ]; } else {
     rows = [
-      [PW.fmt(filaReg.parque_ev), "vehículos enchufables", "INE " + (D.anio_parque || "")],
+      [PW.fmt(filaReg.parque_ev), "vehículos eléctricos registrados", "INE " + (D.anio_parque || "") + " (puede incluir híbridos)"],
       [PW.fmt(filaReg.cargadores_pub || 0), "cargadores de acceso público", PW.fmt(filaReg.cargadores_hoy - (filaReg.cargadores_pub || 0)) + " de acceso restringido · " + PW.fmt(filaReg.cargadores_hoy) + " totales" + (filaReg.ev_por_carg != null ? " · " + PW.fmt(filaReg.ev_por_carg, 1) + " EV/cargador" : "")],
       [PW.fmt(filaReg.parque_2035), "parque proyectado 2035", filaReg.estado],
       [PW.fmt(filaReg.faltan), "cargadores faltantes 2035", RATIO_OFICIAL + " EV por cargador (criterio oficial)"],

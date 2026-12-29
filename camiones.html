@@ -285,6 +285,7 @@ const notaParcial = anioParcial ? " * " + anioParcial + " cubre de enero a " + m
   const anios = [...new Set([...(V.buses || []), ...(V.camiones || [])].map(x => x.anio))].sort();
   const val = (arr, a) => { const f = (arr || []).find(x => x.anio === a); return f ? f.pct : null; };
   const parcial = [...(V.buses || []), ...(V.camiones || [])].find(x => x.parcial);
+  const maxCam = (V.camiones || []).reduce((m, x) => x.pct > (m ? m.pct : 0) ? x : m, null);
   PW.lineas("g-pes-ventas", {
     labels: anios.map(a => parcial && a === parcial.anio ? a + "*" : String(a)),
     series: [
@@ -295,7 +296,7 @@ const notaParcial = anioParcial ? " * " + anioParcial + " cubre de enero a " + m
   });
   document.getElementById("nota-pes-ventas").textContent =
     "Porcentaje eléctrico de las ventas de cada año. Los buses suben por las licitaciones del " +
-    "transporte público; los camiones siguen bajo 1%. En 2019 y 2020 la ANAC no registró camiones eléctricos vendidos." +
+    "transporte público; " + (maxCam ? "el máximo de los camiones es " + pc(maxCam.pct) + ", en " + maxCam.anio + ". " : "") + "En 2019 y 2020 la ANAC no registró camiones eléctricos vendidos." +
     (parcial ? " *" + parcial.anio + ": " + String(parcial.parcial).replace("acum ", "acumulado ").replace("ene-", "enero a ").replace("sep", "septiembre") + "." : "") +
     " " + (V.fuente || "");
 

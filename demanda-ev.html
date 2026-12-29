@@ -71,7 +71,7 @@ const SUP = D.supuestos || {}; if (SUP.km_anuales) document.getElementById("f-km
     [PW.fmt(D.kpis.gwh_sen_anual) + " GWh", "generación SEN anualizada", ""],
     [PW.fmt(100 * gwh / D.kpis.gwh_sen_anual, 2) + "%", "del SEN es carga EV hoy", ""],
   ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); PW.barras("g-reg", {
-    items: D.regiones.slice(0, 14).map(r => ({
+    items: D.regiones.map(r => ({
       nombre: r.region, valor: r.parque_ev * km / rend / 1e6,
       extra: PW.fmt(r.parque_ev) + " vehículos",
     })),
