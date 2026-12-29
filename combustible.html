@@ -38,7 +38,8 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <p class="sub">Los precios de bencina, diésel y kerosene por <b>estación de servicio</b> en Chile
   (CNE, Bencina en Línea). Una fila por estación con el precio de cada combustible; ordena la tabla
   por la columna que quieras y filtra por región, marca comercial o grupo dueño para encontrar
-  dónde está más barato. En <b>Energía importada</b>, cuánta energía entra al país cada año en los
+  dónde está más barato. Los precios son <b>solo de autoservicio</b>: las estaciones que solo publican
+  precio con atención asistida aparecen sin precio y no entran en los promedios. En <b>Energía importada</b>, cuánta energía entra al país cada año en los
   combustibles que se importan.
   <span class="pill">CNE</span></p>
   <div class="franja-macro" data-claves="brent,gasolina,usd" data-nota="Petróleo y gasolina son precios internacionales, no el precio en bomba en Chile."></div>
@@ -92,8 +93,8 @@ function g(id) { return document.getElementById(id); }
 function pesos(v) { return (v || v === 0) ? "$" + PW.fmt(v) : "—"; }
 
 g("kpis").innerHTML = [
-  [PW.fmt(T.estaciones), "estaciones", "con precio publicado"],
-  ["$" + PW.fmt(T.p93_prom), "bencina 93 promedio", "por litro, país"],
+  [PW.fmt(T.estaciones), "estaciones", "en la lista"],
+  ["$" + PW.fmt(T.p93_prom), "bencina 93 promedio", "por litro, país, solo autoservicio"],
   ["$" + PW.fmt(T.p93_min), "la 93 más barata", "del catálogo"],
   ["$" + PW.fmt(T.p93_max), "la 93 más cara", "brecha de $" + PW.fmt(T.p93_max - T.p93_min)],
 ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); function llenar(id, valores, etiqueta) {

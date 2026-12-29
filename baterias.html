@@ -37,8 +37,8 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <h1>Importaciones de baterías de litio</h1>
   <p class="sub">El mercado del litio importado que casi nadie sigue en Chile: cuánto entra,
   de qué química, para qué uso y desde dónde. Cubre la <b>subpartida 85076000</b>, la de los
-  acumuladores de litio; el almacenamiento a escala de red entra por otras subpartidas y no
-  está aquí.</p>
+  acumuladores de litio. Incluye las baterías que la declaración identifica como de
+  almacenamiento de energía (BESS); lo declarado en otras subpartidas no está aquí.</p>
   <div class="franja-macro" data-claves="litio,cobre,cny"></div>
   <p class="nota" id="nota"></p>
 
@@ -67,10 +67,11 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <div class="tarjeta">
     <h2 style="margin-top:0">Top importadores (CIF, últimos 12 meses)</h2>
     <p class="nota"><b>Ojo:</b> la partida 8507.60 cubre <b>todas</b> las baterías de litio (notebooks,
-    celulares, herramientas, data centers y vehículos), no solo las de tracción EV. Por eso dominan
-    tecnológicas y operadores de data center (Amazon, Huawei, Samsung…), que <b>no</b> son importadores
-    de baterías para autos eléctricos. Identidad por razón social vía DIN de Aduana (cobertura ~49%; el
-    resto es importador confidencial en la fuente).</p>
+    celulares, herramientas, almacenamiento de energía, data centers y vehículos), no solo las de
+    tracción EV. El ranking mezcla esos usos, así que figurar en él <b>no</b> significa importar
+    baterías para autos eléctricos. Identidad por razón social vía DIN de Aduana; las importaciones
+    sin importador identificado no compiten en el ranking.</p>
+    <p class="nota" id="nota-conf" hidden></p>
     <div id="g-importadores"></div>
   </div>
 
@@ -101,12 +102,19 @@ PW.montarNav("baterias.html"); const D = PW_DATA.baterias; document.getElementBy
   color: PW.color("--s3"),
   fmtV: v => "US$" + PW.fmt(v / 1e6, 1) + "M",
 }); PW.barras("g-importadores", {
-  items: (D.top_importadores_12m || []).map(i => ({
+  items: (D.top_importadores_12m || []).filter(i => i.importador !== "X").map(i => ({
     nombre: i.importador, valor: i.cif_usd,
     extra: PW.fmt(i.unidades) + " ítems importados",
   })),
   color: PW.color("--s4"),
   fmtV: v => "US$" + PW.fmt(v / 1e6, 1) + "M",
-}); </script>
+});
+// [IMPORTADOR CONFIDENCIAL] "X" es la marca de la fuente para importador reservado: no es una
+// empresa, asi que no compite en el ranking y su volumen se informa aparte.
+(function () {
+  const el = document.getElementById("nota-conf"); const x = (D.top_importadores_12m || []).find(i => i.importador === "X");
+  el.hidden = !x; if (x) el.textContent = "Importador confidencial en la fuente, fuera del ranking: " + PW.fmt(x.unidades) + " ítems, CIF US$" + PW.fmt(x.cif_usd) + ".";
+})();
+</script>
 </body>
 </html>

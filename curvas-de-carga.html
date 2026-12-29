@@ -491,7 +491,7 @@ function detalleDe(r) {
   lineas.push("Carga DC (rápida, corriente continua): " + (r.pdc ? PW.fmt(r.pdc, 1) + " kW (fuente: " + o(r.pod) + ")."
     : (r.pod === "no-aplica" ? "este modelo no carga en DC." : "sin dato en el catálogo.")));
   lineas.push("Carga AC (corriente alterna): " + (r.pac ? PW.fmt(r.pac, 1) + " kW (fuente: " + o(r.poa) + ")." : "sin dato en el catálogo."));
-  if (r.au) lineas.push("Autonomía declarada: " + PW.fmt(r.au) + " km (fuente: " + o(r.bo) + "; el ciclo de medición lo define cada fabricante).");
+  if (r.au) lineas.push("Autonomía declarada: " + PW.fmt(r.au) + " km (" + (r.bo === "corr" ? "" : "fuente: " + o(r.bo) + "; ") + "el ciclo de medición lo define cada fabricante).");
   const con = [r.cdc ? "DC " + PW.esc(r.cdc) : null, r.cac ? "AC " + PW.esc(r.cac) : null].filter(Boolean);
   if (con.length) lineas.push("Conectores: " + con.join(", ") + ".");
   let html = '<p class="nota" style="margin-top:0"><strong>' + PW.esc(nombreDe(r)) + "</strong> (" + anios(r) + ", " +

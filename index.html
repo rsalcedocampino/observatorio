@@ -85,7 +85,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     </a>
     <a class="modulo-card" data-destacado href="mapa-carga.html">
       <h3>Dónde cargar ahora</h3>
-      <p>La red de carga pública con el estado de cada punto actualizado cada 15 minutos:
+      <p>La red de carga pública con el estado de cada punto actualizado cada 30 minutos:
       disponible, ocupado, sin comunicación.</p>
       <div class="aud"><span class="pill">Atajo: Red de carga en vivo</span></div>
     </a>
@@ -167,7 +167,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <div class="grid-modulos">
     <a class="modulo-card" href="mapa-carga.html">
       <h3>Red de carga en vivo</h3>
-      <p>Cada cargador público con su operador, conector, potencia, estado y horario, actualizado cada 15 minutos. Filtros por operador, potencia y región.</p>
+      <p>Cada cargador público con su operador, conector, potencia, estado y horario, actualizado cada 30 minutos. Filtros por operador, potencia y región.</p>
       <div class="aud"><span class="pill"><span data-k="estaciones">—</span> estaciones de carga</span> <span class="pill">Mapa</span></div>
     </a>
     <a class="modulo-card" href="carga-registro-mapa.html">
@@ -463,7 +463,7 @@ document.querySelectorAll("[data-k]").forEach(el => {
 ]; document.getElementById("kpis").innerHTML = defs.map(d =>
   `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); document.getElementById("nota-kpis").textContent =
   "Datos generados el " + diaTxt(PW_DATA.resumen.generado) + (/\d{2}:\d{2}/.exec(PW_DATA.resumen.generado || "") ? ", " + /\d{2}:\d{2}/.exec(PW_DATA.resumen.generado)[0] : "") + ". Importaciones publicadas hasta " + mesTxt(k.aduana_ultimo_mes) +
-  ". Las cifras de carga son la RED VIVA, lo que los operadores transmiten cada 15 minutos, e incluyen las tres categorías de acceso: público, público CON RESTRICCIÓN y privado. El registro declarado a la SEC se ve en Infraestructura de carga y no tiene por qué coincidir."; // icono de cada modulo en su card
+  ". Las cifras de carga son la RED VIVA, lo que informan los operadores, consultado cada 30 minutos, e incluyen las tres categorías de acceso: público, público CON RESTRICCIÓN y privado. El registro declarado a la SEC se ve en Infraestructura de carga y no tiene por qué coincidir."; // icono de cada modulo en su card
 document.querySelectorAll(".modulo-card").forEach((card, i) => {
   const svg = PW.icono(card.getAttribute("href")); if (svg) card.insertAdjacentHTML("afterbegin", `<span class="ic">${svg}</span>`);
   // Auditoria 2026-12-06: el nombre del enlace era el titulo MAS el parrafo (hasta 378 caracteres para un lector de pantalla).

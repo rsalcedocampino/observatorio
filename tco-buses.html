@@ -86,8 +86,8 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <p class="nota" id="aviso-ruta"></p>
 
   <h2>4. Modelos con los mismos supuestos</h2>
-  <p class="nota">Cada fila usa la ruta y los costos de arriba. Ninguna fuente trae precio por bus: todas las filas
-  usan el precio que ingresas en la sección 2. Si un modelo no declara consumo, usa el que ingresas en esa misma sección.</p>
+  <p class="nota">Cada fila usa la ruta y los costos de arriba. Los modelos con precio de referencia usan el suyo: es una
+  estimación a partir del valor de importación en Aduana más arancel e IVA, no un precio de venta. Los demás usan el que ingresas en la sección 2. Si un modelo no declara consumo, usa el que ingresas en esa misma sección.</p>
   <div id="t-modelos"></div>
 
   <h2>5. Fuentes y límites</h2>
@@ -211,7 +211,7 @@ if (!D || !D.modelos || !D.modelos.length) {
       ? "Atención: la autonomía declarada de " + m.autonomia_km + " km no cubre los " + numIn("b-km", S.km_dia) + " km diarios. Requiere recarga en ruta o de oportunidad."
       : "";
 
-    // Ninguna fuente trae precio por bus: la tabla usa el precio que ingresas para todos los modelos,
+    // Usa el precio de referencia del modelo si lo trae y, si no, el que ingresa el usuario;
     // y el consumo propio solo donde el modelo no declara uno.
     const filasM = M.map(x => {
       const precioUsado = x.precio != null ? x.precio : precio;

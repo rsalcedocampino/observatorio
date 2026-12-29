@@ -478,7 +478,7 @@ function renderResumenNacional() {
     [pctRM != null ? PW.fmt(pctRM, 1) + "%" : "—", "del parque EV está en la RM", "concentración de la electromovilidad"],
   ]); document.getElementById("resumen-nota").innerHTML =
     "Última actualización: datos generados el <b>" + D.generado + "</b>. " +
-    "Red de carga: red viva (actualiza cada 15 min). Ventas EV: hasta " + mesLegible + ". " +
+    "Red de carga: red viva (actualiza cada 30 min). Ventas EV: hasta " + mesLegible + ". " +
     "Población: Censo 2024. Vehículos por comuna: permisos de circulación emitidos por cada municipalidad (INE " + (D.anio_parque || "") + "); la comuna es la del permiso, no necesariamente donde circula el vehículo."; const topReg = filas.slice().sort((a, b) => b.faltan - a.faltan).slice(0, 5); document.getElementById("mini-ranking").innerHTML =
     `<p class="nota" style="margin:10px 0 6px">Regiones con mayor brecha de carga al 2035 (toca para ver su dossier):</p>` +
     topReg.map(f => `<button class="chip-terr" data-rcut="${f.rcut}">${PW.esc(f.region)} · faltan ${PW.fmt(f.faltan)}${f.flotas_pct >= FLOTA_REG_PCT ? " †" : ""}</button>`).join(" ") +

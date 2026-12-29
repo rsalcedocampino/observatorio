@@ -86,10 +86,12 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <div class="filtros">
       <label>km/año <input type="number" id="c-km" value="20000" min="1000" step="1000"></label>
       <label>Años <input type="number" id="c-ny" value="5" min="1" max="15"></label>
+      <label>Estilo de conducción <select id="c-est"><option value="-15">Suave (15 % menos consumo)</option><option value="0" selected>Normal (consumo del vehículo)</option><option value="15">Exigente (15 % más consumo)</option></select></label>
       <label>Región <select id="c-reg"></select></label>
       <label>$/kWh (valor manual) <input type="number" id="c-kwh" value="180" min="1"></label>
       <label>$/L <input type="text" inputmode="numeric" class="miles" id="c-litro" value="1.578"></label>
     </div>
+    <p class="nota">El estilo de conducción es un supuesto para explorar, no un dato medido: sube o baja 15 % el consumo de ambos vehículos. Como referencia, un estudio del Laboratorio Nacional Oak Ridge (2017) midió que la conducción agresiva reduce el rendimiento entre 10 % y 40 % en ciudad y entre 15 % y 30 % en carretera en autos a gasolina e híbridos; ese estudio no entrega cifras para eléctricos ni para conducción suave.</p>
     <details class="ajustes"><summary>Ajustar valores del eléctrico (mantención, permiso...)</summary>
       <div class="filtros">
         <label>Mantención/año <input type="text" inputmode="numeric" class="miles" id="ev-ma"></label>
@@ -225,7 +227,7 @@ function armarTarifa(px, E) { const tr = (window.PW_DATA && PW_DATA.c_tco && PW_
   const aviso = document.createElement("small"); aviso.style.display = "block"; reg.insertAdjacentElement("afterend", aviso); // aviso de la región (textContent, nunca HTML)
   const cr = (window.PW_DATA && PW_DATA.c_tco && PW_DATA.c_tco.combustible_region) || {}; const lit = g(px + "-litro");
   const elegir = () => { const t = tr[reg.value]; if (!t) return; kwh.value = Math.round(t.mediana); let av = t.aviso ? "Aviso: " + t.aviso : "";
-    const c = cr[reg.value]; if (c && lit) { lit.value = fmtMiles(c.b93); COMB_REG[px] = c.die; av += (av ? (/[.]$/.test(av) ? " " : ". ") : "") + "Combustible de la región (mediana CNE): bencina 93 $" + fmtMiles(c.b93) + "/L, diésel $" + fmtMiles(c.die) + "/L" + (c.n_bajo ? " (pocas estaciones)" : "") + "."; lit.dispatchEvent(new Event("input")); } else { delete COMB_REG[px]; }
+    const c = cr[reg.value]; if (c && lit) { lit.value = fmtMiles(c.b93); COMB_REG[px] = c.die; av += (av ? (/[.]$/.test(av) ? " " : ". ") : "") + "Combustible de la región (mediana CNE, solo autoservicio): bencina 93 $" + fmtMiles(c.b93) + "/L, diésel $" + fmtMiles(c.die) + "/L" + (c.n_bajo ? " (pocas estaciones)" : "") + "."; lit.dispatchEvent(new Event("input")); } else { delete COMB_REG[px]; }
     aviso.textContent = av; kwh.dispatchEvent(new Event("input")); };
   reg.addEventListener("change", elegir); elegir(); }
 const kmAnio = P => P.kmm * 12; function energiaKwhAnio(v, P) { return v.ke > 0 ? (kmAnio(P) / v.ke) * (1 + P.pc / 100) : 0; }
@@ -347,7 +349,8 @@ const BUILD = {}; BUILD["comparador"] = function () {
     if (!v) return; g(px + "-ma").value = fmtMiles(v.ma || 0); g(px + "-pm").value = fmtMiles(permAnualDe(v)); g(px + "-cons").value = esEv ? (v.ke || "") : (v.kl || ""); }; // Vehículo "efectivo": clona el seleccionado y aplica los valores que el usuario editó a mano.
   const efectivo = (v, px, esEv) => {
     if (!v) return v; const e = Object.assign({}, v); e.ma = Math.max(0, numIn(px + "-ma", v.ma)); const pa = Math.max(0, numIn(px + "-pm", permAnualDe(v))); e.pfix = pa !== permAnualDe(v); if (e.pfix) { e.p5 = pa * 5; e.p1 = pa; } // si la persona cambió el permiso/año, se repite ese valor todos los años (pfix); si no, sigue el calendario del SII
-    const cons = Math.max(0.1, numIn(px + "-cons", esEv ? v.ke : v.kl)); if (esEv) e.ke = cons; else e.kl = cons; return e; }; const render = () => {
+    const cons = Math.max(0.1, numIn(px + "-cons", esEv ? v.ke : v.kl)); if (esEv) e.ke = cons; else e.kl = cons; // Estilo de conducción (DECISIONES 425 y selector del 28-dic-2026): supuesto de +-15 % sobre el consumo, igual para ambos vehículos; ajusta energía, combustible y CO2 del combustible.
+    const fEst = 1 + (parseFloat(g("c-est").value) || 0) / 100; if (fEst !== 1) { if (e.ke > 0) e.ke = e.ke / fEst; if (e.kl > 0) e.kl = e.kl / fEst; if (e.co > 0) e.co = e.co * fEst; } return e; }; const render = () => {
     if (!ev || !ice) {
       g("k-comp").innerHTML = ""; g("v-comp").textContent = "Selecciona un eléctrico y un combustión para ver la comparación."; g("g-acum").innerHTML = ""; g("g-desglose").innerHTML = ""; if (tComp) tComp.actualizar([]); return; }
     const { E, P } = envP(); const eEv = efectivo(ev, "ev", true), eIce = efectivo(ice, "ice", false); const te = tco(eEv, E, P), ti = tco(eIce, E, P); const compraEv = (eEv.pr || 0) + P0.wb, compraIce = eIce.pr || 0; const totEv = te.total + compraEv, totIce = ti.total + compraIce; const dif = totIce - totEv; const evC = curvaAcum(eEv, E, P), iceC = curvaAcum(eIce, E, P); const difPrecio = (eEv.pr || 0) + P0.wb - (eIce.pr || 0); const be = breakevenConCompra(evC, iceC, difPrecio); g("k-comp").innerHTML =
@@ -355,8 +358,10 @@ const BUILD = {}; BUILD["comparador"] = function () {
       kpi(PW.clp(totIce), "Costo total combustión", "compra + uso, a " + P.ny + " años") +
       kpi(PW.clp(Math.abs(dif)), dif >= 0 ? "Ahorro del EV" : "Sobrecosto del EV", "a " + P.ny + " años", dif >= 0 ? "estado-ok" : "estado-mal") +
       kpi(be == null ? "no aplica" : (be === 0 ? "inmediato" : be + (be === 1 ? " año" : " años")), "Punto de equilibrio", "incluye la diferencia de precio") +
-      kpi(PW.clp((te.energiaAnio + (eEv.ma || 0)) / (P.kmm * 12)), "Operación/km eléctrico", "energía + mantención") +
-      kpi(PW.clp((ti.energiaAnio + (eIce.ma || 0)) / (P.kmm * 12)), "Operación/km combustión", "energía + mantención"); const co2ev = co2kgAnio(eEv, P) * P.ny, co2ic = co2kgAnio(eIce, P) * P.ny; g("v-comp").innerHTML = "En " + P.ny + " años el eléctrico " +
+      kpi(PW.clp(te.porKm * 100), "Costo de uso por 100 km, eléctrico", "energía, mantención, permiso e impuesto verde") +
+      kpi(PW.clp(ti.porKm * 100), "Costo de uso por 100 km, combustión", "energía, mantención, permiso e impuesto verde") +
+      kpi(PW.clp(te.total / P.ny), "Costo de uso por año, eléctrico", "promedio de " + P.ny + (P.ny === 1 ? " año" : " años") + "; mismas cuatro partidas") +
+      kpi(PW.clp(ti.total / P.ny), "Costo de uso por año, combustión", "promedio de " + P.ny + (P.ny === 1 ? " año" : " años") + "; mismas cuatro partidas"); const co2ev = co2kgAnio(eEv, P) * P.ny, co2ic = co2kgAnio(eIce, P) * P.ny; g("v-comp").innerHTML = "En " + P.ny + " años el eléctrico " +
       (dif >= 0 ? "ahorra <b>" + PW.clp(dif) + "</b> en costo total (compra + uso)" : "cuesta <b>" + PW.clp(-dif) + "</b> más en costo total (compra + uso)") +
       " y evita <b>" + PW.fmt(Math.max(0, co2ic - co2ev)) + " kg</b> de CO2 (" +
       PW.fmt(Math.max(0, (co2ic - co2ev) / (P.arbol_kg || 21))) + " árboles-año equivalentes)." +
@@ -389,7 +394,7 @@ const BUILD = {}; BUILD["comparador"] = function () {
   const valorTxt = (v, esEv) => !v ? "" : "<b>Valor del vehículo: " + PW.clp(v.pr || 0) + "</b> (precio de lista, confianza " + confLabel(v) + rngTxt(v) + ")" + (esEv ? " &middot; más cargador de casa " + PW.clp(P0.wb) + " = compra " + PW.clp((v.pr || 0) + P0.wb) : ""); const pintaValor = (px, v, esEv) => { g(px + "-valor").innerHTML = valorTxt(v, esEv); };
   const sEv = selVeh(POOL_EV, g("ev-mk"), g("ev-md"), g("ev-yr"), v => { ev = v; prefill("ev", v, true); pintaValor("ev", v, true); render(); }); const sIce = selVeh(POOL_ICE, g("ice-mk"), g("ice-md"), g("ice-yr"), v => { ice = v; prefill("ice", v, false); pintaValor("ice", v, false); render(); });
   const segL = segLista(); if (segL.length) { g("c-seg-wrap").hidden = false; g("c-seg-nota").hidden = false; g("c-seg-nota").textContent = segNota(); g("c-seg").innerHTML = `<option value="">Todos</option>` + opts(segL); g("c-seg").addEventListener("change", () => { const s = g("c-seg").value; const f = s ? (v => v.sc === s) : null; sEv.filtrar(f); sIce.filtrar(f); }); }
-  const AJUSTES = ["ev-ma", "ev-pm", "ev-cons", "ice-ma", "ice-pm", "ice-cons"]; armarTarifa("c", E0); ["c-km", "c-ny", "c-kwh", "c-litro"].concat(AJUSTES).forEach(id => g(id).addEventListener("input", render)); g("ev-reset").addEventListener("click", () => { prefill("ev", ev, true); render(); }); g("ice-reset").addEventListener("click", () => { prefill("ice", ice, false); render(); }); DRAW["comparador"] = render; render(); }; // ================= 2. DESDE MI VEHICULO =================
+  const AJUSTES = ["ev-ma", "ev-pm", "ev-cons", "ice-ma", "ice-pm", "ice-cons"]; armarTarifa("c", E0); ["c-km", "c-ny", "c-kwh", "c-litro"].concat(AJUSTES).forEach(id => g(id).addEventListener("input", render)); g("c-est").addEventListener("change", render); g("ev-reset").addEventListener("click", () => { prefill("ev", ev, true); render(); }); g("ice-reset").addEventListener("click", () => { prefill("ice", ice, false); render(); }); DRAW["comparador"] = render; render(); }; // ================= 2. DESDE MI VEHICULO =================
 BUILD["mi-vehiculo"] = function () {
   let mio = null, tMv = null; const render = () => {
     const P = Object.assign({}, P0); P.kmm = Math.max(100, numIn("mv-km", P0.kmm * 12)) / 12; P.ny = Math.max(1, Math.round(numIn("mv-ny", P0.ny))); const pk = numIn("mv-kwh", E0.e_rm), pl = Math.max(0, numIn("mv-litro", E0.b93)); const E = Object.assign({}, E0, { e_rm: pk, e_norte: pk, e_sur: pk, b93: pl, b95: pl, b97: pl, die: COMB_REG.mv || E0.die }); const pmax = numIn("mv-pmax", 0); if (!mio) { g("k-mv").innerHTML = ""; g("g-mv").innerHTML = ""; if (tMv) tMv.actualizar([]); return; }

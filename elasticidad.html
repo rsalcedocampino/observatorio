@@ -129,7 +129,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 
     <div class="tarjeta">
       <h2 style="margin-top:0">PRELIMINAR: Elasticidad Regional (Tarifa × Stock)</h2>
-      <p class="nota">Análisis descriptivo de correlación entre tarifa de potencia y stock de EVs por región (2024-2026).
+      <p class="nota">Análisis descriptivo de correlación entre tarifa de potencia y stock de EVs por región (2025-2026).
       <span style="color:#d32f2f; font-weight:bold;"> PRELIMINAR:</span> el análisis causal requiere ventas mensuales por región, que hoy no se publican.</p>
       <p class="nota" id="nota-elasticidad-regional" style="font-size:0.85rem; color:var(--ink-2);"></p>
       <p id="filtro-periodo-tarifa" style="display:none; margin:.6rem 0">
@@ -156,7 +156,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
         </div>
       </div>
       <p class="nota" style="margin-top:1rem; font-size:0.85rem; color:var(--ink-2);">
-        <span id="fuente-elasticidad-regional">Fuente: INE Cuadro 4 (stock 2024, real) + tarifas de potencia de referencia (sin fuente oficial verificada).</span>
+        <span id="fuente-elasticidad-regional">Fuente: INE, Permisos de Circulación (stock 2025, real) + tarifas de potencia de referencia (sin fuente oficial verificada).</span>
         Caveat: Tarifa × Stock muestra correlación, no causalidad (requiere ventas mensuales por región).
       </p>
     </div>
@@ -327,7 +327,7 @@ const D = PW_DATA.c_elasticidad; document.getElementById("nota").textContent = "
   function pintar() {
     const r = selReg.value, c = selCom.value, f = selFecha.value; const ambito = c || r || "todo el país"; const st = stats(); const cuando = f ? "captura del " + f : "precio de hoy"; document.getElementById("b93-kpis").innerHTML = st ? [
       // El numero de estaciones es el universo del promedio: va en su tarjeta, no bajo "la mas barata".
-      [PW.clp(st.prom) + "/L", "precio promedio", ambito + " · " + PW.fmt(st.n) + (st.n === 1 ? " estación" : " estaciones") + " · " + cuando],
+      [PW.clp(st.prom) + "/L", "precio promedio (autoservicio)", ambito + " · " + PW.fmt(st.n) + (st.n === 1 ? " estación" : " estaciones") + " · " + cuando],
       [PW.clp(st.min) + "/L", "la más barata", ambito],
       [PW.clp(st.max) + "/L", "la más cara", "diferencia de " + PW.clp(st.max - st.min) + "/L"],
     ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${PW.esc(d[2])}</div></div>`).join("")
@@ -737,7 +737,7 @@ function cargarElasticidadRegional() {
   // Si el dato aun no trae el desglose nacional, no se menciona ninguna venta.
   const RN = ERp.resumen_nacional || {}; const vBev = RN.ventas_h1_2026_bev, vPhev = RN.ventas_h1_2026_phev;
   const hayV = vBev != null && vPhev != null;
-  { const fe = document.getElementById("fuente-elasticidad-regional"); const ft = (M.fuentes || {}).tarifa_potencia; const sinT = ERp.regiones.filter(r => r.tarifa_potencia_kwm == null).length; if (fe && ft) fe.textContent = "Fuente: INE Cuadro 4 (stock 2024, real). Tarifa de potencia: " + ft + "." + (hayV ? " Ventas enero a junio de 2026, nacionales: ANAC, Registro de Aduana y Representantes de Marca." : "") + (sinT ? " " + sinT + " regiones no tienen valor en esa fuente y van sin dato." : ""); }
+  { const fe = document.getElementById("fuente-elasticidad-regional"); const ft = (M.fuentes || {}).tarifa_potencia; const sinT = ERp.regiones.filter(r => r.tarifa_potencia_kwm == null).length; if (fe && ft) fe.textContent = "Fuente: INE, Permisos de Circulación (stock 2025, real). Tarifa de potencia: " + ft + "." + (hayV ? " Ventas enero a junio de 2026, nacionales: ANAC, Registro de Aduana y Representantes de Marca." : "") + (sinT ? " " + sinT + " regiones no tienen valor en esa fuente y van sin dato." : ""); }
   if (nota && hayV) nota.textContent += " Ventas nacionales de enero a junio de 2026: " + PW.fmt(vBev) + " eléctricos (BEV) y " + PW.fmt(vPhev) + " híbridos enchufables (PHEV). No hay ventas por región con fuente verificable, por eso la tabla no las muestra.";
   // Periodos de la tarifa de potencia (c_tarifa_potencia_periodos, de la sesion de precios de energia): un valor por
   // region y por decreto, con su vigencia, ordenados por fecha. Con el dato, el selector deja revisar cada periodo y
@@ -756,7 +756,7 @@ function cargarElasticidadRegional() {
         region: CANON[c] || r.region,
         tarifa: t,
         cambio: t != null && a ? 100 * (t - a) / a : null,
-        stock_2024: r.stock_2024,
+        stock_2025: r.stock_2025,
         pct_nacional: r.pct_stock_nacional == null ? "—" : r.pct_stock_nacional.toFixed(1),
       }; });
     const cols = [
@@ -765,7 +765,7 @@ function cargarElasticidadRegional() {
     ];
     if (P) cols.push({ k: "cambio", titulo: "Cambio frente al periodo anterior", num: true,
       fmt: v => v == null ? "—" : (v > 0 ? "+" : "") + PW.fmt(v, 1) + "%" });
-    cols.push({ k: "stock_2024", titulo: "Stock 2024 (Real)", num: true, fmt: v => v == null ? "—" : PW.fmt(v) },
+    cols.push({ k: "stock_2025", titulo: "Stock 2025 (Real)", num: true, fmt: v => v == null ? "—" : PW.fmt(v) },
       { k: "pct_nacional", titulo: "% Parque", num: false });
     PW.tabla("t-elasticidad-regional", cols, filas_elasticidad, { max: 20 });
     if (!P) return;
@@ -775,7 +775,7 @@ function cargarElasticidadRegional() {
       : "Rigió del " + fechaTxt(P.desde) + " al " + fechaTxt(P.hasta) + ". No es el precio vigente.";
     const fe = document.getElementById("fuente-elasticidad-regional");
     const sinT = filas_elasticidad.filter(f => f.tarifa == null).length;
-    if (fe) fe.textContent = "Fuente: INE Cuadro 4 (stock 2024, real). Tarifa de potencia: " + (P.fuente || "sin fuente declarada")
+    if (fe) fe.textContent = "Fuente: INE, Permisos de Circulación (stock 2025, real). Tarifa de potencia: " + (P.fuente || "sin fuente declarada")
       + "; promedio simple de las subestaciones de 220 kV de cada región."
       + (hayV ? " Ventas enero a junio de 2026, nacionales: ANAC, Registro de Aduana y Representantes de Marca." : "")
       + (sinT ? " " + sinT + " regiones no tienen valor en esa fuente y van sin dato." : "");

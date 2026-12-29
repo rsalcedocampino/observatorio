@@ -99,8 +99,18 @@ PW.barras("g-tipo", {
   })),
   fmtV: usd,
 });
+// [SIN POTENCIA] las bandas solo suman los equipos cuya potencia se pudo leer: el resto de los
+// completos se muestra aparte, para que el grafico sume lo mismo que "Completos".
+const completos = D.tipo_equipo_12m.find(t => t.tipo === "cargador_completo");
+const bandas = D.banda_potencia_12m.slice();
+if (completos) {
+  const cif = completos.cif_usd - bandas.reduce((a, b) => a + b.cif_usd, 0);
+  const un = completos.unidades - bandas.reduce((a, b) => a + b.unidades, 0);
+  // margen de 5 dolares: cada banda viene redondeada al dolar
+  if (cif > 5) bandas.push({ banda: "Sin potencia declarada", cif_usd: cif, unidades: un });
+}
 PW.barras("g-potencia", {
-  items: D.banda_potencia_12m.map(b => ({
+  items: bandas.map(b => ({
     nombre: b.banda, valor: b.cif_usd, extra: PW.fmt(b.unidades) + " unidades",
   })),
   color: PW.color("--s2"),

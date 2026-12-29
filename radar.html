@@ -68,9 +68,10 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <h2 style="margin-top:0">Top importadores (últimos 12 meses)</h2>
     <p class="nota">Quién trae estos vehículos, por razón social del importador (identidad por DIN de
     Aduana). La cobertura de identificación varía por categoría; el resto figura como importador
-    confidencial en la fuente y queda fuera del ranking.</p>
+    confidencial en la fuente y no compite en el ranking.</p>
     <p class="nota" id="nota-inferidos" hidden></p>
     <div id="ley-importadores" hidden></div>
+    <p class="nota" id="nota-conf" hidden></p>
     <div id="g-importadores"></div>
   </div>
 
@@ -109,12 +110,18 @@ PW.montarNav("radar.html"); const D = PW_DATA.radar; document.getElementById("no
     ? PW.fmt(COB.unidades_sin_marca) + " de " + PW.fmt(COB.unidades_total) + " unidades (" + PW.fmt(COB.pct_sin_marca, 1) +
       "%) no traen una marca identificable en la declaración de Aduana (suele venir el nombre del exportador o de su ciudad) y no entran al ranking."
     : ""; PW.barras("g-paises", { items: G.paises_12m.map(p => ({ nombre: p.pais, valor: p.unidades })), color: PW.color("--s2") }); PW.barras("g-importadores", {
-    items: (G.top_importadores_12m || []).map(i => ({
+    items: (G.top_importadores_12m || []).filter(i => i.importador !== "X").map(i => ({
       nombre: i.importador, valor: i.unidades, parte: i.unidades_inferidas || 0,
       extra: (i.unidades_inferidas > 0 ? PW.fmt(i.unidades - i.unidades_inferidas) + " identificadas en la declaración · " + PW.fmt(i.unidades_inferidas) + " estimadas por marca<br>" : "") + "CIF: US$" + PW.fmt(i.cif_usd),
     })),
     color: PW.color("--s4"), colorParte: PW.color("--s3"),
   });
+// [IMPORTADOR CONFIDENCIAL] "X" es la marca de la fuente para importador reservado: no es una
+// empresa, asi que no compite en el ranking y su volumen se informa aparte.
+(function () {
+  const el = document.getElementById("nota-conf"); const x = (G.top_importadores_12m || []).find(i => i.importador === "X");
+  el.hidden = !x; if (x) el.textContent = "Importador confidencial en la fuente, fuera del ranking: " + PW.fmt(x.unidades) + " unidades, CIF US$" + PW.fmt(x.cif_usd) + ".";
+})();
   // [LEYENDA IMPORTADORES] dos colores, solo si la categoria tiene unidades estimadas
   (function () {
     const ley = document.getElementById("ley-importadores"); if (!ley) return; const hay = ((G.importadores_inferidos || {}).unidades > 0) && (G.top_importadores_12m || []).some(i => i.unidades_inferidas > 0);
