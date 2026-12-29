@@ -131,9 +131,12 @@ if (!D || !D.modelos || !D.modelos.length) {
 
   let tDesglose = null, tModelos = null;
   const modeloSel = () => M.find(m => m.id === g("b-modelo").value) || M[0];
-  // Solo reemplaza el precio si la fuente trae uno: si no, se conserva lo que ingresó el usuario.
-  const cargarPrecio = () => { const m = modeloSel(); if (m.precio != null) g("b-precio").value = Math.round(m.precio).toLocaleString("es-CL");
-    g("b-precio-fuente").textContent = m.precio_fuente ? "Precio por defecto: " + m.precio_fuente : ""; };
+  // Un precio escrito a mano se conserva; el precio por defecto de otro modelo se borra.
+  let precioAuto = "";
+  const cargarPrecio = () => { const m = modeloSel(), el = g("b-precio");
+    if (m.precio != null) { el.value = Math.round(m.precio).toLocaleString("es-CL"); precioAuto = el.value; }
+    else if (el.value === precioAuto) { el.value = ""; precioAuto = ""; }
+    g("b-precio-fuente").textContent = !m.precio_fuente ? "" : (m.precio != null ? "Precio por defecto: " + m.precio_fuente : m.precio_fuente.charAt(0).toUpperCase() + m.precio_fuente.slice(1)); };
 
   // Costos del periodo para un bus. Un costo sin fuente ni entrada cuenta como 0 y se avisa en "faltan".
   // El total solo existe si hay precio y consumo.

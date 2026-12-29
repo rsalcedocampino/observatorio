@@ -76,6 +76,14 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     consolidan en una sola fila. Precio promedio solo donde el operador lo pública.</p>
   </div>
 
+  <div class="tarjeta" id="tarjeta-antiguedad" hidden>
+    <h2 style="margin-top:0">Cargadores según la antigüedad de su último dato</h2>
+    <p class="sub" style="margin-top:0">Cuántos equipos instalados llevan días sin informar un cambio. Un dato antiguo no
+    significa que el cargador esté malo: puede funcionar sin comunicarse. Todos siguen en el mapa y en los totales.</p>
+    <div id="t-antiguedad"></div>
+    <p class="nota" id="nota-antiguedad"></p>
+  </div>
+
   <div class="tarjeta">
     <h2 style="margin-top:0">Marcas de cargador (equipamiento)</h2>
     <p class="sub" style="margin-top:0">Qué fabricante de hardware domina la red instalada.
@@ -160,7 +168,7 @@ PW.montarNav("operadores.html"); // Mapa: estaciones coloreadas por estado en ti
   { k: "conectores", titulo: "Conectores", num: true, fmt: v => PW.fmt(v) },
   { k: "potencia_prom_kw", titulo: "kW prom.", num: true, fmt: v => PW.fmt(v, 1) },
   { k: "pct_operativo", titulo: "% operativo", prio: true, num: true, fmt: v => v == null ? "—" : `<span class="${v >= 90 ? "estado-ok" : (v < 75 ? "estado-mal" : "")}">${PW.pct(v)}</span>` },
-  { k: "pct_ocupado", titulo: "% ocupación", num: true, fmt: v => PW.pct(v) },
+  { k: "pct_ocupado", titulo: "% ocupación", num: true, fmt: (v, f) => v == null ? (f && f.obs ? "sin dato suficiente" : "—") : PW.pct(v) },
   { k: "conectores_cronicos", titulo: "Crónicos", num: true, fmt: v => v == null ? "—" : (v > 0 ? `<span class="estado-mal">${v}</span>` : "0") },
   { k: "precio_prom_clp_kwh", titulo: "$/kWh prom.", num: true, fmt: v => v == null ? "—" : PW.clp(v) },
   { k: "obs", titulo: "Observaciones", num: true, fmt: v => PW.fmt(v) },
@@ -174,7 +182,20 @@ PW.montarNav("operadores.html"); // Mapa: estaciones coloreadas por estado en ti
     })),
     fmtV: v => PW.pct(v),
   }); if (tab) tab.actualizar(filas); else tab = PW.tabla("t-operadores", cols, filas, { orden: "conectores" }); }
-refrescar(); // Marcas de cargador homologadas con su propio kit (Homologacion Marcas Cargador).
+refrescar(); (function () {
+  const a = D.antiguedad; if (!a || !(a.tramos || []).length) return; document.getElementById("tarjeta-antiguedad").hidden = false;
+  const rot = t => t === "sin fecha" ? "Sin conectores ni fecha en la fuente" : (t.startsWith("91") ? "91 días o más" : t.replace("-", " a ") + " días");
+  PW.tabla("t-antiguedad", [
+    { k: "tramo", titulo: "Días desde el último dato" },
+    { k: "cargadores", titulo: "Cargadores", num: true, prio: true, fmt: v => PW.fmt(v) },
+    { k: "conectores", titulo: "Conectores", num: true, fmt: v => PW.fmt(v) },
+    { k: "estaciones", titulo: "Estaciones", num: true, fmt: v => PW.fmt(v) },
+  ], a.tramos.map(t => Object.assign({}, t, { tramo: rot(t.tramo) })), { buscador: false });
+  const s = k => a.tramos.reduce((x, t) => x + t[k], 0);
+  document.getElementById("nota-antiguedad").textContent = "Total: " + PW.fmt(s("cargadores")) + " cargadores y " + PW.fmt(s("conectores")) +
+    " conectores. Los días se cuentan desde la fecha que informa la fuente cargadorespublicos.cl; Copec, Enel X y Aramco no la entregan por sus canales propios. Una estación puede estar en más de un tramo. Este recuadro no usa la misma regla que la ocupación, que deja fuera a los conectores con más de 7 días en el mismo estado. Corte: " +
+    a.corte_utc.slice(0, 16).replace("T", " ") + " UTC.";
+})(); // Marcas de cargador homologadas con su propio kit (Homologacion Marcas Cargador).
 // Se separan los FABRICANTES del equipo (ABB, Etrel, Infypower...) de la marca comercial
 // de un operador de red (Enel X pone su marca sobre equipos de terceros): son cosas
 // distintas y compararlas en el mismo ranking induce a error.
