@@ -77,6 +77,12 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <p class="nota" id="cont-transmision-region"></p>
   </div>
 
+  <div class="tarjeta" id="sec-lineas-tension" hidden>
+    <h2 style="margin-top:0">Líneas de transmisión por tensión</h2>
+    <div id="t-lineas-tension"></div>
+    <p class="nota" id="nota-lineas-tension"></p>
+  </div>
+
   <div class="tarjeta" id="sec-obras-art102" hidden>
     <h2 style="margin-top:0">Obras de transmisión en trámite (artículo 102)</h2>
     <p class="nota" id="nota-obras-art102"></p>
@@ -113,6 +119,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <script>document.write('<script src="data/c_subestaciones_inv.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/geo_lineas.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/c_transmision_region.js?v='+_pwv+'"><\/script>')</script>
+<script>document.write('<script src="data/c_lineas_tension.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/c_obras_art102.js?v='+_pwv+'"><\/script>')</script>
 <script src="assets/comun.js?v=261225b"></script>
 <script>
@@ -339,6 +346,12 @@ const TR = window.PW_DATA.c_transmision_region || { regiones: [], total_lineas: 
   ], TR.regiones, { orden: "lineas" }); document.getElementById("cont-transmision-region").textContent =
     PW.fmt(TR.total_lineas) + " líneas de transmisión distintas en el país (" + TR.generado +
     "). Una línea que cruza regiones se cuenta en cada una."; }
+{ const L = window.PW_DATA.c_lineas_tension; if (L) {
+  document.getElementById("sec-lineas-tension").hidden = false;
+  PW.tabla("t-lineas-tension", [{ k: "tension", titulo: "Tensión" }, { k: "km_una_vez", titulo: "km, cada línea una vez", num: true, fmt: v => PW.fmt(Math.round(v)) }, { k: "km_circuitos", titulo: "km, cada circuito", num: true, fmt: v => PW.fmt(Math.round(v)) }, { k: "lineas", titulo: "Líneas", num: true, fmt: v => v == null ? "" : PW.fmt(v) }, { k: "tramos", titulo: "Tramos", num: true, fmt: v => v == null ? "" : PW.fmt(v) }],
+    L.filas);
+  document.getElementById("nota-lineas-tension").textContent = "Total: " + PW.fmt(Math.round(L.total.km_una_vez)) + " km contando cada línea una vez y " + PW.fmt(Math.round(L.total.km_circuitos)) + " km contando cada circuito. " + L.nota;
+} }
 </script>
 </body>
 </html>
