@@ -448,7 +448,7 @@ function refrescarEnergiaReg(filasTodas, regSel) {
     { k: "gd_mw", titulo: th("Gen. distribuida (MW)", "Net billing SEC"), num: true, fmt: v => PW.fmt(v, 1) },
     { k: "demanda_2035", titulo: th("Demanda EV 2035 (GWh)", "Parque 2035 x km/año / km/kWh"), num: true, fmt: v => `<b>${PW.fmt(v, 1)}</b>` },
   ]; if (tabEnergia) tabEnergia.actualizar(filas); else tabEnergia = PW.tabla("t-energia-reg", cols, filas, { orden: "demanda_2035" }); document.getElementById("nota-energia-reg").textContent =
-    "Solar y almacenamiento: Coordinador + ACERA (operando vs pipeline). Gen. distribuida: net billing SEC. Demanda EV 2035 = parque proyectado x " +
+    "Solar y almacenamiento: Coordinador + ACERA (operando vs pipeline). La energía de las baterías Tocopilla, Libélula y Los Loros es la informada por Engie. Gen. distribuida: net billing SEC. Demanda EV 2035 = parque proyectado x " +
     PW.fmt(km) + " km/año / " + PW.fmt(rend, 1) + " km/kWh."; }
 
 function renderResumenNacional() {

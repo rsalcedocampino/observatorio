@@ -1,1 +1,1 @@
-{"esquema":"ia-v1","id":"bess_almacenamiento","nivel":"nacional","fecha_corte":"2026-12-26","filas":[{"nivel":"nacional","codigo":"CL","nombre":"Chile","periodo":"2026-12-26","valores":{"proyectos":466,"mwh":196378,"proyectos_sin_region":0,"mwh_sin_region":0},"granularidad":"catastro"}]}
+{"esquema":"ia-v1","id":"bess_almacenamiento","nivel":"nacional","fecha_corte":"2026-12-30","filas":[{"nivel":"nacional","codigo":"CL","nombre":"Chile","periodo":"2026-12-30","valores":{"proyectos":466,"mwh":196576,"proyectos_sin_region":0,"mwh_sin_region":0},"granularidad":"catastro"}]}
