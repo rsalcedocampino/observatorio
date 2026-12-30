@@ -21,7 +21,7 @@ body.nn :focus-visible { outline: 2px solid var(--accion); outline-offset: 2px; 
 
 /* escenario: barra de botones arriba, mapa al medio y leyenda abajo. Nada se dibuja encima del mapa. */
 body.nn .nn-main { display: grid; grid-template-columns: minmax(0, 1fr) var(--nn-panel); max-width: none; margin: 0; padding: 0; }
-.nn-lienzo { display: flex; flex-direction: column; min-width: 0; height: calc(100vh - var(--nn-cab) - var(--nn-tit)); min-height: 580px; background: var(--plane); }
+.nn-lienzo { display: flex; flex-direction: column; min-width: 0; height: calc(100vh - var(--nn-cab) - var(--nn-tit)); min-height: 820px; background: var(--plane); }
 .nn-botones { display: flex; gap: var(--esp-2); flex-wrap: wrap; padding: var(--esp-3) var(--esp-4) var(--esp-2); }
 .nn-botones button { min-height: 38px; min-width: 38px; padding: 0 var(--esp-3); border-radius: 6px; border: 1px solid var(--campo-borde); background: var(--surface-1); color: var(--ink-1); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: background 150ms, border-color 150ms; }
 .nn-botones button:hover { border-color: var(--accion); }
@@ -43,6 +43,8 @@ body.nn .nn-main { display: grid; grid-template-columns: minmax(0, 1fr) var(--nn
 .k-pagina { background: var(--s3); width: 8px !important; height: 8px !important; border-radius: 2px !important; }
 .k-apoyo { background: var(--ink-3); width: 7px !important; height: 7px !important; }
 .k-flujo { background: var(--s4); width: 8px !important; height: 8px !important; }
+.k-elegido { width: 22px !important; height: 4px !important; background: var(--s5); border-radius: 2px !important; }
+.k-actual { width: 22px !important; height: 0 !important; border-top: 3px dashed var(--s4); border-radius: 0 !important; }
 .k-grosor { width: 22px !important; height: 6px !important; background: var(--s2); opacity: .55; }
 body.nn:not(.nn-det) .nn-leyenda .solo-det { display: none; }
 
@@ -84,7 +86,7 @@ body.nn .nn-abrir { display: inline-flex; align-items: center; min-height: var(-
 @media (max-width: 980px) {
   body.nn .nn-main { grid-template-columns: minmax(0, 1fr); }
   .nn-lienzo { height: auto; min-height: 0; }
-  .nn-tela { flex: 0 0 auto; height: 560px; }
+  .nn-tela { flex: 0 0 auto; height: 720px; }
   .nn-panel { position: static; height: auto; border-left: 0; border-top: 1px solid var(--border); }
 }
 @media (max-width: 600px) {
