@@ -113,7 +113,7 @@ function mostrarDetalle(m) {
       <div class="kpi"><div class="v">${m.autonomia_km != null ? PW.fmt(m.autonomia_km) + " km" : "—"}</div><div class="l">autonomia ref.</div></div>
       <div class="kpi"><div class="v">${m.dc_kw != null ? PW.fmt(m.dc_kw) + " kW" : "—"}</div><div class="l">carga DC max.</div><div class="d">${m.conector_dc || ""}</div></div>
       <div class="kpi"><div class="v">${m.ac_kw != null ? PW.fmt(m.ac_kw, 1) + " kW" : "—"}</div><div class="l">carga AC</div><div class="d">${m.conector_ac || ""}</div></div>
-      <div class="kpi"><div class="v">${m.precio_min != null ? PW.clp(m.precio_min) : "—"}</div><div class="l">precio lista desde</div></div>
+      <div class="kpi"><div class="v">${m.precio_min != null ? PW.clp(m.precio_min) : "—"}</div><div class="l">${m.precio_bono ? m.precio_nota : "precio lista desde"}${!m.precio_bono && m.precio_nota ? " · " + m.precio_nota : ""}${m.precio_sf ? " · referencial, sin fuente verificada" : ""}${m.precio_iva ? " · IVA calculado sobre el precio neto publicado" : ""}${m.precio_mes ? " · lista de la marca, " + m.precio_mes : ""}${m.precio_fecha ? " · leído el " + m.precio_fecha.split("-").reverse().join("-") : ""}</div></div>
       <div class="kpi"><div class="v">${m.imp_unidades != null ? PW.fmt(m.imp_unidades) : "—"}</div><div class="l">unidades importadas</div><div class="d">${m.imp_unidades != null ? "microdato DIN de Aduanas" : "sin registro por modelo"}</div></div>
       <div class="kpi"><div class="v">${m.ficha_docs != null ? m.ficha_docs : "0"}</div><div class="l">documentos de rescate</div><div class="d">${m.ficha_docs ? '<a href="rescate.html">ver en Rescate</a>' : "sin ficha"}</div></div>
     </div>
@@ -131,7 +131,7 @@ const cols = [
   { k: "autonomia_km", titulo: "Autonomía km", num: true, fmt: v => PW.fmt(v) },
   { k: "dc_kw", titulo: "DC kW", num: true, fmt: v => PW.fmt(v) },
   { k: "conector_dc", titulo: "Conector DC" },
-  { k: "precio_min", titulo: "Precio desde", num: true, fmt: v => PW.clp(v) },
+  { k: "precio_min", titulo: "Precio desde", num: true, fmt: (v, f) => v && f.precio_bono ? PW.clp(v) + " (" + f.precio_nota + ")" : v && f.precio_sf ? PW.clp(v) + " (ref.)" : v && f.precio_iva ? PW.clp(v) + " (IVA calculado)" : v && f.precio_mes ? PW.clp(v) + " (" + f.precio_mes + ")" : PW.clp(v) },
   { k: "imp_unidades", titulo: "Importados", num: true, fmt: v => PW.fmt(v) },
   { k: "ficha_docs", titulo: "Fichas", num: true, fmt: v => v ? `<span class="estado-ok">${v}</span>` : "—" },
 ]; let filasActuales = []; let tab = null; function refrescar() {
@@ -189,7 +189,7 @@ PW.pestanas("pestanas", async (id) => {
     { k: "carroceria", titulo: "Carrocería", fmt: v => v ? PW.esc(v) : "—" },
     { k: "bateria", titulo: "Batería", num: true, fmt: v => v ? PW.fmt(v, 1) + " kWh" : "—" },
     { k: "autonomia", titulo: "Autonomía", num: true, fmt: v => v ? PW.fmt(v) + " km" : "—" },
-    { k: "precio_min", titulo: "Precio", num: true, fmt: (v, f) => v ? (f.precio_max && f.precio_max !== v ? PW.clp(v) + " – " + PW.clp(f.precio_max) : PW.clp(v)) : "—" },
+    { k: "precio_min", titulo: "Precio", num: true, fmt: (v, f) => v ? (f.precio_max && f.precio_max !== v ? PW.clp(v) + " – " + PW.clp(f.precio_max) : PW.clp(v)) + (f.precio_bono ? " (" + f.precio_nota + ")" : f.precio_sf ? " (ref.)" : f.precio_iva ? " (IVA calculado)" : "") : "—" },
     { k: "cit", titulo: "CIT", fmt: (v, f) => v ? `<a href="${PW.esc(f.etiqueta_url || '#')}" target="_blank" rel="noopener" class="pill" style="background:var(--good-texto);color:var(--accion-texto)">certificado</a>` : "—" },
     { k: "rescate", titulo: "Ficha de rescate", fmt: (v, f) => v ? `<a href="${PW.esc(f.rescate_url)}" target="_blank" rel="noopener">ver PDF</a>` : "—" },
     { k: "seguro_ev", titulo: "Seguro EV", fmt: v => v ? `<span class="pill" style="background:var(--s3-texto);color:var(--accion-texto)">disponible</span>` : "—" },
