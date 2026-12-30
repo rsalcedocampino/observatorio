@@ -525,9 +525,7 @@ if (F) {
     [F.omision + " %", "omisión censal 2024", ""],
   ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); } else {
   document.getElementById("pr-aviso").innerHTML =
-    "Faltan los datos de proyección en <code>data/censo.js</code> "
-    + "(<code>proy_facts</code> / <code>proyeccion</code>). Agregar el bloque en "
-    + "<code>generar_cruces.py::m_censo_nacional()</code> (ver ESPEC parte A) y regenerar."; }
+    "Los datos de la proyección no están disponibles en este momento."; }
 
 // ---- Trayectoria (censo + proyección) ----
 const S = D.serie_nacional || []; if (S.length) {

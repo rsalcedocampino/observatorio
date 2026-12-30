@@ -1,6 +1,5 @@
 /* Elasticidad Regional Preliminar: Tarifa Potencia × Stock EV
-   Fuente: INE, Permisos de Circulación + CNE precio de nudo de potencia de corto plazo (Decreto 16T/2026, DO 10-dic-2026, CVE 2913370)
-   Generado: generar_elasticidad_regional.py (salida en salida_web) */
+   Fuente: INE, Permisos de Circulación + CNE precio de nudo de potencia de corto plazo (Decreto 16T/2026, DO 10-dic-2026, CVE 2913370) */
 
 window.ElasticidadRegional = {
   "metadata": {
@@ -12,8 +11,8 @@ window.ElasticidadRegional = {
       "tarifa_potencia": "CNE, precio de nudo de potencia de corto plazo, subestaciones 220 kV. Decreto 16T/2026, «Fija precios de nudo para suministros de electricidad», Diario Oficial 10-dic-2026, CVE 2913370, tabla 1.1; rige desde el 1-oct-2026; promedio simple por región; unidad CLP/kW-mes",
       "ventas_h1_2026": "Planilla de ventas Venta Vehiculos EV (ANAC, Registro de Aduana y Representantes de Marca): BEV y PHEV, ene-jun 2026. Sin desglose por región"
     },
-    "nota": "Preliminar. Esperando CSV mensual de ANAC para análisis causal completo.",
-    "caveat": "Tarifa × Stock es correlación, no causalidad (falta ventas por región/mes)"
+    "nota": "Preliminar: no permite establecer causa y efecto.",
+    "caveat": "Tabla descriptiva de tarifa y stock: no establece causa y efecto (faltan ventas por región y mes)."
   },
   "resumen_nacional": {
     "stock_2025": 57478,
@@ -153,7 +152,7 @@ window.ElasticidadRegional = {
   "hallazgos": {
     "observacion_1": "RM domina el stock nacional",
     "observacion_2": "Tarifa de potencia de corto plazo disponible en 8 de 16 regiones; las demás quedan sin valor",
-    "nota_critica": "Correlación tarifa-stock es DÉBIL en datos actuales (agregados). Necesita ventas mensuales por región para medir elasticidad real.",
-    "recomendacion": "Cuando ANAC publique CSV, incluir análisis: Ventas ~ Tarifa + lag(1-6 meses)"
+    "nota_critica": "El cruce de tarifa y stock es descriptivo: no se calculó una correlación y no permite medir elasticidad.",
+    "recomendacion": "Para medir elasticidad se necesitarían ventas mensuales por región."
   }
 };

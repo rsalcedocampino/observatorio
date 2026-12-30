@@ -1,6 +1,5 @@
 /* Datos de Precio de Nudo de Corto Plazo por Subestación
-   Fuente: CNE, Decreto 16T/2026, «Fija precios de nudo para suministros de electricidad», Diario Oficial 10-dic-2026, CVE 2913370, tabla 1.1; rige desde el 1-oct-2026
-   Generado: generar_datos_elasticidad_pnp.py */
+   Fuente: CNE, Decreto 16T/2026, «Fija precios de nudo para suministros de electricidad», Diario Oficial 10-dic-2026, CVE 2913370, tabla 1.1; rige desde el 1-oct-2026 */
 
 window.PW_DATA.c_elasticidad_tarifas_pnp = {
   "generado": "2026-12-12",

@@ -114,7 +114,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     </div>
 
     <div class="tarjeta">
-      <h2 style="margin-top:0">Correlación: <span class="rot-corto">índice de cargos de potencia</span> vs Stock EV</h2>
+      <h2 style="margin-top:0">Comparación: <span class="rot-corto">índice de cargos de potencia</span> vs Stock EV</h2>
       <p class="nota">¿A mayor cargo de potencia, menos stock de EVs? La tabla cruza ese cargo con el stock
       proyectado <span class="ev-anio">2026</span> por región; la nota de la proyección, más arriba, explica de dónde sale y qué no es. Nota: Metropolitana domina cifras (<span id="pct-rm">—</span> del parque nacional).</p>
       <div id="t-ev-tarifas"></div>
@@ -129,7 +129,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 
     <div class="tarjeta">
       <h2 style="margin-top:0">PRELIMINAR: Elasticidad Regional (Tarifa × Stock)</h2>
-      <p class="nota">Análisis descriptivo de correlación entre tarifa de potencia y stock de EVs por región (2025-2026).
+      <p class="nota">Comparación descriptiva entre tarifa de potencia y stock de EVs por región (2025-2026).
       <span style="color:#d32f2f; font-weight:bold;"> PRELIMINAR:</span> el análisis causal requiere ventas mensuales por región, que hoy no se publican.</p>
       <p class="nota" id="nota-elasticidad-regional" style="font-size:0.85rem; color:var(--ink-2);"></p>
       <p id="filtro-periodo-tarifa" style="display:none; margin:.6rem 0">
@@ -157,7 +157,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
       </div>
       <p class="nota" style="margin-top:1rem; font-size:0.85rem; color:var(--ink-2);">
         <span id="fuente-elasticidad-regional">Fuente: INE, Permisos de Circulación (stock 2025, real) + tarifas de potencia de referencia (sin fuente oficial verificada).</span>
-        Caveat: Tarifa × Stock muestra correlación, no causalidad (requiere ventas mensuales por región).
+        Nota: la tabla pone lado a lado tarifa y stock; no se calculó una correlación ni permite concluir causa y efecto.
       </p>
     </div>
   </div>
@@ -648,7 +648,7 @@ function cargarTabEV2025() {
      "banda " + T[kP + "_baja"].toLocaleString() + " a " + T[kP + "_alta"].toLocaleString()],
     ["+" + (T[kP] - T[kS]).toLocaleString(), "Incremento esperado",
      "±" + PW.fmt(Math.round(banda / 2)) + " (banda de la proyección)"],
-    [D.regiones.length, "regiones cubiertas", "nombre canónico del kit CUT"],
+    [D.regiones.length, "regiones cubiertas", "según el código territorial oficial"],
   ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); document.getElementById("kpis-ev2025").innerHTML = kpis_html; // Tabla principal: stock por region, con la banda a la vista -- es una proyeccion y el
   // rango es parte del resultado, no una nota al pie.
   // Reparto ajustado (#23, 2026-10-24): si el dato trae la linea de inscripciones atipicas, cada region
@@ -729,7 +729,7 @@ function cargarElasticidadRegional() {
   // que es el mismo criterio de m_ev_proyeccion; si faltara, se cae al del archivo.
   const CANON = Object.fromEntries((((window.PW_DATA || {}).c_ev_proyeccion || {}).regiones || [])
     .map(r => [String(r.cut).padStart(2, "0"), r.region]));
-  if (nota) nota.textContent = "Análisis descriptivo (correlación). " + M.caveat; // Tabla: Elasticidad Regional
+  if (nota) nota.textContent = "Análisis descriptivo. " + M.caveat; // Tabla: Elasticidad Regional
   // La fuente de la tarifa se lee del DATO: si el archivo la declara, se cita tal cual; si no, queda el texto fijo
   // que dice "sin fuente oficial verificada". Las regiones sin valor en la fuente van como "—" y se cuentan aqui.
   // Ventas ene-jun 2026 SOLO nacionales y separadas BEV/PHEV (decision del usuario 2026-10-24, via #08): las

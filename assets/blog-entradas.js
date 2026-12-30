@@ -85,5 +85,10 @@ window.PW_BLOG = [
       "En el mismo periodo de 2025, la participación era de 51,0 % (1.701 de 3.335). Bajaron ambas cifras: el total de buses vendidos pasó de 3.335 a 1.069, y los eléctricos, de 1.701 a 454.",
       "La carga de transporte se concentra en una región. La Región Metropolitana tiene 1.180 de los 1.431 cargadores de transporte público que registra la SEC: 82,5 %. La serie por categoría de servicio y por marca está en la página de buses."
     ],
-    enlace: { url: "buses.html", texto: "Ver ventas de buses eléctricos" } }
+    enlace: { url: "buses.html", texto: "Ver ventas de buses eléctricos" } },
+  { fecha: "2026-12-30", tipo: "actividad", id: "video-tco-trayecto", titulo: "Video sobre el costo total de propiedad en un trayecto de San Bernardo a Los Dominicos",
+    texto: [
+      "El Observatorio publicó un video que compara el costo total de propiedad de un vehículo eléctrico y de uno a combustión en un trayecto de San Bernardo a Los Dominicos. El video indica los supuestos de su cálculo. En la calculadora de costo de uso de la página se pueden comparar otros vehículos y kilometrajes; sus resultados pueden diferir de los del video, porque no usa los mismos supuestos."
+    ],
+    enlace: { url: "https://lnkd.in/p/dHKM5nr2", texto: "Ver el video en LinkedIn" } }
 ];
