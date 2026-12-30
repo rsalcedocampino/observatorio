@@ -182,11 +182,15 @@ g("ano-ult").textContent = T.ano; g("ano-reg").textContent = T.ano; g("ano-tipo"
     "electrificados</b> (ANAC) y los <b>ingresos por importación</b> (Aduana), con el crecimiento " +
     "interanual observado (alrededor de " + PW.esc(Z.crecimientoYoY) + "). Es <b>solo la flota " +
     "eléctrica e híbrida</b>, no el parque total.";
+  // Meses que faltan por estimar, segun el ultimo mes con ventas reales.
+  const faltan = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"].slice(Z.mesUltimo);
+  const proyectando = !faltan.length ? "sin meses por proyectar" : "proyectando " +
+    (faltan.length === 1 ? faltan[0] : faltan.length === 2 ? faltan.join(" y ") : faltan[0] + " a diciembre");
   g("sim26-cards").innerHTML = [
     [PW.fmt(base), "eléctricos e híbridos en 2024", "dato real del INE"],
     [PW.fmt(real2025), "eléctricos e híbridos en 2025", "último dato real del INE"],
-    [PW.fmt(aMes), "a " + mesNom + " de 2026", "con ventas reales del año"],
-    [PW.fmt(cierre), "cierre 2026 estimado", "proyectando noviembre y diciembre"],
+    [PW.fmt(aMes), "a " + mesNom + " de 2026", "con ventas reales del año, calibrado"],
+    [PW.fmt(cierre), "cierre 2026 estimado", proyectando],
   ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join("");
   // Grafico: historia real del INE (linea solida, 2008-2025) y la simulacion 2026 como serie aparte
   // y punteada que arranca del ultimo dato real; asi no se confunde lo real con lo simulado.
@@ -212,7 +216,7 @@ g("ano-ult").textContent = T.ano; g("ano-reg").textContent = T.ano; g("ano-tipo"
   const filasSim = [
     { hito: "2024 (real, INE)", baja: null, central: base, alta: null },
     { hito: "2025 (real, INE)", baja: null, central: real2025, alta: null },
-    { hito: "2026 a " + mesNom + " (ventas reales)", baja: Z.aMesUltimo.baja, central: Z.aMesUltimo.central, alta: Z.aMesUltimo.alta },
+    { hito: "2026 a " + mesNom + " (ventas reales, calibrado)", baja: Z.aMesUltimo.baja, central: Z.aMesUltimo.central, alta: Z.aMesUltimo.alta },
     { hito: "2026 cierre estimado", baja: Z.cierre.baja, central: Z.cierre.central, alta: Z.cierre.alta },
   ];
   PW.tabla("sim26-tabla", colsSim, filasSim, { orden: null, buscador: false });
