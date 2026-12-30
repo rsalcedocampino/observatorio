@@ -52,10 +52,11 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <div class="tarjeta">
     <h2 style="margin-top:0">Capacidad instalada en operación</h2>
     <p class="nota">Potencia instalada del SEN (centrales en operación), por tecnología y por región.
-    Fuente: catastro de centrales en operación del Coordinador + ACERA (la misma base que la tabla de abajo).</p>
+    Fuente: catastro de centrales en operación del Coordinador + ACERA (la misma base que la tabla de abajo). El 30 de diciembre de 2026 se corrigió la potencia de 51 baterías
+    que figuraban con 0 MW: el alza es una corrección del dato, no capacidad nueva.</p>
     <div class="fila2">
       <div><h3 style="margin:2px 0 8px;font-size:13.5px">Por tecnología</h3><div id="g-cap-tec"></div></div>
-      <div><h3 style="margin:2px 0 8px;font-size:13.5px">Por región</h3><div id="g-cap-reg"></div></div>
+      <div><h3 style="margin:2px 0 8px;font-size:13.5px">Por región (incluye almacenamiento)</h3><div id="g-cap-reg"></div></div>
     </div>
     <p class="nota" id="nota-alm" style="margin-top:10px"></p>
   </div>

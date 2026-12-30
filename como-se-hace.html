@@ -28,15 +28,48 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/estilo.css?v=261225b">
+<link rel="stylesheet" href="assets/mapa-de-datos.css?v=261230a">
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
-<body>
-<main class="legal">
+<body class="nn nn-2">
+<div class="nn-cab">
   <h1>Cómo se hace este observatorio</h1>
-  <p class="sub">De dónde salen los datos, quién los procesa y qué papel cumple la inteligencia
-  artificial.</p>
-
+  <div class="nn-busca" role="search">
+    <label class="nn-oculto" for="nn-q">Buscar una página, un dato o una fuente</label>
+    <input id="nn-q" type="search" autocomplete="off" placeholder="Buscar una página, un dato o una fuente">
+  </div>
+  <p class="nn-sub">De dónde salen los datos, quién los procesa y qué papel cumple la inteligencia artificial. El mapa muestra de qué fuentes sale cada página: a la izquierda, las fuentes por tipo; al centro, el Observatorio, que las lee y las cruza; a la derecha, los temas del sitio.</p>
+  <p class="nn-vivo" id="nn-vivo" role="status"><span class="nn-punto"></span><span id="nn-vivo-t"></span></p>
+</div>
+<div class="nn-main">
+  <section class="nn-lienzo" aria-label="Mapa de conexiones">
+    <div class="nn-botones">
+      <button type="button" id="nn-menos" aria-label="Alejar">−</button>
+      <button type="button" id="nn-mas" aria-label="Acercar">+</button>
+      <button type="button" id="nn-centrar">Centrar</button>
+      <button type="button" id="nn-det" aria-pressed="false" title="Muestra todos los datos y todas las páginas entre el Observatorio y los temas">Ver datos y páginas</button>
+      <button type="button" id="nn-pausa" aria-pressed="false">Pausar el movimiento</button>
+    </div>
+    <div class="nn-tela">
+      <canvas id="nn-c" role="img" aria-label="Mapa de conexiones: las fuentes entran al Observatorio y de él salen los temas. La misma información está más abajo, en la lista de páginas."></canvas>
+      <div class="nn-tip" id="nn-tip" hidden></div>
+    </div>
+    <ul class="nn-leyenda" id="nn-ley" aria-label="Leyenda">
+      <li><i class="k-fuente"></i>Fuente</li>
+      <li><i class="k-obs"></i>Observatorio</li>
+      <li class="solo-det"><i class="k-dato"></i>Dato</li>
+      <li class="solo-det"><i class="k-cruce"></i>Cruce de fuentes</li>
+      <li class="solo-det"><i class="k-apoyo"></i>Dato de apoyo (mapas)</li>
+      <li class="solo-det"><i class="k-pagina"></i>Página</li>
+      <li><i class="k-tema"></i>Tema</li>
+      <li><i class="k-grosor"></i>Línea más gruesa: más datos</li>
+      <li title="No indica que la fuente publicó algo nuevo."><i class="k-flujo"></i>Señal amarilla: archivo recalculado hoy o ayer, no dato nuevo de la fuente</li>
+    </ul>
+  </section>
+  <aside class="nn-panel" id="nn-panel" aria-live="polite"></aside>
+</div>
+<main class="legal nn-textos">
   <div class="tarjeta">
     <h2 style="margin-top:0">Los datos vienen de fuentes oficiales</h2>
     <p>Cada cifra sale de una fuente pública: la Superintendencia de Electricidad y Combustibles
@@ -76,7 +109,13 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     indicando la página y la cifra. Lo revisamos contra su fuente.</p>
   </div>
 </main>
+<section class="nn-lista" id="nn-lista">
+  <h2>Todas las páginas, con sus datos y fuentes</h2>
+  <div id="nn-lista-c"></div>
+</section>
+<script>document.write('<script src="data/mapa_datos.js?v='+_pwv+'"><\/script>')</script>
 <script src="assets/comun.js?v=261225b"></script>
 <script>PW.montarNav("como-se-hace.html");</script>
+<script src="assets/mapa-de-datos.js?v=261230a"></script>
 </body>
 </html>

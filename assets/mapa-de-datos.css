@@ -1,0 +1,105 @@
+/* Mapa de datos del Observatorio (29-dic-2026).
+   Todo color sale de un token de assets/estilo.css (Manual de Marca, cap. 4 y 5): no hay colores propios ni hex.
+   Letra: la del sitio (heredada de estilo.css), en px y con tamanos de la lista del cap. 7; piso de 12 px.
+   Radios 6 (control), 10 (tarjeta) y 999 (pildora); sombras --sombra-1 a 3 (cap. 11). */
+html, body.nn { margin: 0; }
+body.nn { --nn-cab: 65px; --nn-tit: 150px; --nn-panel: 360px; }
+.nn-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.nn-salto { position: absolute; left: -9999px; }
+.nn-salto:focus { left: 8px; top: 8px; z-index: 50; background: var(--surface-1); padding: 8px 12px; border-radius: 6px; }
+body.nn :focus-visible { outline: 2px solid var(--accion); outline-offset: 2px; }
+
+/* franja del titulo: titulo, buscador y estado. La cabecera y el pie son los del sitio (comun.js). */
+.nn-cab { display: flex; align-items: center; gap: var(--esp-2) var(--esp-5); flex-wrap: wrap; padding: var(--esp-4) var(--esp-5) var(--esp-3); box-sizing: border-box; background: var(--surface-1); border-bottom: 1px solid var(--border); }
+.nn-cab h1 { margin: 0; font-size: 22px; line-height: 1.2; color: var(--ink-1); }
+.nn-sub { margin: 0; flex: 1 1 100%; max-width: 900px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.nn-busca { flex: 1 1 240px; max-width: 420px; }
+.nn-busca input { width: 100%; box-sizing: border-box; min-height: var(--tactil-min); padding: 0 var(--esp-3); border-radius: 6px; border: 1px solid var(--campo-borde); background: var(--surface-1); color: var(--ink-1); font: inherit; font-size: 15px; }
+.nn-busca input::placeholder { color: var(--ink-3); }
+.nn-vivo { display: flex; align-items: center; gap: var(--esp-2); margin: 0; flex: 1 1 100%; font-size: 13px; color: var(--ink-2); }
+.nn-punto { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 999px; background: var(--good); }
+
+/* escenario: barra de botones arriba, mapa al medio y leyenda abajo. Nada se dibuja encima del mapa. */
+body.nn .nn-main { display: grid; grid-template-columns: minmax(0, 1fr) var(--nn-panel); max-width: none; margin: 0; padding: 0; }
+.nn-lienzo { display: flex; flex-direction: column; min-width: 0; height: calc(100vh - var(--nn-cab) - var(--nn-tit)); min-height: 580px; background: var(--plane); }
+.nn-botones { display: flex; gap: var(--esp-2); flex-wrap: wrap; padding: var(--esp-3) var(--esp-4) var(--esp-2); }
+.nn-botones button { min-height: 38px; min-width: 38px; padding: 0 var(--esp-3); border-radius: 6px; border: 1px solid var(--campo-borde); background: var(--surface-1); color: var(--ink-1); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: background 150ms, border-color 150ms; }
+.nn-botones button:hover { border-color: var(--accion); }
+.nn-botones button[aria-pressed="true"] { background: var(--accion); color: var(--accion-texto); border-color: var(--accion); }
+#nn-mas, #nn-menos { font-size: 19px; padding: 0; }
+.nn-tela { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+#nn-c { display: block; width: 100%; touch-action: none; cursor: grab; }
+.nn-tip { position: absolute; z-index: 6; max-width: 260px; padding: 6px 10px; border-radius: 6px; background: var(--surface-1); border: 1px solid var(--border); box-shadow: var(--sombra-1); color: var(--ink-1); font-size: 13px; line-height: 1.35; pointer-events: none; }
+.nn-tip b { display: block; }
+.nn-tip span { color: var(--ink-2); font-size: 12px; }
+.nn-leyenda { display: flex; flex-wrap: wrap; gap: 6px var(--esp-4); margin: 0; padding: var(--esp-2) var(--esp-4) var(--esp-3); list-style: none; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--ink-2); }
+.nn-leyenda li { display: flex; align-items: center; gap: 7px; }
+.nn-leyenda i { width: 11px; height: 11px; border-radius: 999px; display: inline-block; flex: 0 0 auto; box-sizing: border-box; }
+.k-obs { background: var(--surface-1); border: 2px solid var(--s1); }
+.k-fuente { background: var(--s2); border-radius: 2px !important; transform: rotate(45deg) scale(.85); }
+.k-tema { background: var(--s3); }
+.k-dato { background: var(--s1); width: 8px !important; height: 8px !important; }
+.k-cruce { background: var(--s1); width: 8px !important; height: 8px !important; outline: 1px solid var(--s1); outline-offset: 2px; }
+.k-pagina { background: var(--s3); width: 8px !important; height: 8px !important; border-radius: 2px !important; }
+.k-apoyo { background: var(--ink-3); width: 7px !important; height: 7px !important; }
+.k-flujo { background: var(--s4); width: 8px !important; height: 8px !important; }
+.k-grosor { width: 22px !important; height: 6px !important; background: var(--s2); opacity: .55; }
+body.nn:not(.nn-det) .nn-leyenda .solo-det { display: none; }
+
+/* panel */
+.nn-panel { position: sticky; top: var(--nn-cab); align-self: start; height: calc(100vh - var(--nn-cab) - var(--nn-tit)); min-height: 580px; overflow: auto; box-sizing: border-box; padding: var(--esp-5) var(--esp-4);
+  background: var(--surface-1); border-left: 1px solid var(--border); font-size: 15px; line-height: 1.5; }
+.nn-panel h2 { margin: 0 0 6px; font-size: 19px; line-height: 1.25; color: var(--ink-1); overflow-wrap: anywhere; }
+.nn-panel h3 { margin: var(--esp-5) 0 var(--esp-2); font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.nn-panel p { margin: var(--esp-2) 0; color: var(--ink-2); }
+.nn-panel p b { color: var(--ink-1); }
+.nn-panel code { font-size: 13px; color: var(--ink-1); }
+.nn-tipo { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+.nn-tipo i { width: 10px; height: 10px; border-radius: 999px; }
+body.nn .nn-abrir { display: inline-flex; align-items: center; min-height: var(--tactil-min); padding: 0 var(--esp-5); margin: var(--esp-3) 0 4px; border-radius: 6px; background: var(--accion); color: var(--accion-texto); font-weight: 700; text-decoration: none; }
+.nn-volver { display: block; border: 0; background: none; color: var(--accion); font: inherit; font-weight: 600; padding: 0; margin: 0 0 var(--esp-3); min-height: 32px; cursor: pointer; }
+.nn-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.nn-items button { display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 5px 10px; border: 1px solid transparent; border-radius: 6px;
+  background: none; color: var(--ink-1); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.nn-items button:hover, .nn-items button:focus-visible { background: var(--plane); border-color: var(--border); }
+.nn-items i { width: 9px; height: 9px; border-radius: 999px; }
+.nn-items span { overflow-wrap: anywhere; }
+.nn-items small { color: var(--ink-2); white-space: nowrap; font-size: 12.5px; }
+.nn-edad { font-weight: 600; }
+.nn-edad.e0 { color: var(--good-texto); }
+.nn-cita { margin: var(--esp-2) 0; padding: 10px 12px; border-left: 3px solid var(--s1); border-radius: 0 6px 6px 0; background: var(--plane); color: var(--ink-2); font-size: 14px; overflow-wrap: anywhere; }
+
+/* lista accesible */
+.nn-lista { padding: var(--esp-6) var(--esp-5) 64px; max-width: 1180px; margin: 0 auto; }
+.nn-lista h2 { font-size: 19px; margin: 0 0 var(--esp-3); color: var(--ink-1); }
+.nn-lista details { border: 1px solid var(--border); border-radius: 10px; background: var(--surface-1); margin-bottom: var(--esp-2); }
+.nn-lista summary { min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 var(--esp-4); font-weight: 700; cursor: pointer; color: var(--ink-1); }
+.nn-lista summary small { font-weight: 400; color: var(--ink-2); font-size: 13px; }
+.nn-lista ul { list-style: none; margin: 0; padding: 0 var(--esp-4) var(--esp-3); }
+.nn-lista li { padding: 10px 0; border-top: 1px solid var(--grid); display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 10px; }
+.nn-lista li a { font-weight: 600; }
+.nn-chip { display: inline-block; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--plane); font-size: 12.5px; color: var(--ink-2); }
+.nn-lista li small { color: var(--ink-2); margin-left: auto; font-size: 12.5px; }
+
+@media (max-width: 980px) {
+  body.nn .nn-main { grid-template-columns: minmax(0, 1fr); }
+  .nn-lienzo { height: auto; min-height: 0; }
+  .nn-tela { flex: 0 0 auto; height: 560px; }
+  .nn-panel { position: static; height: auto; border-left: 0; border-top: 1px solid var(--border); }
+}
+@media (max-width: 600px) {
+  .nn-cab { padding: var(--esp-2) var(--esp-3); }
+  .nn-cab h1 { font-size: 20px; }
+  .nn-botones { padding: var(--esp-2) var(--esp-3); gap: 6px; }
+  .nn-botones button { min-height: var(--tactil-min); min-width: var(--tactil-min); }
+  .nn-leyenda { padding: var(--esp-2) var(--esp-3) var(--esp-3); gap: 6px var(--esp-3); }
+}
+@media (prefers-reduced-motion: reduce) { .nn-botones button { transition: none; } }
+/* Sin nada elegido no hay panel: el mapa ocupa todo el ancho. */
+body.nn.nn-sin-panel .nn-main { grid-template-columns: minmax(0, 1fr); }
+body.nn.nn-sin-panel .nn-panel { display: none; }
+/* Nombres completos de fuente: la etiqueta no puede ser mas ancha que su fila. */
+.nn-chip { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+/* Dentro de "Como se hace": los textos van bajo el mapa, con aire arriba. */
+body.nn main.nn-textos { padding-top: var(--esp-6); }
+.nn-menor { font-size: 13px; color: var(--ink-2); }

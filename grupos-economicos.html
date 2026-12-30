@@ -148,7 +148,7 @@ const integrados = D.grupos.filter(g => g.sectores >= 2); const lider = D.grupos
   [PW.fmt(D.grupos.length), "grupos económicos", "en la clasificación propia"],
   [PW.fmt(integrados.length), "en 2 o más eslabones", "presencia multisector"],
   [lider.grupo, "el más integrado", lider.sectores + " de 4 eslabones"],
-  [PW.fmt(D.totales.mw ? Math.round(D.totales.mw) : 0), "MW en la base", "sumados en generación"],
+  [PW.fmt(D.totales.mw ? Math.round(D.totales.mw) : 0), "MW en la base", "sumados en generación y almacenamiento"],
 ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + "."; PW.leyendaMapa("ley", COLS.map(c => [c.t + " (" + c.u + ")", C(c.col)])); // mezcla el color de la columna con el fondo segun la magnitud (0..1)
 function celda(c, v) {
   if (!v) return `<td class="num" style="color:var(--ink-3)">—</td>`; const pct = Math.round(18 + 62 * Math.sqrt(v / max[c.k])); // 18%..80%
