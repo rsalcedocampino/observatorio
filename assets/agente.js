@@ -2006,7 +2006,7 @@ function buscarNormas(idx, q) {
 // Familias de numero de una norma segun como la nombra la gente.
 const FAMILIAS = {
   ley: (r) => r.tipo === "ley", decreto: (r) => r.tipo === "decreto", resolucion: (r) => r.tipo === "resolucion", dfl: (r) => r.tipo === "dfl", nch: (r) => r.tipo === "nch",
-  ric: (r) => /^RIC /.test(r.rotulo), rgr: (r) => /^RGR /.test(r.rotulo), instructivo: (r) => /^Instructivo /.test(r.rotulo),
+  ric: (r) => /^RIC /.test(r.rotulo), rgr: (r) => /\bRGR ?\d/.test(r.rotulo), instructivo: (r) => /^Instructivo /.test(r.rotulo) || (r.sigla === "SEC" && /^instructivo\b/i.test(r.nombre)),
 };
 
 // Normas con ese numero (y esa letra y ese ano, si se dieron): `ent` = { clase, numero, sufijo, anio }.
@@ -2946,6 +2946,7 @@ const SUFIJO_ANIO = "(?:\\s*(?:[/-]|de|del)\\s*(\\d{2,4})|\\s+((?:19[5-9]|20[0-3
 
 // Numero de norma tal como se escribe: «114», «1.698» (con punto de miles), «8t» (con letra).
 const NUM = "(\\d{1,3}(?:\\.\\d{3})+|\\d{1,4})([a-z]?)";
+const NUM_RES = "(\\d{1,3}(?:\\.\\d{3})+|\\d{1,5})([a-z]?)";      // una resolucion puede tener cinco cifras («41458»)
 const sinPuntos = (s) => Number(s.replace(/\./g, ""));
 const PREFIJO_N = "\\s*(?:n[°º.o]?\\s*)?";
 
@@ -2958,9 +2959,9 @@ function entidadesDeNorma(crudo) {
   for (const m of crudo.matchAll(new RegExp(`\\b(?:decreto(?:\\s+supremo|\\s+exento)?|d\\.?\\s?s\\.?|dto\\.?)${PREFIJO_N}${NUM}\\b${SUFIJO_ANIO}`, "g"))) poner("decreto", sinPuntos(m[1]), anioDeGrupos(m[3], m[4]), `decreto ${m[1]}${m[2]}`, m[2]);
   // decretos con fuerza de ley o decretos ley («DL 2.224/1978», «decreto ley 2224»): en el catalogo son decretos
   for (const m of crudo.matchAll(new RegExp(`\\b(?:decreto\\s+ley|d\\.\\s?l\\.?|dl)${PREFIJO_N}${NUM}\\b${SUFIJO_ANIO}`, "g"))) poner("decreto", sinPuntos(m[1]), anioDeGrupos(m[3], m[4]), `DL ${m[1]}${m[2]}`, m[2]);
-  for (const m of crudo.matchAll(new RegExp(`\\bres(?:olucion)?\\.?\\s*(?:ex(?:enta)?\\.?)?${PREFIJO_N}${NUM}\\b${SUFIJO_ANIO}`, "g"))) poner("resolucion", sinPuntos(m[1]), anioDeGrupos(m[3], m[4]), `resolución ${m[1]}${m[2]}`, m[2]);
+  for (const m of crudo.matchAll(new RegExp(`\\bres(?:olucion)?\\.?\\s*(?:ex(?:enta)?\\.?)?${PREFIJO_N}${NUM_RES}\\b${SUFIJO_ANIO}`, "g"))) poner("resolucion", sinPuntos(m[1]), anioDeGrupos(m[3], m[4]), `resolución ${m[1]}${m[2]}`, m[2]);
   // «DFL 4/20.018 (2006)»: despues de la barra puede ir el numero de la ley o el ano; el ano tambien puede ir entre parentesis
-  for (const m of crudo.matchAll(new RegExp(`\\bdfl${PREFIJO_N}(\\d{1,4})(?:\\s*/\\s*(\\d{1,2}\\.\\d{3}|\\d{4}))?(?:\\s*\\((\\d{4})\\))?(?:\\s*(?:de|del)\\s*(\\d{4}))?`, "g"))) {
+  for (const m of crudo.matchAll(new RegExp(`\\bdfl${PREFIJO_N}(\\d{1,4})(?:\\s*/\\s*(\\d{1,2}\\.\\d{3}|\\d{5}|\\d{4}))?(?:\\s*\\((\\d{4})\\))?(?:\\s*(?:de|del)\\s*(\\d{4}))?`, "g"))) {
     const anio = m[3] || m[4] || (m[2] && /^(19|20)\d{2}$/.test(m[2]) ? m[2] : null);
     poner("dfl", Number(m[1]), anio ? Number(anio) : null, `DFL ${m[1]}`);
   }

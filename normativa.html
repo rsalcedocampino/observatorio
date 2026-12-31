@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="El marco legal y de metas de la electromovilidad y la energía en Chile: qué está comprometido, qué normas existen y dónde están los vacíos.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261230a">
+<link rel="stylesheet" href="assets/estilo.css?v=261230b">
 <style>
 /* [PROCESO PLANEE] mesas como fichas cortas y documentos en dos columnas (page-local) */
 .pp-mesas { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 6px 0 14px; }
@@ -353,7 +353,7 @@ details.ruta-card[open] .body { animation: ruta-in .18s ease; }
 </main>
 <script>document.write('<script src="data/c_normativa.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/c_normas_electricas.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261230a"></script>
+<script src="assets/comun.js?v=261230b"></script>
 <script>
 PW.montarNav("normativa.html"); const D = PW_DATA.c_normativa; // Las cifras del texto se leen del dato: decian 114 documentos y 49 normas mientras el KPI de
 // la misma pantalla mostraba 131 y 59. Escritas a mano se desfasan en cada actualizacion.
@@ -433,16 +433,27 @@ D.normas.forEach(n => { const ids = ministeriosDe(n), nombres = String(n.Ministe
   Object.keys(cuenta).sort((a, b) => (a === "_sin") - (b === "_sin") || cuenta[b] - cuenta[a]).forEach(m => {
     const o = document.createElement("option"); o.value = m;
     o.textContent = (m === "_sin" ? "Sin ministerio asignado" : MIN_NOMBRE[m] || m) + " (" + cuenta[m] + ")"; sel.appendChild(o); }); })();
+const SIGLA_TIPO = { "decreto supremo": "DS ", "resolución exenta": "RE ", "decreto con fuerza de ley": "DFL ", "decreto ley": "DL " };
+const siglaTipo = t => { const s = String(t || "").trim(); return s ? (SIGLA_TIPO[s.toLowerCase()] || s + " ") : ""; };
+const numeroAnio = (n, a) => { const s = String(n); return !a || s.endsWith("/" + a) ? s : s + (s.includes("/") ? " de " : "/") + a; };
+const TIPO_VISIBLE = { "nch": "NCh", "dec": "Decreto", "otro": "" };
+const nombreNorma = n => {
+  const t0 = String(n.Norma || "").trim(), t = t0.toLowerCase() in TIPO_VISIBLE ? TIPO_VISIBLE[t0.toLowerCase()] : t0;
+  let s = String(n.Numero || "").trim();
+  if (t === "Ley" && /^\d+$/.test(s)) return "Ley " + s.replace(/\B(?=(\d{3})+$)/g, ".");
+  if (t === "RIC" || t === "NCh") return t + " " + s;
+  if (t && !/\d/.test(s)) return t + (n["Año"] ? " (" + n["Año"] + ")" : "");
+  return (t + " " + numeroAnio(s, n["Año"])).trim(); };
 function pintarNormas() {
   const q = norm(document.getElementById("busca-norma").value); const fe = document.getElementById("f-norma-eje").value; const fm = document.getElementById("f-norma-min").value; const filas = D.normas.filter(n => {
-    const ejes = ejesDeNorma(n); const okEje = !fe || (fe === "_t" ? ejes.length === 0 : ejes.includes(+fe)); const okMin = !fm || ministeriosDe(n).includes(fm); return okEje && okMin && (!q || norm(n.Norma + " " + n.Materia + " " + n.Relevancia_EV + " " + n.Vacios).includes(q)); }).slice().sort((a, b) => (ejesDeNorma(a)[0] || 9) - (ejesDeNorma(b)[0] || 9)); const cols = [
+    const ejes = ejesDeNorma(n); const okEje = !fe || (fe === "_t" ? ejes.length === 0 : ejes.includes(+fe)); const okMin = !fm || ministeriosDe(n).includes(fm); return okEje && okMin && (!q || norm(nombreNorma(n) + " " + n.Norma + " " + n.Numero + " " + n.Materia + " " + n.Relevancia_EV + " " + n.Vacios).includes(q)); }).slice().sort((a, b) => (ejesDeNorma(a)[0] || 9) - (ejesDeNorma(b)[0] || 9)); const cols = [
     { k: "Eje_Estrategia", titulo: "Eje", fmt: (v, r) => {
         const e = ejesDeNorma(r); return e.length ? e.map(x => `<span class="pill" title="Eje ${x} · ${EJE_AB[x] || ""}">${x}</span>`).join(" ")
                         : `<span class="pill" title="Transversal (sin eje)">T</span>`; } },
     { k: "Norma", titulo: "Norma", fmt: (v, r) => (r.doc_url
-        ? `<a href="${r.doc_url}" target="_blank" rel="noopener" title="Ver o descargar el documento (Google Drive)">${v}</a>` : v)
-        + (r.obligatoria_por_docs ? `<div class="nota" style="margin-top:4px">Texto no enlazado por derechos de autor. Obligatoria por: ` + r.obligatoria_por_docs.map(d => {
-            const lab = PW.esc(`${/^\d/.test(d.numero) ? "DS " : ""}${d.numero}${d["Año"] ? "/" + d["Año"] : ""}${d.sigla || d.organismo ? " (" + (d.sigla || d.organismo) + ")" : ""}`);
+        ? `<a href="${r.doc_url}" target="_blank" rel="noopener" title="Ver o descargar el documento (Google Drive)">${PW.esc(nombreNorma(r))}</a>` : PW.esc(nombreNorma(r)))
+        + (r.obligatoria_por_docs ? `<div class="nota" style="margin-top:4px">${/^\s*nch/i.test(r.Norma || "") || /^\s*nch/i.test(r.Numero || "") || /^\s*norma chilena/i.test(r.Norma || "") ? "Texto no enlazado por derechos de autor. " : ""}Obligatoria por: ` + r.obligatoria_por_docs.map(d => {
+            const lab = PW.esc(`${siglaTipo(d.norma)}${numeroAnio(d.numero, d["Año"])}${d.sigla || d.organismo ? " (" + (d.sigla || d.organismo) + ")" : ""}`);
             return d.doc_url ? `<a href="${PW.esc(d.doc_url)}" target="_blank" rel="noopener" title="Ver el decreto (Google Drive)">${lab}</a>` : lab; }).join(", ") + `</div>` : "") },
     { k: "Año", titulo: "Año" },
     { k: "Organismo", titulo: "Organismo" },
