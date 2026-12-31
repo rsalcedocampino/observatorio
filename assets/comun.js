@@ -1850,7 +1850,11 @@
           if (a11yPts.length < A11Y_CAP) a11yPts.push({ label: tip || capa.nombre, mk, grupo, usarCluster });
         }
       });
-      control[`${capa.nombre} (${fmt(capa.puntos.length, 0)})`] = grupo;
+      // muestra de color junto al nombre (opt-in: cfg.muestraColor) para leer el color en el selector
+      const muestra = cfg.muestraColor
+        ? `<span style="display:inline-block;width:.85em;height:.85em;margin-right:.35em;vertical-align:-.1em;border-radius:2px;background:${capa.color};border:1px solid rgba(0,0,0,.35)"></span>`
+        : "";
+      control[`${muestra}${capa.nombre} (${fmt(capa.puntos.length, 0)})`] = grupo;
       if (capa.visible !== false) grupo.addTo(m);
     });
 

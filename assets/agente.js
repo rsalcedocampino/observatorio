@@ -2929,7 +2929,9 @@ const FUERZA_JURIDICA = /\b(obligatori\w+|vinculant\w+|declarativ\w+|rango de le
 // ¿La frase parece de leyes y normas? (palabras o numeros propios del tema). Es solo una pista: interpretarNorma devuelve null si despues no encuentra nada.
 function indiciosNormativos(q, crudo = q) {
   return PALABRAS_LEGALES.test(q) || NUMEROS_LEGALES.test(crudo) || FRASES_LEGALES.test(q) || METAS.test(q) || PROHIBICION_VENTA.test(q) ||
-    /\b(bodegaje|sustancias peligrosas|residuos peligrosos|mercancias peligrosas|imdg)\b/.test(q);
+    /\b(bodegaje|sustancias peligrosas|residuos peligrosos|mercancias peligrosas|imdg)\b/.test(q) ||
+    // «resoluciones de la SEC»: esas dos palabras solas no delatan una pregunta de normas; junto a un organismo, si
+    (/\b(resoluciones|instructivos)\b/.test(q) && ORGANISMOS.some(([, rx]) => rx.test(q)));
 }
 
 // Pistas debiles: palabras que tambien se dicen de otras cosas («obligatorio», «incentivo», «patente») o nombres propios de una norma («retrofit», «interoperabilidad»);
@@ -3012,6 +3014,65 @@ function temasDeNorma(r) {
   return temasDeLaPregunta(tokens(`${r.nombre} ${r.materia}`).join(" ")).filter((t) => t !== "marco_legal");
 }
 
+// ---- normas de un organismo («normas del MEN», «decretos del Ministerio de Transportes») -----------------------------------------------
+// [nombre que se muestra, como se nombra en la pregunta, como aparece en el organismo o la sigla del catalogo]. Alias tomados del kit de organismos; las palabras
+// sueltas que tambien son temas («energia», «salud», «vivienda», «economia») no cuentan: hace falta «ministerio de», «min» o la sigla.
+const ORGANISMOS = [
+  ["Subsecretaría de Energía", /\bsubsec(retaria)?( de)? energia\b/, /\bsubsec(retarias?)?( de)? energia\b/],
+  ["Comisión Nacional de Energía", /\b(comision nacional de energia|cne)\b/, /\b(comision nacional de energia|cne)\b/],
+  ["Ministerio de Energía", /\b((ministerio|min)( de| del)? energia|minenergia|men)\b/, /\b(ministerio de energia|min energia)\b/],
+  ["SEC", /\b(sec|superintendencia de electricidad( y combustibles?)?)\b/, /\bsec\b/],
+  ["Subsecretaría de Transportes", /\b(subsecretaria de transportes?|subtrans)\b/, /\bsubtrans\b|\bsubsecretaria de transportes\b/],
+  ["Ministerio de Transportes y Telecomunicaciones", /\b((ministerio|min)( de| del)? transportes?( y telecomunicaciones)?|mtt)\b/, /^(?!.*seremi).*\b(mtt|ministerio de transportes)\b/],
+  ["Ministerio del Medio Ambiente", /\b((ministerio|min)( del?)? medio ambiente|mma)\b/, /\b(mma|medio ambiente)\b/],
+  ["Ministerio de Vivienda y Urbanismo", /\b((ministerio|min)( de| del)? vivienda( y urbanismo)?|minvu)\b/, /\bminvu\b/],
+  ["Ministerio de Salud", /\b((ministerio|min)( de| del)? salud|minsal)\b/, /\bminsal\b/],
+  ["Ministerio de Hacienda", /\b((ministerio|min)( de| del)? hacienda)\b/, /\bhacienda\b/],
+  ["Ministerio de Economía", /\b((ministerio|min)( de| del)? economia|minecon)\b/, /\bminecon\b/],
+  ["Ministerio de Bienes Nacionales", /\b((ministerio|min)( de| del)? bienes nacionales|mbn)\b/, /\bmbn\b/],
+  ["Ministerio de Minería", /\b((ministerio|min)( de| del)? mineria)\b/, /\bmin(isterio de)? mineria\b/],
+  ["Ministerio de Obras Públicas", /\b((ministerio|min)( de| del)? obras publicas|mop)\b/, /\bmop\b/],
+  ["Ministerio del Interior", /\b((ministerio|min)( del| de)? interior)\b/, /\binterior\b/],
+  ["Instituto Nacional de Normalización", /\b(instituto nacional de normalizacion|inn)\b/, /\binn\b/],
+];
+const PIDE_NORMAS = /\b(leyes|normas|decretos|reglamentos|resoluciones|instructivos|normativas?)\b/;
+const TIPOS_PEDIDOS = [["leyes", /\bleyes\b/, ["ley"]], ["decretos", /\bdecretos\b/, ["decreto", "dfl"]], ["resoluciones", /\bresoluciones\b/, ["resolucion"]]];
+const PESO_RELEVANCIA = { alta: 0, media: 1, baja: 2 };
+
+function normasDeOrganismo(idx, q) {
+  if (!PIDE_NORMAS.test(q)) return null;
+  const org = ORGANISMOS.find(([, rx]) => rx.test(q));
+  if (!org) return null;
+  const [nombre, enPregunta, enFila] = org;
+  const del = idx.filas.filter((r) => enFila.test(tokens(`${r.organismo} ${r.sigla || ""}`).join(" ")));
+  if (!del.length) return null;
+  const avisos = [];
+  let filas = del;
+  const tipo = TIPOS_PEDIDOS.find(([, rx]) => rx.test(q));
+  if (tipo) {
+    const t = filas.filter((r) => tipo[2].includes(r.tipo));
+    if (t.length) filas = t; else avisos.push(`El catálogo no trae ${tipo[0]} de este organismo; estas son sus otras normas.`);
+  }
+  const anio = (/\b(19[5-9]\d|20[0-3]\d)\b/.exec(q) || [])[1];
+  if (anio) {
+    const a = filas.filter((r) => String(r.anio) === anio);
+    if (a.length) filas = a; else avisos.push(`El catálogo no trae normas de este organismo del año ${anio}; estas son las de otros años.`);
+  }
+  // lo que queda de la pregunta, sin el nombre del organismo, es el tema
+  const resto = q.replace(enPregunta, " ");
+  const { ranking, terminos } = buscarNormas(idx, resto);
+  let sobre = "";
+  if (terminos.size) {
+    const ids = new Set(filas.map((r) => r._i));
+    const calzan = ranking.filter((x) => x.cubiertas >= 1 && ids.has(x.n._i)).map((x) => x.n);
+    sobre = palabrasClave(resto).join(" ");
+    if (calzan.length) filas = calzan;
+    else if (sobre) { avisos.push(`No encontré normas de este organismo sobre «${sobre}»; estas son todas las que trae el catálogo.`); sobre = ""; }
+  }
+  if (!sobre) filas = filas.slice().sort((a, b) => PESO_RELEVANCIA[a.relevancia] - PESO_RELEVANCIA[b.relevancia] || b.anio - a.anio);
+  return { filas: filas.slice(0, 6), total: filas.length, organismo: nombre, sobre, salvedad: avisos.join(" ") };
+}
+
 // ---- interpretacion ----------------------------------------------------------------------------------------------------------------------
 const RX = {
   bodegaje: /\b(bodegaje|bodegas?|almacenaje|almacenar|guardar)\b.*\b(sustancias?|quimic\w+|residuos?|mercancias?|baterias?|litio|peligros\w+|pilas?)\b|\b(sustancias peligrosas|residuos peligrosos|mercancias peligrosas|imdg|ghs|sga|bodegaje)\b|\b(baterias?|litio|pilas?)\b.*\b(almacen\w+|bodega\w*|guardar|transporte|manejo)\b.*\b(norma\w*|ley|reglamento|regula\w*)\b/,
@@ -3043,6 +3104,24 @@ async function proyectosParecidos(env, terminos, directas) {
   return filasQueCalzan(m.monitoreo, terminos).filter((r) => base.filter((t) => r.f.has(t)).length >= exigidas).slice(0, 3);
 }
 
+// Normas que las palabras de la pregunta nombran aunque el catalogo no las ordene primero. Solo cambian cual va primero en una respuesta de normas que ya existia:
+// no agregan texto, plazos ni montos. `lista`: se muestra la lista (con esa norma primero) y no una sola tarjeta. Una pregunta con numero de norma no llega aqui.
+function normaPrimero(idx, q, mejores) {
+  const porRotulo = (rotulo) => idx.filas.find((r) => r.rotulo === rotulo);
+  if (/\bpermisos? de circulacion\b/.test(q) && /\b(electric\w*|electromovilidad|cero emisiones|ev|evs|bev)\b/.test(q)) return { n: porRotulo("Ley 21.505"), lista: true };
+  if (/\bley de (la )?transicion energetica\b/.test(q)) return { n: porRotulo("Ley 21.721") };
+  if (/\brestriccion(es)? vehicular(es)?\b/.test(q)) {
+    // la resolucion del ano mas reciente, sin fijar su numero. Va en lista (con su ano a la vista) y no como tarjeta: la de 2026 rigio solo del 1-may al 31-ago
+    return { n: idx.filas.filter((r) => /^prohibe la circulacion de vehiculos/.test(crudoDe(r.nombre))).sort((a, b) => b.anio - a.anio)[0], lista: true };
+  }
+  if (/\breglamento\b/.test(q)) {
+    const directas = [...terminosDeBusqueda(q)].filter(([, w]) => w === 1).map(([t]) => t);
+    const x = mejores.find((m) => /^reglamento\b/.test(crudoDe(m.n.nombre)) && directas.every((t) => m.n.f_titulo.has(t)));
+    return x ? { n: x.n } : null;
+  }
+  return null;
+}
+
 async function interpretarNorma(env, texto, q, { previo = null, debil = false, estricto = false } = {}) {
   const crudo = crudoDe(texto);
   const idx = await indiceNormas(env);
@@ -3071,8 +3150,14 @@ async function interpretarNorma(env, texto, q, { previo = null, debil = false, e
     });
     if (porTitulo.length === 1) return { ...base, intencion: "norma", filas: porTitulo, temas: temasDeNorma(porTitulo[0]).length ? temasDeNorma(porTitulo[0]) : temas };
   }
-  // normas de bodegaje de sustancias peligrosas y baterias
-  if (!debil && RX.bodegaje.test(q) && !entidades.length) return { ...base, intencion: "bodegaje", temas: ["baterias", "marco_legal"] };
+  // el transporte maritimo de mercancias peligrosas tiene su propia norma (codigo IMDG)
+  if (!debil && !entidades.length && /\bmaritim\w+/.test(q) && /\b(mercancias|sustancias|cargas?) peligrosas\b/.test(q)) {
+    const imdg = idx.filas.find((r) => r.rotulo === "Decreto Supremo 140/2020");
+    if (imdg) return { ...base, intencion: "norma", filas: [imdg] };
+  }
+  // normas de bodegaje de sustancias peligrosas y baterias (una pregunta por su transporte, sin hablar de bodega, va al catalogo)
+  const soloTransporte = /\btransport\w+/.test(q) && /\b(mercancias|sustancias|cargas?) peligrosas\b/.test(q) && !/\b(bodega\w*|almacen\w*|guardar)\b/.test(q);
+  if (!debil && RX.bodegaje.test(q) && !soloTransporte && !entidades.length) return { ...base, intencion: "bodegaje", temas: ["baterias", "marco_legal"] };
 
   // una norma por su numero
   if (entidades.length) {
@@ -3135,6 +3220,12 @@ async function interpretarNorma(env, texto, q, { previo = null, debil = false, e
     return { ...base, intencion: "brechas", filas: elegidas, total: (filas.length ? filas : m.brechas).length, filtrado: filas.length > 0 };
   }
 
+  // normas de un organismo
+  if (!debil) {
+    const porOrganismo = normasDeOrganismo(idx, q);
+    if (porOrganismo) return { ...base, intencion: "normas_lista", ...porOrganismo };
+  }
+
   // normas por tema o por nombre
   const { ranking, directas, terminos } = buscarNormas(idx, q);
   const umbral = fuerte ? 2.2 : 4.5;
@@ -3143,6 +3234,16 @@ async function interpretarNorma(env, texto, q, { previo = null, debil = false, e
   // o una sola pero que este en el TITULO de la norma («licitacion», «tributaria»); `estricto` (la frase no trae ninguna pista de leyes) exige siempre las dos palabras
   const enTitulo = (n) => [...terminos].some(([t, w]) => w === 1 && n.f_titulo.has(t));
   const mejores = ranking.filter((r) => r.puntaje >= umbral && (r.cubiertas >= minimas || (fuerte ? r.puntaje >= umbral * 2 : !estricto && r.cubiertas >= 1 && enTitulo(r.n))));
+  const fijada = mejores.length ? normaPrimero(idx, q, mejores) : null;
+  if (fijada && fijada.n) {
+    const otras = mejores.map((x) => x.n).filter((n) => n !== fijada.n);
+    const parecidos = await proyectosParecidos(env, terminos, directas);
+    if (fijada.lista || /\b(leyes|normas|decretos|reglamentos|resoluciones|normativas?)\b/.test(q)) {
+      return { ...base, intencion: "normas_lista", filas: [fijada.n, ...otras].slice(0, 6), total: otras.length + 1, buscado: [...terminos.keys()], parecidos };
+    }
+    if (RX.vaciosDe.test(q)) return { ...base, intencion: "norma_vacios", ref: { i: fijada.n._i, k: fijada.n._k } };
+    return { ...base, intencion: "norma", filas: [fijada.n], relacionadas: otras.slice(0, 3), porTema: true, parecidos };
+  }
   if (mejores.length) {
     // Una sola tarjeta solo si la pregunta apunta a UNA norma: nombra su titulo («reglamento de copropiedad»), es el comienzo de su titulo («ley de retrofit»), repite
     // un par de palabras de su titulo que ninguna otra tiene («euro 6», «impuesto verde»), o es claramente la que mas calza y trae todas las palabras. Si no, una lista.
@@ -3252,8 +3353,10 @@ async function bloqueDePaginasPara(env, texto) {
 async function bloqueDePagina(env, href, nombre, titulo = "Abre esta página del sitio") {
   try {
     const nav = await datosNav(env);
-    const p = nav.paginas.find((x) => x.href === href);
-    if (p) return bloquePaginas([{ texto: p.etiqueta, url: `${urlPublica(env)}/${p.href}`, desc: corto(p.descripcion, 130) }], titulo);
+    // el menu lista paginas, no sus anclas («rescate.html#cobertura»): la descripcion es la de la pagina y el enlace conserva el ancla
+    const exacta = nav.paginas.find((x) => x.href === href);
+    const p = exacta || nav.paginas.find((x) => x.href === href.split("#")[0]);
+    if (p) return bloquePaginas([{ texto: exacta ? p.etiqueta : nombre, url: `${urlPublica(env)}/${href}`, desc: corto(p.descripcion, 130) }], titulo);
   } catch (e) {
     if (!(e instanceof ErrorNormativa)) throw e;
   }
@@ -3386,11 +3489,14 @@ async function normasLista(env, interp, estado, original) {
   const filas = interp.filas;
   const pa = await datosParecidos(env, interp.parecidos);
   const tema = palabrasClave(original).slice(0, 4).join(" ") || "tu pregunta";
+  const sobre = interp.sobre ? ` sobre «${interp.sobre}»` : "";
+  const titulo = interp.organismo ? `Normas del catálogo de ${interp.organismo}${sobre}` : `Normas del catálogo sobre «${tema}»`;
   const resultado = { filas, ...pa.respaldo, total: { mostradas: filas.length, total: interp.total || filas.length } };
   return responder({
-    entendi: `Entendí tu pregunta como: normas sobre ${tema}`,
+    entendi: interp.organismo ? `Entendí tu pregunta como: normas de ${interp.organismo}${sobre}` : `Entendí tu pregunta como: normas sobre ${tema}`,
     bloques: await conMenu(env, interp.temas, [
-      bloqueLista(filas, { titulo: `Normas del catálogo sobre «${tema}»`, subtitulo: interp.total > filas.length ? `Las ${filas.length} que más calzan, de ${interp.total}` : `${filas.length} normas` }),
+      ...(interp.salvedad ? [texto(interp.salvedad)] : []),
+      bloqueLista(filas, { titulo, subtitulo: interp.total > filas.length ? `Las ${filas.length} que más calzan, de ${interp.total}` : `${filas.length} normas` }),
       ...pa.bloques,
       nota(`${NOTA_LEGAL_LISTA} ${NOTA_ANALISIS}`),
     ]),
@@ -3541,10 +3647,25 @@ async function nav(env, interp, estado) {
   }, estado);
 }
 
+// Resoluciones cuyo plazo ya termino y el catalogo no lo dice: si una de ellas va primera en la respuesta, se avisa. Va por rotulo, asi no alcanza a la del ano siguiente.
+// «no trae una posterior» solo se dice mientras el catalogo no tenga una prohibicion de circulacion mas nueva.
+const PLAZO_TERMINADO = {
+  "Resolución Exenta 1698/2026": { anio: 2026, aviso: "La Resolución Exenta 1698/2026 rigió del 1 de mayo al 31 de agosto de 2026" },
+};
+async function avisarPlazo(env, interp, r) {
+  const rotulo = interp.filas?.[0]?.rotulo || interp.ref?.k;
+  const v = PLAZO_TERMINADO[rotulo];
+  if (!v || r.tipo !== "respuesta") return r;
+  const idx = await indiceNormas(env);
+  const posterior = idx.filas.some((n) => n.anio > v.anio && /^proh[ií]be la circulaci[oó]n de veh/i.test(n.nombre));
+  r.bloques = [texto(`${v.aviso}${posterior ? "." : "; la biblioteca del sitio no trae una posterior."}`), ...r.bloques];
+  return r;
+}
+
 // ---- punto de entrada ---------------------------------------------------------------------------------------------------------------------
 // `interp.aviso`: texto que va antes de la respuesta cuando se levanto una negativa del asistente (nlu.js: «No hago pronosticos; te muestro lo que el sitio registra hoy»).
 async function ejecutarNorma(env, interp, original, estado) {
-  const r = await ejecutarIntencion(env, interp, original, estado);
+  const r = await avisarPlazo(env, interp, await ejecutarIntencion(env, interp, original, estado));
   if (interp.aviso && r.tipo === "respuesta") r.bloques = [nota(interp.aviso), ...r.bloques];
   return r;
 }

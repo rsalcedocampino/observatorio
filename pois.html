@@ -24,7 +24,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Mapa de turismo, atractivos turísticos, naturaleza protegida, patrimonio cultural, salud, vialidad y destinos turísticos de Chile. Datos SERNATUR, MINSAL, CONAF, CMN y MOP.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231a">
+<link rel="stylesheet" href="assets/estilo.css?v=261231b">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
@@ -78,25 +78,25 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </section>
 </main>
 
-<script src="assets/comun.js?v=261231a"></script>
+<script src="assets/comun.js?v=261231b"></script>
 <script>
 PW.montarNav(document.querySelector("main"), "pois.html");
 
 // ---- Colores por capa ----
 const CAPAS_DEF = [
-  { k: "turismo",     label: "Turismo",             color: "#e67e22" },
-  { k: "naturaleza",  label: "Naturaleza (SNASPE)",  color: "#27ae60" },
-  { k: "patrimonio",  label: "Patrimonio (CMN)",     color: "#8e44ad" },
-  { k: "salud",       label: "Salud",                color: "#e84393" },
-  { k: "vialidad",    label: "Zonas de descanso",    color: "#7f8c8d" },
-  { k: "destinos",    label: "Destinos turísticos",  color: "#2980b9" },
-  { k: "zoit",        label: "ZOIT",                 color: "#16a085" },
-  { k: "circuitos",   label: "Circuitos",            color: "#c0392b" },
-  { k: "atractivos",  label: "Atractivos turísticos", color: "#795548" },
-  { k: "aeropuertos", label: "Aeropuertos",          color: "#1abc9c" },
-  { k: "museos",      label: "Museos y cultura",     color: "#d35400" },
-  { k: "centrales",   label: "Centrales eléctricas", color: "#f39c12" },
-  { k: "escuelas",    label: "Educación",            color: "#3498db" },
+  { k: "turismo",     label: "Turismo",             color: "#ba1b1b" },
+  { k: "naturaleza",  label: "Naturaleza (SNASPE)",  color: "#248313" },
+  { k: "patrimonio",  label: "Patrimonio (CMN)",     color: "#d61f73" },
+  { k: "salud",       label: "Salud",                color: "#904e15" },
+  { k: "vialidad",    label: "Zonas de descanso",    color: "#205ade" },
+  { k: "destinos",    label: "Destinos turísticos",  color: "#583fe4" },
+  { k: "zoit",        label: "ZOIT",                 color: "#537d12" },
+  { k: "circuitos",   label: "Circuitos",            color: "#7c7412" },
+  { k: "atractivos",  label: "Atractivos turísticos", color: "#106d58" },
+  { k: "aeropuertos", label: "Aeropuertos",          color: "#167b9a" },
+  { k: "museos",      label: "Museos y cultura",     color: "#9620df" },
+  { k: "centrales",   label: "Centrales eléctricas", color: "#106d2c" },
+  { k: "escuelas",    label: "Educación",            color: "#a7189c" },
 ];
 // campos propios de cada categoria que se muestran en la ficha: [campo, etiqueta, decimales?]
 const POI_CAMPOS = {
@@ -157,6 +157,7 @@ function iniciarMapa(datos) {
     }),
   }));
   mapaObj = PW.mapa("mapa-pois", {
+    muestraColor: true,
     alto: 580,
     centro: [-35.5, -71.5],
     zoom: 5,
