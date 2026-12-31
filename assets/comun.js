@@ -63,6 +63,7 @@
     ]],
     ["Mercado", [
       ["ventas.html", "Ventas de vehículos eléctricos"],
+      ["ventas-tipo.html", "Ventas por tipo de vehículo"],
       ["permisos.html", "Parque de vehículos (INE)"],
       ["homologaciones.html", "Radar de homologaciones"],
       ["rotacion.html", "Rotación de inventario por marca"],
@@ -168,6 +169,7 @@
   ICONOS["combustible.html"] = IC('<path d="M5 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16H4"/><path d="M14 8h2.5a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 0 3 0V8l-2.5-2.5"/><path d="M7 8h5"/>');
   ICONOS["permisos.html"] = IC('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 15V9h3a2 2 0 0 1 0 4H8"/>');
   ICONOS["duales.html"] = IC('<path d="M5 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16H4"/><path d="M16.5 8l-2.5 4h3l-2.5 4"/>');
+  ICONOS["ventas-tipo.html"] = IC('<path d="M22 20H2"/><path d="M4 20v-5h4v5M10 20V9h4v11M16 20V5h4v15"/>');
   ICONOS["ventas.html"] = IC('<path d="M4 20v-7M10 20V9M16 20v-6M22 20H2"/><path d="M4 8l5-4 4 3 7-4"/>');
   ICONOS["autonomia.html"] = ICONOS["_pin"];
   ICONOS["conectores-red.html"] = IC('<path d="M3 12h5M16 12h5"/><rect x="8" y="8" width="3" height="8" rx="1"/><rect x="13" y="8" width="3" height="8" rx="1"/>');

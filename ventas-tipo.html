@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://unpkg.com https://*.basemaps.cartocdn.com https://server.arcgisonline.com https://*.tile.opentopomap.org https://*.tile.openstreetmap.org https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://www.google.cl https://*.doubleclick.net; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.google.com https://*.doubleclick.net https://www.googletagmanager.com https://www.google.cl; base-uri 'self'; frame-src https://www.googletagmanager.com; form-action 'none'; object-src 'none'">
+<!-- Google Tag Manager -->
+<!-- [CONSENTIMIENTO] Ley 21.719: GTM y GA4 se cargan solo si el visitante acepto la medicion
+     (localStorage pw_consent = "si"). El aviso y el cambio de eleccion estan en assets/comun.js. -->
+<script>
+window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+window.pwCargarMedicion = function () {
+  if (window.pwMedicionCargada) return; window.pwMedicionCargada = true;
+  gtag('consent', 'update', {analytics_storage: 'granted'});
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NM4KNK6H');
+  var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=G-0C4Z3N1KZJ'; document.head.appendChild(g);
+  gtag('js', new Date()); gtag('config', 'G-0C4Z3N1KZJ');
+};
+try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion(); } catch (e) {}
+</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Ventas por tipo de vehículo — Energías Futuro</title>
+<meta name="description" content="Ventas de vehículos nuevos en Chile por tipo: pasajeros, SUV, camionetas, comerciales, buses y camiones, con la participación de enchufables y cero emisiones.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/estilo.css?v=261230a">
+<script>var _pwv=Math.floor(Date.now()/6e5)</script>
+<script>document.write('<link rel="preload" as="script" href="data/c_ventas_tipo.js?v='+_pwv+'">')</script>
+<script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+.vt-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+.vt-tabs button[aria-pressed="true"] { background: var(--accion); color: var(--accion-texto); }
+.vt svg { display: block; width: 100%; height: auto; }
+.vt svg text { fill: var(--ink-3); font-size: 11px; }
+.vt .leg { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--ink-2); margin-bottom: 6px; }
+.vt .leg i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+.vt table.pw td:not(:first-child), .vt table.pw th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+#vt-tip { position: fixed; pointer-events: none; background: var(--ink-1); color: var(--surface-1); padding: 5px 9px; border-radius: 6px; font-size: 12px; display: none; white-space: pre; z-index: 50; }
+@media (max-width: 700px) { .vt .graf { overflow-x: auto; } .vt .graf svg { min-width: 560px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ventas de vehículos nuevos, por tipo</h1>
+  <p class="sub">Unidades vendidas en Chile por tipo de vehículo, con la participación de los enchufables y de los cero emisiones. Cada tipo se mide contra su propio mercado: no hay un total que junte automóviles, buses y camiones.</p>
+  <p class="nota" id="vt-nota"></p>
+  <div class="vt-tabs" id="tabs" role="group" aria-label="Tipo de vehículo"></div>
+  <div class="filtros">
+    <label>Año <select id="anio"></select></label>
+    <label id="lbTec">Tecnología <select id="tec"></select></label>
+    <label>Marca (solo en las tablas por marca) <select id="marca"></select></label>
+  </div>
+  <div id="cont" class="vt"></div>
+  <div class="tarjeta">
+    <h2 style="margin-top:0">Qué incluye cada tipo</h2>
+    <details><summary>Ver la definición de cada tipo, según ANAC</summary>
+ <p><b>Livianos y medianos</b> (hasta 3.860 kg de peso bruto):</p>
+ <p><b>Pasajeros:</b> citycar, hatchback, sedán, station wagon, coupé, cabriolé y minivan (hasta nueve personas).<br>
+ <b>SUV:</b> vehículo de dos volúmenes, con tres o cinco puertas y apariencia de todoterreno.<br>
+ <b>Camioneta:</b> cabina simple o doble y caja de carga de hasta 2.000 kg.<br>
+ <b>Comercial:</b> furgón (cabina y carga en un solo cuerpo), minibús (10 a 20 asientos) y minitruck (tipo camión pequeño).</p>
+ <p><b>Camiones</b>, por peso bruto: liviano, 3.861 a 6.350 kg; mediano, 6.351 a 14.968 kg; pesado, 14.968 kg o más.</p>
+ <p><b>Buses:</b><br>
+ <b>Minibús:</b> 21 a 26 personas, incluido el conductor (no es el minibús de 10 a 20 asientos del segmento Comercial).<br>
+ <b>Taxibús:</b> 27 a 35 pasajeros, 8 a 9 metros.<br>
+ <b>Transporte urbano (Red Movilidad):</b> 8 a 12 metros, de uso exclusivo para transporte público en Santiago y regiones.<br>
+ <b>Media distancia:</b> 40 a 45 pasajeros, 10 a 13,5 metros.<br>
+ <b>Interurbano:</b> 36 a 45 pasajeros, 10 a 11 metros (ANAC lo llama «Buses Interprovinciales» en su anuario).<br>
+ <b>Doble piso y larga distancia:</b> 42 a 50 pasajeros, hasta 64 en buses de dos pisos, con carrozado de 12 a 15 metros.</p>
+ </details>
+    <h2>Cómo se cuenta</h2>
+ <p><b>Enchufables:</b> eléctricos a batería (BEV) e híbridos enchufables (PHEV, incluye P-REEV).</p>
+ <p><b>Cero emisiones:</b> eléctricos a batería (BEV) e hidrógeno (FCEV). Los BEV aparecen en ambos grupos: los dos totales no se suman.</p>
+ <p><b>No enchufable:</b> mercado total menos enchufables. Incluye híbridos no enchufables (HEV, REEV, MHEV). Según el glosario de ANAC, REEV es el vehículo de rango extendido que no se enchufa; el que sí se enchufa (P-REEV) se cuenta dentro de PHEV. En las categorías y totales de buses y camiones, mercado menos eléctricos.</p>
+ 
+    <details><summary>Límites de estas cifras</summary><ol><li>Antes de 2021 no hay reparto de cero y bajas emisiones por tipo de vehículo.</li><li>En 2023 y 2024, por tipo de vehículo hay 5 híbridos enchufables menos y 5 híbridos más que en el total anual revisado por ANAC (2023: 506 frente a 511; 2024: 1.147 frente a 1.152). En 2024 falta además 1 vehículo de hidrógeno.</li><li>Camiones eléctricos: la cifra anual y la mensual son las oficiales. El reparto por categoría que publica ANAC suma 107 en 2025 (oficial 102) y 118 en 2024 (vigente 121); para 2018 y 2021 a 2023 no se muestra por categoría.</li><li>Las categorías de camiones de 2020 y 2021 son estimadas y de 2017 a 2019 no existen.</li><li>En marzo de 2023 los buses eléctricos informados superan el mercado de buses de ese mes.</li><li>En 2021, el reparto de cero y bajas por tipo llega solo a noviembre: suma 386 unidades menos que el total del año.</li><li>Las tablas por marca están incompletas en 2017 (desde abril) y no existen en 2020 y 2021. Las marcas de cero y bajas por tipo existen solo de <span id="marcasE"></span>.</li><li>Un mes puede traer un valor negativo por tecnología, por correcciones de la fuente entre acumulados (hoy: Pasajeros, marzo de 2024, rango extendido, -11, que en la columna «HEV y REEV» se compensa con 11 híbridos y muestra 0).</li><li>El mercado anual por tipo es el acumulado que publica ANAC. La suma de los meses puede diferir en 2017, 2018 y 2021 a 2025, porque ANAC reclasifica unidades entre tipos; el total de livianos y medianos no cambia.</li><li>El detalle mensual muestra la cifra del mes que publicó ANAC; los totales anuales son los acumulados oficiales.</li><li>Tablas por marca: suman los meses y pueden diferir en unas pocas unidades del acumulado de ANAC. DFM y DONGFENG 2025 muestran el acumulado del informe de diciembre.</li><li>En varios meses de 2023 a 2025 la suma por tipo de vehículo difiere de la serie mensual de la página de ventas: esa página usa la serie que ANAC revisó después (informe de diciembre de 2025) y ANAC no reparte esas revisiones por tipo.</li></ol></details>
+    <h2>Fuentes</h2>
+ <p><b>Ventas:</b> ANAC, a partir del Registro Civil (informes mensuales de Cero y Bajas Emisiones y del Sector Automotor).<br>
+ <b>Tipos de vehículo:</b> ANAC, <a target="_blank" rel="noopener" href="https://www.anac.cl/wp-content/uploads/2026/08/Anuario_Automotriz_ANAC_2026.pdf">Anuario Automotriz 2026</a>, páginas 133, 191 y 202.<br>
+ <b>Vehículos livianos (menos de 2.700 kg):</b> Decreto Supremo 211 del Ministerio de Transportes, citado por ANAC (página 35).<br>
+ <b>Vehículos medianos (hasta 3.860 kg):</b> Decreto Supremo 54 del mismo ministerio, citado por ANAC (página 35).</p>
+ 
+  </div>
+</main>
+<div id="vt-tip"></div>
+<script>document.write('<script src="data/c_ventas_tipo.js?v='+_pwv+'"><\/script>')</script>
+<script src="assets/comun.js?v=261230a"></script>
+<script>
+(function () {
+const $=id=>document.getElementById(id);
+PW.montarNav("ventas-tipo.html");
+const V = PW_DATA.c_ventas_tipo, D = V.tipos, PG_ANIO = V.hasta_mes.slice(0, 4), PG_MES = +V.hasta_mes.slice(5, 7), PG_MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" ");
+$("vt-nota").textContent = "Fuente: " + V.fuente + " Datos a " + PG_MESES[PG_MES-1] + " de " + PG_ANIO + ".";
+const TEMAS=Object.keys(D), MES="Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic".split(" ");
+const MESL="enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" ");
+const ULT=Object.keys(D.Pasajeros.anual).sort().at(-1), HASTA=D.Pasajeros.anual[ULT].hasta;
+const ME=D.Pasajeros.meses_marcas_e, ME_TXT=MESL[ME[0]-1]+" a "+MESL[ME.at(-1)-1]+" de "+ULT;
+const TEC=[["BEV","BEV","--s1",["BEV"]],["PHEV","PHEV","--s2",["PHEV"]],["HEV","HEV y REEV","--s3",["HEV","EREV"]],["MHEV","MHEV","--s4",["MHEV"]],["FCEV","FCEV","--s5",["FCEV"]]];
+const GRUPOS={todas:["Todas",["BEV","PHEV","HEV","MHEV","FCEV"]],ench:["Enchufables",["BEV","PHEV"]],cero:["Cero emisiones",["BEV","FCEV"]],noench:["Híbridos no enchufables",["HEV","MHEV"]]};
+let tema="Pasajeros";
+const parcial=PG_MES===12?"":`<p class="nota">${PG_ANIO}: solo enero${PG_MES>1?" a "+PG_MESES[PG_MES-1]:""}; no es comparable con los años completos.</p>`;
+const f=n=>n==null?"s/d":n.toLocaleString("es-CL");
+const pct=(n,d)=>n==null||!d?"s/d":(100*n/d).toLocaleString("es-CL",{maximumFractionDigits:1,minimumFractionDigits:1})+" %";
+const suma=(e,ids)=>e==null?null:TEC.filter(t=>ids.includes(t[0])).reduce((s,t)=>s+t[3].reduce((a,k)=>a+(e[k]||0),0),0);
+const ench=e=>suma(e,["BEV","PHEV"]), cero=e=>suma(e,["BEV","FCEV"]);
+const per=(h,d=1)=>h===12&&d===1?"año completo":MES[d-1].toLowerCase()+"–"+MES[h-1].toLowerCase();
+
+function grafico(titulo,anios,series,opt={}){
+ const W=opt.ancho?1000:500,H=220,L=48,B=22,T=14,n=anios.length,paso=(W-L-6)/n,lado=opt.lado?series.length:1,an=Math.min(28,paso*(opt.lado?.86:.66)/lado);
+ const tot=anios.map((a,i)=>opt.lado?Math.max(0,...series.map(x=>x.v[i]||0)):series.reduce((s,x)=>s+Math.max(0,x.v[i]||0),0));
+ const tope=Math.max(...tot,opt.pct?1:8)*(opt.lado?1.3:1.04),base10=10**Math.floor(Math.log10(tope/4)),paso4=[1,2,2.5,5,10].map(k=>k*base10).find(v=>v*4>=tope),max=paso4*4;
+ const y=v=>H-B-(H-B-T)*v/max;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${titulo}">`;
+ for(let k=0;k<=4;k++){const v=max*k/4;s+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${opt.pct?v.toLocaleString("es-CL")+" %":f(Math.round(v))}</text>`}
+ anios.forEach((a,i)=>{const x=L+i*paso+(paso-an*lado)/2;let base=0;
+  series.forEach((se,j)=>{const v=se.v[i];
+   if(opt.lado){const cx=x+j*an+an/2,ly=v>0?y(v)-3:H-B-4;s+=`<text x="${cx}" y="${ly}" text-anchor="start" transform="rotate(-90 ${cx} ${ly})" dx="0" dy="3.5">${v==null?"s/d":v.toLocaleString("es-CL",{minimumFractionDigits:1,maximumFractionDigits:1})+" %"}</text>`;if(v>0)s+=`<rect x="${x+j*an}" y="${y(v)}" width="${an-1}" height="${Math.max(H-B-y(v),.8)}" rx="2" fill="var(${se.c})" data-t="${a}\n${se.n}: ${pct(v,100)}"/>`;return}
+   if(!(v>0))return;const y1=y(base+v),h=y(base)-y1;
+   s+=`<rect x="${x}" y="${y1}" width="${an}" height="${Math.max(h-(base?1.5:0),.8)}" rx="2" fill="var(${se.c})" data-t="${a}\n${se.n}: ${opt.pct?pct(v,100):f(v)}"/>`;base+=v});
+  if(!opt.lado&&series.every(se=>se.v[i]==null))s+=`<text x="${x+an/2}" y="${H-B-6}" text-anchor="middle">s/d</text>`;
+  s+=`<text x="${x+an*lado/2}" y="${H-6}" text-anchor="middle">${a}</text>`});
+ const leg=series.length>1?`<div class="leg">${series.map(x=>`<span><i style="background:var(${x.c})"></i>${x.n}</span>`).join("")}</div>`:"";
+ return `<div class="tarjeta"><h2 style="margin-top:0">${titulo}</h2>${leg}<div class="graf">${s}</svg></div></div>`;
+}
+const tabla=(cab,filas)=>`<div class="scroll-x"><table class="pw"><thead><tr>${cab.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${filas.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const caja=(t,cuerpo,nota="")=>`<div class="tarjeta"><h2 style="margin-top:0">${t}</h2>${cuerpo}${nota?`<p class="nota">${nota}</p>`:""}</div>`;
+const kpi=(t,v,s)=>`<div class="kpi"><div class="v">${v}</div><div class="l">${t}</div><div class="d">${s}</div></div>`;
+
+function liviano(d,a,g,marca){
+ const x=d.anual[a],e=x.e,anios=Object.keys(d.anual),ids=GRUPOS[g][1],base=x.mercado_e||x.mercado;
+ let h=`<div class="kpis">`+kpi("Mercado "+tema,f(x.mercado),a+", "+per(x.hasta));
+ h+=e?kpi("No enchufable",f(base-ench(e)),pct(base-ench(e),base)+" · "+per(x.e_hasta))
+   +kpi("Enchufables",f(ench(e)),pct(ench(e),base)+" · BEV "+f(e.BEV)+" · PHEV "+f(e.PHEV))
+   +kpi("Cero emisiones",f(cero(e)),pct(cero(e),base)+" · BEV "+f(e.BEV)+" · FCEV "+f(e.FCEV))
+   :kpi("Por tecnología","s/d","No hay desglose por segmento de este año en unidades");
+ h+=`</div>`;
+ h+=grafico("Mercado total del segmento",anios,[{n:"Unidades",c:"--axis",v:anios.map(i=>d.anual[i].mercado)}],{ancho:true})+parcial;
+ const pids=GRUPOS[g][1],pnom=g==="todas"?"Cero y bajas emisiones":GRUPOS[g][0];
+ h+=grafico("Participación en el mercado: "+pnom,anios,[{n:tema,c:"--s1",v:anios.map(i=>{const r=d.anual[i];return r.e?100*suma(r.e,pids)/r.mercado_e:null})},{n:"Todos los livianos y medianos",c:"--axis",v:anios.map(i=>{const r=d.liv[i];return r?100*suma(r.e,pids)/r.mercado:null})}],{pct:true,ancho:true,lado:true})
+  +`<p>Cero y bajas emisiones contra el mercado total. En 2021 por tipo, ambos lados usan enero a noviembre. De 2017 a 2020 ANAC no reparte cero y bajas por tipo de vehículo: solo se puede calcular el conjunto de livianos y medianos.</p>`;
+ h+=grafico("Unidades por tecnología: "+GRUPOS[g][0],anios,TEC.filter(t=>ids.includes(t[0])).map(t=>({n:t[1],c:t[2],v:anios.map(i=>d.anual[i].e?suma(d.anual[i].e,[t[0]]):null)})),{ancho:true});
+ const cols=TEC.filter(t=>ids.includes(t[0]));
+ const fila=(rot,m,e)=>[rot,f(m),e?f(m-ench(e)):"s/d",...cols.map(t=>{if(!e)return "s/d";const v=suma(e,[t[0]]);return v<0?"ajuste "+f(v):f(v)}),e?pct(suma(e,ids),m):"s/d"];
+ const cab=["Período","Mercado","No enchufable",...cols.map(t=>t[1]),g==="todas"?"% cero y bajas del mercado":"% "+GRUPOS[g][0].toLowerCase()+" del mercado"];
+ h+=caja("Detalle mensual "+a,tabla(cab,d.mensual[a].map(r=>fila((r.desde&&r.desde!==r.m?MES[r.desde-1]+"–"+MES[r.m-1]:MES[r.m-1])+(r.calc?" *":""),r.mercado,r.e))),
+   (a==2022||a==2021?"El desglose mensual por segmento de este año no está completo en los informes. ":"")+"La suma de los meses puede no coincidir con el año, porque ANAC reclasifica o corrige unidades en informes posteriores."+(d.mensual[a].some(r=>r.calc)?" *: mes calculado como diferencia entre acumulados.":"")+(a==2023?" Julio 2023: en agosto ANAC corrigió 17 unidades de eléctricos a híbridos enchufables sin indicar el tipo de vehículo; el total de livianos y medianos del mes es 29 eléctricos y 51 enchufables híbridos, y la tabla por tipo no refleja esa corrección.":"")+(d.mensual[a].some(r=>r.e&&Object.values(r.e).some(v=>v<0))?" «ajuste» o un valor neto: no son ventas negativas, es una corrección de la fuente a la baja."+d.mensual[a].filter(r=>r.e&&r.e.EREV<0).map(r=>" En "+MESL[r.m-1]+", «HEV y REEV» suma "+f(r.e.HEV)+" híbridos y "+f(r.e.EREV)+" de rango extendido.").join(""):""));
+ if(x.e&&x.e_hasta<x.hasta) h+=`<p><b>Aviso ${a}:</b> el reparto por tecnología llega solo a ${per(x.e_hasta)}; el total del mercado de arriba es ${per(x.hasta)}. Los porcentajes comparan el mismo periodo.</p>`;
+ h+=caja("Detalle anual",tabla(cab,anios.map(i=>{const r=d.anual[i];return fila(i+(r.hasta<12?" ("+per(r.hasta)+")":"")+(r.e&&r.e_hasta<r.hasta?" (cifras de la fila: "+per(r.e_hasta)+"; mercado del año completo "+f(r.mercado)+")":""),r.e?r.mercado_e:r.mercado,r.e)})));
+ const m=(d.marcas[a]||[]).filter(r=>r[1]&&(marca===""||r[0]===marca)),corte=l=>l.length>15?", 15 mayores":"",tm=(d.marcas[a]||[]).reduce((s,r)=>s+r[1],0);
+ h+=`<div class="fila2">`+caja("Marcas del segmento, todas las energías, "+a+corte(m),m.length?tabla(["Marca","Unidades","Participación"],m.slice(0,15).map(r=>[PW.esc(r[0]),f(r[1]),pct(r[1],tm)])):"<p>Sin tabla por marca para este año.</p>");
+ const me=Object.entries(d.marcas_e[a]||{}).filter(r=>marca===""||r[0]===marca).map(([n,t])=>[n,suma(t,ids),t]).filter(r=>r[1]).sort((p,q)=>q[1]-p[1]);
+ h+=caja("Marcas de cero y bajas emisiones: "+GRUPOS[g][0]+", "+(me.length?(a==ULT?ME_TXT:a):a)+corte(me),me.length?tabla(["Marca","Unidades"],me.slice(0,15).map(r=>[PW.esc(r[0]),f(r[1])])):"<p>Sin detalle por marca y segmento para este año.</p>",me.length?"No es el año completo: hay marca por tipo de vehículo solo de "+ME_TXT+".":"")+`</div>`;
+ return h;
+}
+function pesado(d,a,marca){
+ const x=d.anual[a],anios=Object.keys(d.anual),el=x.electrico;
+ let h=`<div class="kpis">`+kpi("Mercado de "+tema.toLowerCase(),f(x.mercado),a+", "+per(x.hasta))
+  +kpi("No enchufable",el==null?"s/d":f(x.mercado-el),el==null?"Sin dato de eléctricos":pct(x.mercado-el,x.mercado))
+  +kpi("Eléctricos (enchufables y cero emisiones)",f(el),el==null?"Sin dato de eléctricos":pct(el,x.mercado))+`</div><div class="fila2">`;
+ h+=grafico("Mercado total",anios,[{n:"Unidades",c:"--axis",v:anios.map(i=>d.anual[i].mercado)}]);
+ h+=grafico("Eléctricos sobre el mercado",anios,[{n:"Eléctricos",c:"--s1",v:anios.map(i=>{const r=d.anual[i];return r.electrico==null?null:100*r.electrico/r.mercado})}],{pct:true});
+ h+=`</div>`+parcial;
+ h+=caja("Por categoría, "+a,tabla(["Categoría","Mercado","No enchufable","Eléctricos","% eléctricos"],x.cats.map(c=>{
+   const malo=c.electrico!=null&&c.mercado!=null&&c.electrico>c.mercado;
+   return [c.c,f(c.mercado),c.mercado==null||c.electrico==null||malo?"s/d":f(c.mercado-c.electrico),f(c.electrico),malo?"s/d":pct(c.electrico,c.mercado)]})),
+   x.estimado?"Categorías estimadas a partir de porcentajes publicados por ANAC.":x.cats[0].mercado==null?"No hay categorías para este año; solo el total.":"");
+ h+=caja("Detalle mensual "+a,tabla(["Mes","Mercado","No enchufable","Eléctricos","% eléctricos"],d.mensual[a].map(r=>{const mal=r.electrico>r.mercado;return [MES[r.m-1],f(r.mercado),r.electrico==null||mal?"s/d":f(r.mercado-r.electrico),f(r.electrico),mal?"s/d":pct(r.electrico,r.mercado)]}))+(d.mensual[a].some(r=>r.electrico>r.mercado)?"<p>s/d: ese mes los eléctricos informados superan el mercado del mes, por diferencia de fecha de corte.</p>":""),
+   tema==="Buses"&&a>=2025?"Desde 2025 los valores mensuales del mercado de buses se derivan de los acumulados.":"");
+ h+=caja("Detalle anual",tabla(["Año","Mercado","No enchufable","Eléctricos","% eléctricos"],anios.map(i=>{const r=d.anual[i];return [i+(r.hasta<12?" ("+per(r.hasta)+")":""),f(r.mercado),r.electrico==null?"s/d":f(r.mercado-r.electrico),f(r.electrico),pct(r.electrico,r.mercado)]})));
+ const me=d.marcas_e[a].filter(r=>marca===""||r[0]===marca);
+ h+=caja("Marcas de "+tema.toLowerCase()+" eléctricos, "+a,me.length?tabla(["Marca","Unidades"],me.map(r=>[PW.esc(r[0]),f(r[1])])):"<p>Sin detalle por marca para este año.</p>");
+ return h;
+}
+function marcas(){
+ const d=D[tema],a=$("anio").value,antes=$("marca").value;
+ const set=new Set([...((d.marcas||{})[a]||[]).filter(r=>r[1]>0).map(r=>r[0]),...(Array.isArray((d.marcas_e||{})[a])?d.marcas_e[a].map(r=>r[0]):Object.keys((d.marcas_e||{})[a]||{}))]);
+ $("marca").innerHTML=`<option value="">Todas</option>`+[...set].sort().map(m=>`<option>${PW.esc(m)}</option>`).join("");
+ $("marca").value=set.has(antes)?antes:"";
+}
+function pintar(){
+ const d=D[tema],a=$("anio").value;
+ [...$("tabs").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===tema));
+ $("lbTec").style.display=d.tipo==="liviano"?"":"none";
+ $("cont").innerHTML=d.tipo==="liviano"?liviano(d,a,$("tec").value,$("marca").value):pesado(d,a,$("marca").value);
+}
+TEMAS.forEach(t=>{const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=t;b.onclick=()=>{tema=t;marcas();pintar()};$("tabs").appendChild(b)});
+$("anio").innerHTML=Object.keys(D.Pasajeros.anual).reverse().map(a=>`<option>${a}</option>`).join("");
+$("tec").innerHTML=Object.entries(GRUPOS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("");
+$("anio").onchange=()=>{marcas();pintar()};$("tec").onchange=pintar;$("marca").onchange=pintar;
+document.addEventListener("mousemove",ev=>{const t=ev.target.dataset&&ev.target.dataset.t,p=$("vt-tip");
+ if(!t){p.style.display="none";return}p.textContent=t;p.style.display="block";p.style.left=Math.min(ev.clientX+12,innerWidth-170)+"px";p.style.top=ev.clientY+12+"px"});
+marcas();pintar();
+if($("hasta"))$("hasta").textContent=MESL[HASTA-1]+" de "+ULT;
+if($("marcasE"))$("marcasE").textContent=ME_TXT;
+})();
+</script>
+</body>
+</html>
