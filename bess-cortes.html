@@ -68,6 +68,12 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     </div>
   </div>
 
+  <details class="tarjeta" id="bess-medidas">
+    <summary><strong id="tit-bess-med"></strong></summary>
+    <p class="nota" id="nota-bess-med"></p>
+    <div id="t-bess-med"></div>
+  </details>
+
   <div class="tarjeta">
     <h2 style="margin-top:0">Inversión en cartera eléctrica SEA por región</h2>
     <div id="g-sea"></div>
@@ -97,6 +103,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <script>document.write('<script src="data/c_besscortes.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/baterias.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/mapa_bess.js?v='+_pwv+'"><\/script>')</script>
+<script>document.write('<script src="data/c_bess_medidas.js?v='+_pwv+'"><\/script>')</script>
 <script src="assets/comun.js?v=261230b"></script>
 <script>
 PW.montarNav("bess-cortes.html"); const D = PW_DATA.c_besscortes; document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + ". " + D.nota; // Mapa BESS con filtros
@@ -198,6 +205,16 @@ PW.montarNav("bess-cortes.html"); const D = PW_DATA.c_besscortes; document.getEl
   { k: "cliente_horas", titulo: "Cliente-horas", num: true, fmt: v => PW.fmt(v / 1e6, 1) + "M" },
   { k: "mwh_comuna", titulo: "MWh en la comuna", num: true, fmt: v => v === 0 ? `<span class="estado-mal">0</span>` : PW.fmt(v) },
   { k: "mwh_region", titulo: "MWh en la región", num: true, fmt: v => v === 0 ? `<span class="estado-mal">0</span>` : PW.fmt(v) },
-], D.top_comunas, { orden: "cliente_horas" }); </script>
+], D.top_comunas, { orden: "cliente_horas" });
+(function () {
+  const M = PW_DATA.c_bess_medidas; if (!M || !M.filas || !M.filas.length) { document.getElementById("bess-medidas").hidden = true; return; }
+  document.getElementById("tit-bess-med").textContent = M.titulo; document.getElementById("nota-bess-med").textContent = M.nota;
+  PW.tabla("t-bess-med", [
+    { k: "bateria", titulo: "Batería" },
+    { k: "mw", titulo: "MW medidos", num: true, fmt: v => PW.fmt(v, 1) },
+    { k: "mwh_registro", titulo: "MWh registrados", num: true, fmt: v => v == null ? "sin dato" : PW.fmt(v) },
+    { k: "mwh_descargada", titulo: "MWh descargados entre cargas", num: true, fmt: v => PW.fmt(v) },
+    { k: "ciclos", titulo: "Ciclos medidos", num: true, fmt: v => PW.fmt(v) },
+  ], M.filas, { orden: "mwh_descargada", max: 40 }); })(); </script>
 </body>
 </html>

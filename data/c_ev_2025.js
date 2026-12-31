@@ -77,7 +77,7 @@ window.EV2025Data = {
       "region_cut": "10",
       "region": "Los Lagos",
       "stock_2024": 460,
-      "tarifa_potencia_clp_kw": 10229.7,
+      "tarifa_potencia_clp_kw": 10237.1,
       "tarifa_energia_clp_kwh": 137.6
     },
     {
@@ -105,7 +105,7 @@ window.EV2025Data = {
       "region_cut": "14",
       "region": "Los Rios",
       "stock_2024": 291,
-      "tarifa_potencia_clp_kw": 12744.5,
+      "tarifa_potencia_clp_kw": 12808.9,
       "tarifa_energia_clp_kwh": 137.4
     },
     {

@@ -521,7 +521,7 @@ if (F) {
     [fmt(F.pob_2026), "población proyectada 2026", ""],
     [fmt(F.peak_pob), "máximo poblacional", "año " + F.peak_anio],
     [fmt(F.pob_2070), "población hacia 2070", "inicia descenso en 2036"],
-    [F.tgf_2026 + " h/mujer", "fecundidad 2026 (TGF)", "1,06 en 2024"],
+    [PW.fmt(F.tgf_2026, 2) + " h/mujer", "fecundidad 2026 (TGF)", PW.fmt(F.tgf_2024, 2) + " en 2024"],
     [F.omision + " %", "omisión censal 2024", ""],
   ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); } else {
   document.getElementById("pr-aviso").innerHTML =
