@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Mapa del registro oficial de infraestructura de recarga declarada a la SEC (EcoCarga), estación por estación, con todas las categorías de uso.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231c">
+<link rel="stylesheet" href="assets/estilo.css?v=261231d">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
@@ -182,7 +182,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </main>
 <script>document.write('<script src="data/carga_mapa.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/privados_rm_sec.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231c"></script>
+<script src="assets/comun.js?v=261231d"></script>
 <script>
 PW.montarNav("carga-registro-mapa.html"); const D = window.PW_DATA.carga_mapa || {}; const PTS = (D.puntos || []).map(p => ({ ...p, lat: +p.lat, lon: +p.lon }))
   .filter(p => !Number.isNaN(p.lat) && !Number.isNaN(p.lon)); document.getElementById("mapa-cargadores").textContent = PW.fmt((D.kpis || {}).cargadores || 0); document.getElementById("nota").textContent =
@@ -226,6 +226,7 @@ const selAc = document.getElementById("f-ac"); const selCat = document.getElemen
     (!cat || (cat === "Otros" ? !COLC[p.cat] || p.cat === "Otros" : p.cat === cat)) &&
     (!rc || p.rcut === rc)); }
 
+const TXT_MT = { folio: "mismo registro SEC", folio_recuperado: "registro SEC recuperado", espacial: "por cercanía" };
 // Privados (DECISIONES 621): cada cargador privado sale ya anonimizado (nombre generico, sin direccion, celda
 // de 0,01 grados). Para que no queden apilados, se junta por celda y comuna en UN punto: N instalaciones, suma de
 // cargadores y conectores. El punto lleva sinRuta (comun.js no le pega Waze/Maps, que llevaria al centro de la celda).
@@ -254,7 +255,7 @@ function popupPrivado(g) {
   return L.join("<br>");
 }
 function popup(p) {
-  const L = []; L.push(`<b>${PW.esc(p.n || "Estación")}</b>`); if (p.dir) L.push(PW.esc(p.dir)); const cab = [PW.esc(nombreCat(p.cat)), p.ac ? `<b>${PW.esc(p.ac === "No publica" ? "No pública" : p.ac)}</b>` : ""].filter(Boolean).join(" · "); if (cab) L.push(cab); if (p.op) L.push(`Operador: ${PW.esc(p.op)}`); const ub = [p.com, p.reg].filter(Boolean).map(x => PW.esc(x)).join(", "); if (ub) L.push(ub); if (p.ncar || p.nc) L.push(`${PW.fmt(p.ncar || 0)} cargadores · ${PW.fmt(p.nc || 0)} conectores`); if (p.pub) L.push(`<span class="pill" style="margin-top:4px">También en red pública en vivo${p.mt ? " (" + PW.esc(p.mt) + ")" : ""}</span>`); if (p.cat === "Privado") L.push('<span class="nota">En los cargadores privados se muestra la ubicación aproximada, sin nombre ni dirección.</span>'); return L.join("<br>"); }
+  const L = []; L.push(`<b>${PW.esc(p.n || "Estación")}</b>`); if (p.dir) L.push(PW.esc(p.dir)); const cab = [PW.esc(nombreCat(p.cat)), p.ac ? `<b>${PW.esc(p.ac === "No publica" ? "No pública" : p.ac)}</b>` : ""].filter(Boolean).join(" · "); if (cab) L.push(cab); if (p.op) L.push(`Operador: ${PW.esc(p.op)}`); const ub = [p.com, p.reg].filter(Boolean).map(x => PW.esc(x)).join(", "); if (ub) L.push(ub); if (p.ncar || p.nc) L.push(`${PW.fmt(p.ncar || 0)} cargadores · ${PW.fmt(p.nc || 0)} conectores`); if (p.pub) L.push(`<span class="pill" style="margin-top:4px">También en red pública en vivo${TXT_MT[p.mt] ? " (" + TXT_MT[p.mt] + ")" : ""}</span>`); if (p.cat === "Privado") L.push('<span class="nota">En los cargadores privados se muestra la ubicación aproximada, sin nombre ni dirección.</span>'); return L.join("<br>"); }
 
 const CHILE = L.latLngBounds([[-56.0, -76.2], [-17.4, -66.2]]); let mapa = null; function render() {
   const pts = filtrar(); const rc = selReg.value, met = selMet.value; const ambito = rc ? (REG[rc] || rc) : "todo el país"; document.getElementById("ambito").textContent = PW.fmt(pts.length) + " estaciones · " + ambito; document.getElementById("kpis").innerHTML = [

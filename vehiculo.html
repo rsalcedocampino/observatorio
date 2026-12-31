@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Busca un modelo electrificado en Chile: su ficha 360 (importación, ventas, batería, autonomía y conectores) y el padrón con certificación CIT, ficha de rescate y seguro EV.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231c">
+<link rel="stylesheet" href="assets/estilo.css?v=261231d">
 <style>
   #t-modelos tbody tr { cursor: pointer; }
   /* el foco tiene que verse: una fila enfocable sin indicador deja el teclado a ciegas */
@@ -96,7 +96,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </section>
 </main>
 <script>document.write('<script src="data/vehiculo.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231c"></script>
+<script src="assets/comun.js?v=261231d"></script>
 <script>
 PW.montarNav("vehiculo.html"); const D = PW_DATA.vehiculo; document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + ". " + D.nota; const selT = document.getElementById("f-tipo"); [...new Set(D.modelos.map(m => m.tipo).filter(Boolean))].sort().forEach(t => {
   const o = document.createElement("option"); o.value = t; o.textContent = t; selT.appendChild(o); }); function norm(s) {
@@ -114,7 +114,7 @@ function mostrarDetalle(m) {
       <div class="kpi"><div class="v">${m.dc_kw != null ? PW.fmt(m.dc_kw) + " kW" : "—"}</div><div class="l">carga DC max.</div><div class="d">${m.conector_dc || ""}</div></div>
       <div class="kpi"><div class="v">${m.ac_kw != null ? PW.fmt(m.ac_kw, 1) + " kW" : "—"}</div><div class="l">carga AC</div><div class="d">${m.conector_ac || ""}</div></div>
       <div class="kpi"><div class="v">${m.precio_min != null ? PW.clp(m.precio_min) : "—"}</div><div class="l">${m.precio_bono ? m.precio_nota : "precio lista desde"}${!m.precio_bono && m.precio_nota ? " · " + m.precio_nota : ""}${m.precio_sf ? " · referencial, sin fuente verificada" : ""}${m.precio_iva ? " · IVA calculado sobre el precio neto publicado" : ""}${m.precio_mes ? " · lista de la marca, " + m.precio_mes : ""}${m.precio_fecha ? " · leído el " + m.precio_fecha.split("-").reverse().join("-") : ""}</div></div>
-      <div class="kpi"><div class="v">${m.imp_unidades != null ? PW.fmt(m.imp_unidades) : "—"}</div><div class="l">unidades importadas</div><div class="d">${m.imp_unidades != null ? "microdato DIN de Aduanas" : "sin registro por modelo"}</div></div>
+      <div class="kpi"><div class="v">${m.imp_unidades != null ? PW.fmt(m.imp_unidades) : "—"}</div><div class="l">unidades importadas</div><div class="d">${m.imp_unidades != null ? "de todas las versiones del modelo, según Aduana" : "sin registro por modelo"}</div></div>
       <div class="kpi"><div class="v">${m.ficha_docs != null ? m.ficha_docs : "0"}</div><div class="l">documentos de rescate</div><div class="d">${m.ficha_docs ? '<a href="rescate.html">ver en Rescate</a>' : "sin ficha"}</div></div>
     </div>
     ${marcaHTML}
