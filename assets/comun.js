@@ -1834,7 +1834,7 @@
           // (Waze + Maps), salvo que el popup ya lo traiga. Antes se pegaba a mano por
           // pagina y quedaban mapas sin el (p.ej. operadores). Aqui es automatico.
           let ph = p.popup;
-          if (!/waze\.com|maps\/dir/.test(ph)) ph += waze(p.lat, p.lon);
+          if (!p.sinRuta && !/waze\.com|maps\/dir/.test(ph)) ph += waze(p.lat, p.lon);
           mk.bindPopup(ph, { maxWidth: 300 });
         }
         const tip = p.tip || (p.popup ? (p.popup.match(/<b>(.*?)<\/b>/) || [])[1] : null);

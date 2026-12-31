@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Mapa del registro oficial de infraestructura de recarga declarada a la SEC (EcoCarga), estación por estación, con todas las categorías de uso.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231b">
+<link rel="stylesheet" href="assets/estilo.css?v=261231c">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
@@ -55,7 +55,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <a href="#capacidad">Capacidad de carga instalada</a>.</p>
   <p class="nota" id="nota"></p>
   <p class="nota" id="priv-aviso" hidden></p>
-  <p class="nota">Cada estación se dibuja con la categoría que tienen más de sus cargadores. El mapa suma <span id="mapa-cargadores"></span> cargadores. Frente a la tabla de <a href="#capacidad">Capacidad instalada</a>, que cuenta por instalación, la diferencia por categoría es: <span id="mapa-dif-cat"></span>.</p>
+  <p class="nota">Cada estación se dibuja con la categoría que tienen más de sus cargadores. El mapa suma <span id="mapa-cargadores"></span> cargadores. Frente a la tabla de <a href="#capacidad">Capacidad instalada</a>, que cuenta por instalación, la diferencia por categoría es: <span id="mapa-dif-cat"></span>. Los cargadores privados se muestran agrupados por zona, con ubicación aproximada, sin nombre ni dirección.</p>
 
   <div class="kpis" id="kpis"></div>
 
@@ -182,7 +182,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </main>
 <script>document.write('<script src="data/carga_mapa.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/privados_rm_sec.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231b"></script>
+<script src="assets/comun.js?v=261231c"></script>
 <script>
 PW.montarNav("carga-registro-mapa.html"); const D = window.PW_DATA.carga_mapa || {}; const PTS = (D.puntos || []).map(p => ({ ...p, lat: +p.lat, lon: +p.lon }))
   .filter(p => !Number.isNaN(p.lat) && !Number.isNaN(p.lon)); document.getElementById("mapa-cargadores").textContent = PW.fmt((D.kpis || {}).cargadores || 0); document.getElementById("nota").textContent =
@@ -226,8 +226,35 @@ const selAc = document.getElementById("f-ac"); const selCat = document.getElemen
     (!cat || (cat === "Otros" ? !COLC[p.cat] || p.cat === "Otros" : p.cat === cat)) &&
     (!rc || p.rcut === rc)); }
 
+// Privados (DECISIONES 621): cada cargador privado sale ya anonimizado (nombre generico, sin direccion, celda
+// de 0,01 grados). Para que no queden apilados, se junta por celda y comuna en UN punto: N instalaciones, suma de
+// cargadores y conectores. El punto lleva sinRuta (comun.js no le pega Waze/Maps, que llevaria al centro de la celda).
+function puntosMapa(lista) {
+  const out = [], grupos = new Map();
+  lista.forEach(p => {
+    if (p.cat !== "Privado") {
+      out.push({ lat: p.lat, lon: p.lon, r: 5, color: colorCat(p.cat),
+        tip: (p.n || "Estación") + " — " + nombreCat(p.cat), popup: popup(p) });
+      return;
+    }
+    const k = p.lat + "|" + p.lon + "|" + (p.com || "");
+    if (!grupos.has(k)) grupos.set(k, { lat: p.lat, lon: p.lon, com: p.com, reg: p.reg, n: 0, ncar: 0, nc: 0 });
+    const g = grupos.get(k); g.n += 1; g.ncar += (+p.ncar || 0); g.nc += (+p.nc || 0);
+  });
+  grupos.forEach(g => out.push({ lat: g.lat, lon: g.lon, r: 5, color: colorCat("Privado"), sinRuta: true,
+    tip: "Cargadores privados — " + PW.fmt(g.n) + (g.n === 1 ? " instalación" : " instalaciones"), popup: popupPrivado(g) }));
+  return out;
+}
+function popupPrivado(g) {
+  const L = ["<b>Cargadores privados</b>",
+    PW.fmt(g.n) + (g.n === 1 ? " instalación en esta zona" : " instalaciones en esta zona"),
+    PW.fmt(g.ncar) + " cargadores · " + PW.fmt(g.nc) + " conectores"];
+  const ub = [g.com, g.reg].filter(Boolean).map(x => PW.esc(x)).join(", "); if (ub) L.push(ub);
+  L.push('<span class="nota">En los cargadores privados se muestra la ubicación aproximada, sin nombre ni dirección.</span>');
+  return L.join("<br>");
+}
 function popup(p) {
-  const L = []; L.push(`<b>${PW.esc(p.n || "Estación")}</b>`); if (p.dir) L.push(PW.esc(p.dir)); L.push(`${PW.esc(nombreCat(p.cat))} · <b>${PW.esc(p.ac || "—")}</b>`); if (p.op) L.push(`Operador: ${PW.esc(p.op)}`); L.push(`${PW.esc(p.com || "—")}${p.reg ? ", " + PW.esc(p.reg) : ""}`); L.push(`${PW.fmt(p.ncar || 0)} cargadores · ${PW.fmt(p.nc || 0)} conectores`); if (p.pub) L.push(`<span class="pill" style="margin-top:4px">También en red pública en vivo${p.mt ? " (" + PW.esc(p.mt) + ")" : ""}</span>`); return L.join("<br>"); }
+  const L = []; L.push(`<b>${PW.esc(p.n || "Estación")}</b>`); if (p.dir) L.push(PW.esc(p.dir)); const cab = [PW.esc(nombreCat(p.cat)), p.ac ? `<b>${PW.esc(p.ac === "No publica" ? "No pública" : p.ac)}</b>` : ""].filter(Boolean).join(" · "); if (cab) L.push(cab); if (p.op) L.push(`Operador: ${PW.esc(p.op)}`); const ub = [p.com, p.reg].filter(Boolean).map(x => PW.esc(x)).join(", "); if (ub) L.push(ub); if (p.ncar || p.nc) L.push(`${PW.fmt(p.ncar || 0)} cargadores · ${PW.fmt(p.nc || 0)} conectores`); if (p.pub) L.push(`<span class="pill" style="margin-top:4px">También en red pública en vivo${p.mt ? " (" + PW.esc(p.mt) + ")" : ""}</span>`); if (p.cat === "Privado") L.push('<span class="nota">En los cargadores privados se muestra la ubicación aproximada, sin nombre ni dirección.</span>'); return L.join("<br>"); }
 
 const CHILE = L.latLngBounds([[-56.0, -76.2], [-17.4, -66.2]]); let mapa = null; function render() {
   const pts = filtrar(); const rc = selReg.value, met = selMet.value; const ambito = rc ? (REG[rc] || rc) : "todo el país"; document.getElementById("ambito").textContent = PW.fmt(pts.length) + " estaciones · " + ambito; document.getElementById("kpis").innerHTML = [
@@ -242,11 +269,7 @@ const CHILE = L.latLngBounds([[-56.0, -76.2], [-17.4, -66.2]]); let mapa = null;
       PW.fmt(pts.filter(p => p.cat === "Cargador de transporte publico").reduce((s, p) => s + (p.ncar || 0), 0)) + " cargadores de buses"],
   ].map(kpiHTML).join(""); const capas = [{
     nombre: "Estaciones", visible: true, color: PW.color("--s2"),
-    puntos: pts.map(p => ({
-      lat: p.lat, lon: p.lon, r: 5, color: colorCat(p.cat),
-      tip: (p.n || "Estación") + " — " + nombreCat(p.cat),
-      popup: popup(p),
-    })),
+    puntos: puntosMapa(pts),
   }]; const valores = {}; Object.entries(D.comunas || {}).forEach(([cut, v]) => { valores[cut] = v[met]; }); const etq = { con: "conectores", con_pub: "conectores públicos", est: "estaciones" }[met]; const prev = mapa ? { c: mapa.getCenter(), z: mapa.getZoom() } : null; if (mapa) { mapa.remove(); mapa = null; }
   mapa = PW.mapa("mapa-registro", {
     capas, sinSelector: true, alto: 560,
