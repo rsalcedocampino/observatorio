@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Dónde un eléctrico promedio se queda sin punto de carga en ruta: distancia entre estaciones con carga DC frente a la autonomía real del catálogo.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261230b">
+<link rel="stylesheet" href="assets/estilo.css?v=261231a">
 <style>
 @media (max-width: 768px) {
   .fila2 { grid-template-columns: 1fr !important; }
@@ -88,7 +88,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <div class="fila2">
     <div class="tarjeta">
       <h2 style="margin-top:0">Mapa de la red DC</h2>
-      <p class="nota">Rojo: el punto DC más cercano queda más lejos que el rango útil p25.</p>
+      <p class="nota">Rosado: el punto DC más cercano queda más lejos que el rango útil p25.</p>
       <div id="mapa-dc"></div>
       <div id="ley-dc"></div>
     </div>
@@ -104,7 +104,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </div>
 </main>
 <script>document.write('<script src="data/c_autonomia.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261230b"></script>
+<script src="assets/comun.js?v=261231a"></script>
 <script>
 function initAut() {
   if (typeof PW === "undefined") {
@@ -133,11 +133,10 @@ function centroRegion(reg) {
   return [ps.reduce((s, p) => s + p.lat, 0) / ps.length, ps.reduce((s, p) => s + p.lon, 0) / ps.length]; }
 
 function colorPorBrecha(km, maxKm = 400) {
-  if (km === 0) return "#22c55e"; // verde
-  if (km < 100) return "#84cc16"; // lima
-  if (km < 200) return "#eab308"; // amarillo
-  if (km < 300) return "#f97316"; // naranja
-  return "#ef4444"; // rojo
+  if (km < 100) return PW.color("--good");
+  if (km < 200) return PW.color("--warning");
+  if (km < 300) return PW.color("--serious");
+  return PW.color("--critical");
 }
 
 function filtrarPorRegion() {
@@ -167,7 +166,7 @@ function filtrarPorRegion() {
     nombre: regSel ? `Estaciones DC - ${regSel}` : "Estaciones DC",
     puntos: puntosFiltr.map(p => ({
       lat: p.lat, lon: p.lon, r: 5,
-      color: (p.nn_km || 0) > umbral ? PW.color("--critical") : PW.color("--s3"),
+      color: (p.nn_km || 0) > umbral ? PW.color("--s5") : PW.color("--s3"),
       popup: `<b>${p.n || "Estacion DC"}</b><br>${p.com}, ${p.reg}` +
         `<br>${PW.fmt(p.kw)} kW` +
         `<br>DC más cercano: ${p.nn_km != null ? PW.fmt(p.nn_km, 1) + " km" : "—"}` +
@@ -182,12 +181,12 @@ function filtrarPorRegion() {
   if (document.querySelector("#mapa-dc .leaflet-control-layers"))
     document.querySelector("#mapa-dc .leaflet-control-layers").remove(); PW.leyendaMapa("ley-dc", [
     ["Vecino DC dentro del rango útil", PW.color("--s3")],
-    ["Aislada (vecino más allá del rango)", PW.color("--critical")],
+    ["Aislada (vecino más allá del rango)", PW.color("--s5")],
     ...((!regSel) ? [
-      ["Brecha < 100 km", "#84cc16"],
-      ["Brecha 100-200 km", "#eab308"],
-      ["Brecha 200-300 km", "#f97316"],
-      ["Brecha > 300 km", "#ef4444"],
+      ["Brecha < 100 km", PW.color("--good")],
+      ["Brecha 100-200 km", PW.color("--warning")],
+      ["Brecha 200-300 km", PW.color("--serious")],
+      ["Brecha > 300 km", PW.color("--critical")],
     ] : []),
   ]); // Tablas filtradas
   PW.tabla("t-brechas", [
@@ -245,7 +244,7 @@ document.getElementById("t-brechas").addEventListener("click", e => {
         nombre: "Estación seleccionada",
         puntos: [{
           lat: p.lat, lon: p.lon, r: 10,
-          color: (p.nn_km || 0) > umbral ? PW.color("--critical") : PW.color("--s3"),
+          color: (p.nn_km || 0) > umbral ? PW.color("--s5") : PW.color("--s3"),
           popup: `<b>${p.n}</b><br>${p.com}, ${p.reg}` +
             `<br>${PW.fmt(p.kw)} kW` +
             `<br>DC más cercano: ${p.nn_km != null ? PW.fmt(p.nn_km, 1) + " km" : "—"}` +

@@ -1471,18 +1471,31 @@ function bloquesEnlaces(r, quiere = { rescate: true, etiqueta: true }) {
 }
 
 // ---- TCO ------------------------------------------------------------------------------------------------------------------------------
-// Misma formula que tco.html (funciones costoEnergiaAnio, permisoTotal y tco): costo de USO acumulado (energia + mantencion + seguro + permiso + impuesto verde),
-// SIN precio de compra ni depreciacion. agente_web/pruebas/tco.test.mjs ejecuta las funciones de la pagina y comprueba que den lo mismo que esta.
+// Misma formula que tco.html (funciones costoEnergiaAnio, permisoTotal y tco): costo de USO acumulado (energia + mantencion + permiso + impuesto verde),
+// SIN precio de compra, seguro (DECISIONES 320) ni depreciacion. agente_web/pruebas/tco.test.mjs ejecuta las funciones de la pagina y comprueba que den lo mismo que esta.
+// Permiso de electricos e hibridos enchufables (Ley 21.505): cada anio se paga la fraccion que fija el calendario del SII, como en tco.html (DECISIONES 372 y 315).
+const PERMISO_ANIO_0 = 2026;
+const fraccionPermiso = (y) => (y <= 2026 ? 0.25 : y <= 2028 ? 0.5 : y <= 2030 ? 0.75 : 1);
+function permisoTotal(v, P) {
+  if (v.b21 && v.p1 > 0) {
+    let t = 0;
+    for (let i = 0; i < P.ny; i++) t += v.p1 * fraccionPermiso(PERMISO_ANIO_0 + i);
+    return t;
+  }
+  if (v.p5 > 0) return (v.p5 / 5) * P.ny;
+  return (v.p1 || 0) * (v.b21 ? P.pev : P.pice) * P.ny;
+}
+
 function calcularTCO(v, E, P) {
   const kmAnio = P.kmm * 12;
   const kwhAnio = v.ke > 0 ? (kmAnio / v.ke) * (1 + P.pc / 100) : 0;
   const litrosAnio = v.kl > 0 ? kmAnio / v.kl : 0;
   const elec = kwhAnio * E.e_rm;
   const comb = litrosAnio * (v.ds ? E.die : E[P.oct] || E.b93);
-  const energiaAnio = v.tp === "BEV" ? elec : v.tp === "PHEV" ? P.uf * elec + (1 - P.uf) * comb : comb;
-  const permiso = v.p5 > 0 ? (v.p5 / 5) * P.ny : (v.p1 || 0) * (v.b21 ? P.pev : P.pice) * P.ny;
-  const c = { energia: energiaAnio * P.ny, mant: (v.ma || 0) * P.ny, seguro: (v.sg || 0) * P.ny, permiso, ivpv: (v.iv || 0) * P.utm };
-  const total = c.energia + c.mant + c.seguro + c.permiso + c.ivpv;
+  const energiaAnio = v.tp === "BEV" ? elec : v.tp === "PHEV" ? (v.pm ? elec + comb : P.uf * elec + (1 - P.uf) * comb) : comb;   // pm=1: consumos ya ponderados, se suman completos
+  const permiso = permisoTotal(v, P);
+  const c = { energia: energiaAnio * P.ny, mant: (v.ma || 0) * P.ny, permiso, ivpv: (v.iv || 0) * P.utm };
+  const total = c.energia + c.mant + c.permiso + c.ivpv;
   return { total, mensual: total / (P.ny * 12), porKm: total / (kmAnio * P.ny), c, energiaAnio };
 }
 
@@ -1536,7 +1549,7 @@ function notaEnchufables(P) {
 // El TCO redondeado como se muestra: los numeros del resultado son los que salen en pantalla (asi se puede comprobar que ninguno sobra).
 function tcoRedondeado(t) {
   const r = (x) => Math.round(x);
-  return { total: r(t.total), mensual: r(t.mensual), porKm: r(t.porKm), energia: r(t.c.energia), mant: r(t.c.mant), seguro: r(t.c.seguro), permiso: r(t.c.permiso), ivpv: r(t.c.ivpv) };
+  return { total: r(t.total), mensual: r(t.mensual), porKm: r(t.porKm), energia: r(t.c.energia), mant: r(t.c.mant), permiso: r(t.c.permiso), ivpv: r(t.c.ivpv) };
 }
 
 const nombreVersion = (v) => `${v.marca} ${v.modelo}`.replace(new RegExp(`^(${escapar(v.marca)}) \\1 `, "i"), "$1 ");
@@ -1544,7 +1557,7 @@ const nombreVersion = (v) => `${v.marca} ${v.modelo}`.replace(new RegExp(`^(${es
 function supuestosTexto(P, E) {
   const comb = { b93: "bencina 93", b95: "bencina 95", b97: "bencina 97", die: "diésel" }[P.oct] || "bencina 93";
   const origen = P.desdePagina ? "Parten de los valores de la calculadora «Comparar EV vs combustión» del sitio, donde puedes cambiarlos." : "Son los supuestos del sitio.";
-  return `Supuestos: ${fmtNumero(P.kmAnio)} km al año, ${P.ny} años, ${comb} a ${clp(E[P.oct] || E.b93)} por litro y electricidad a ${clp(E.e_rm)} por kWh. ${origen} Es el costo de uso: no incluye el precio de compra ni la depreciación.`;
+  return `Supuestos: ${fmtNumero(P.kmAnio)} km al año, ${P.ny} años, ${comb} a ${clp(E[P.oct] || E.b93)} por litro y electricidad a ${clp(E.e_rm)} por kWh. ${origen} Es el costo de uso: no incluye el precio de compra, el seguro ni la depreciación.`;
 }
 
 // Tarjeta de un TCO. `res` es tcoRedondeado(...).
@@ -1555,7 +1568,6 @@ function bloqueTCO(v, res, P) {
     ["Por kilómetro", clp(res.porKm)],
     ["Energía", clp(res.energia)],
     ["Mantención", clp(res.mant)],
-    ["Seguro", clp(res.seguro)],
     ["Permiso de circulación", clp(res.permiso)],
   ];
   if (res.ivpv > 0) filas.push(["Impuesto verde", clp(res.ivpv)]);
@@ -1577,7 +1589,6 @@ function bloqueComparacion(a, ra, b, rb, P) {
     ["Por kilómetro", clp(ra.porKm), clp(rb.porKm)],
     ["Energía", clp(ra.energia), clp(rb.energia)],
     ["Mantención", clp(ra.mant), clp(rb.mant)],
-    ["Seguro", clp(ra.seguro), clp(rb.seguro)],
     ["Permiso de circulación", clp(ra.permiso), clp(rb.permiso)],
   ];
   if (rend[0] || rend[1]) filas.push(["Rendimiento que supone el cálculo", rend[0] ? rend[0][1] : "sin dato", rend[1] ? rend[1][1] : "sin dato"]);
@@ -2108,7 +2119,7 @@ function bloqueNorma(r, { completo = false } = {}) {
     filas: [
       filaDato("Qué regula", r.materia),
       filaDato("Importancia para la electromovilidad (según el sitio)", importancia(r)),
-      completo ? filaDato("Disposiciones clave", r.disposiciones) : null,
+      completo ? filaDato("Disposiciones clave", r.disposiciones) : /^Derogad/.test(r.disposiciones || "") ? filaDato("Vigencia", r.disposiciones.split(". ")[0] + ".") : null,   // una norma derogada lo dice aunque no se pidan las disposiciones
     ].filter(Boolean),
   };
 }
@@ -2299,7 +2310,6 @@ async function seguroDeModelo(env, interp, estado) {
   for (const r of filas) {
     const t = versionesDeTco(reconocer(tco, norm(titulo(r))).filas, null, 1)[0];
     const filasCard = [CAMPOS_FICHA.seguro(r)];
-    if (t && t.sg) filasCard.push(["Seguro anual que supone el TCO del sitio", clp(t.sg)]);
     bloques.push({ tipo: "cifras", verificar: true, titulo: `Seguro de ${titulo(r)}`, subtitulo: nombreTec(r.tec), filas: filasCard.filter(Boolean), _tco: t ? t.sg : null });
   }
   const resultado = { filas, tco: bloques.map((b) => b._tco) };
@@ -2503,7 +2513,7 @@ async function tco(env, interp, estado) {
     b.verificar = true;
     bloques.push(b);
   }
-  if (versiones.some((v) => v.pcf === "baja")) avisos.push(nota("El precio de algunas versiones es una estimación desde la tasación fiscal, no un precio de mercado citado: el seguro y el permiso pueden variar."));
+  if (versiones.some((v) => v.pcf === "baja")) avisos.push(nota("El precio de algunas versiones es una estimación desde la tasación fiscal, no un precio de mercado citado: el permiso puede variar."));
   if (versiones.slice(0, 3).some((v) => v.tp === "PHEV")) avisos.push(nota(notaEnchufables(P)));
   const pie = nota(supuestosTexto(P, E));
   const resultado = { vehiculos: versiones.slice(0, 3), calculos: resultados.map((r) => r.res), parametros: P, energia: E };
@@ -2783,7 +2793,7 @@ async function tcoGeneral(env, interp, estado) {
   // sin ejemplos con marcas: se pide la marca o el modelo (o dos, para comparar) y lo que la persona escriba despues completa la pregunta (previo.pedirVehiculo)
   return responder({
     entendi: "Entendí tu pregunta como: costo de tener un vehículo (TCO)",
-    bloques: [texto("Calculo el costo de uso de un vehículo (energía, mantención, seguro, permiso de circulación e impuesto verde) con los mismos valores de partida y la misma cuenta que la calculadora del sitio. ¿De qué vehículo? Escribe la marca o el modelo; para comparar dos, escríbelos separados por «vs»."), bloquePaginasTco(env, ["comparador", "miVehiculo"], "Para revisar el cálculo o hacer más pruebas, abre estas páginas del sitio")],
+    bloques: [texto("Calculo el costo de uso de un vehículo (energía, mantención, permiso de circulación e impuesto verde; sin seguro) con los mismos valores de partida y la misma cuenta que la calculadora del sitio. ¿De qué vehículo? Escribe la marca o el modelo; para comparar dos, escríbelos separados por «vs»."), bloquePaginasTco(env, ["comparador", "miVehiculo"], "Para revisar el cálculo o hacer más pruebas, abre estas páginas del sitio")],
     resultado: {}, previo: { pedirVehiculo: "tco" }, depuracion: { intencion: "tco_general" },
   }, estado);
 }
@@ -3077,6 +3087,8 @@ async function interpretarNorma(env, texto, q, { previo = null, debil = false, e
     }
     if (hallazgos.length === 1) {
       if (RX.vaciosDe.test(q) && !RX.metas.test(q)) return { ...base, intencion: "norma_vacios", ref: { i: hallazgos[0]._i, k: hallazgos[0]._k } };
+      // «disposiciones de la ley 21.505»: se piden directamente las disposiciones clave (si el catalogo las trae)
+      if (hallazgos[0].disposiciones && /\b(disposiciones|articulos)\b/.test(q)) return { ...base, intencion: "norma_detalle", ref: { i: hallazgos[0]._i, k: hallazgos[0]._k } };
       return { ...base, intencion: "norma", filas: hallazgos };
     }
     if (hallazgos.length > 1) return { ...base, intencion: "norma_ambigua", filas: hallazgos, entidad: entidades[0].texto };

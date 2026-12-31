@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Qué cubre y qué no el mercado asegurador chileno para un vehículo eléctrico, verificado contra los condicionados oficiales depositados en la CMF.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261230b">
+<link rel="stylesheet" href="assets/estilo.css?v=261231a">
 <style>
 .celda-cob { text-align: center; font-weight: 600; border-radius: 6px; padding: 3px 6px; display: inline-block; min-width: 54px; font-size: 12px; }
 .cob-si { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good-texto); }
@@ -55,7 +55,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <h2 style="margin-top:0">Matriz de coberturas EV por producto</h2>
     <p class="nota">Las 8 coberturas específicas de un vehículo eléctrico contra cada producto
     del mercado. S/I = el condicionado no lo menciona (que no es lo mismo que "no": la
-    ausencia es en si el hallazgo). Pasa el mouse por el encabezado para ver la definición.</p>
+    ausencia es en sí el hallazgo). Pasa el mouse por el encabezado para ver la definición.</p>
     <div class="filtros">
       <label>Aseguradora <select id="f-aseg"><option value="">Todas</option></select></label>
       <label>Tipo de cobertura <select id="f-tipo">
@@ -91,7 +91,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <div class="hallazgo">Los <span id="n-depos">—</span> condicionados depositados en CMF <b>no mencionan "batería",
     "cargador" ni "vehículo eléctrico"</b>: todo lo EV vive en condiciones particulares no
     públicas.</div>
-    <div class="hallazgo">El <b>cable cargador esta excluido de facto</b> en todo el mercado
+    <div class="hallazgo">El <b>cable cargador está excluido de facto</b> en todo el mercado
     (la definición de "accesorio" exige adherencia permanente al vehículo) y la batería de
     tracción solo se cubre ante siniestro accidental, nunca por falla o degradación.</div>
     <div class="hallazgo"><b>Ningún seguro de hogar chileno nombra el wallbox</b> y ningún
@@ -104,10 +104,14 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <div class="tarjeta">
     <h2 style="margin-top:0">Productos del mercado</h2>
     <div id="t-productos"></div>
+    <p class="nota">Primas de referencia en pesos chilenos al mes, según publicaciones de mayo y junio de 2026
+    (consultadas en julio de 2026); pueden haber cambiado. En el plan por kilómetro de Zurich, el valor es el precio
+    base promocional de los tres primeros meses, para pólizas contratadas hasta el 31 de diciembre de 2026, más un
+    cobro por kilómetro recorrido.</p>
   </div>
 </main>
 <script>document.write('<script src="data/c_seguros.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261230b"></script>
+<script src="assets/comun.js?v=261231a"></script>
 <script>
 PW.montarNav("seguros.html"); const D = PW_DATA.c_seguros; // El texto decia 58 y la suma de los depositos que grafica la propia pagina da 68.
 {
@@ -128,8 +132,8 @@ const selA = document.getElementById("f-aseg"); D.aseguradoras.forEach(a => {
   const o = document.createElement("option"); o.value = a.id; o.textContent = a.nombre; selA.appendChild(o); }); // matriz producto x cobertura
 function pintarMatriz() {
   const asegSel = selA.value; const tipo = document.getElementById("f-tipo").value; const cat = tipo === "ev" ? D.coberturas_ev : D.coberturas_base; const cobIds = Object.keys(cat); const productos = D.productos.filter(p => !asegSel || p.aseg_id === asegSel); const idx = {}; D.matriz.forEach(m => { idx[m.producto + "|" + m.cobertura] = m; }); function celda(p, c) {
-    const m = idx[p.id + "|" + c]; const v = m ? m.incluida : "S/I"; const clase = v === "si" ? "cob-si" : v === "no" ? "cob-no" : v === "opcional" ? "cob-opcional" : "cob-si1"; const titulo = m ? [m.limite, m.nota, m.fuente].filter(Boolean).join(" — ") : "Sin información en la fuente"; return `<span class="celda-cob ${clase}" title="${(titulo || "").replace(/"/g, "'")}">${v}</span>`; }
-  const nombreCob = c => c.replace(/_/g, " ").replace("bateria hv", "batería alta tensión"); const html = `<table class="pw"><thead><tr><th>Producto</th><th>Aseguradora</th>` +
+    const m = idx[p.id + "|" + c]; const v = m ? m.incluida : "S/I"; const clase = v === "si" ? "cob-si" : v === "no" ? "cob-no" : v === "opcional" ? "cob-opcional" : "cob-si1"; const titulo = m ? [m.limite, m.nota, m.fuente].filter(Boolean).join(" — ") : "Sin información en la fuente"; return `<span class="celda-cob ${clase}" title="${(titulo || "").replace(/"/g, "'")}">${v === "si" ? "sí" : v}</span>`; }
+  const ROT = {"bateria_hv": "Batería de alta tensión", "degradacion_bateria": "Degradación de batería", "cable_cargador_portatil": "Cable o cargador portátil", "wallbox_domicilio": "Cargador en domicilio (wallbox)", "carga_publica": "Carga pública", "asistencia_descarga": "Asistencia por batería descargada", "incendio_origen_electrico": "Incendio de origen eléctrico", "software_actualizaciones": "Software y actualizaciones", "danos_propios": "Daños propios", "perdida_total": "Pérdida total", "robo_hurto": "Robo y hurto", "rc_danos_terceros": "RC por daños a terceros", "rc_lesiones_muerte": "RC por lesiones o muerte", "danos_naturaleza": "Daños de la naturaleza", "actos_maliciosos": "Actos maliciosos", "incendio": "Incendio", "cristales": "Cristales", "neumaticos_llantas": "Neumáticos y llantas", "asistencia_grua": "Asistencia y grúa", "vehiculo_reemplazo": "Vehículo de reemplazo", "conductor_habitual": "Conductor habitual", "taller_marca": "Taller de la marca", "auto_nuevo_perdida_total": "Auto nuevo por pérdida total"}; const nombreCob = c => ROT[c] || c.replace(/_/g, " "); const html = `<table class="pw"><thead><tr><th>Producto</th><th>Aseguradora</th>` +
     cobIds.map(c => `<th title="${(cat[c] || "").replace(/"/g, "'")}">${nombreCob(c)}</th>`).join("") +
     `</tr></thead><tbody>` +
     productos.map(p => `<tr><td>${p.nombre}</td><td>${p.aseguradora}</td>` +
@@ -142,7 +146,7 @@ const DEPOS = PW.completarSerie(D.depositos, "anio", "anio", { n: 0 }); PW.colum
   valores: DEPOS.map(d => d.n),
   fmtV: v => PW.fmt(v) + " depósitos",
 }); PW.tabla("t-primas-int", [
-  { k: "pais", titulo: "Pais" },
+  { k: "pais", titulo: "País" },
   { k: "concepto", titulo: "Concepto" },
   { k: "min", titulo: "Valor", num: true, fmt: (v, f) => v == null ? "—" : PW.fmt(v) + (f.max ? " - " + PW.fmt(f.max) : "") + " " + f.moneda },
   { k: "entidad", titulo: "Fuente" },
@@ -151,7 +155,7 @@ const DEPOS = PW.completarSerie(D.depositos, "anio", "anio", { n: 0 }); PW.colum
   { k: "nombre", titulo: "Producto" },
   { k: "tipo", titulo: "Tipo de plan" },
   { k: "pol_cad", titulo: "Condicionado (CMF)" },
-  { k: "prima_ref", titulo: "Prima ref." },
+  { k: "prima_ref", titulo: "Prima ref. (CLP/mes)", fmt: v => v == null ? "—" : /^\d+$/.test(v) ? PW.fmt(Number(v)) : PW.esc(v) },
   { k: "deducibles", titulo: "Deducibles (UF)" },
 ], D.productos, { orden: "aseguradora", asc: true }); </script>
 </body>

@@ -1850,7 +1850,7 @@
           if (a11yPts.length < A11Y_CAP) a11yPts.push({ label: tip || capa.nombre, mk, grupo, usarCluster });
         }
       });
-      control[`${capa.nombre} (${capa.puntos.length})`] = grupo;
+      control[`${capa.nombre} (${fmt(capa.puntos.length, 0)})`] = grupo;
       if (capa.visible !== false) grupo.addTo(m);
     });
 
@@ -2175,7 +2175,7 @@
 
   // enlace "como llegar" (Waze) + Google Maps de respaldo
   function waze(lat, lon) {
-    return `<div style="margin-top:6px"><a href="https://waze.com/ul?ll=${lat},${lon}&navigate=yes" target="_blank" rel="noopener"><b>Como llegar (Waze)</b></a>` +
+    return `<div style="margin-top:6px"><a href="https://waze.com/ul?ll=${lat},${lon}&navigate=yes" target="_blank" rel="noopener"><b>Cómo llegar (Waze)</b></a>` +
       ` · <a href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}" target="_blank" rel="noopener">Maps</a></div>`;
   }
 
