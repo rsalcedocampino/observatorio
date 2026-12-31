@@ -104,4 +104,21 @@ body.nn.nn-sin-panel .nn-panel { display: none; }
 .nn-chip { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
 /* Dentro de "Como se hace": los textos van bajo el mapa, con aire arriba. */
 body.nn main.nn-textos { padding-top: var(--esp-6); }
+.nn-ruta { list-style: none; margin: var(--esp-2) 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.nn-ruta li { display: flex; align-items: center; gap: 6px; padding: 4px 9px 4px 4px; border: 1.5px solid var(--s5); border-radius: 999px; font-size: 13px; color: var(--ink-1); background: var(--plane); }
+.nn-ruta li b { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--s5); font-size: 12px; }
+.nn-ruta li.aqui { background: var(--ink-1); color: var(--plane); border-color: var(--ink-1); }
+.nn-ruta li.aqui b { border-color: var(--plane); }
 .nn-menor { font-size: 13px; color: var(--ink-2); }
+
+/* Quienes forman una fuente (31-dic-2026) */
+.nn-quienes { list-style: none; margin: 6px 0 4px; padding: 0; font-size: 13px; line-height: 1.35; }
+.nn-quienes li { padding: 3px 0 3px 14px; position: relative; overflow-wrap: anywhere; }
+.nn-quienes li.pub::before { content: ""; position: absolute; left: 0; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--s5); }
+.nn-quienes li.pub { font-weight: 600; }
+.nn-qg { border-top: 1px solid var(--border); }
+.nn-qg summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-1); padding: 8px 0; min-height: 24px; }
+.nn-qg summary small { font-weight: 400; color: var(--ink-2); margin-left: 4px; }
+.nn-qg summary:focus-visible, .nn-qbusca:focus-visible { outline: 2px solid var(--s5); outline-offset: 2px; }
+.nn-qg[open] .nn-quienes { max-height: 300px; overflow-y: auto; margin-bottom: 8px; }
+.nn-qbusca { width: 100%; box-sizing: border-box; min-height: 40px; margin: 2px 0 8px; padding: 6px 10px; font: inherit; font-size: 14px; color: var(--ink-1); background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; }

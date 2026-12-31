@@ -111,7 +111,8 @@ PW.montarNav("costo.html"); // Mapa de precios con filtros (territorio + combust
         mejor = { est: c, nivel, d }; }
     }); if (mejor) { evConComb.set(p, mejor.est); combConEV.add(mejor.est); }
   }); const nomEV = p => (p.n && !/^\d+$/.test(p.n)) ? p.n : "Cargador " + (p.op || "EV"); const preciosComb = e => ["93", "95", "97", "DI", "GLP"].filter(x => e["p" + x] != null)
-    .map(x => `<br>${NOMBRES[x]}: <b>$${PW.fmt(e["p" + x])}</b>`).join(""); function pintar() {
+    .map(x => `<br>${NOMBRES[x]}: <b>$${PW.fmt(e["p" + x])}</b>`).join(""); // Un solo color por tipo de estacion, desde los tokens del sitio: lo usan los puntos y la leyenda (E-072).
+  const COL_COMB = PW.color("--s1"), COL_AMBOS = PW.color("--s2"), COL_EV = PW.color("--s6"), COL_SINPRECIO = PW.color("--ink-3"); function pintar() {
     const c = document.getElementById("f-comb").value; const marca = document.getElementById("f-marca").value; const tipo = document.getElementById("f-tipo").value; const verComb = tipo === "TODOS" || tipo === "COMB"; const verAmbos = tipo === "TODOS" || tipo === "AMBOS"; const verEV = tipo === "TODOS" || tipo === "EV"; const ref = c === "TODOS" ? (refs["93"] + refs["95"] + refs["97"] + refs["DI"] + refs["GLP"]) / 5 : refs[c]; const etiq = c === "TODOS" ? "Todos los combustibles" : NOMBRES[c]; const comb = M.combustible.filter(p =>
       (c === "TODOS" ? ["93", "95", "97", "DI", "GLP"].some(x => p["p" + x] != null) : p["p" + c] != null) &&
       (!filtroTerr.rcut || p.rcut === filtroTerr.rcut) &&
@@ -119,7 +120,7 @@ PW.montarNav("costo.html"); // Mapa de precios con filtros (territorio + combust
       (!marca || (p.marca_norm || p.n) === marca) &&
       !combConEV.has(p)
     ).map(p => ({
-      lat: p.lat, lon: p.lon, color: "#3b82f6", r: 5,
+      lat: p.lat, lon: p.lon, color: COL_COMB, r: 5,
       popup: `<b>${p.marca_norm || p.n || "Estación de combustible"}</b>` +
         (p.dir ? `<br>${p.dir}` : "") +
         `<br>${p.com || ""}${p.reg ? ", " + p.reg : ""}` +
@@ -132,7 +133,7 @@ PW.montarNav("costo.html"); // Mapa de precios con filtros (territorio + combust
       (!filtroTerr.com || p.com === filtroTerr.com) &&
       (!marca || (est.marca_norm || est.n) === marca)
     ).map(([p, est]) => ({
-      lat: p.lat, lon: p.lon, color: "#f97316", r: 7,
+      lat: p.lat, lon: p.lon, color: COL_AMBOS, r: 7,
       popup: `<b>${est.marca_norm || est.n} — Combustible + Carga EV</b>` +
         ((p.dir || est.dir) ? `<br>${p.dir || est.dir}` : "") +
         `<br>${p.com || ""}${p.reg ? ", " + p.reg : ""}` +
@@ -147,7 +148,7 @@ PW.montarNav("costo.html"); // Mapa de precios con filtros (territorio + combust
       !evConComb.has(p) &&
       (!filtroTerr.rcut || p.rcut === filtroTerr.rcut) &&
       (!filtroTerr.com || p.com === filtroTerr.com); const ev = todosEV.filter(p => p.conPrecio && filtroEV(p)).map(p => ({
-      lat: p.lat, lon: p.lon, color: "#22c55e", r: 6,
+      lat: p.lat, lon: p.lon, color: COL_EV, r: 6,
       popup: `<b>${nomEV(p)}</b>` +
         (p.dir ? `<br>${p.dir}` : "") +
         `<br>${p.com || ""}${p.reg ? ", " + p.reg : ""}` +
@@ -156,7 +157,7 @@ PW.montarNav("costo.html"); // Mapa de precios con filtros (territorio + combust
         (p.tipos ? `<br>Conectores: ${p.tipos}` : "") +
         PW.waze(p.lat, p.lon),
     })); const evsin = todosEV.filter(p => !p.conPrecio && filtroEV(p)).map(p => ({
-      lat: p.lat, lon: p.lon, color: "#9ca3af", r: 4, acc: p.acc,
+      lat: p.lat, lon: p.lon, color: COL_SINPRECIO, r: 4, acc: p.acc,
       popup: `<b>${nomEV(p)}</b>` +
         (p.acc === "restringido" ? `<br><i>Acceso restringido (no abierta al público)</i>` : "") +
         (p.dir ? `<br>${p.dir}` : "") +
@@ -180,7 +181,7 @@ PW.montarNav("costo.html"); // Mapa de precios con filtros (territorio + combust
     // 2026-09-21). Las sin precio salen de M.carga, que trae `acc`: se dice cuantas son restringidas.
     const nRestrSinPrecio = evsin.filter(p => p.acc === "restringido").length; if (verAmbos) partes.push(ambos.length + " estaciones de carga en bencineras"); if (verEV) partes.push(ev.length + " estaciones solo de carga con precio"); if (verEV) partes.push(evsin.length + " estaciones de carga sin precio publicado" +
       (nRestrSinPrecio ? " (" + nRestrSinPrecio + " de acceso restringido)" : "")); document.getElementById("cont-mapa").textContent =
-      "Mostrando: " + partes.join(" · ") + ". Promedio país (" + etiq.toLowerCase() + "): $" + PW.fmt(Math.round(ref)) + "."; const ley = []; if (verComb) ley.push(["Estación de combustible", "#3b82f6"]); if (verAmbos) ley.push(["Combustible + Carga EV", "#f97316"]); if (verEV) ley.push(["Solo carga EV (con precio publicado)", "#22c55e"]); if (verEV) ley.push(["Carga EV sin precio publicado", "#9ca3af"]); PW.leyendaMapa("ley-precios", ley); }
+      "Mostrando: " + partes.join(" · ") + ". Promedio país (" + etiq.toLowerCase() + "): $" + PW.fmt(Math.round(ref)) + "."; const ley = []; if (verComb) ley.push(["Estación de combustible", COL_COMB]); if (verAmbos) ley.push(["Combustible + Carga EV", COL_AMBOS]); if (verEV) ley.push(["Solo carga EV (con precio publicado)", COL_EV]); if (verEV) ley.push(["Carga EV sin precio publicado", COL_SINPRECIO]); PW.leyendaMapa("ley-precios", ley); }
 
   PW.filtrosTerritorio("filtros-mapa", M.combustible, f => { filtroTerr = f; pintar(); },
     `<label>Tipo de estación <select id="f-tipo">

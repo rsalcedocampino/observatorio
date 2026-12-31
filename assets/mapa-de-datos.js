@@ -72,7 +72,7 @@
   var FAMS = []; // familias de fuentes (tipos)
   fuentes.forEach(function (f) { var fa = FAMS[FAMS.length - 1]; if (!fa || fa.n !== f.fam) { fa = { gr: 1, t: "familia", n: f.fam, fs: [], b: [0, 0], sx: 0, sy: 0, pr: 1, vis: 1, flash: 0 }; FAMS.push(fa); } fa.fs.push(f); f.fa = fa; });
   var CHICO = false, U = 1, radio = function (n) {
-    var r = n.t === "tema" ? 6 + Math.sqrt(n.inn.length) * 0.9 : n.t === "fuente" ? 4 + Math.sqrt(n.out.length) * 0.7 : n.gr ? 3.5 : n.t === "pagina" ? 3 : n.t === "cruce" ? 3 : n.k === "apoyo" ? 2.2 : 2.6;
+    var r = n.t === "tema" ? 6 + Math.sqrt(n.inn.length) * 0.9 : n.t === "fuente" ? 6 : n.gr ? 3.5 : n.t === "pagina" ? 3 : n.t === "cruce" ? 3 : n.k === "apoyo" ? 2.2 : 2.6;
     return r * U;
   };
 
@@ -169,7 +169,7 @@
       var apila = function (lista, otro, medio, abanico, salto) {
         var suma = 0, ant = null, ac = 0;
         lista = lista.slice().sort(function (a, b) { return otro(a).b[1] - otro(b).b[1]; });
-        lista.forEach(function (e) { e.g2 = 1.2 + 1.7 * Math.sqrt(e.w); suma += e.g2 + (ant !== null && salto && otro(e).fam !== ant ? salto : 0); ant = otro(e).fam; });
+        lista.forEach(function (e) { e.g2 = 1; suma += e.g2 + (ant !== null && salto && otro(e).fam !== ant ? salto : 0); ant = otro(e).fam; });
         ant = null;
         lista.forEach(function (e) { if (ant !== null && salto && otro(e).fam !== ant) ac += salto; ant = otro(e).fam; var f = (ac + e.g2 / 2) / suma - 0.5; ac += e.g2; e.an = medio === 0 ? f * abanico : Math.PI - f * abanico; });
       };
@@ -313,11 +313,17 @@
   }
   var MUCHOS = false; // lo elegido trae mas de 30 datos: las lineas finas van delgadas y sin punteado para que el centro no se empaste
   function grosor(e) {
-    if (e.k === "d" || e.k === "m") return MUCHOS ? 0.8 : 0.9 + e.hi * 1.1;
-    var g = P === "2" ? 1.2 + 1.7 * Math.sqrt(e.w) : P === "1" ? 1 + 0.55 * Math.sqrt(e.w) : 1 + 0.9 * Math.sqrt(e.w);
-    return CHICO ? Math.max(1, g * 0.6) : g * U;
+    // todas las lineas del mismo grosor; lo elegido engrosa igual para todas. Con muchas elegidas, las finas van delgadas.
+    if ((e.k === "d" || e.k === "m") && MUCHOS) return 0.9;
+    return (CHICO ? 1.2 : 1.6) + Math.min(1, e.hi) * 0.8;
   }
   function RFMAX() { var m = 0; for (var q = 0; q < fuentes.length; q++) m = Math.max(m, radio(fuentes[q])); return m; }
+  var QA = [0, 0], QB = [0, 0];
+  function flecha(e, al) { // punta a media linea: hacia donde va la informacion
+    punto(e, 0.5, QA); punto(e, 0.56, QB); var an = Math.atan2(QB[1] - QA[1], QB[0] - QA[0]), s = CHICO ? 4.5 : 6;
+    ctx.save(); ctx.translate(QB[0], QB[1]); ctx.rotate(an); ctx.globalAlpha = al; ctx.fillStyle = C.elegido;
+    ctx.beginPath(); ctx.moveTo(s, 0); ctx.lineTo(-s, -s * 0.7); ctx.lineTo(-s, s * 0.7); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
   function trazo(e) { ctx.beginPath(); ctx.moveTo(e.x1, e.y1); ctx.bezierCurveTo(e.ax, e.ay, e.bx, e.by, e.x2, e.y2); ctx.stroke(); }
   function centro(ap) { // el Observatorio: disco con el isotipo, sin efectos sobre el logo (Manual de Marca, cap. 2)
     var x = HUBN.sx, y = HUBN.sy, r = HUBN.r, fl = HUB.flash, conTexto = false, lh = r * 1.1; // solo el isotipo, sin la palabra
@@ -380,7 +386,7 @@
       e = TODAS[i]; var v = visL(e); if (v < 0.02) continue;
       var fina = e.k === "d" || e.k === "m", base = fina ? 0.3 : P === "2" ? 0.42 : 0.5, tope = fina ? 0.85 : P === "2" ? 0.75 : 0.9;
       ctx.strokeStyle = colorLinea(e); ctx.lineWidth = grosor(e) * Math.min(zm, 1.6); ctx.globalAlpha = (base + (tope - base) * e.hi) * e.pr * v * ap * (fina && MUCHOS ? 1 - Math.min(1, e.hi) : 1); trazo(e); // con muchas elegidas, la fina no lleva su color de base debajo: se ve rosada y no morada
-      if (e.hi > 0.02) { ctx.strokeStyle = C.elegido; ctx.globalAlpha = Math.min(1, e.hi) * (fina ? (MUCHOS ? 0.55 : 1) : 0.85) * v * ap; trazo(e); } // el recorrido de lo elegido, en su propio color
+      if (e.hi > 0.02) { ctx.strokeStyle = C.elegido; ctx.globalAlpha = Math.min(1, e.hi) * (fina ? (MUCHOS ? 0.55 : 1) : 0.85) * v * ap; trazo(e); if (e.hi > 0.5 && !(fina && MUCHOS)) flecha(e, v * ap); } // el recorrido de lo elegido, en su propio color y con su sentido
     }
     // lineas de actualizacion: punteado amarillo sobre las que llevan un dato recalculado hoy o ayer. Las finas siempre
     // que estan a la vista; las gruesas solo cuando son parte de lo elegido (casi todas llevan alguno).
@@ -391,7 +397,7 @@
       if (HL && e.hi < 0.5) continue;
       if (finau && MUCHOS) continue;
       if (!ritmo(e)) continue;
-      ctx.lineWidth = finau ? 1.1 : 2.4; ctx.globalAlpha = 0.95 * vu * ap; trazo(e);
+      ctx.lineWidth = 1.6; ctx.globalAlpha = 0.95 * vu * ap; trazo(e);
     }
     ctx.setLineDash([]); ctx.lineDashOffset = 0;
     // senales
@@ -535,6 +541,11 @@
     } else {
       h = '<button type="button" class="nn-volver" data-id="">← Ver todo</button><div class="nn-tipo"><i style="background:' + colorDe(n) + '"></i>' + esc(tipoDe(n)) + "</div><h2>" + esc(n.t === "fuente" ? n.largo : n.n) + "</h2>";
       var sub = Array.from(arriba(n)), baj = Array.from(abajo(n));
+      var rec = Array.from(linaje(n)), cu = function (f) { return rec.filter(f).length; };
+      var pasos = [["fuente", "Fuentes", cu(function (x) { return x.t === "fuente" && (!x.col || x === n); })], ["hub", "Observatorio", 0], ["dato", "Datos", cu(esDato)], ["pagina", "Páginas", cu(function (x) { return x.t === "pagina"; })], ["tema", "Temas", cu(function (x) { return x.t === "tema"; })]];
+      var aqui = esDato(n) ? "dato" : n.t;
+      h += '<ol class="nn-ruta" aria-label="Recorrido de lo elegido">' + pasos.map(function (p, q) { return "<li" + (p[0] === aqui ? ' class="aqui"' : "") + "><b>" + (q + 1) + "</b><span>" + p[1] + (p[0] === "hub" ? "" : " · " + p[2]) + "</span></li>"; }).join("") + "</ol>" +
+        "<p class='nn-menor'>La línea rosada del mapa marca este recorrido, de izquierda a derecha. Las flechas indican hacia dónde va la información.</p>";
       var lista = function (titulo, nodos, extra) { return nodos.length ? "<h3>" + titulo + " (" + nodos.length + ")</h3><ul class='nn-items'>" + nodos.map(function (x) { return fila(x, extra ? extra(x) : ""); }).join("") + "</ul>" : ""; };
       var deT = function (arr, t) { return arr.filter(function (x) { return t === "dato" ? esDato(x) : t === "colabora" ? (x.t === "fuente" && x.col) : (x.t === t && !x.col); }).sort(function (a, b) { return a.n.localeCompare(b.n, "es"); }); };
       if (n.t === "pagina") {
@@ -556,7 +567,7 @@
           lista("Fuentes", deT(sub, "fuente")) + lista(COLAB, deT(sub, "colabora")) + lista("Páginas que lo usan", deT(baj, "pagina"));
       } else if (n.t === "fuente") {
         h += "<p>" + esc(n.n) + (n.col ? " colabora con información y análisis en " + deT(baj, "dato").length + " datos, presentes en " : " alimenta " + deT(baj, "dato").length + " datos y llega a ") + deT(baj, "pagina").length + " páginas.</p>" +
-          lista("Datos", deT(baj, "dato"), infoHtml) + lista("Páginas", deT(baj, "pagina"));
+          quienes(n) + lista("Datos", deT(baj, "dato"), infoHtml) + lista("Páginas", deT(baj, "pagina"));
       } else {
         h += lista("Páginas", deT(sub, "pagina")) + lista("Fuentes que lo sostienen", deT(sub, "fuente")) + lista(COLAB, deT(sub, "colabora"));
       }
@@ -567,6 +578,31 @@
   panel.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-id]"); if (b) elegir(porId[b.getAttribute("data-id")] || null, b.getAttribute("data-id") === "o:hub"); });
 
   // ---------- lista accesible ----------
+  // Quienes forman una fuente: nombres de la tabla fuentes_miembros.csv, por subgrupo. Con punto, las que aportan a un dato publicado.
+  function quienes(n) {
+    var g = n.mi || [], tot = 0, pub = 0;
+    g.forEach(function (x) { tot += x[1].length; x[1].forEach(function (y) { if (y[1]) pub++; }); });
+    if (!tot || (tot === 1 && g[0][1][0][0] === n.largo)) return "";
+    var ul = function (l) { return "<ul class='nn-quienes'>" + l.map(function (x) { return "<li" + (x[1] ? " class='pub'" : "") + ">" + esc(x[0]) + "</li>"; }).join("") + "</ul>"; };
+    var cuerpo = g.map(function (x) {
+      if (!x[0] && g.length === 1 && tot <= 14) return ul(x[1]);
+      return "<details class='nn-qg'" + (g.length === 1 && tot <= 40 ? " open" : "") + "><summary>" + esc(x[0] || "Ver los nombres") + " <small>" + x[1].length + "</small></summary>" + ul(x[1]) + "</details>";
+    }).join("");
+    var busca = tot > 20 ? "<input type='search' class='nn-qbusca' placeholder='Buscar un nombre' aria-label='Buscar un nombre en esta fuente'><p class='nn-menor nn-qnada' hidden>Ningún nombre coincide.</p>" : "";
+    var nota = "<p class='nn-menor'>" + (pub ? "Con punto: aporta a un dato publicado (" + pub + "). Sin punto: sitio consultado durante el trabajo del Observatorio." : "Sitios consultados durante el trabajo del Observatorio.") + "</p>";
+    return "<h3>Quiénes son (" + tot + ")</h3>" + busca + "<div class='nn-qcaja'>" + cuerpo + "</div>" + nota;
+  }
+  panel.addEventListener("input", function (ev) {
+    if (!ev.target.classList || !ev.target.classList.contains("nn-qbusca")) return;
+    var plano = function (t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }, q = plano(ev.target.value.trim()), hay = 0;
+    panel.querySelectorAll(".nn-qcaja > details, .nn-qcaja > ul").forEach(function (d) {
+      var v = 0;
+      d.querySelectorAll("li").forEach(function (li) { var ok = !q || plano(li.textContent).indexOf(q) >= 0; li.hidden = !ok; if (ok) v++; });
+      d.hidden = !v; if (d.tagName === "DETAILS" && q) d.open = v > 0;
+      hay += v;
+    });
+    var nada = panel.querySelector(".nn-qnada"); if (nada) nada.hidden = hay > 0;
+  });
   function pintarLista() {
     $("nn-lista-c").innerHTML = temas.map(function (t, i) {
       return "<details><summary>" + esc(t.n) + " <small>" + t.inn.length + " páginas</small></summary><ul>" +
@@ -581,7 +617,7 @@
   var q = $("nn-q"), sinTilde = function (s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
   q.addEventListener("input", function () {
     var v = sinTilde(q.value.trim());
-    hallados = v.length < 2 ? null : N.filter(function (n) { return sinTilde(n.n + " " + (n.url || "") + " " + (n.largo || "") + " " + (n.fam || "")).indexOf(v) >= 0; });
+    hallados = v.length < 2 ? null : N.filter(function (n) { return sinTilde(n.n + " " + (n.url || "") + " " + (n.largo || "") + " " + (n.fam || "") + (n.mi ? " " + n.mi.map(function (g) { return g[1].map(function (x) { return x[0]; }).join(" "); }).join(" ") : "")).indexOf(v) >= 0; });
     recalcularHL();
   });
   q.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && hallados && hallados.length) { elegir(hallados.filter(function (n) { return n.t === "pagina"; })[0] || hallados[0]); } });
