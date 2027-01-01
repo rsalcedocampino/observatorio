@@ -223,7 +223,7 @@ const D = window.PW_DATA.c_concentracion; const C = PW.color; const NIV = {
     `<span class="hhi-val" style="min-width:44px;text-align:right">${PW.fmt(hhi)}</span>` +
     `<div class="hhi-bar"><span style="width:${w}%;background:${col}"></span></div></div>`; }
 function badge(nivel) {
-  const [txt, cvar] = NIV[nivel] || ["—", "--ink-3"]; return `<span class="nivel" style="background:${C(cvar)};color:${cvar === "--critical" ? "#fff" : "var(--ink-1)"}">${txt}</span>`; }
+  const [txt, cvar] = NIV[nivel] || ["—", "--ink-3"]; return `<span class="nivel" style="background:${C(cvar)};color:${cvar === "--critical" ? "#fff" : cvar === "--ink-3" ? "var(--ink-1)" : "#0b0b0b"}">${txt}</span>`; }
 const th = `<thead><tr><th>Región</th><th>HHI</th>` +
   `<th class="num">Estaciones</th><th class="num">Jugadores</th>` +
   `<th>Líder</th><th class="num">% líder</th><th>Nivel</th></tr></thead>`; const rows = D.regiones.map(r =>

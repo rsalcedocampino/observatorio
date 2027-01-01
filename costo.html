@@ -82,7 +82,9 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <script>
 PW.montarNav("costo.html"); // Mapa de precios con filtros (territorio + combustible + marca)
 (function () {
-  const M = PW_DATA.mapa; const NOMBRES = { "93": "Bencina 93", "95": "Bencina 95", "97": "Bencina 97", "DI": "Diesel", "GLP": "GLP" }; const marcas = [...new Set(M.combustible.map(p => p.marca_norm || p.n).filter(Boolean))].sort(); // promedio pais por combustible (desde los propios puntos)
+  const M = PW_DATA.mapa; const NOMBRES = { "93": "Bencina 93", "95": "Bencina 95", "97": "Bencina 97", "DI": "Diesel", "GLP": "GLP" }; // Sin Bandera: el filtro agrupa por marca_norm y el globo muestra la razon social (DECISIONES 709)
+  const nomComb = p => PW.esc((p.marca_norm === "Sin Bandera" ? p.n : p.marca_norm) || p.n || "");
+  const marcas = [...new Set(M.combustible.map(p => p.marca_norm || p.n).filter(Boolean))].sort(); // promedio pais por combustible (desde los propios puntos)
   const refs = {}; Object.keys(NOMBRES).forEach(c => {
     const v = M.combustible.map(p => p["p" + c]).filter(x => x != null); refs[c] = v.reduce((a, b) => a + b, 0) / (v.length || 1); }); let filtroTerr = { rcut: null, com: null }; let mapaP = null; // Homologacion combustible <-> carga EV, en 3 niveles (calibrada con las distancias reales
   // entre ambas fuentes; el cargador puede tener otro operador que la estacion, p.ej. Enel X en Shell/Aramco):
@@ -121,7 +123,7 @@ PW.montarNav("costo.html"); // Mapa de precios con filtros (territorio + combust
       !combConEV.has(p)
     ).map(p => ({
       lat: p.lat, lon: p.lon, color: COL_COMB, r: 5,
-      popup: `<b>${p.marca_norm || p.n || "Estación de combustible"}</b>` +
+      popup: `<b>${nomComb(p) || "Estación de combustible"}</b>` +
         (p.dir ? `<br>${p.dir}` : "") +
         `<br>${p.com || ""}${p.reg ? ", " + p.reg : ""}` +
         (p.at ? `<br>Atencion: ${p.at}` : "") +
@@ -134,7 +136,7 @@ PW.montarNav("costo.html"); // Mapa de precios con filtros (territorio + combust
       (!marca || (est.marca_norm || est.n) === marca)
     ).map(([p, est]) => ({
       lat: p.lat, lon: p.lon, color: COL_AMBOS, r: 7,
-      popup: `<b>${est.marca_norm || est.n} — Combustible + Carga EV</b>` +
+      popup: `<b>${nomComb(est)} — Combustible + Carga EV</b>` +
         ((p.dir || est.dir) ? `<br>${p.dir || est.dir}` : "") +
         `<br>${p.com || ""}${p.reg ? ", " + p.reg : ""}` +
         `<br><b>Combustibles:</b>` + preciosComb(est) +

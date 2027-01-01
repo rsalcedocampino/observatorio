@@ -79,7 +79,7 @@ PW.montarNav("duales.html"); const D = PW_DATA.c_duales; document.getElementById
   capas: [{
     nombre: "Duales", puntos: D.pares.map(p => ({
       lat: p.lat, lon: p.lon, r: 6, color: PW.color("--s2"),
-      popup: `<b>${p.marca}</b><br>${p.dir || ""}<br>${p.com}, ${p.reg}` +
+      popup: `<b>${PW.esc(p.marca)}</b><br>${p.dir || ""}<br>${p.com}, ${p.reg}` +
         `<br>Cargador: ${p.operador_ev || "?"} a ${p.dist_m} m` +
         (p.kw ? ` (${PW.fmt(p.kw)} kW)` : "") +
         (p.p93 ? `<br>93: $${PW.fmt(p.p93)}/L` : "") +

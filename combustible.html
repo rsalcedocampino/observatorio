@@ -99,9 +99,9 @@ g("kpis").innerHTML = [
   ["$" + PW.fmt(T.p93_max), "la 93 más cara", "brecha de $" + PW.fmt(T.p93_max - T.p93_min)],
 ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); function llenar(id, valores, etiqueta) {
   const arr = [...new Set(valores)].filter(Boolean).sort((a, b) => String(a).localeCompare(String(b), "es")); g(id).innerHTML = `<option value="">${etiqueta}</option>` + arr.map(x => `<option>${x}</option>`).join(""); }
-llenar("f-reg", EST.map(x => x.region), "Todas"); llenar("f-marca", EST.map(x => x.marca).filter(v => v && v !== "—"), "Todas"); llenar("f-grupo", EST.map(x => x.grupo).filter(v => v && v !== "—"), "Todos"); const cols = [
+llenar("f-reg", EST.map(x => x.region), "Todas"); llenar("f-marca", EST.map(x => x.gm || x.marca).filter(v => v && v !== "—"), "Todas"); llenar("f-grupo", EST.map(x => x.grupo).filter(v => v && v !== "—"), "Todos"); const cols = [
   { k: "estacion", titulo: "Estación", fmt: v => `<b>${v}</b>` },
-  { k: "marca", titulo: "Marca", fmt: v => (v && v !== "—") ? `<span class="pill">${v}</span>` : "—" },
+  { k: "marca", titulo: "Marca", fmt: v => (v && v !== "—") ? `<span class="pill"${v.length > 30 ? ' style="border-radius:10px;white-space:normal"' : ""}>${PW.esc(v)}</span>` : "—" },
   { k: "grupo", titulo: "Grupo/Dueño", fmt: v => (v && v !== "—") ? PW.esc(v) : "—" },
   { k: "comuna", titulo: "Comuna" },
   { k: "region", titulo: "Región" },
@@ -112,7 +112,7 @@ llenar("f-reg", EST.map(x => x.region), "Todas"); llenar("f-marca", EST.map(x =>
 ]; let tab = null; function refrescar() {
   const q = norm(g("busca").value.trim()); const reg = g("f-reg").value, mk = g("f-marca").value, gr = g("f-grupo").value; const filas = EST.filter(x =>
     (!reg || x.region === reg) &&
-    (!mk || x.marca === mk) &&
+    (!mk || (x.gm || x.marca) === mk) &&
     (!gr || x.grupo === gr) &&
     (!q || norm(x.estacion + " " + x.comuna).includes(q))); g("contador").textContent = filas.length + " estaciones"; if (tab) tab.actualizar(filas); else tab = PW.tabla("t-comb", cols, filas, { orden: "p93", asc: true, max: 300, buscador: false }); }
 ["busca", "f-reg", "f-marca", "f-grupo"].forEach(id => g(id).addEventListener("input", refrescar)); refrescar(); g("fuente").textContent = "Precios actualizados al " + (T.fecha || "s/f") + ". " + D.nota;
