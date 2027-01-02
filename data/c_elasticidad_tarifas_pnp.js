@@ -2,9 +2,9 @@
    Fuente: CNE, Decreto 16T/2026, «Fija precios de nudo para suministros de electricidad», Diario Oficial 10-dic-2026, CVE 2913370, tabla 1.1; rige desde el 1-oct-2026 */
 
 window.PW_DATA.c_elasticidad_tarifas_pnp = {
-  "generado": "2026-12-12",
+  "generado": "2027-01-01",
   "vigencia": "Decreto 16T/2026, «Fija precios de nudo para suministros de electricidad», Diario Oficial 10-dic-2026, CVE 2913370, tabla 1.1; rige desde el 1-oct-2026",
-  "nota": "Datos OCT-2026 de Subestaciones 220kV. Mapeado a distribuidoras.",
+  "nota": "Precios de las subestaciones de 220 kV, por región y, donde se conoce, por distribuidora.",
   "total_subestaciones": 34,
   "subestaciones_por_region_dist": {
     "01": {
