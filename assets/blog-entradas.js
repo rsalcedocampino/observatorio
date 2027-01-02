@@ -90,5 +90,16 @@ window.PW_BLOG = [
     texto: [
       "El Observatorio publicó un video que compara el costo total de propiedad de un vehículo eléctrico y de uno a combustión en un trayecto de San Bernardo a Los Dominicos. El video indica los supuestos de su cálculo. En la calculadora de costo de uso de la página se pueden comparar otros vehículos y kilometrajes; sus resultados pueden diferir de los del video, porque no usa los mismos supuestos."
     ],
-    enlace: { url: "https://lnkd.in/p/dHKM5nr2", texto: "Ver el video en LinkedIn" } }
+    enlace: { url: "https://lnkd.in/p/dHKM5nr2", texto: "Ver el video en LinkedIn" } },
+  { fecha: "2027-01-02", tipo: "noticia", id: "ventas-enchufables-noviembre-2026", titulo: "Ventas de enchufables en noviembre de 2026: 2.220 unidades, el triple que un año antes",
+    texto: [
+      "¿Cuántos vehículos enchufables se vendieron en noviembre de 2026? Se vendieron 2.220, el triple de las 737 unidades de noviembre de 2025 y 555 más que en octubre, cuando fueron 1.665. De ellos, 1.300 fueron eléctricos a batería y 920, híbridos enchufables. Las cifras vienen de ANAC, del Registro de Aduana y de los representantes de marca.",
+      "¿Cómo va el año? De enero a noviembre suman 18.722 unidades, frente a 7.561 en el mismo periodo de 2025. El mes más alto fue abril, con 2.811, y desde marzo ningún mes ha bajado de 1.289.",
+      "¿Qué peso tienen en el mercado? Son el 6,4 % de las ventas de vehículos livianos y medianos del año; en todo 2025 fueron el 2,8 %, según el informe de cero y bajas emisiones de ANAC de noviembre de 2026. Entre los vehículos de cero y bajas emisiones, que incluyen a los híbridos que no se enchufan, pasaron de uno de cada cinco en noviembre de 2025 a dos de cada cinco en noviembre de 2026, según el mismo informe.",
+      "¿Qué marcas y modelos se vendieron más? En noviembre, Tesla sumó 494 unidades, BYD 478, Changan 240, Geely 163 y Volvo 78. Por modelo, los primeros fueron Tesla Model 3 (263), Tesla Model Y (231), Changan CS55 Plus iDD (164), BYD Yuan Plus EV (164), BYD Song Plus (128) y Geely EX2 (103).",
+      "¿Cuánto falta para la meta oficial? La Estrategia Nacional de Electromovilidad 2030, que el Ministerio de Energía presentó en junio de 2026, fija que el 20 % de las ventas de vehículos livianos y medianos sean de cero emisiones en 2030 y el 100 % en 2035. La meta cuenta solo vehículos de cero emisiones; el 6,4 % de este año incluye también a los híbridos enchufables.",
+      "¿Dónde se ve el detalle? La página de ventas muestra la serie mes a mes, por marca y por tecnología."
+    ],
+    enlace: { url: "ventas.html", texto: "Ver ventas de vehículos" },
+    imagen: { archivo: "entrada-12-ventas-noviembre.jpg", alt: "Fila de autos de distintos colores estacionados frente a un edificio vidriado, con la cordillera nevada al fondo", pie: "Ilustración generada para el Observatorio." } }
 ];

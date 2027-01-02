@@ -39,7 +39,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   display: inline-block; width: 16px; height: 16px; line-height: 16px; text-align: center; background: var(--ink-3); color: var(--accion-texto); border-radius: 50%; font-size: 11px; font-weight: bold; cursor: help; margin-left: 4px; position: relative; }
 #t-brechas tbody tr, #t-puntos tbody tr { cursor: pointer; }
 .kpi-info:hover::after {
-  content: attr(data-tooltip); position: absolute; bottom: 125%; left: 50%; transform: translateX(-50%); background: var(--ink-0); color: var(--ink-3); padding: 8px 12px; border-radius: 4px; font-size: 12px; font-weight: normal; white-space: nowrap; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+  content: attr(data-tooltip); position: absolute; bottom: 125%; left: 50%; transform: translateX(-50%); background: var(--ink-1); color: var(--plane); padding: 8px 12px; border-radius: 4px; font-size: 12px; font-weight: normal; white-space: nowrap; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
@@ -58,7 +58,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   cuentan los puntos DC lentos, porque en ruta sirven.</p>
   <p class="nota" id="nota"></p>
 
-  <div style="margin:20px 0;padding:15px;background:var(--surface-2);border-radius:6px;max-width:860px">
+  <div style="margin:20px 0;padding:15px;background:var(--surface-1);border-radius:6px;max-width:860px">
     <label style="display:block;margin-bottom:8px;font-weight:500">Filtrar por región:</label>
     <select id="filtro-region" aria-label="Filtrar por región" style="width:100%;max-width:300px;padding:8px;border:1px solid var(--ink-3);border-radius:4px;font-size:14px">
       <option value="">Toda la red (nacional)</option>
