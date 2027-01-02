@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Mapa del registro oficial de infraestructura de recarga declarada a la SEC (EcoCarga), estación por estación, con todas las categorías de uso.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
@@ -63,7 +63,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <label>Acceso <select id="f-ac"><option value="">Todos</option><option value="Red publica">Red pública</option><option value="No publica">No pública</option></select></label>
     <label>Categoría <select id="f-cat"><option value="">Todas</option><option value="Publico">Pública</option><option value="Privado">Privada</option><option value="Electroterminal">Electroterminal (buses)</option><option value="Cargador de transporte publico">Transporte público (buses)</option><option value="Otros">Otros</option></select></label>
     <label>Región <select id="f-reg"><option value="">Todas</option></select></label>
-    <label>Coropleta <select id="f-metrica"><option value="con">Conectores (todos)</option><option value="con_pub">Conectores públicos</option><option value="est">Estaciones</option></select></label>
+    <label>Color de las comunas <select id="f-metrica"><option value="con">Conectores (todos)</option><option value="con_pub">Conectores públicos</option><option value="est">Estaciones</option></select></label>
     <span class="pill" id="ambito"></span>
   </div>
 
@@ -74,18 +74,18 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
       <span class="nota" style="margin:0">Color del punto por categoría:</span>
       <div id="leyenda-mapa" class="leyenda" style="margin:0"></div>
     </div>
-    <p class="nota">El fondo comunal (coropleta) colorea por la métrica elegida: <b>más oscuro = más</b>.
+    <p class="nota">El color de cada comuna muestra la cifra elegida: <b>más oscuro = más</b>.
     Los puntos se agrupan en clústeres al alejar; pulsar una estación para ver categoría, acceso, operador,
     comuna, cargadores y conectores. Los marcados <span class="pill">También en red pública en vivo</span>
-    cruzan con la red OCPI (por folio = exacto, o espacial = aproximado).</p>
+    coinciden con la red pública en vivo (por número de registro = exacto, o por cercanía = aproximado).</p>
   </div>
   </section>
   <section class="tab-content" id="capacidad">
 <h2>Infraestructura de carga (SEC)</h2>
   <p class="sub">El registro <b>oficial</b> del regulador: lo que los operadores declaran a la SEC
   (reporte EcoCarga). Acumulado histórico por categoría de uso, macro-zona, región, clase de potencia
-  y tipo de conector. Es distinto de la <a href="operadores.html">red viva</a> (Cargadores y
-  Conectores / OCPI, cada 30 min): aquí está la <b>base declarada</b>.</p>
+  y tipo de conector. Es distinto de la <a href="operadores.html">red pública en vivo</a> (lo que
+  informan los operadores, cada 30 min): aquí está la <b>base declarada</b>.</p>
   <p class="nota" id="ci-nota"></p>
 
   <p class="puente" style="color:var(--ink-2);font-size:14px;max-width:860px">¿Te interesa la cobertura teórica y dónde faltan cargadores? → <a href="autonomia.html" style="text-decoration:underline">Brecha de cobertura</a> (en sección Carga)</p>
@@ -95,7 +95,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <div class="tarjeta">
     <h2 style="margin-top:0">Crecimiento de la infraestructura declarada</h2>
     <div id="ci-g-serie"></div>
-    <p class="nota">Acumulado mes a mes desde 2018 (serie aditiva del reporte SEC). Los conectores
+    <p class="nota">Acumulado mes a mes desde 2018, según el reporte de la SEC. Los conectores
     (tomas) superan a los cargadores porque un cargador puede tener varias tomas. Octubre de 2019
     figura sin altas vigentes: los conectores inscritos ese mes fueron dados de baja después, por eso
     el acumulado repite el valor de septiembre.</p>
@@ -122,13 +122,13 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <div class="tarjeta">
       <h2 style="margin-top:0">Por clase de potencia</h2>
       <div id="ci-g-pot"></div>
-      <p class="nota" id="ci-nota-pot">Conectores públicos con potencia declarada, según la red viva de Cargadores (cruce por folio).</p>
-      <p class="nota">Al 31-12-2026, este gráfico cuenta los conectores públicos de la red viva enlazados a un registro de la SEC de acceso público. Quedan fuera 277 (99 estaciones): 171 figuran en la SEC con otro tipo de acceso y 106 no tienen un registro enlazado.</p>
+      <p class="nota" id="ci-nota-pot">Conectores públicos con potencia declarada, según la red pública en vivo (asociados por número de registro SEC).</p>
+      <p class="nota">Al 31-12-2026, este gráfico cuenta los conectores de la red pública en vivo que se asocian a un registro de la SEC de acceso público. Quedan fuera 277 (99 estaciones): 171 figuran en la SEC con otro tipo de acceso y 106 no se pudieron asociar a un registro.</p>
     </div>
     <div class="tarjeta">
       <h2 style="margin-top:0">Por tipo de conector</h2>
       <div id="ci-g-con"></div>
-      <p class="nota">Snapshot de la red pública, tipo de conector homologado al estándar canónico. Es la base <b>declarada</b> a la SEC; la red <b>viva</b> (OCPI) está en <a href="conectores-red.html">Conectores flota-red</a>.</p>
+      <p class="nota">Conectores de la red pública agrupados por tipo, según lo <b>declarado</b> a la SEC. La red <b>en vivo</b> está en <a href="conectores-red.html">Conectores flota-red</a>.</p>
     </div>
   </div>
 
@@ -146,7 +146,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <section class="tab-content" id="reporte">
 <h2>Reporte Nacional SEC 2026</h2>
   <p class="sub">Dimensiones del <b>Reporte Nacional de Infraestructura de Recarga para Vehículos Eléctricos 2026</b>
-  de la SEC (datos 2018-2025) que complementan el registro georreferenciado: <b>fiscalización</b> de la red pública,
+  de la SEC (datos 2018-2025) que complementan el mapa del registro: <b>fiscalización</b> de la red pública,
   <b>transporte público</b> (buses eléctricos) y <b>compatibilidad</b> vehículo-cargador. Para el registro por estación
   ver <a href="carga-registro-mapa.html">el mapa del registro</a> y <a href="#capacidad">la capacidad instalada</a>.</p>
   <p class="nota" id="rp-nota"></p>
@@ -172,7 +172,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </div>
 
   <h2>Compatibilidad vehículo-cargador</h2>
-  <p class="sub">Presencia de cada estándar en el mercado automotriz vs en las instalaciones públicas.</p>
+  <p class="sub">Presencia de cada estándar en el mercado automotriz frente a las instalaciones públicas.</p>
   <div class="tarjeta">
     <div id="rp-t-compat"></div>
     <p class="nota" id="rp-nota-compat"></p>
@@ -183,12 +183,12 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </main>
 <script>document.write('<script src="data/carga_mapa.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/privados_rm_sec.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("carga-registro-mapa.html"); const D = window.PW_DATA.carga_mapa || {}; const PTS = (D.puntos || []).map(p => ({ ...p, lat: +p.lat, lon: +p.lon }))
   .filter(p => !Number.isNaN(p.lat) && !Number.isNaN(p.lon)); document.getElementById("mapa-cargadores").textContent = PW.fmt((D.kpis || {}).cargadores || 0); document.getElementById("nota").textContent =
-  "Fuente: registro SEC (reporte EcoCarga)" + (D.generado ? ", captura " + D.generado.slice(0, 10).split("-").reverse().join("-") : "") +
-  ". Georreferenciación y comuna geográfica generadas " + (D.generado || "—") + "." +
+  "Fuente: registro SEC (reporte EcoCarga)" + (D.generado ? ", página actualizada el " + D.generado.slice(0, 10).split("-").reverse().join("-") : "") +
+  "." +
   // [SIN COORDENADA] registros vigentes que la SEC entrega sin coordenada: no se pueden dibujar.
   ((D.sin_coordenada && D.sin_coordenada.registros > 0 && D.sin_coordenada.cargadores > 0)
     ? " El mapa no incluye " + PW.fmt(D.sin_coordenada.cargadores) + (D.sin_coordenada.cargadores === 1 ? " cargador vigente que la SEC informa" : " cargadores vigentes que la SEC informa") + " sin coordenada; la pestaña de capacidad instalada sí " + (D.sin_coordenada.cargadores === 1 ? "lo cuenta." : "los cuenta.")
@@ -305,10 +305,10 @@ PW.pestanas("pestanas", async (id) => {
     (function () {
 const D = window.PW_DATA.infraestructura;
 document.getElementById("ci-nota").textContent =
-  "Captura SEC: " + (D.generado ? D.generado.slice(0, 10).split("-").reverse().join("-") : D.actualizacion) + ". Estas son las cifras del registro oficial "
-  + "completo. La vista georreferenciada del mismo registro (mapa del catastro SEC) muestra "
+  "Página actualizada el " + (D.generado ? D.generado.slice(0, 10).split("-").reverse().join("-") : D.actualizacion) + ". Estas son las cifras del registro oficial "
+  + "completo. El mapa del mismo registro muestra "
   + "menos porque cuenta estaciones y no instalaciones: varias estaciones agrupan más de un "
-  + "folio del registro. La diferencia no viene de instalaciones sin coordenada."; document.getElementById("ci-kpis").innerHTML = [
+  + "número de registro. La diferencia no viene de instalaciones sin coordenada."; document.getElementById("ci-kpis").innerHTML = [
   [PW.fmt(D.kpis.instalaciones), "instalaciones", "puntos de carga declarados"],
   [PW.fmt(D.kpis.cargadores), "cargadores", "equipos de carga"],
   [PW.fmt(D.kpis.conectores), "conectores", "tomas de carga"],
@@ -332,9 +332,9 @@ const SERIE = PW.completarSerie(D.serie, "ym", "mes", "arrastrar"); PW.lineas("c
 ], D.categorias, { orden: "conectores", buscador: false }); const catMW = D.categorias.slice().sort((a, b) => b.mw - a.mw)[0]; document.getElementById("ci-nota-cat").textContent =
   "El uso privado concentra la mayor cantidad de conectores, pero " + nombreCat(catMW.cat).toLowerCase() +
   " concentra la potencia (" + PW.fmt(catMW.mw, 1) + " MW): los buses eléctricos cargan a alta potencia." +
-  " Estas cifras son el REGISTRO DECLARADO a la SEC y no tienen por qué coincidir con la red viva que publican la portada y el mapa en vivo, que es lo que informan los operadores, consultado cada 30 minutos: son dos fuentes distintas del mismo mundo."; PW.barras("ci-g-zona", {
+  " Estas cifras son las declaradas a la SEC y no tienen por qué coincidir con las de la portada y el mapa en vivo, que muestran lo que informan los operadores, consultado cada 30 minutos: son dos fuentes distintas."; PW.barras("ci-g-zona", {
   items: D.zonas.map(z => ({
-    nombre: z.zona, valor: z.conectores,
+    nombre: ({"Valparaiso - Maule": "Valparaíso - Maule", "Biobio - Los Lagos": "Biobío - Los Lagos", "Aysen - Magallanes": "Aysén - Magallanes"}[z.zona] || z.zona), valor: z.conectores,
     extra: PW.fmt(z.cargadores) + " cargadores · " + PW.fmt(z.mw, 1) + " MW",
   })),
   fmtV: v => PW.fmt(v),
@@ -350,7 +350,7 @@ const SERIE = PW.completarSerie(D.serie, "ym", "mes", "arrastrar"); PW.lineas("c
 }); { // la nota sale del dato: la clase que domina y la fecha de la foto (antes fija, con 4 clases que ya no existen)
   const tp = D.por_potencia.reduce((s, p) => s + p.n, 0), top = [...D.por_potencia].sort((a, b) => b.n - a.n)[0];
   const fd = D.dimensiones_generado ? " al " + D.dimensiones_generado.slice(0, 10).split("-").reverse().join("-") : "";
-  if (top && tp) document.getElementById("ci-nota-pot").textContent = "Conectores públicos con potencia declarada, según la red viva de Cargadores (cruce por folio)" + fd + ". Domina la carga " +
+  if (top && tp) document.getElementById("ci-nota-pot").textContent = "Conectores públicos con potencia declarada, según la red pública en vivo (asociados por número de registro SEC)" + fd + ". Domina la carga " +
     top.clase.toLowerCase() + ": " + PW.fmt(100 * top.n / tp, 0) + "% de " + PW.fmt(tp) + " conectores."; } PW.barras("ci-g-con", {
   items: D.por_conector.map(c => ({ nombre: c.tipo, valor: c.n })),
   fmtV: v => PW.fmt(v),
@@ -362,7 +362,7 @@ const SERIE = PW.completarSerie(D.serie, "ym", "mes", "arrastrar"); PW.lineas("c
     if (!await PW.cargarDatos("reporte_sec")) return;
     await PW.cargarDatos("operatividad_red");  // 2026: si falta, el selector lo dice y muestra 2025
     (function () {
-const D = window.PW_DATA.reporte_sec || {}; document.getElementById("rp-nota").textContent = "Fuente: " + (D.fuente || "SEC") + ". Datos " + (D.periodo || "2018-2025") + ". Generado " + (D.generado || "—") + "."; const kpiHTML = d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2] || ""}</div></div>`; // --- Fiscalizacion ---
+const D = window.PW_DATA.reporte_sec || {}; document.getElementById("rp-nota").textContent = "Datos " + (D.periodo || "2018-2025") + "."; const kpiHTML = d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2] || ""}</div></div>`; // --- Fiscalizacion ---
 // [FILTRO AÑO] 2025 = fiscalizacion en terreno de la SEC (unico año que publico: Reporte Nacional
 // 2026, p. 10); 2026 = operatividad medida por el observatorio con la misma definicion de
 // instalacion operativa (operatividad_red.js, generar_datos.py:modulo_operatividad_red). Son
@@ -422,9 +422,9 @@ const T = D.transporte_publico || {}; const cctp = T.cctp || {}, elt = T.electro
   [PW.fmt(cctp.cantidad_actual || 0), "centros de carga transporte público", (cctp.potencia_instalada_mw || 0) + " MW instalados"],
   [PW.fmt(elt.cantidad_actual || 0), "electroterminales", (elt.potencia_instalada_mw || 0) + " MW"],
   [PW.fmt(bus["2025"] || 0), "buses eléctricos RED (2025)", "desde 2 en 2017"],
-  ["+" + PW.fmt(cctp.cantidad_proyectada_2026_2027 || 0), "CCTP proyectados 2026-27", "+" + (cctp.potencia_proyectada_mw_2026_2027 || 0) + " MW"],
+  ["+" + PW.fmt(cctp.cantidad_proyectada_2026_2027 || 0), "centros de carga proyectados 2026-27", "+" + (cctp.potencia_proyectada_mw_2026_2027 || 0) + " MW"],
 ].map(kpiHTML).join(""); document.getElementById("rp-nota-tp").innerHTML =
-  "Flota RED proyectada a <b>" + PW.fmt(bus.proyectado_2026 || 0) + "</b> buses en 2026 (crecimiento ~" + (bus.crecimiento_anual_prom_pct || 0) + "%/año). " +
+  "Flota RED proyectada a <b>" + PW.fmt(bus.proyectado_2026 || 0) + "</b> buses en 2026 (crecimiento promedio de alrededor de " + (bus.crecimiento_anual_prom_pct || 0) + " % al año). " +
   (T.datos_clave || []).join(" "); // --- Compatibilidad ---
 const C = D.compatibilidad || {}; PW.tabla("rp-t-compat", [
   { k: "estandar", titulo: "Estándar" },
@@ -443,7 +443,7 @@ const C = D.compatibilidad || {}; PW.tabla("rp-t-compat", [
   if (!P || !P.totales || !caja) return;
   const t = P.totales;
   document.getElementById("priv-rm-kpis").innerHTML =
-    kpiHTML([PW.fmt(t.folios_sec), "folios SEC", "inscripciones en la Región Metropolitana"]) +
+    kpiHTML([PW.fmt(t.folios_sec), "inscripciones SEC", "inscripciones en la Región Metropolitana"]) +
     kpiHTML([PW.fmt(t.cargadores), "cargadores privados", "fuera de la red pública en línea"]) +
     kpiHTML([PW.fmt(t.conectores), "conectores", "en " + PW.fmt(t.comunas) + " comunas"]);
   PW.tabla("priv-rm-tabla", [

@@ -3,7 +3,7 @@ window.PW_DATA.privados_rm_sec = {
   "generado": "2026-12-12",
   "captura": "2026-12-11",
   "datos_fecha": "2026-10-30",
-  "fuente": "Registro IRVE SEC - captura 2026-12-11",
+  "fuente": "Registro de la SEC",
   "nota": "Cargadores privados en el Registro SEC sin presencia en la red pública en línea. Sin potencia en esta captura. Criterio: se excluyen los conectores con misma dirección, operador y tipo que un punto público de la red en línea (58 conectores).",
   "totales": {
     "folios_sec": 2796,

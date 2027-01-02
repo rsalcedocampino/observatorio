@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Cuánto se vende, de qué tecnología y qué marca lidera: el pulso mensual del mercado de vehículos electrificados livianos y medianos en Chile.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <style>
   .part { display: flex; align-items: center; gap: 9px; }
   .part .n { min-width: 92px; text-align: right; font-variant-numeric: tabular-nums; }
@@ -42,8 +42,8 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <main>
   <h1>Ventas de vehículos eléctricos</h1>
   <p class="sub">Cuánto se vende, de qué tecnología y qué marca lidera: el pulso mensual del
-  mercado de vehículos electrificados livianos y medianos en Chile, desde 2010, homologado.
-  Buses y camiones eléctricos tienen su propio módulo: <a href="buses.html">Buses eléctricos</a>.</p>
+  mercado de vehículos electrificados livianos y medianos en Chile, desde 2010, con las categorías unificadas.
+  Buses y camiones eléctricos tienen su propia página: <a href="buses.html">Buses eléctricos</a>.</p>
   <p class="nota" id="nota"></p>
 
   <div class="kpis" id="kpis"></div>
@@ -79,7 +79,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <h2 style="margin-top:0" id="t-marcas-titulo">Ranking de marcas (enchufables)</h2>
     <div id="t-marcas"></div>
     <p class="nota" id="nota-marcas-hueco" style="display:none;color:var(--warning-texto)"></p>
-    <p class="nota">Unidades acumuladas de toda la serie homologada (desde 2020-05, cuando la
+    <p class="nota">Unidades acumuladas de toda la serie disponible (desde 2020-05, cuando la
     fuente empieza a desglosar por marca). ¿Buscas la lectura por grupo económico? →
     <a href="grupos-economicos.html#automotriz">Grupo automotriz 360</a>.</p>
   </div>
@@ -96,7 +96,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </main>
 
 <script>document.write('<script src="data/c_ventas.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("ventas.html"); const D = PW_DATA.c_ventas; const K = D.kpis; document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + "."; const lider = D.marcas[0]; const varTxt = K.var_mes_pct == null ? "sin dato el mes anterior" :
   (K.var_mes_pct >= 0 ? "+" : "") + PW.fmt(K.var_mes_pct, 1) + "% vs. mes anterior"; document.getElementById("kpis").innerHTML = [
@@ -133,7 +133,7 @@ const MESES_SIN_DETALLE = new Set(D.meses_sin_detalle || []); document.getElemen
 // error claro. Se avisa y se deshabilitan los filtros hasta que el visitante recargue.
 if (!DET.length) {
   const aviso = document.getElementById("aviso-cache"); aviso.textContent = "Los filtros no cargaron bien en esta visita (versión vieja en caché del " +
-    "navegador). Recargá la página con Ctrl+F5 (o Cmd+Shift+R en Mac) para activarlos."; aviso.style.display = ""; [selAnio, selTec, selMarca].forEach(s => s.disabled = true); }
+    "navegador). Recarga la página con Ctrl+F5 (o Cmd+Shift+R en Mac) para activarlos."; aviso.style.display = ""; [selAnio, selTec, selMarca].forEach(s => s.disabled = true); }
 [...new Set(D.meses.map(m => m.slice(0, 4)))].filter(a => !detalleDesde || a >= detalleDesde.slice(0, 4)).sort()
   .forEach(a => selAnio.add(new Option(a, a))); BUCKETS.forEach(b => selTec.add(new Option(BUCKET_LABEL[b], b))); [...D.marcas].map(m => m.marca).sort((a, b) => a.localeCompare(b, "es"))
   .forEach(m => selMarca.add(new Option(m, m))); function detalleFiltrado() {
@@ -151,7 +151,7 @@ const notaAnual = "Antes de " + primerAnioMensual + " la fuente entrega solo tot
 
 const det2021 = (D.detalle || []).filter(r => r.mes.startsWith("2021") && (r.tecnologia === "BEV" || r.tecnologia === "PHEV + PEREV")).reduce((s, r) => s + r.cantidad, 0);
 const tot2021 = D.serie_enchufable[D.meses.findIndex(m => m.startsWith("2021"))];
-const notaDet = det2021 && tot2021 && det2021 !== tot2021 ? " En 2021 el detalle por marca no cuadra con el total anual publicado (" + PW.fmt(tot2021) + " enchufables); la diferencia no está explicada. Se descartan las filas repetidas de la fuente y el detalle no incluye sus cantidades negativas." : "";
+const notaDet = det2021 && tot2021 && det2021 !== tot2021 ? " En 2021 la suma por marca no coincide con el total anual publicado (" + PW.fmt(tot2021) + " enchufables); la diferencia aún no tiene explicación. El detalle por marca no cuenta las filas repetidas de la fuente ni sus cantidades negativas." : "";
 
 function pintarSerie() {
   const anio = selAnio.value, tec = selTec.value, marca = selMarca.value; const tituloEl = document.getElementById("t-serie"); if (!anio && !tec && !marca) {

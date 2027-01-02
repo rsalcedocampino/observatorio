@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Dossier de una región o comuna: parque eléctrico, red de carga y brecha al 2035, energía, resiliencia ante cortes, Censo 2024 y vulnerabilidad energética.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
@@ -102,7 +102,7 @@ details.seccion > summary { padding: 4px 0; }
       <label>Comuna <select id="sel-comuna" disabled><option value="">Toda la región</option></select></label>
       <button id="btn-limpiar" class="pill" style="cursor:pointer">Ver panorama nacional</button>
     </div>
-    <p class="nota" id="buscador-msg" style="margin:8px 0 0">Elige o escribe un territorio para desplegar su dossier con toda la información y cruces.</p>
+    <p class="nota" id="buscador-msg" style="margin:8px 0 0">Elige o escribe un territorio para ver su dossier con toda la información y las comparaciones.</p>
   </div>
 
   <!-- 2. RESUMEN NACIONAL -->
@@ -153,7 +153,7 @@ details.seccion > summary { padding: 4px 0; }
       <p class="nota" id="proy-sub" style="margin:8px 0 6px"></p>
       <div id="g-proyeccion"></div>
       <p class="nota" style="margin:6px 0 10px">Cargadores al ritmo actual de instalación frente a lo necesario para 2035 (parque proyectado ÷ 10, criterio oficial). La línea horizontal punteada es la meta del territorio; la vertical marca hoy.</p>
-      <h3 style="margin:12px 0 2px; font-size:15px">Metas oficiales de carga (delta al territorio)</h3>
+      <h3 style="margin:12px 0 2px; font-size:15px">Metas oficiales de carga llevadas al territorio</h3>
       <div class="kpis" id="kpis-meta" style="margin-top:8px"></div>
       <p class="nota" id="meta-sub" style="margin:8px 0 0"></p>
       <h3 style="margin:16px 0 2px; font-size:15px">Tendencia del parque eléctrico</h3>
@@ -284,7 +284,7 @@ details.seccion > summary { padding: 4px 0; }
 
     <details class="tarjeta seccion" id="sec-tablas">
       <summary>Todos los datos del Reporte Regional</summary>
-      <p class="nota" id="aviso-exceso" hidden style="margin:8px 0 0"><b>Aviso:</b> el parque inscrito cambió desde que se calculó el exceso por flotas; mientras no se recalcule, la proyección a 2035 por región y comuna no lo descuenta.</p>
+      <p class="nota" id="aviso-exceso" hidden style="margin:8px 0 0"><b>Aviso:</b> el parque inscrito cambió desde que se calculó el exceso por flotas; hasta que se vuelva a calcular, la proyección a 2035 por región y comuna no resta esos vehículos.</p>
       <p class="nota" style="margin:8px 0 0">Comunas de flotas: el INE cuenta los vehículos por comuna de inscripción, así que en algunas comunas el parque incluye flotas de empresas que no circulan necesariamente allí. El parque inscrito que se muestra (INE 2025) las incluye. La proyección a 2035 no: al repartir el parque nacional por región y por comuna se descuenta el exceso de 19 comunas, 26.765 de los 57.478 eléctricos inscritos en 2025; entre ellas Marchihue y Litueche (O'Higgins), Yerbas Buenas, Colbún y Pelarco (Maule), Calle Larga, Alhué y Peñalolén. Una comuna se corrige si cumple una de tres condiciones sobre sus eléctricos livianos: tiene 20 o más por cada 1.000 habitantes (y al menos 10); o tiene 500 o más, al menos el triple de lo que daría crecer de 2024 a 2025 como el resto del país y 500 por encima de eso; o tiene al menos el triple de lo que predice su perfil del Censo 2024 y 500 por encima. En esos casos cuenta solo lo esperado para su población. El total nacional proyectado no cambia, así que las regiones sin comunas corregidas, como Tarapacá, suben en la proyección a 2035 (cerca de 87 % más que sin el descuento) sin que haya un dato nuevo de ellas.</p>
       <p class="nota" style="margin:6px 0 0">Las tablas por comuna suman solo los proyectos de almacenamiento con comuna informada, por eso su suma es menor que el total nacional.</p>
       <p class="nota" style="margin:6px 0 0">La población de las tablas de cobertura suma las manzanas del Censo 2024 y difiere levemente del total comunal oficial.</p>
@@ -313,7 +313,7 @@ details.seccion > summary { padding: 4px 0; }
     <div class="filtros">
       <label>Región <select id="filtro-reg-tabla"><option value="">Todas</option></select></label>
       <label>Escenario: EV por cargador <input type="number" id="ratio-ev" value="20" min="5" step="5"></label>
-      <span class="pill" id="fuentes-reg">Cruce: INE + Censo + red viva + SEC, por región</span>
+      <span class="pill" id="fuentes-reg">Fuentes: INE, Censo, red pública en vivo y SEC, por región</span>
     </div>
     <div class="kpis" id="kpis-reg"></div>
     <div id="t-regiones"></div>
@@ -342,7 +342,7 @@ details.seccion > summary { padding: 4px 0; }
 <script>document.write('<script src="data/tracker.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/c_demanda.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/sitios.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>document.write('<script src="assets/franja-macro.js?v='+_pwv+'"><\/script>')</script>
 <script>
 PW.montarNav("reporte-regional.html"); const D = PW_DATA.tracker; // Horizonte y criterio unicos para todo "necesarios/faltan 2035" (decision del usuario,
@@ -368,7 +368,7 @@ function comprobarExceso(parqueNac) { if (parqueNac === EXCESO_BASE) return; Obj
 function parteLiviana() { const d = window.PW_DATA.c_demanda; return d && d.supuestos.segmento === "livianos" && d.parque_todos ? d.kpis.parque_ev / d.parque_todos : 1; }
 function notaLivianos() { const d = window.PW_DATA.c_demanda, p = parteLiviana(); return p < 1 ? " Demanda solo de vehículos livianos: se calcula sobre el " + PW.fmt(100 * p, 1) + " % del parque proyectado (" + PW.fmt(d.kpis.parque_ev) + " de " + PW.fmt(d.parque_todos) + " hoy, la misma proporción para todo territorio); buses, motos y camiones quedan fuera, así que el consumo total es mayor." : ""; }
 function flotaPctReg(r) { const g = FLOTA_REG[r.rcut]; return g && r.parque_ev ? Math.round(100 * g.ev / r.parque_ev) : 0; }
-const TXT_FLOTAS = "Comunas de flotas: más de " + FLOTA_EV1000 + " EV por 1.000 habitantes y " + FLOTA_POB_MIN + " o más habitantes. El INE cuenta los vehículos por comuna de inscripción y es probable que ahí estén inscritas flotas de empresas y no uso residencial (hipótesis no verificada). La proyección a 2035 descuenta el exceso de 19 comunas: estas y otras que cumplen las demás condiciones de la nota de comunas de flotas.";
+const TXT_FLOTAS = "Se marcan como comunas de flotas las que tienen más de " + FLOTA_EV1000 + " EV por 1.000 habitantes y " + FLOTA_POB_MIN + " o más habitantes. El INE cuenta los vehículos por comuna de inscripción y la explicación probable, que no se ha comprobado, es que ahí estén inscritas flotas de empresas y no vehículos de hogares. La proyección a 2035 resta el exceso de 19 comunas: las marcadas y otras que cumplen alguna de las demás condiciones explicadas en «Todos los datos del Reporte Regional».";
 
 // grupos de indicadores del Censo para "ver más"
 const CENSO_GRUPOS = [
@@ -428,7 +428,7 @@ let REG_ESTADO = null, tabReg = null, tabEnergia = null; (function poblarFiltroR
     { k: "cargadores_pub", titulo: th("Cargadores públicos", "Cargadores de acceso público (base de la brecha; excluye privado/restringido)"), num: true, fmt: v => v === 0 ? `<span class="estado-mal">0</span>` : PW.fmt(v) },
     { k: "ev_por_carg", titulo: th("EV por cargador", "Parque EV / cargadores públicos"), num: true, fmt: v => v == null ? "sin red" : PW.fmt(v, 1) },
     { k: "necesarios_2035", titulo: th("Necesarios 2035", "Parque 2035 / 10 (criterio oficial)"), num: true, fmt: v => PW.fmt(v) },
-    { k: "necesarios_esc", titulo: th("Escenario (" + ratio + " EV/carg.)", "Parque 2035 / ratio editable arriba — no es la cifra oficial"), num: true, fmt: v => PW.fmt(v) },
+    { k: "necesarios_esc", titulo: th("Escenario (" + ratio + " EV/carg.)", "Parque 2035 dividido por el número de vehículos por cargador que se elige arriba; no es la cifra oficial"), num: true, fmt: v => PW.fmt(v) },
     { k: "faltan", titulo: th("Faltan a 2035", "Necesarios (criterio oficial) - cargadores públicos"), num: true, fmt: v => `<b>${PW.fmt(v)}</b>` },
     { k: "ritmo_actual", titulo: th("Ritmo real 12m", "Cargadores públicos nuevos en los últimos 12 meses (SEC)"), num: true, fmt: v => PW.fmt(v) },
     { k: "ritmo_req", titulo: th("Ritmo requerido/año", "Faltantes / años a 2035"), num: true, fmt: v => PW.fmt(v) },
@@ -452,24 +452,24 @@ function refrescarEnergiaReg(filasTodas, regSel) {
   // BESS operando invisible). Ver generar_datos.py/modulo_tracker.
   const sr = ER.SR || {}; const solarOp = filasE.reduce((s, f) => s + f.solar_op, 0) + (sr.solar_op_mw || 0); const solarPipe = filasE.reduce((s, f) => s + f.solar_pipe, 0) + (sr.solar_pipe_mw || 0); const bessOp = filasE.reduce((s, f) => s + f.bess_op, 0) + (sr.bess_op_mwh || 0); document.getElementById("kpis-energia-nac").innerHTML = kpiHTML([
     [PW.fmt(demTot, 1) + " GWh", "demanda EV proyectada 2035 (país)" + (parteLiviana() < 1 ? ", solo livianos" : ""), gwhSen ? PW.fmt(100 * demTot / gwhSen, 2) + "% del SEN actual" : ""],
-    [PW.fmt(solarOp) + " MW", "solar operando hoy", "+" + PW.fmt(solarPipe) + " MW en pipeline"],
+    [PW.fmt(solarOp) + " MW", "solar operando hoy", "+" + PW.fmt(solarPipe) + " MW en desarrollo"],
     [PW.fmt(bessOp) + " MWh", "almacenamiento operando", "el respaldo de la carga"],
   ]); const th = (t, f) => `<span title="${f}">${t}</span>`; const cols = [
     { k: "region", titulo: "Región" },
     { k: "solar_op", titulo: th("Solar operando (MW)", "FV en operación (Coordinador + ACERA)"), num: true, fmt: v => PW.fmt(v) },
-    { k: "solar_pipe", titulo: th("Solar pipeline (MW)", "Solar en construcción/aprobada"), num: true, fmt: v => v > 0 ? PW.fmt(v) : "—" },
-    { k: "bess_op", titulo: th("Almacenamiento op. (MWh)", "BESS en operación"), num: true, fmt: v => v > 0 ? PW.fmt(v) : `<span class="estado-mal">0</span>` },
-    { k: "bess_pipe", titulo: th("Almacenamiento pipe. (MWh)", "BESS en construcción/aprobado"), num: true, fmt: v => v > 0 ? PW.fmt(v) : "—" },
+    { k: "solar_pipe", titulo: th("Solar en desarrollo (MW)", "Solar en construcción/aprobada"), num: true, fmt: v => v > 0 ? PW.fmt(v) : "—" },
+    { k: "bess_op", titulo: th("Almacenamiento en operación (MWh)", "BESS en operación"), num: true, fmt: v => v > 0 ? PW.fmt(v) : `<span class="estado-mal">0</span>` },
+    { k: "bess_pipe", titulo: th("Almacenamiento en desarrollo (MWh)", "BESS en construcción/aprobado"), num: true, fmt: v => v > 0 ? PW.fmt(v) : "—" },
     { k: "gd_mw", titulo: th("Gen. distribuida (MW)", "Net billing SEC"), num: true, fmt: v => PW.fmt(v, 1) },
     { k: "demanda_2035", titulo: th(parteLiviana() < 1 ? "Demanda EV 2035, livianos (GWh)" : "Demanda EV 2035 (GWh)", "Parque 2035 x km/año / km/kWh"), num: true, fmt: v => `<b>${PW.fmt(v, 1)}</b>` },
   ]; if (tabEnergia) tabEnergia.actualizar(filas); else tabEnergia = PW.tabla("t-energia-reg", cols, filas, { orden: "demanda_2035" }); document.getElementById("nota-energia-reg").textContent =
-    "Solar y almacenamiento: Coordinador + ACERA (operando vs pipeline). La energía de las baterías Tocopilla, Libélula y Los Loros es la informada por Engie. Gen. distribuida: net billing SEC. Demanda EV 2035 = parque proyectado x " +
+    "Solar y almacenamiento: Coordinador y ACERA (en operación y en desarrollo). La energía de las baterías Tocopilla, Libélula y Los Loros es la informada por Engie. Gen. distribuida: net billing SEC. Demanda EV 2035 = parque proyectado x " +
     PW.fmt(km) + " km/año / " + PW.fmt(rend, 1) + " km/kWh." + notaLivianos(); }
 
 function renderResumenNacional() {
   if (!REG_ESTADO) return; const filas = REG_ESTADO.filas; const VT = D.ventas_tecnologia || { buckets: {} }; const sumB = k => (VT.buckets && VT.buckets[k]) ? VT.buckets[k].reduce((s, v) => s + (v || 0), 0) : 0; const rv = D.red_viva || {}; const pob = D.regiones.reduce((s, r) => s + (r.poblacion || 0), 0); const comunas = PW_DATA.sitios.comunas; const comCon = comunas.filter(c => c.cargadores > 0).length; const comSin = comunas.filter(c => !c.cargadores).length; const top3 = comunas.filter(c => c.parque_total != null).sort((a, b) => b.parque_total - a.parque_total).slice(0, 3); const ve = D.ventas_enchufables || []; const ult = ve.length ? ve[ve.length - 1].ym : ""; const mesLegible = ult ? (MESES[+ult.slice(5, 7) - 1] + " " + ult.slice(0, 4)) : ""; const anioAct = ult ? ult.slice(0, 4) : ""; const ytd = ve.filter(x => x.ym >= anioAct + "-01").reduce((s, x) => s + (x.unidades || 0), 0); const ultUnid = ve.length ? ve[ve.length - 1].unidades : 0; const par = D.participacion || []; const pu = par.length ? par[par.length - 1] : {}; const nuevos12 = D.regiones.reduce((s, r) => s + (r.instalados_12m || 0), 0); const parqueEV = D.regiones.reduce((s, r) => s + r.parque_ev, 0); const cargHoy = D.regiones.reduce((s, r) => s + (r.cargadores_pub || 0), 0); const evCarg = cargHoy ? +(parqueEV / cargHoy).toFixed(1) : null; const habSin = comunas.filter(c => !c.cargadores).reduce((s, c) => s + (c.poblacion || 0), 0); const rm = D.regiones.find(r => r.rcut === "13"); const pctRM = (rm && parqueEV) ? +(100 * rm.parque_ev / parqueEV).toFixed(1) : null; document.getElementById("kpi-red").innerHTML = kpiHTML([
-    [PW.fmt(rv.cargadores_publico), "cargadores de acceso público (red viva)", "abiertos a cualquiera · " + PW.fmt(rv.estaciones_publico ?? rv.estaciones) + " estaciones · de " + PW.fmt(rv.cargadores) + " totales"],
-    [PW.fmt((rv.cargadores || 0) - (rv.cargadores_publico || 0)), "cargadores de acceso restringido", "flotas y estacionamientos con control de acceso · " + PW.fmt(rv.cargadores) + " totales en la red viva"],
+    [PW.fmt(rv.cargadores_publico), "cargadores de acceso público (red pública en vivo)", "abiertos a cualquiera · " + PW.fmt(rv.estaciones_publico ?? rv.estaciones) + " estaciones · de " + PW.fmt(rv.cargadores) + " totales"],
+    [PW.fmt((rv.cargadores || 0) - (rv.cargadores_publico || 0)), "cargadores de acceso restringido", "flotas y estacionamientos con control de acceso · " + PW.fmt(rv.cargadores) + " totales en el registro en vivo"],
     [PW.fmt(nuevos12), "cargadores públicos nuevos (12 meses)", "ritmo de instalación · SEC EcoCarga"],
     [evCarg != null ? PW.fmt(evCarg, 1) : "—", "EV por cargador (nacional)", "criterio oficial 2035: 10 EV por cargador"],
   ]); document.getElementById("kpi-flota").innerHTML = kpiHTML([
@@ -481,7 +481,7 @@ function renderResumenNacional() {
   ]); const mmv = ve.filter(x => x.ym >= "2023-01"); // serie mensual real (antes hay puntos anuales)
   const dMes = mmv.length >= 2 ? mmv[mmv.length - 1].unidades - mmv[mmv.length - 2].unidades : null; const dPp = (par.length >= 2 && par[par.length - 1].enchufables != null && par[par.length - 2].enchufables != null)
     ? +(par[par.length - 1].enchufables - par[par.length - 2].enchufables).toFixed(1) : null; const flecha = v => v == null ? "" : (v > 0 ? "▲ +" : (v < 0 ? "▼ " : "= ")) + PW.fmt(Math.abs(v)); document.getElementById("kpi-ventas").innerHTML = kpiHTML([
-    [PW.fmt(ultUnid), "enchufables vendidos en " + mesLegible, "con buses y camiones · acum. " + anioAct + ": " + PW.fmt(ytd) + (dMes != null ? " · " + flecha(dMes) + " vs mes ant." : "")],
+    [PW.fmt(ultUnid), "enchufables vendidos en " + mesLegible, "con buses y camiones · acumulado " + anioAct + ": " + PW.fmt(ytd) + (dMes != null ? " · " + flecha(dMes) + " frente al mes anterior" : "")],
     // "+13,1% híbridos" se leia como un crecimiento: es la participacion de los hibridos sin enchufe.
     [pu.enchufables != null ? PW.fmt(pu.enchufables, 1) + "%" : "—", "participación enchufable (del total vendido)", (pu.hibridos != null ? "híbridos sin enchufe: " + PW.fmt(pu.hibridos, 1) + "%" : "") + (dPp != null ? " · " + (dPp >= 0 ? "▲ +" : "▼ ") + PW.fmt(Math.abs(dPp), 1) + " pp" : "")],
   ]); document.getElementById("kpi-territorio").innerHTML = kpiHTML([
@@ -493,7 +493,7 @@ function renderResumenNacional() {
     [pctRM != null ? PW.fmt(pctRM, 1) + "%" : "—", "del parque EV está en la RM", "concentración de la electromovilidad"],
   ]); document.getElementById("resumen-nota").innerHTML =
     "Última actualización: datos generados el <b>" + D.generado + "</b>. " +
-    "Red de carga: red viva (actualiza cada 30 min). Ventas EV: hasta " + mesLegible + ". " +
+    "Red de carga: red pública en vivo (se consulta cada 30 minutos y la página se actualiza cada 2 horas). Ventas EV: hasta " + mesLegible + ". " +
     "Población: Censo 2024. Vehículos por comuna: permisos de circulación emitidos por cada municipalidad (INE " + (D.anio_parque || "") + "); la comuna es la del permiso, no necesariamente donde circula el vehículo."; const topReg = filas.slice().sort((a, b) => b.faltan - a.faltan).slice(0, 5); document.getElementById("mini-ranking").innerHTML =
     `<p class="nota" style="margin:10px 0 6px">Regiones con mayor brecha de carga al 2035 (toca para ver su dossier):</p>` +
     topReg.map(f => `<button class="chip-terr" data-rcut="${f.rcut}">${PW.esc(f.region)} · faltan ${PW.fmt(f.faltan)}${f.flotas_pct >= FLOTA_REG_PCT ? " †" : ""}</button>`).join(" ") +
@@ -540,7 +540,7 @@ function seleccionar(rcut, cut) {
 document.getElementById("sel-region").addEventListener("input", function () {
   poblarSelComuna(this.value); renderDossier(this.value || null, null); }); document.getElementById("sel-comuna").addEventListener("input", function () {
   const rcut = document.getElementById("sel-region").value; renderDossier(rcut || null, cutDe(rcut, this.value)); }); document.getElementById("btn-limpiar").addEventListener("click", function () {
-  document.getElementById("sel-region").value = ""; poblarSelComuna(""); document.getElementById("buscador-territorio").value = ""; document.getElementById("buscador-msg").textContent = "Elige o escribe un territorio para desplegar su dossier con toda la información y cruces."; renderDossier(null, null); window.scrollTo({ top: 0, behavior: "smooth" }); }); // ===================== DOSSIER =====================
+  document.getElementById("sel-region").value = ""; poblarSelComuna(""); document.getElementById("buscador-territorio").value = ""; document.getElementById("buscador-msg").textContent = "Elige o escribe un territorio para ver su dossier con toda la información y las comparaciones."; renderDossier(null, null); window.scrollTo({ top: 0, behavior: "smooth" }); }); // ===================== DOSSIER =====================
 let mapaNac = null; async function dibujarMapaNacional() {
   // Vista sin region elegida: todas las estaciones de acceso publico y los proyectos de planta solar y almacenamiento del pais (los mismos filtros que el dossier).
   const cont = document.getElementById("mapa-nacional"); if (!cont) return; try { await cargarScript("mapa"); } catch (err) { cont.textContent = "No se pudo cargar el mapa."; return; }
@@ -562,7 +562,7 @@ let mapaNac = null; async function dibujarMapaNacional() {
   PW.leyendaMapa("ley-nacional", [
     ["Carga estándar (< 50 kW)", PW.color("--s1")], ["Carga rápida (≥ 50 kW)", PW.color("--s2")],
     ["Planta solar", PW.color("--s4")], ["Almacenamiento", PW.color("--s3")],
-  ]); document.getElementById("cont-nacional").textContent = pts.length + " estaciones de carga, " + ptsSolar.length + " plantas solares y " + ptsBess.length + " proyectos de almacenamiento en todo el país. Elige una región para ver su dossier."; }
+  ]); document.getElementById("cont-nacional").textContent = PW.fmt(pts.length) + " estaciones de carga, " + PW.fmt(ptsSolar.length) + " plantas solares y " + PW.fmt(ptsBess.length) + " proyectos de almacenamiento en todo el país. Elige una región para ver su dossier."; }
 let mapaTerr = null; async function renderDossier(rcut, cut) {
   const dossier = document.getElementById("dossier"); const estado = document.getElementById("dossier-estado"); if (!rcut) { dossier.style.display = "none"; document.getElementById("card-nacional").style.display = ""; if (mapaNac) mapaNac.invalidateSize(); return; }
   estado.style.display = ""; estado.textContent = "Cargando el dossier del territorio…"; try { await cargarBundle(); } catch (err) { estado.textContent = "No se pudieron cargar los datos del dossier. Reintenta."; return; }
@@ -758,7 +758,7 @@ function llenarEmov(ctx) {
       val && val.pct_electrico != null ? [PW.fmt(val.pct_electrico, 1) + "%", "del parque es eléctrico", PW.fmt(val.total) + " vehículos totales"] : null,
       [PW.fmt(com.cargadores || 0), "cargadores de acceso público", (com.cargadores_restr ? PW.fmt(com.cargadores_restr) + " de acceso restringido · " : "") + com.estaciones + " estaciones · " + PW.fmt(com.conectores) + " conectores"],
       [com.ev_por_cargador != null ? PW.fmt(com.ev_por_cargador, 1) : "sin red", "EV por cargador", ""],
-      [com.score != null ? PW.fmt(com.score, 0) + "/100" : "—", "score de oportunidad", "Selector de sitios"],
+      [com.score != null ? PW.fmt(com.score, 0) + "/100" : "—", "puntaje de oportunidad", "Selector de sitios"],
       [sinEV ? "sin dato" : PW.fmt(p2035c), "parque proyectado 2035", sinEV ? "sin parque de partida no se proyecta" : "faltarían ~" + PW.fmt(faltan) + " puntos de carga"],
     ]; } else {
     rows = [
@@ -774,13 +774,13 @@ function llenarEnergia(ctx) {
   const { rcut, nivelComuna, cut } = ctx; const DEM = PW_DATA.c_demanda; const km = DEM ? DEM.supuestos.km_anuales : 15000, rend = DEM ? DEM.supuestos.rendimiento_km_kwh : 5.4; let rows; if (nivelComuna) {
     const eC = (D.energia_com || {})[cut] || { solar_mw: 0, bess_mwh: 0, n_centrales: 0 }; const pot = POT_COM[cut]; const p2035c = ctx.com.ev_parque == null ? null : Math.round(REG_ESTADO.p2035Nac * ((ctx.com.ev_parque - (EXCESO_FLOTAS[String(ctx.com.cut).padStart(5, "0")] || 0)) / Math.max(REG_ESTADO.parqueNacHoy - EXCESO_NAC, 1))); rows = [
       [PW.fmt(eC.solar_mw, 1) + " MW", "solar en la comuna", (eC.n_centrales || 0) + " centrales"],
-      [PW.fmt(eC.bess_mwh) + " MWh", "almacenamiento (BESS)", "operando + pipeline"],
+      [PW.fmt(eC.bess_mwh) + " MWh", "almacenamiento (BESS)", "en operación y en desarrollo"],
       pot ? [PW.fmt(pot.total) + " MW", "potencial renovable instalable", "solar " + PW.fmt(pot.solar) + " · eólico " + PW.fmt(pot.eolico) + " · hidro " + PW.fmt(pot.hidro) + (pot.csp ? " · CSP " + PW.fmt(pot.csp) : "") + (pot.bombeo ? " · bombeo " + PW.fmt(pot.bombeo) : "")] : null,
       p2035c == null ? ["sin dato", "demanda EV proyectada 2035" + (parteLiviana() < 1 ? " (livianos)" : ""), "el INE no trae parque EV de esta comuna"] : [PW.fmt(p2035c * parteLiviana() * km / rend / 1e6, 2) + " GWh", "demanda EV proyectada 2035" + (parteLiviana() < 1 ? " (livianos)" : ""), PW.fmt(km) + " km · " + PW.fmt(rend, 1) + " km/kWh"],
     ]; } else {
     const eR = (D.energia_reg || {})[rcut] || {}; const bess = BESS_REG[rcut]; rows = [
-      [PW.fmt(eR.solar_op_mw) + " MW", "solar operando", PW.fmt(eR.solar_pipe_mw) + " MW en pipeline"],
-      [PW.fmt(eR.bess_op_mwh) + " MWh", "almacenamiento operando", PW.fmt(eR.bess_pipe_mwh) + " MWh en pipeline"],
+      [PW.fmt(eR.solar_op_mw) + " MW", "solar operando", PW.fmt(eR.solar_pipe_mw) + " MW en desarrollo"],
+      [PW.fmt(eR.bess_op_mwh) + " MWh", "almacenamiento operando", PW.fmt(eR.bess_pipe_mwh) + " MWh en desarrollo"],
       [PW.fmt(eR.gd_inst), "generación distribuida", PW.fmt(eR.gd_mw, 1) + " MW en techos (net billing)"],
       [PW.fmt(ctx.filaReg.parque_2035 * parteLiviana() * km / rend / 1e6, 1) + " GWh", "demanda EV proyectada 2035" + (parteLiviana() < 1 ? " (livianos)" : ""), PW.fmt(km) + " km · " + PW.fmt(rend, 1) + " km/kWh"],
       bess ? [PW.fmt(bess.mwh) + " MWh", "cartera de almacenamiento (ACERA)", PW.fmt(bess.proyectos) + " proyectos"] : null,
@@ -792,12 +792,12 @@ function llenarResiliencia(ctx) {
     const ri = RIESGO_COM[cut], ce = CENSOELEC_COM[cut]; const cortes = PW_DATA.cortes || {}; const vivoCom = ((cortes.vivo && cortes.vivo.por_comuna) || []).find(x => String(x.cut) === cut); const distCom = ((cortes.distribuidoras && cortes.distribuidoras.por_comuna) || []).find(x => String(x.cut) === cut); rows = [
       vivoCom ? [PW.fmt(vivoCom.clientes), (cortes.vivo_estado || {}).obsoleto ? "clientes sin luz (última lectura)" : "clientes sin luz AHORA", (distCom && distCom.empresa ? distCom.empresa : "") + (cortes.hora_sec ? " · " + cortes.hora_sec.slice(11, 16) : "")] : null,
       ri ? [PW.fmt(Math.round((ri.cliente_horas || 0) / 1e3)) + "k", "cliente-horas sin luz (2017-2026)", PW.fmt(ri.ch_por_hab, 1) + " por habitante"] : ["—", "cliente-horas sin luz", "sin registro"],
-      ri ? [PW.fmt(ri.peak_clientes), "peak de clientes afectados", PW.fmt(ri.horas_afectada) + " horas con corte"] : null,
+      ri ? [PW.fmt(ri.peak_clientes), "máximo de clientes afectados", PW.fmt(ri.horas_afectada) + " horas con corte"] : null,
       ce ? [PW.fmt(ce.pct_sin, 1) + "%", "viviendas sin electricidad", PW.fmt(ce.viviendas) + " viviendas"] : null,
     ]; } else {
     const ri = RIESGO_REG[rcut]; const vivo = ((PW_DATA.cortes && PW_DATA.cortes.vivo && PW_DATA.cortes.vivo.por_region) || []).find(x => String(x.rcut) === rcut); rows = [
       ri ? [PW.fmt(Math.round((ri.cliente_horas || 0) / 1e6), 1) + "M", "cliente-horas sin luz (2017-2026)", PW.fmt(ri.ch_por_hab, 1) + " por habitante"] : null,
-      ri ? [PW.fmt(ri.peak_clientes), "peak de clientes afectados", (ri.comunas || "") + " comunas con registro"] : null,
+      ri ? [PW.fmt(ri.peak_clientes), "máximo de clientes afectados", (ri.comunas || "") + " comunas con registro"] : null,
       vivo ? [PW.fmt(vivo.clientes), "clientes sin luz ahora (SEC)", "foto en vivo"] : null,
     ]; }
   document.getElementById("kpis-resiliencia").innerHTML = kpiHTML(rows); CORTES_CTX = ctx; initCortes(); renderCortes(); }
@@ -810,7 +810,7 @@ let cortesInit = false, CORTES_CTX = null; function initCortes() {
 function renderCortes() {
   const RI = PW_DATA.riesgo; if (!RI || !CORTES_CTX) return; const { nivelComuna, cut, rcut } = CORTES_CTX; const filtro = nivelComuna ? (x => String(x.cut) === cut) : (x => String(x.cod_region) === rcut); const porAnio = {}; (RI.ranking_anual || []).filter(filtro).forEach(x => {
     const g = porAnio[x.anho] || (porAnio[x.anho] = { ch: 0, peak: 0, com: new Set() }); g.ch += (x.cliente_horas || 0); g.peak = Math.max(g.peak, x.peak_clientes || 0); g.com.add(x.cut); }); const anhos = (RI.anhos || Object.keys(porAnio).map(Number)).slice().sort(); const anioSel = document.getElementById("cortes-anio").value; let labels, valores, sub; if (anioSel) {
-    const g = porAnio[anioSel]; labels = [anioSel]; valores = [g ? g.ch : 0]; sub = g ? anioSel + ": " + PW.fmt(Math.round(g.ch / 1e3)) + "k cliente-horas · peak " + PW.fmt(g.peak) + " clientes" + (nivelComuna ? "" : " · " + g.com.size + " comunas")
+    const g = porAnio[anioSel]; labels = [anioSel]; valores = [g ? g.ch : 0]; sub = g ? anioSel + ": " + PW.fmt(Math.round(g.ch / 1e3)) + "k cliente-horas · máximo " + PW.fmt(g.peak) + " clientes" + (nivelComuna ? "" : " · " + g.com.size + " comunas")
             : "Sin registro de cortes para " + anioSel + "."; } else {
     labels = anhos.map(String); valores = anhos.map(a => porAnio[a] ? porAnio[a].ch : 0); const tot = valores.reduce((s, v) => s + v, 0); sub = tot > 0 ? "Cliente-horas sin energía por año." : "Sin registro de cortes para este territorio."; }
   const mx = Math.max(0, ...valores); const fmtY = mx >= 1e6 ? (v => PW.fmt(v / 1e6, 1) + "M") : (v => PW.fmt(v / 1e3, 0) + "k"); PW.columnas("g-probcortes", {
@@ -898,8 +898,8 @@ const SEM_COL = { ok: "--good", warn: "--warning", bad: "--critical" }; function
   return `<span class="sem-badge" title="${PW.esc(detalle || "")}"><span class="sem-dot" style="background:var(${SEM_COL[estado] || "--ink-3"})"></span>${PW.esc(nombre)}</span>`; }
 function avisoFlotas(ctx) {
   const caja = h => `<div class="nota" style="margin:6px 0 10px;padding:8px 12px;border-left:3px solid var(--warning)">${h}</div>`; if (ctx.nivelComuna) {
-    const f = FLOTA_COM[ctx.cut]; return f ? caja(`<b>Comuna de flotas.</b> Registra ${PW.fmt(f.ev1000, 1)} EV por 1.000 habitantes (promedio nacional ${PW.fmt(FLOTA_NAC, 1)}). El INE cuenta los vehículos por comuna de inscripción y es probable que sean flotas de empresas inscritas aquí y no uso residencial (hipótesis no verificada): la proyección a 2035 descuenta el exceso de las comunas de flotas; el parque inscrito y el ritmo de hoy no.`) : ""; }
-  const g = FLOTA_REG[ctx.rcut]; const pct = flotaPctReg({ rcut: ctx.rcut, parque_ev: ctx.filaReg.parque_ev }); return g && pct >= FLOTA_REG_PCT ? caja(`<b>${pct}% del parque de la región</b> está inscrito en ${g.comunas.length === 1 ? "una comuna de flotas" : g.comunas.length + " comunas de flotas"} (${g.comunas.map(n => PW.esc(n)).join(", ")}). Es probable que sean flotas de empresas y no uso residencial (hipótesis no verificada); eso pesa en el parque inscrito de la región; la proyección a 2035 descuenta ese exceso.`) : ""; }
+    const f = FLOTA_COM[ctx.cut]; return f ? caja(`<b>Comuna de flotas.</b> Registra ${PW.fmt(f.ev1000, 1)} EV por 1.000 habitantes (promedio nacional ${PW.fmt(FLOTA_NAC, 1)}). El INE cuenta los vehículos por comuna de inscripción y la explicación probable, que no se ha comprobado, es que sean flotas de empresas inscritas aquí y no vehículos de hogares: la proyección a 2035 resta el exceso de las comunas de flotas; el parque inscrito y el ritmo de hoy no.`) : ""; }
+  const g = FLOTA_REG[ctx.rcut]; const pct = flotaPctReg({ rcut: ctx.rcut, parque_ev: ctx.filaReg.parque_ev }); return g && pct >= FLOTA_REG_PCT ? caja(`<b>${pct}% del parque de la región</b> está inscrito en ${g.comunas.length === 1 ? "una comuna de flotas" : g.comunas.length + " comunas de flotas"} (${g.comunas.map(n => PW.esc(n)).join(", ")}). La explicación probable, que no se ha comprobado, es que sean flotas de empresas y no vehículos de hogares; eso pesa en el parque inscrito de la región. La proyección a 2035 resta ese exceso.`) : ""; }
 function llenarVeredicto(ctx) {
   const cont = document.getElementById("dossier-veredicto"); const { rcut, cut, nivelComuna, com, filaReg } = ctx; const ratio = REG_ESTADO.ratio; const dims = []; let posHTML = ""; if (!nivelComuna) {
     const arrF = REG_ESTADO.filas.slice().sort((a, b) => b.faltan - a.faltan); const pos = arrF.findIndex(f => f.rcut === rcut) + 1, total = arrF.length; const arrR = Object.values(RIESGO_REG).filter(r => r.ch_por_hab != null).sort((a, b) => b.ch_por_hab - a.ch_por_hab); const rPos = RIESGO_REG[rcut] ? arrR.findIndex(r => String(r.rcut) === rcut) + 1 : 0; posHTML = `<span class="pos-chip ${pos <= 5 ? "mal" : (pos > total - 5 ? "ok" : "")}">Puesto ${pos} de ${total} en brecha de carga</span>` +
@@ -943,7 +943,7 @@ function llenarProyeccion(ctx) {
 // ===================== inversion energetica en carrera (SEIA) =====================
 function llenarCartera(ctx) {
   const rec = ctx.nivelComuna ? CARTERA_COM[ctx.cut] : CARTERA_REG[ctx.rcut]; const C = PW_DATA.c_cartera || {}; const kel = document.getElementById("kpis-cartera"), tel = document.getElementById("t-cartera"), sub = document.getElementById("cartera-sub"); if (!rec || !rec.proyectos) {
-    kel.innerHTML = '<p class="nota">Sin proyectos energéticos en carrera (SEIA) registrados para este territorio en el filtro vigente.</p>'; tel.innerHTML = ""; sub.innerHTML = C.fuente ? "Fuente: " + PW.esc(C.fuente) : ""; return; }
+    kel.innerHTML = '<p class="nota">Sin proyectos energéticos en carrera (SEIA) registrados para este territorio con los criterios actuales.</p>'; tel.innerHTML = ""; sub.innerHTML = C.fuente ? "Fuente: " + PW.esc(C.fuente) : ""; return; }
   kel.innerHTML = kpiHTML([
     [PW.fmt(rec.proyectos), "proyectos energéticos en carrera", rec.calificacion + " en evaluación · " + rec.aprobado + " aprobados"],
     ["US$ " + PW.fmt(rec.mmus, 0) + " MM", "inversión declarada", "monto informado al SEIA"],
@@ -959,7 +959,7 @@ function llenarCartera(ctx) {
 // ===================== sello de frescura por familia de dato =====================
 function llenarFrescura(ctx) {
   const el = document.getElementById("dossier-frescura"); const cortes = PW_DATA.cortes || {}; const horaSec = cortes.hora_sec || (cortes.distribuidoras && cortes.distribuidoras.capturado) || ""; const partes = ["Parque " + (D.anio_parque || "") + " (INE)", "Censo 2024",
-    "red de carga y cortes ~2h" + (horaSec ? " (SEC " + horaSec + ")" : "")]; el.innerHTML = "Vigencia de los datos: " + partes.map(p => PW.esc(p)).join(" · ") + "."; }
+    "red de carga y cortes cada 2 horas aproximadamente" + (horaSec ? " (SEC " + horaSec + ")" : "")]; el.innerHTML = "Vigencia de los datos: " + partes.map(p => PW.esc(p)).join(" · ") + "."; }
 
 // ===================== metas oficiales de carga (delta al territorio) =====================
 function llenarMeta(ctx) {
@@ -982,7 +982,7 @@ function llenarParqueTrend(ctx) {
     series: [{ nombre: "Parque EV", valores: rec.parque, color: PW.color("--s1"), area: true }],
     alto: 180, fmtY: v => PW.fmt(Math.round(v)),
   }); const last = rec.parque[rec.parque.length - 1]; const dtxt = rec.pct != null
-    ? `<b>${rec.delta >= 0 ? "+" : ""}${PW.fmt(rec.delta)}</b> (${rec.pct >= 0 ? "+" : ""}${PW.fmt(rec.pct, 1)}%) vs el año anterior`
+    ? `<b>${rec.delta >= 0 ? "+" : ""}${PW.fmt(rec.delta)}</b> (${rec.pct >= 0 ? "+" : ""}${PW.fmt(rec.pct, 1)}%) respecto del año anterior`
     : "sin base comparable"; sub.innerHTML = `Parque eléctrico ${anios[anios.length - 1]}: <b>${PW.fmt(last)}</b> vehículos — ${dtxt}. Crecimiento histórico ~${PW.fmt(rec.cagr, 0)}%/año (últimos 4). Stock por comuna de registro (INE); puede bajar por reinscripción.`; }
 
 // ===================== planificacion energetica PELP por territorio =====================
@@ -1052,7 +1052,7 @@ const _btnImp = document.getElementById("btn-imprimir"); if (_btnImp) _btnImp.ad
       }]; cfg.lineasCount = feats.length; }
   }
   if (!nivelComuna) {
-    const valores = {}; comunasReg.forEach(c => { if (c.score != null) valores[String(c.cut)] = c.score; }); cfg.comunas = { nombre: "Oportunidad (score)", valores, fmt: v => PW.fmt(v, 0), visible: true }; }
+    const valores = {}; comunasReg.forEach(c => { if (c.score != null) valores[String(c.cut)] = c.score; }); cfg.comunas = { nombre: "Oportunidad (puntaje)", valores, fmt: v => PW.fmt(v, 0), visible: true }; }
   mapaTerr = PW.mapa("mapa-territorio", cfg); const todos = pts.concat(ptsSolar, ptsBess); if (mapaTerr && todos.length && !PW_DATA.geo_comunas) {
     mapaTerr.fitBounds(L.latLngBounds(todos.map(p => [p.lat, p.lon])).pad(0.2), { animate: false }); }
   PW.leyendaMapa("ley-territorio", [
@@ -1060,7 +1060,7 @@ const _btnImp = document.getElementById("btn-imprimir"); if (_btnImp) _btnImp.ad
     ["Carga rápida (≥ 50 kW)" + (rangoKw(kwFast) ? " · " + rangoKw(kwFast) : ""), PW.color("--s2")],
     ["Planta solar", PW.color("--s4")], ["Almacenamiento", PW.color("--s3")],
   ]); document.getElementById("cont-territorio").textContent =
-    pts.length + " estaciones de carga, " + ptsSolar.length + " plantas solares y " + ptsBess.length + " proyectos de almacenamiento en la selección." +
+    PW.fmt(pts.length) + " estaciones de carga, " + PW.fmt(ptsSolar.length) + " plantas solares y " + PW.fmt(ptsBess.length) + " proyectos de almacenamiento en la selección." +
     (cfg.lineasCount ? " Activa «Redes eléctricas» en el selector de capas (arriba a la derecha) para ver " + cfg.lineasCount + " líneas de transmisión." : ""); }
 
 function llenarComunasRegion(ctx) {
@@ -1096,10 +1096,10 @@ document.getElementById("t-comunas-region").addEventListener("click", e => {
         sinRed.slice(0, 4).map(c => `${PW.esc(c.comuna)} (${PW.fmt(c.ev_parque)} EV)`).join(", ") + (sinRed.length > 4 ? " y otras." : ".")); const conc = CONC_REG[rcut]; if (conc && conc.nivel)
       recos.push(`Red de carga <b>${PW.esc(conc.nivel)}</b> (HHI ${PW.fmt(conc.hhi)}), líder ${PW.esc(conc.lider || "")} con ${PW.fmt(conc.pct_lider, 0)}%: ${conc.nivel === "concentrado" ? "conviene atraer más operadores." : "competencia razonable."}`); const red = RED_REG[rcut]; if (red && red.pct_5km != null)
       recos.push(`${PW.fmt(red.pct_5km, 0)}% de las estaciones están a ≤5 km de una subestación (mediana ${PW.fmt(red.dist_mediana_km, 1)} km): ${red.pct_5km < 60 ? "la distancia a la red encarece nuevas conexiones." : "buena cercanía a la red para escalar."}`); if (eR.solar_op_mw > 100)
-      recos.push(`La región opera <b>${PW.fmt(eR.solar_op_mw)} MW solares</b>${eR.solar_pipe_mw > 0 ? ` (+${PW.fmt(eR.solar_pipe_mw)} MW en pipeline)` : ""}: promover carga diurna y electroterminales con contratos solares.`); else if (eR.solar_pipe_mw > 50)
+      recos.push(`La región opera <b>${PW.fmt(eR.solar_op_mw)} MW solares</b>${eR.solar_pipe_mw > 0 ? ` (+${PW.fmt(eR.solar_pipe_mw)} MW en desarrollo)` : ""}: promover carga diurna y electroterminales con contratos solares.`); else if (eR.solar_pipe_mw > 50)
       recos.push(`Hay <b>${PW.fmt(eR.solar_pipe_mw)} MW solares en desarrollo</b>: coordinar la nueva carga rápida con esos puntos de inyección.`); if (eR.bess_op_mwh === 0 && eR.bess_pipe_mwh === 0)
-      recos.push(`La región <b>no tiene almacenamiento operando ni en pipeline</b>: los cargadores dependen totalmente de la red — evaluar BESS detrás del medidor.`); else if (eR.bess_pipe_mwh > 0)
-      recos.push(`Almacenamiento: ${PW.fmt(eR.bess_op_mwh)} MWh operando y <b>${PW.fmt(eR.bess_pipe_mwh)} MWh en pipeline</b>: oportunidad de acoplar carga rápida.`); const topOp = comunasReg.slice().sort((a, b) => b.score - a.score).slice(0, 3); recos.push(`Mayor oportunidad según el Selector de sitios: ` + topOp.map(c => `<a href="#" class="ir-reco" data-cut="${String(c.cut)}">${PW.esc(c.comuna)}</a>`).join(", ") + `.`); const vr = VULN_REG[rcut]; if (vr && vr.altas && vr.altas.length)
+      recos.push(`La región <b>no tiene almacenamiento en operación ni en desarrollo</b>: los cargadores dependen totalmente de la red — evaluar BESS detrás del medidor.`); else if (eR.bess_pipe_mwh > 0)
+      recos.push(`Almacenamiento: ${PW.fmt(eR.bess_op_mwh)} MWh en operación y <b>${PW.fmt(eR.bess_pipe_mwh)} MWh en desarrollo</b>: oportunidad de acoplar carga rápida.`); const topOp = comunasReg.slice().sort((a, b) => b.score - a.score).slice(0, 3); recos.push(`Mayor oportunidad según el Selector de sitios: ` + topOp.map(c => `<a href="#" class="ir-reco" data-cut="${String(c.cut)}">${PW.esc(c.comuna)}</a>`).join(", ") + `.`); const vr = VULN_REG[rcut]; if (vr && vr.altas && vr.altas.length)
       recos.push(`<b>${vr.altas.length} de ${vr.comunas.length} comunas con vulnerabilidad energética alta (índice ≥60)</b>: ` +
         vr.altas.slice(0, 4).map(c => `${PW.esc(c.comuna)} (${PW.fmt(c.indice, 0)})`).join(", ") + (vr.altas.length > 4 ? " y otras" : "") + " — priorizar resiliencia y tarifas accesibles."); }
   return recos; }

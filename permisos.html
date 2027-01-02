@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Todos los vehículos con permiso de circulación en Chile según el INE: cuántos hay, con qué tipo de motor y en qué región, desde 2008.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/permisos.js?v='+_pwv+'">')</script>
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -45,7 +45,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 
   <div class="tarjeta">
     <h2>La flota eléctrica en el tiempo</h2>
-    <p class="sub">Vehículos eléctricos e híbridos con permiso de circulación por año; aun así el salto es claro tras 2018.</p>
+    <p class="sub">Vehículos eléctricos e híbridos con permiso de circulación por año; el salto es claro tras 2018.</p>
     <p class="nota">Según la metodología del INE (Tabla 2), la categoría “Eléctrico” del registro municipal incluye los híbridos,
     enchufables o no (BEV, PHEV y HEV): no es solo 100% eléctrico. En esta página se rotula “eléctrico e híbrido”.</p>
     <div id="ch-elec"></div>
@@ -60,7 +60,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <div class="tarjeta" id="tarjeta-proy">
     <h2>Proyección <span id="proy-ano"></span> <span class="pill" style="background:var(--warning);color:#1a1a1a;border-color:transparent">ESTIMACIÓN</span></h2>
     <div class="aviso-borrador" id="aviso-proy">No es dato oficial. El último año publicado por el INE es
-    <span id="proy-ano-base"></span>; la cifra de <span id="proy-ano-2"></span> es una estimación de trabajo
+    <span id="proy-ano-base"></span>; la cifra de <span id="proy-ano-2"></span> es una estimación provisoria
     y se reemplaza por el dato real cuando el INE lo publique. Por región, el total nacional se reparte
     en proporción al parque real del último año: todas las regiones crecen al mismo ritmo.</div>
     <div class="capas-panel" id="proy-chips"></div>
@@ -72,7 +72,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </div>
 
   <div class="tarjeta" id="tarjeta-sim2026">
-    <h2>Simulación 2026: la flota eléctrica <span class="pill" style="background:var(--warning);color:#1a1a1a;border-color:transparent">SIMULACIÓN</span></h2>
+    <h2>Simulación 2026: la flota eléctrica e híbrida <span class="pill" style="background:var(--warning);color:#1a1a1a;border-color:transparent">SIMULACIÓN</span></h2>
     <div class="aviso-borrador" id="sim26-aviso"></div>
     <div class="kpis" id="sim26-cards"></div>
     <div id="sim26-chart"></div>
@@ -95,7 +95,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <p class="fuente" id="fuente"></p>
 </main>
 <script>document.write('<script src="data/permisos.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("permisos.html"); const D = PW_DATA.permisos; const T = D.totales, S = D.serie; function g(id) { return document.getElementById(id); }
 function miles(v) { return (v || v === 0) ? PW.fmt(v) : "—"; }
@@ -148,7 +148,7 @@ g("ano-ult").textContent = T.ano; g("ano-reg").textContent = T.ano; g("ano-tipo"
     const v = selReg.value, esNac = !v; const Dr = esNac ? PB.nacional : PB.regiones[v], Db = esNac ? PY.nacional : PY.regiones[v]; const Dp = { serie1: real(Dr.serie1), serie2: real(Dr.serie2), band1: Db.band1, band2: Db.band2 }; const nom = esNac ? "Nacional" : v; const m1 = esNac ? "Parque total" : "Motorizados"; const ymax1 = niceCeil(Math.max(...Dp.serie1.map(p => p[1]).concat(Object.values(Dp.band1))) * 1.05); const ymax2 = niceCeil(Math.max(...Dp.serie2.map(p => p[1]).concat(Object.values(Dp.band2))) * 1.05); // El SVG se dibuja en pixeles reales del contenedor (antes un viewBox fijo de 920 x 600 que se
     // estiraba: 1.242 x 810 px en pantalla ancha y texto de 4,7 px en telefono). Ancho: dos paneles lado
     // a lado; angosto: uno sobre otro. Se repinta si cambia el ancho.
-    const cont = g("proy-chart"), W = Math.max(280, Math.round(cont.clientWidth || 640)); anchoPintado = W; const lado = W >= 760; const mL = lado ? 54 : 46, mR = 14, hP = lado ? 230 : 170, y1 = 34; const medio = Math.round((W - 28) / 2); const wP = lado ? medio - mL - mR : W - mL - mR; const x2 = lado ? medio + 28 + mL : mL, y2 = lado ? y1 : y1 + hP + 30 + 34; const H = y2 + hP + 28; cont.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;max-width:100%;height:auto" role="img" aria-label="${PW.esc("Parque y eléctricos de " + nom + ": serie real hasta " + PY.anioBase + " y proyección " + AP)}">` +
+    const cont = g("proy-chart"), W = Math.max(280, Math.round(cont.clientWidth || 640)); anchoPintado = W; const lado = W >= 760; const mL = lado ? 54 : 46, mR = 14, hP = lado ? 230 : 170, y1 = 34; const medio = Math.round((W - 28) / 2); const wP = lado ? medio - mL - mR : W - mL - mR; const x2 = lado ? medio + 28 + mL : mL, y2 = lado ? y1 : y1 + hP + 30 + 34; const H = y2 + hP + 28; cont.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;max-width:100%;height:auto" role="img" aria-label="${PW.esc("Parque y eléctricos e híbridos, " + nom + ": serie real hasta " + PY.anioBase + " y proyección " + AP)}">` +
       panelSVG({ x: mL, mL: mL, y: y1, w: wP, h: hP, ymax: ymax1, serie: Dp.serie1, proj: Dp.band1, title: m1 + " — " + nom }) +
       panelSVG({ x: x2, mL: mL, y: y2, w: wP, h: hP, ymax: ymax2, serie: Dp.serie2, proj: Dp.band2, title: "Eléctricos e híbridos — " + nom,
         ancla: (!esNac && Dp.elecExceso) ? Dp.elecAjustado : null }) +
@@ -221,8 +221,8 @@ g("ano-ult").textContent = T.ano; g("ano-reg").textContent = T.ano; g("ano-tipo"
   ];
   PW.tabla("sim26-tabla", colsSim, filasSim, { orden: null, buscador: false });
   g("sim26-metodo").textContent = (Z.metodo || "") +
-    " Rango del modelo: factor 0,80 / 1,00 / 1,20 (incertidumbre del parque y la composición), no " +
-    "escenarios de crecimiento del parque. Cruce de control por tendencia lineal: cierre central " +
+    " El rango bajo, central y alto aplica a las ventas un factor de 0,80 / 1,00 / 1,20 (incertidumbre del parque y su composición); no son " +
+    "escenarios de crecimiento del parque. Como comprobación, si los meses que faltan se estiman con la tendencia lineal del año, el cierre central es " +
     PW.fmt(Z.cierreTendencia.central) + ".";
 })();
 const colsReg = [

@@ -1,11 +1,11 @@
 window.PW_DATA = window.PW_DATA || {};
 window.PW_DATA.livianos_2025 = {
  "_meta": {
-  "fuente": "Listado MTT de vehículos livianos nuevos con mejor eficiencia energética 2025 (definitivo, según el usuario y la nota del MTT del 31-mar-2026); certificados, rendimiento, CO2 y cumplimiento del preliminar Subtrans V02 (enero 2026).",
+  "fuente": "Listado MTT de vehículos livianos nuevos con mejor eficiencia energética 2025 (definitivo, según la nota del MTT del 31-mar-2026); certificados, rendimiento, CO2 y cumplimiento del preliminar Subtrans V02 (enero 2026).",
   "version": "PRELIMINAR en certificados, rendimiento, CO2 y cumplimiento (Subtrans V02, ene-2026). Modelos: listado MTT definitivo (1.410).",
   "generado": "2026-12-05",
   "estado": "preliminar",
-  "notas": "El cumplimiento por importador se transcribió de la tabla N° 2 del PDF y se cotejó contra la imagen de la página 33. Los certificados, rendimiento y CO2 vienen de la extracción de texto del PDF. Cotejo independiente: fila por fila contra la capa de texto del PDF (no contra la imagen): 1.410 de 1.410 coinciden, sin diferencias; la marca del padrón 3CV coincide con la del listado en 1.410 de 1.410 (comparación de texto normalizado). El cruce con CIT (padrón 3CV) incluye los modelos de combustión. Período de certificados: enero a diciembre de 2025. Nombres de modelo tomados del listado MTT (definitivo); corrige los espacios sueltos de la extracción del PDF."
+  "notas": "El cumplimiento por importador se transcribió de la tabla N° 2 del PDF y se cotejó contra la imagen de la página 33. Los certificados, el rendimiento y el CO2 se tomaron del texto del informe. Se cotejaron las filas una por una con ese texto, no con la imagen: 1.410 de 1.410 coinciden. La marca del padrón 3CV coincide con la del listado en 1.410 de 1.410 modelos. La comparación con el padrón 3CV incluye los modelos de combustión. Período de certificados: enero a diciembre de 2025. Los nombres de los modelos son los del listado definitivo del Ministerio de Transportes y Telecomunicaciones."
  },
  "resumen": {
   "estandar_referencia": "Estándar de rendimiento por importador (km/lge) según la tabla N° 2 del preliminar V02.",

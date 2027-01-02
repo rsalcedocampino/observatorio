@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Chile comprometió 100% de ventas de vehículos livianos cero emisiones al 2035. A este paso, ¿cuándo llegamos?">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <style>
 .semaforo td:first-child { font-weight: 600; }
 .sem-punto { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; }
@@ -70,8 +70,8 @@ h2.pregunta { margin-top: 40px; border-bottom: 1px solid var(--grid); padding-bo
   </div>
 
   <h2 class="pregunta">1. ¿Se venden los vehículos que la meta necesita?</h2>
-  <p class="puente">La meta es de participación de mercado: que fracción de los livianos nuevos
-  es enchufable. Hoy la curva real, la trayectoria que exige la meta, y la proyección si el
+  <p class="puente">La meta es de participación de mercado: qué fracción de los livianos nuevos
+  es enchufable. El gráfico muestra la curva real, la trayectoria que exige la meta y la proyección si el
   ritmo no cambia.</p>
 
   <div class="filtros">
@@ -86,8 +86,8 @@ h2.pregunta { margin-top: 40px; border-bottom: 1px solid var(--grid); padding-bo
   <div class="tarjeta">
     <div id="g-part"></div>
     <p class="nota">Un punto por año. A la izquierda de "Hoy": lo que pasó. Hasta 2024 es el dato de diciembre de cada año; no hay datos de enero a noviembre de 2024. Desde 2025 es el promedio de los meses publicados.
-    A la derecha: la línea naranja es lo que EXIGE la meta y la punteada es lo que PASARÍA si
-    el ritmo actual continua (curva S logística ajustada a los últimos 36 meses; la llegada
+    A la derecha: la línea naranja es lo que exige la meta y la punteada es lo que pasaría si
+    el ritmo actual continúa (curva S logística ajustada a los últimos 36 meses; la llegada
     con extrapolación lineal simple se muestra en las tarjetas de arriba).</p>
   </div>
 
@@ -118,8 +118,8 @@ h2.pregunta { margin-top: 40px; border-bottom: 1px solid var(--grid); padding-bo
   </div>
 
   <h2 class="pregunta">2. ¿Dónde van a cargar?</h2>
-  <p class="puente">Sin red pública no hay masificación. Cargadores públicos reales (SEC + red
-  viva), la trayectoria requerida y la proyección al ritmo actual; abajo, cuántos cargadores
+  <p class="puente">Sin red pública no hay masificación. Muestra los cargadores públicos reales (SEC y red
+  pública en vivo), la trayectoria requerida y la proyección al ritmo actual; abajo, cuántos cargadores
   necesitará el parque proyectado.</p>
 
   <div class="filtros">
@@ -160,7 +160,7 @@ h2.pregunta { margin-top: 40px; border-bottom: 1px solid var(--grid); padding-bo
   </div>
 
   <h2 class="pregunta">4. ¿Qué está comprometido y qué se propone?</h2>
-  <p class="puente">Las metas oficiales ordenadas por su año objetivo con su fuerza
+  <p class="puente">Estas son las metas oficiales, ordenadas por año objetivo, con su fuerza
   jurídica real. Las propuestas para cerrar las brechas —por actor y norma por norma— viven
   en la biblioteca normativa completa: <a href="normativa.html">Normativa y metas</a>. Allí también
   está el <a href="normativa.html#proceso-planee">proceso de elaboración del PLANEE 2028-2033</a>.</p>
@@ -168,7 +168,7 @@ h2.pregunta { margin-top: 40px; border-bottom: 1px solid var(--grid); padding-bo
   <div class="tarjeta">
     <h2 style="margin-top:0">Cronología de metas oficiales</h2>
     <div id="cronologia-metas"></div>
-    <p class="nota">Píldoras: verde = vinculante (solo carbono neutralidad tiene rango legal),
+    <p class="nota">Color de cada etiqueta: verde = vinculante (solo carbono neutralidad tiene rango legal),
     azul = compromiso de gobierno, amarillo = indicativa, rojo = declarativa.</p>
   </div>
 
@@ -184,7 +184,7 @@ h2.pregunta { margin-top: 40px; border-bottom: 1px solid var(--grid); padding-bo
   <div class="tarjeta">
     <div id="veredicto-pelp"></div>
     <p class="nota">Comparación de la capacidad real 2026 (Coordinador) con el valor 2026 de
-    cada escenario PELP. El detalle con las curvas completas esta en
+    cada escenario PELP. El detalle con las curvas completas está en
     <a href="pelp.html">Chile vs PELP</a>.</p>
   </div>
 </main>
@@ -193,7 +193,7 @@ h2.pregunta { margin-top: 40px; border-bottom: 1px solid var(--grid); padding-bo
 <script>document.write('<script src="data/c_demanda.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/c_normativa.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/iea_latam.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("tracker.html"); const D = PW_DATA.tracker; document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + ". " + D.nota; // Metas OFICIALES desde la biblioteca normativa (Documentos de Gobierno)
 const OF = (window.PW_DATA.c_normativa || {}).oficiales || null; if (OF && OF.cargadores_2030 && OF.cargadores_2030.valor) {
@@ -293,16 +293,16 @@ function refrescarInfra() {
     lineaY: { v: meta, texto: "Meta " + PW.fmt(meta) },
     fmtV: x => PW.fmt(Math.round(x)), alto: 320,
   }); const mesesFalt = Math.max(1, Math.round((metaAnio + 11 / 12 - xUlt) * 12)); const ritmoReq = (meta - hoyCarg) / mesesFalt; document.getElementById("kpis-infra").innerHTML = [
-    [PW.fmt(hoyCarg), "cargadores públicos hoy", "red viva, cada 30 min"],
+    [PW.fmt(hoyCarg), "cargadores públicos hoy", "red pública en vivo, consulta cada 30 min"],
     [PW.fmt(Math.round(ritmo)) + "/mes", "ritmo real (12 meses)", "se requieren " + PW.fmt(Math.round(ritmoReq)) + "/mes"],
     [fmtAnio(llegada), "llegada proyectada", "meta " + PW.fmt(meta) + " — objetivo " + metaAnio],
   ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); if (D.red_viva) {
     const esOficial = OF && OF.cargadores_2030 && meta === OF.cargadores_2030.valor && metaAnio === 2030; const fraseMeta = esOficial
-      ? "Meta OFICIAL: " + PW.fmt(meta) + " puntos públicos al 2030 (" +
+      ? "Meta oficial: " + PW.fmt(meta) + " puntos públicos al 2030 (" +
         OF.cargadores_2030.vinculancia + "). Al 2035 la referencia oficial es " +
         PW.fmt(OF.cargadores_2035.valor) + " puntos (" + OF.cargadores_2035.vinculancia + ")."
       : "Meta editada manualmente (la oficial es " + PW.fmt(OF && OF.cargadores_2030 ? OF.cargadores_2030.valor : 6500) + " al 2030)."; document.getElementById("nota-infra").textContent =
-      "Serie: SEC EcoCarga categoría público hasta " + ult.ym + ". Red viva hoy (Cargadores y " +
+      "Serie: SEC EcoCarga categoría público hasta " + ult.ym + ". Registro en vivo hoy (Cargadores y " +
       "Conectores, cada 30 min, acceso público + privado/restringido): " +
       PW.fmt(D.red_viva.cargadores) + " cargadores y " + PW.fmt(D.red_viva.conectores) +
       " conectores en " + PW.fmt(D.red_viva.estaciones) + " estaciones" +
@@ -335,7 +335,7 @@ function refrescarParque() {
   ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); document.getElementById("nota-parque").textContent =
     "Proyección de parque: ventas de los últimos 12 meses (" + PW.fmt(u12) + ") creciendo " +
     PW.fmt(crecAnual) + " unidades/año (pendiente 24 meses), acumuladas sobre el parque estimado. " +
-    "Demanda con " + PW.fmt(km) + " km/año y " + rend + " km/kWh (supuestos del cruce Demanda EV). " +
+    "Demanda con " + PW.fmt(km) + " km/año y " + rend + " km/kWh (supuestos de la página Demanda EV). " +
     "Sin descuentos por bajas del parque: estimación conservadora hacia arriba."; }
 
 document.getElementById("ratio-ev").addEventListener("input", refrescarParque); // ---------- 3. generacion renovable
@@ -382,7 +382,7 @@ document.getElementById("ratio-ev").addEventListener("input", refrescarParque); 
       if (d[e] != null && Math.abs(d[e] - d.real_2026_gw) < dist) {
         dist = Math.abs(d[e] - d.real_2026_gw); mejor = e; }
     }); return { tec: d.tecnologia, real: d.real_2026_gw, escenario: mejor }; }).filter(f => f.escenario); document.getElementById("veredicto-pelp").innerHTML =
-    `<div class="scroll-x"><table class="pw"><thead><tr><th>Tecnología</th><th class="num">Real 2026 (GW)</th><th>Trayectoria mas cercana</th></tr></thead><tbody>` +
+    `<div class="scroll-x"><table class="pw"><thead><tr><th>Tecnología</th><th class="num">Real 2026 (GW)</th><th>Trayectoria más cercana</th></tr></thead><tbody>` +
     filas.map(f => `<tr><td>${f.tec}</td><td class="num">${PW.fmt(f.real, 1)}</td><td><span class="pill">${f.escenario}</span></td></tr>`).join("") +
     `</tbody></table></div>`; const solar = filas.find(f => f.tec === "Solar"); SEM.pelp = {
     nombre: "Planificación: capacidad vs PELP",

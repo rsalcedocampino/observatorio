@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="El marco legal y de metas de la electromovilidad y la energía en Chile: qué está comprometido, qué normas existen y dónde están los vacíos.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <style>
 /* [PROCESO PLANEE] mesas como fichas cortas y documentos en dos columnas (page-local) */
 .pp-mesas { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 6px 0 14px; }
@@ -147,7 +147,7 @@ details.ruta-card[open] .body { animation: ruta-in .18s ease; }
   <h1>Metas y marco legal</h1>
   <p class="sub">El marco legal y de metas de la electromovilidad y la energía en Chile:
   qué está comprometido, con qué fuerza jurídica, qué normas existen, dónde están los vacíos
-  y qué viene en el radar legislativo. <span id="n-docs">—</span> documentos oficiales verificados. <span id="pp-enlace" hidden>Ver también el <a href="#proceso-planee">proceso de elaboración del PLANEE 2028-2033</a>.</span></p>
+  y qué viene en materia legislativa. <span id="n-docs">—</span> documentos oficiales verificados. <span id="pp-enlace" hidden>Ver también el <a href="#proceso-planee">proceso de elaboración del PLANEE 2028-2033</a>.</span></p>
   <p class="nota" id="nota"></p>
 
   <div class="kpis" id="kpis"></div>
@@ -179,8 +179,8 @@ details.ruta-card[open] .body { animation: ruta-in .18s ease; }
     <h2 style="margin-top:0">Ruta a la Meta 2035: qué falta para llegar</h2>
     <p class="nota">Síntesis accionable de la Estrategia Nacional de Electromovilidad cruzada con las
     metas, leyes y brechas: las rutas críticas, las oportunidades, los desafíos, las acciones que aún
-    faltan y los datos-fuerza. Filtra por categoría y despliega cada tarjeta para ver el detalle y su
-    fuente. Basado en Documentos de Gobierno (análisis de la Estrategia 2030 y la Ruta Energética).</p>
+    faltan y las cifras principales. Filtra por categoría y despliega cada tarjeta para ver el detalle y su
+    fuente. Basado en el análisis de la Estrategia 2030 y de la Ruta Energética.</p>
     <div class="ruta-toolbar">
       <div class="ruta-chips" id="ruta-chips"></div>
       <button type="button" class="ruta-toggle" id="ruta-toggle">Expandir todo</button>
@@ -190,7 +190,7 @@ details.ruta-card[open] .body { animation: ruta-in .18s ease; }
   </div>
 
   <div class="tarjeta">
-    <h2 style="margin-top:0">Timeline de medidas de la Estrategia (2026-2030)</h2>
+    <h2 style="margin-top:0">Calendario de medidas de la Estrategia (2026-2030)</h2>
     <p class="nota">La propia Estrategia fija la meta de <b>100% de ventas cero emisiones al 2035</b>
     (y 100% del transporte público urbano al 2035), pero de sus <span id="tl-n-total">—</span> medidas
     las <span id="tl-n-anio">—</span> con año comprometido se concentran
@@ -215,7 +215,7 @@ details.ruta-card[open] .body { animation: ruta-in .18s ease; }
 
   <div class="tarjeta">
     <h2 style="margin-top:0">Semáforo de metas oficiales: cuánta fuerza jurídica tienen</h2>
-    <p class="nota">El hallazgo central: la meta 2035 de electromovilidad es DECLARATIVA — no
+    <p class="nota">El hallazgo central: la meta 2035 de electromovilidad es declarativa — no
     está en la NDC, ni en el PSMACC, ni en ninguna ley. Casi todo el edificio de metas
     descansa en documentos de política, no en obligaciones.</p>
     <div class="filtros">
@@ -245,8 +245,8 @@ details.ruta-card[open] .body { animation: ruta-in .18s ease; }
   <div class="tarjeta">
     <h2 style="margin-top:0">Propuestas sobre la mesa, por actor</h2>
     <p class="nota">Lo que cada actor propone para cerrar las brechas: gobierno, estudio de
-    copropiedad y gremio renovable. Digitalizado del resumen de los documentos estratégicos
-    (22-07-2026). La más relevante: el PdL de Incentivo a la Electromovilidad, comprometido para
+    copropiedad y gremio renovable. Resumen de los documentos estratégicos al
+    22-07-2026. La más relevante: el PdL de Incentivo a la Electromovilidad, comprometido para
     2026-2027 y aún sin ingresar.</p>
     <div id="t-propuestas"></div>
   </div>
@@ -265,8 +265,8 @@ details.ruta-card[open] .body { animation: ruta-in .18s ease; }
     <div class="tarjeta">
       <h2 style="margin-top:0">Radar legislativo: lo que viene</h2>
       <div id="t-monitoreo"></div>
-      <p class="nota">Se actualiza con el barrido mensual de LeyChile (día 1) del proyecto
-      productor. El pendiente mayor: el PdL de Incentivo a la Electromovilidad comprometido
+      <p class="nota">Se actualiza el primer día de cada mes con una revisión de LeyChile.
+      El pendiente mayor: el PdL de Incentivo a la Electromovilidad comprometido
       para 2026-2027, aún sin ingresar.</p>
     </div>
     <div class="tarjeta">
@@ -353,7 +353,7 @@ details.ruta-card[open] .body { animation: ruta-in .18s ease; }
 </main>
 <script>document.write('<script src="data/c_normativa.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/c_normas_electricas.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("normativa.html"); const D = PW_DATA.c_normativa; // Las cifras del texto se leen del dato: decian 114 documentos y 49 normas mientras el KPI de
 // la misma pantalla mostraba 131 y 59. Escritas a mano se desfasan en cada actualizacion.
@@ -361,7 +361,7 @@ PW.montarNav("normativa.html"); const D = PW_DATA.c_normativa; // Las cifras del
   // El conteo de brechas se lee del dato por la misma razon que los de arriba: crece con el
   // barrido mensual de LeyChile y clavado en el HTML se desfasa solo (hallazgo de #13, 825).
   const _b = document.getElementById("nb-conteo");
-  if (_b) _b.textContent = ((D.kpis && D.kpis.brechas != null) ? PW.fmt(D.kpis.brechas) + " brechas tipificadas" : "Brechas tipificadas") +
+  if (_b) _b.textContent = ((D.kpis && D.kpis.brechas != null) ? PW.fmt(D.kpis.brechas) + " brechas clasificadas" : "Brechas clasificadas") +
     ": vacío absoluto (la norma no existe), actualización (existe pero no sirve), conflicto (normas que chocan) y creación. La vía indica si se resuelve por decreto o requiere ley.";
   const _d = document.getElementById("n-docs"), _n = document.getElementById("n-normas"); if (_d && D.kpis && D.kpis.documentos != null) _d.textContent = PW.fmt(D.kpis.documentos); if (_n && D.kpis && D.kpis.normas != null) _n.textContent = PW.fmt(D.kpis.normas); }
 document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + ". " + D.nota; const K = D.kpis; document.getElementById("kpis").innerHTML = [
@@ -369,8 +369,8 @@ document.getElementById("nota").textContent = "Actualizado " + (D.generado || ""
   [K.metas_vinculantes + " de " + K.metas, "metas con rango vinculante", "el resto: declarativas, compromisos o indicativas"],
   [K.normas, "normas analizadas", "con relevancia EV y vacíos"],
   [K.brechas_maxima + " de " + K.brechas, "brechas de urgencia máxima", "para la meta 2035"],
-  [K.monitoreo, "ítems en el radar legislativo", "barrido mensual"],
-].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); const vinPill = c => `<span class="vin vin-${c}">${c}</span>`; let tMetas = null; function pintarMetas() {
+  [K.monitoreo, "temas legislativos en seguimiento", "revisión mensual"],
+].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); const vinPill = c => `<span class="vin vin-${c}">${{ politica: "política" }[c] || c}</span>`; let tMetas = null; function pintarMetas() {
   const f = document.getElementById("f-vin").value; const filas = D.metas.filter(m => !f || m.clase === f); const cols = [
     { k: "Meta", titulo: "Meta" },
     { k: "Valor", titulo: "Valor", num: true, fmt: (v, r) => v == null ? "—" : PW.fmt(+v) + (r.Unidad ? " " + r.Unidad : "") },
@@ -384,7 +384,7 @@ document.getElementById("f-vin").addEventListener("input", pintarMetas); pintarM
     { k: "Brecha", titulo: "Brecha" },
     { k: "Tipo", titulo: "Tipo", fmt: v => `<span class="pill">${PW.esc(({ vacio_absoluto: "Vacío absoluto", creacion: "Creación", marco_nuevo: "Marco nuevo", se_apoya_en: "Se apoya en", operativa: "Operativa", actualizacion: "Actualización", conflicto: "Conflicto" })[v] || String(v || "—").replace(/_/g, " "))}</span>` },
     { k: "Urgencia", titulo: "Urgencia", fmt: v => `<span class="urg-${String(v).toLowerCase()}">${String(v).toLowerCase() === "maxima" ? "máxima" : (v || "—")}</span>` },
-    { k: "Via", titulo: "Via" },
+    { k: "Via", titulo: "Vía" },
     { k: "Instrumento_Afectado", titulo: "Instrumento afectado" },
     { k: "Referencia_Internacional", titulo: "Referencia internacional" },
   ]; if (tBrechas) tBrechas.actualizar(filas); else tBrechas = PW.tabla("t-brechas", cols, filas, {}); }
@@ -459,7 +459,7 @@ function pintarNormas() {
     { k: "Organismo", titulo: "Organismo" },
     { k: "Materia", titulo: "Materia" },
     { k: "Relevancia_EV", titulo: "Relevancia EV" },
-    { k: "Vacios", titulo: "Vacios" },
+    { k: "Vacios", titulo: "Vacíos" },
   ]; if (tNormas) tNormas.actualizar(filas); else tNormas = PW.tabla("t-normas", cols, filas, { max: 60, buscador: false }); }
 const REL = D.relaciones || []; const REL_TIPO = { reglamenta: "reglamenta a", modifica: "modifica a", complementa: "complementa a", deroga: "deroga a", se_apoya_en: "se apoya en" };
 const REL_CONF = { verificada: "Verificada", parcial: "Parcial", supuesto: "Supuesto, sin verificar" }; let tRel = null;
@@ -485,7 +485,7 @@ function pintarRelaciones() {
   document.getElementById("rel-resumen").innerHTML = `${PW.fmt(REL.length)} relaciones entre normas de la biblioteca: cuál reglamenta, modifica, complementa, deroga o se apoya en otra. ` +
     `Cada una indica su base: ${PW.fmt(nc("verificada"))} verificadas, ${PW.fmt(nc("parcial"))} parciales y ${PW.fmt(nc("supuesto"))} supuestas, aún sin verificar. Las más conectadas: ${top}.`; })();
 ["busca-rel", "f-rel-tipo", "f-rel-conf"].forEach(id => document.getElementById(id).addEventListener("input", pintarRelaciones)); pintarRelaciones();
-document.getElementById("busca-norma").addEventListener("input", pintarNormas); document.getElementById("f-norma-eje").addEventListener("input", pintarNormas); document.getElementById("f-norma-min").addEventListener("input", pintarNormas); pintarNormas(); PW.tabla("t-internacional", D.internacional.length ? Object.keys(D.internacional[0]).slice(0, 4).map(k => ({ k, titulo: k.replace(/_/g, " "),
+document.getElementById("busca-norma").addEventListener("input", pintarNormas); document.getElementById("f-norma-eje").addEventListener("input", pintarNormas); document.getElementById("f-norma-min").addEventListener("input", pintarNormas); pintarNormas(); PW.tabla("t-internacional", D.internacional.length ? Object.keys(D.internacional[0]).slice(0, 4).map(k => ({ k, titulo: ({ Pais_Bloque: "País o bloque", Leccion_Para_Chile: "Lección para Chile" })[k] || k.replace(/_/g, " "),
   // Enlace (#10, nov-2026): la URL oficial del instrumento; solo se enlaza si es http(s)
   fmt: k === "Instrumento" ? (v, r) => /^https?:\/\//i.test(r.Enlace || "")
     ? `<a href="${PW.esc(r.Enlace)}" target="_blank" rel="noopener" title="Ver el instrumento en su fuente oficial">${PW.esc(v)}</a>` : PW.esc(v) : undefined })) : [], D.internacional, {}); let tCifras = null; function pintarCifras() {
@@ -569,7 +569,7 @@ const MTZ = RUTA.matriz || []; const MCOLS = [["enlazadas", "enl", "Enlazado"], 
       html += items.map(i => {
         const lab = `<b>${esc(i.norma)}</b> <span class="via">${esc(i.numero)} · ${esc(i.organismo)}</span>`; return `<div class="mtz-det-item">${i.doc_url ? `<a href="${esc(i.doc_url)}" target="_blank" rel="noopener" title="Ver el documento en Drive">${lab}</a>` : lab}</div>`; }).join(""); } else {
       html += items.map(i => `<div class="mtz-det-item"><b>${esc(i.brecha)}</b>` +
-        (i.urgencia ? ` — <span class="urg-${String(i.urgencia).toLowerCase()}">urgencia ${esc(i.urgencia)}</span>` : "") +
+        (i.urgencia ? ` — <span class="urg-${String(i.urgencia).toLowerCase()}">urgencia ${String(i.urgencia).toLowerCase() === "maxima" ? "máxima" : esc(i.urgencia)}</span>` : "") +
         `<div class="via">Vía: ${esc(i.via) || "—"}${i.instrumento ? " · instrumento: " + esc(i.instrumento) : ""}</div></div>`).join(""); }
     mtzDet.innerHTML = html; }
   mtzEl.addEventListener("click", e => { const c = e.target.closest(".mtz-cell"); if (c && !c.classList.contains("cero")) mtzMostrar(+c.dataset.r, c.dataset.k); }); mtzEl.addEventListener("keydown", e => { const c = e.target.closest(".mtz-cell"); if (c && !c.classList.contains("cero") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); mtzMostrar(+c.dataset.r, c.dataset.k); } }); let bri = 0, bmax = -1; MTZ.forEach((row, ri) => { const n = (row.crear || []).length; if (n > bmax) { bmax = n; bri = ri; } }); mtzMostrar(bri, "crear"); }

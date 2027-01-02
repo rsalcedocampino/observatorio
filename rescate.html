@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Fichas de corte seguro y rescate de vehículos electrificados que circulan en Chile, consolidadas desde Euro NCAP, SEC y ANB.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/rescate.js?v='+_pwv+'">')</script>
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -72,8 +72,8 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <section class="tab-content" id="cobertura">
   <h2>Cobertura de los más vendidos</h2>
   <p class="sub">Cuando un vehículo eléctrico choca o se incendia, bomberos necesita su <b>ficha de
-  rescate</b> (dónde cortar, dónde está la batería de alto voltaje). Cruzando por <b>modelo</b>
-  homologado, medimos qué parte de los eléctricos más vendidos en Chile tiene ficha, y cuáles, pese a
+  rescate</b> (dónde cortar, dónde está la batería de alto voltaje). Comparando cada <b>modelo</b>,
+  medimos qué parte de los eléctricos más vendidos en Chile tiene ficha, y cuáles, pese a
   venderse mucho, no la tienen.</p>
 
   <div class="kpis" id="cb-kpis"></div>
@@ -93,15 +93,15 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </section>
 </main>
 <script>document.write('<script src="data/rescate.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("rescate.html"); const D = PW_DATA.rescate; const VEH = D.vehiculos; document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + ". " + D.nota; function norm(s) { return (s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toUpperCase(); }
 function g(id) { return document.getElementById(id); }
 
 // KPIs (distribuciones)
 const nDocs = VEH.reduce((a, v) => a + (v.documentos || []).length, 0); const nMarcas = new Set(VEH.map(v => v.marca).filter(Boolean)).size; const nFuentes = new Set(VEH.flatMap(v => v.fuentes || [])).size; g("kpis").innerHTML = [
-  [PW.fmt(VEH.length), "vehículos con ficha", "1 objeto por vehículo"],
-  [PW.fmt(nDocs), "documentos", "fichas / guías únicas por URL"],
+  [PW.fmt(VEH.length), "vehículos con ficha", "una entrada por modelo o variante"],
+  [PW.fmt(nDocs), "documentos", "fichas y guías, que pueden repetirse entre modelos"],
   [PW.fmt(nMarcas), "marcas", "cubiertas"],
   [PW.fmt(nFuentes), "fuentes", "Euro NCAP, SEC, ANB, fabricante"],
 ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); // poblar selects desde la data
@@ -113,7 +113,7 @@ function llenarModelos() {
 llenarModelos(); const cols = [
   { k: "marca", titulo: "Marca" },
   { k: "modelo", titulo: "Modelo", fmt: (v, f) => (f.alias || []).length ? `${v}<br><small>En venta como ${f.alias.join(", ")}</small>`+ (f.aviso ? `<small style="display:block;min-width:190px"><b>Ojo:</b> ${f.aviso}</small>` : "") : v },
-  { k: "descripcion", titulo: "Descripcion" },
+  { k: "descripcion", titulo: "Descripción" },
   { k: "tecnologia", titulo: "Tecnología", fmt: v => v ? `<span class="pill">${v}</span><br><small>${({BEV: "eléctrico", PHEV: "híbrido enchufable", HEV: "híbrido", EREV: "eléctrico con extensor", FCEV: "hidrógeno"})[v] || ""}</small>` : "—" },
   { k: "tipo", titulo: "Tipo" },
   { k: "anios", titulo: "Años", fmt: v => Array.isArray(v) ? v.join(", ") : (v || "—") },
@@ -153,7 +153,7 @@ PW.pestanas("pestanas", async (id) => {
     `<tr${!m.ficha ? ' style="background:color-mix(in srgb, ' + C("--critical") + ' 6%, transparent)"' : ""}>` +
     `<td><b>${PW.esc(m.marca)}</b></td><td>${PW.esc(m.modelo)}</td>` +
     `<td style="min-width:200px">${barra(m.unidades, m.ficha)}</td>` +
-    `<td class="num">${tag(m.ficha)}</td></tr>`).join(""); g("cb-tabla").innerHTML = th + "<tbody>" + rows + "</tbody>"; g("cb-fuente").textContent = D.nota; if (D.ventana) g("cb-alcance").textContent = (D.alcance_pct != null ? "≈" + PW.fmt(D.alcance_pct, 1) + "% de los enchufables livianos vendidos" : "ventas") + " de " + D.ventana;
+    `<td class="num">${tag(m.ficha)}</td></tr>`).join(""); g("cb-tabla").innerHTML = th + "<tbody>" + rows + "</tbody>"; g("cb-fuente").textContent = D.nota; if (D.ventana) g("cb-alcance").textContent = (D.alcance_pct != null ? "cerca del " + PW.fmt(D.alcance_pct, 1) + "% de los enchufables livianos vendidos" : "ventas") + " de " + D.ventana;
 }); </script>
 </body>
 </html>

@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Bencineras con un cargador público a 100 metros o menos: la estrategia de cada petrolera, con el precio del litro y del kWh en el mismo sitio.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
@@ -40,7 +40,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <main>
   <h1>Bencineras con cargador</h1>
   <p class="sub">Bencineras que tienen un cargador público a 100 metros o menos: la estrategia
-  de conversión de cada petrolera, medida en terreno. En cada punto dual se compara el precio
+  de conversión de cada petrolera, medida con la ubicación de cada punto. En cada punto dual se compara el precio
   del litro y del kWh en el mismo sitio físico.</p>
   <p class="nota" id="nota"></p>
 
@@ -64,11 +64,11 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </div>
 </main>
 <script>document.write('<script src="data/c_duales.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("duales.html"); const D = PW_DATA.c_duales; document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + ". " + D.nota; const totalBenc = Object.values(D.marcas).reduce((a, m) => a + m.total, 0); document.getElementById("kpis").innerHTML = [
   [D.pares.length, "estaciones duales detectadas", "cargador a 100 m o menos"],
-  [PW.fmt(Math.round(1000 * D.pares.length / Math.max(totalBenc, 1)) / 10, 1) + "%", "de las bencineras grandes", PW.fmt(totalBenc) + " estaciones en marcas 10+"],
+  [PW.fmt(Math.round(1000 * D.pares.length / Math.max(totalBenc, 1)) / 10, 1) + "%", "de las bencineras grandes", PW.fmt(totalBenc) + " estaciones, en marcas con 10 o más"],
 ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); const marcas = Object.entries(D.marcas).sort((a, b) => b[1].pct - a[1].pct); PW.barras("g-marcas", {
   items: marcas.map(([m, v]) => ({
     nombre: m, valor: v.pct,

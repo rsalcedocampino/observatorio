@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Ventas de vehículos nuevos en Chile por tipo: pasajeros, SUV, camionetas, comerciales, buses y camiones, con la participación de enchufables y cero emisiones.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/c_ventas_tipo.js?v='+_pwv+'">')</script>
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -73,11 +73,11 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
  <b>Doble piso y larga distancia:</b> 42 a 50 pasajeros, hasta 64 en buses de dos pisos, con carrozado de 12 a 15 metros.</p>
  </details>
     <h2>Cómo se cuenta</h2>
- <p><b>Enchufables:</b> eléctricos a batería (BEV) e híbridos enchufables (PHEV, incluye P-REEV).</p>
+ <p><b>Enchufables:</b> eléctricos a batería (BEV) e híbridos enchufables (PHEV, incluye PEREV, que ANAC llama P-REEV).</p>
  <p><b>Cero emisiones:</b> eléctricos a batería (BEV) e hidrógeno (FCEV). Los BEV aparecen en ambos grupos: los dos totales no se suman.</p>
- <p><b>No enchufable:</b> mercado total menos enchufables. Incluye híbridos no enchufables (HEV, REEV, MHEV). Según el glosario de ANAC, REEV es el vehículo de rango extendido que no se enchufa; el que sí se enchufa (P-REEV) se cuenta dentro de PHEV. En las categorías y totales de buses y camiones, mercado menos eléctricos.</p>
+ <p><b>No enchufable:</b> mercado total menos enchufables. Incluye híbridos no enchufables (HEV, EREV, MHEV). EREV, que el glosario de ANAC llama REEV, es el vehículo de rango extendido que no se enchufa; el que sí se enchufa (PEREV) se cuenta dentro de PHEV. En las categorías y totales de buses y camiones, mercado menos eléctricos.</p>
  
-    <details><summary>Límites de estas cifras</summary><ol><li>Antes de 2021 no hay reparto de cero y bajas emisiones por tipo de vehículo.</li><li>En 2023 y 2024, por tipo de vehículo hay 5 híbridos enchufables menos y 5 híbridos más que en el total anual revisado por ANAC (2023: 506 frente a 511; 2024: 1.147 frente a 1.152). En 2024 falta además 1 vehículo de hidrógeno.</li><li>Camiones eléctricos: la cifra anual y la mensual son las oficiales. El reparto por categoría que publica ANAC suma 107 en 2025 (oficial 102) y 118 en 2024 (vigente 121); para 2018 y 2021 a 2023 no se muestra por categoría.</li><li>Las categorías de camiones de 2020 y 2021 son estimadas y de 2017 a 2019 no existen.</li><li>En marzo de 2023 los buses eléctricos informados superan el mercado de buses de ese mes.</li><li>En 2021, el reparto de cero y bajas por tipo llega solo a noviembre: suma 386 unidades menos que el total del año.</li><li>Las tablas por marca están incompletas en 2017 (desde abril) y no existen en 2020 y 2021. Las marcas de cero y bajas por tipo existen solo de <span id="marcasE"></span>.</li><li>Un mes puede traer un valor negativo por tecnología, por correcciones de la fuente entre acumulados (hoy: Pasajeros, marzo de 2024, rango extendido, -11, que en la columna «HEV y REEV» se compensa con 11 híbridos y muestra 0).</li><li>El mercado anual por tipo es el acumulado que publica ANAC. La suma de los meses puede diferir en 2017, 2018 y 2021 a 2025, porque ANAC reclasifica unidades entre tipos; el total de livianos y medianos no cambia.</li><li>El detalle mensual muestra la cifra del mes que publicó ANAC; los totales anuales son los acumulados oficiales.</li><li>Tablas por marca: suman los meses y pueden diferir en unas pocas unidades del acumulado de ANAC. DFM y DONGFENG 2025 muestran el acumulado del informe de diciembre.</li><li>En varios meses de 2023 a 2025 la suma por tipo de vehículo difiere de la serie mensual de la página de ventas: esa página usa la serie que ANAC revisó después (informe de diciembre de 2025) y ANAC no reparte esas revisiones por tipo.</li></ol></details>
+    <details><summary>Límites de estas cifras</summary><ol><li>Antes de 2021 no hay reparto de cero y bajas emisiones por tipo de vehículo.</li><li>En 2023 y 2024, por tipo de vehículo hay 5 híbridos enchufables menos y 5 híbridos más que en el total anual revisado por ANAC (2023: 506 frente a 511; 2024: 1.147 frente a 1.152). En 2024 falta además 1 vehículo de hidrógeno.</li><li>Camiones eléctricos: la cifra anual y la mensual son las oficiales. El reparto por categoría que publica ANAC suma 107 en 2025 (oficial 102) y 118 en 2024 (vigente 121); para 2018 y 2021 a 2023 no se muestra por categoría.</li><li>Las categorías de camiones de 2020 y 2021 son estimadas y de 2017 a 2019 no existen.</li><li>En marzo de 2023 los buses eléctricos informados superan el mercado de buses de ese mes.</li><li>En 2021, el reparto de cero y bajas por tipo llega solo a noviembre: suma 386 unidades menos que el total del año.</li><li>Las tablas por marca están incompletas en 2017 (desde abril) y no existen en 2020 y 2021. Las marcas de cero y bajas por tipo existen solo de <span id="marcasE"></span>.</li><li>Un mes puede traer un valor negativo por tecnología, por correcciones de la fuente entre acumulados (hoy: Pasajeros, marzo de 2024, rango extendido, -11, que en la columna «HEV y EREV» se compensa con 11 híbridos y muestra 0).</li><li>El mercado anual por tipo es el acumulado que publica ANAC. La suma de los meses puede diferir en 2017, 2018 y 2021 a 2025, porque ANAC reclasifica unidades entre tipos; el total de livianos y medianos no cambia.</li><li>El detalle mensual muestra la cifra del mes que publicó ANAC; los totales anuales son los acumulados oficiales.</li><li>Tablas por marca: suman los meses y pueden diferir en unas pocas unidades del acumulado de ANAC. DFM y DONGFENG 2025 muestran el acumulado del informe de diciembre.</li><li>En varios meses de 2023 a 2025 la suma por tipo de vehículo difiere de la serie mensual de la página de ventas: esa página usa la serie que ANAC revisó después (informe de diciembre de 2025) y ANAC no reparte esas revisiones por tipo.</li></ol></details>
     <h2>Fuentes</h2>
  <p><b>Ventas:</b> ANAC, a partir del Registro Civil (informes mensuales de Cero y Bajas Emisiones y del Sector Automotor).<br>
  <b>Tipos de vehículo:</b> ANAC, <a target="_blank" rel="noopener" href="https://www.anac.cl/wp-content/uploads/2026/08/Anuario_Automotriz_ANAC_2026.pdf">Anuario Automotriz 2026</a>, páginas 133, 191 y 202.<br>
@@ -88,7 +88,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </main>
 <div id="vt-tip"></div>
 <script>document.write('<script src="data/c_ventas_tipo.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 (function () {
 const $=id=>document.getElementById(id);
@@ -99,7 +99,7 @@ const TEMAS=Object.keys(D), MES="Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic
 const MESL="enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" ");
 const ULT=Object.keys(D.Pasajeros.anual).sort().at(-1), HASTA=D.Pasajeros.anual[ULT].hasta;
 const ME=D.Pasajeros.meses_marcas_e, ME_TXT=MESL[ME[0]-1]+" a "+MESL[ME.at(-1)-1]+" de "+ULT;
-const TEC=[["BEV","BEV","--s1",["BEV"]],["PHEV","PHEV","--s2",["PHEV"]],["HEV","HEV y REEV","--s3",["HEV","EREV"]],["MHEV","MHEV","--s4",["MHEV"]],["FCEV","FCEV","--s5",["FCEV"]]];
+const TEC=[["BEV","BEV","--s1",["BEV"]],["PHEV","PHEV","--s2",["PHEV"]],["HEV","HEV y EREV","--s3",["HEV","EREV"]],["MHEV","MHEV","--s4",["MHEV"]],["FCEV","FCEV","--s5",["FCEV"]]];
 const GRUPOS={todas:["Todas",["BEV","PHEV","HEV","MHEV","FCEV"]],ench:["Enchufables",["BEV","PHEV"]],cero:["Cero emisiones",["BEV","FCEV"]],noench:["Híbridos no enchufables",["HEV","MHEV"]]};
 let tema="Pasajeros";
 const parcial=PG_MES===12?"":`<p class="nota">${PG_ANIO}: solo enero${PG_MES>1?" a "+PG_MESES[PG_MES-1]:""}; no es comparable con los años completos.</p>`;

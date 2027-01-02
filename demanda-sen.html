@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Cuánta electricidad consumió el Sistema Eléctrico Nacional cada día, a qué hora estuvo el máximo y qué parte de la demanda cubrieron las energías renovables variables (ERV). Datos del Coordinador Eléctrico Nacional.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/demanda_sen_indice.js?v='+_pwv+'">')</script>
@@ -239,7 +239,7 @@ button.dia-nav:disabled{opacity:.45;cursor:default}
   </div>
 </main>
 <script>document.write('<script src="data/demanda_sen_indice.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("demanda-sen.html");
 (function () {
@@ -1021,7 +1021,7 @@ PW.montarNav("demanda-sen.html");
   const edad = Math.round((Date.UTC(ahora.getFullYear(), ahora.getMonth(), ahora.getDate()) - Date.UTC(pu.a, pu.m - 1, pu.d)) / 864e5);   // días de calendario del lector
   el("n-fuente").textContent = "Fuente: Coordinador Eléctrico Nacional, reporte de demanda neta de su API pública (SIP). El Observatorio consulta el " +
     "reporte cada mañana y guarda el resultado; si el día llega incompleto, lo completa con una segunda consulta o con la del día siguiente. " +
-    "Los primeros días de la serie se trajeron aparte, con una consulta por cada uno. Último día con datos: " + fechaLarga(ultimo) + "." +
+    "Último día con datos: " + fechaLarga(ultimo) + "." +
     (D.meta && typeof D.meta.generado === "string" ? " Datos generados el " + D.meta.generado.slice(0, 10) + "." : "") +
     (edad >= 4 ? " El dato más reciente tiene " + edad + " días: la recolección diaria puede estar retrasada." : "");
 })();

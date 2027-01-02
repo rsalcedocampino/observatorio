@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Precios de bencina, diésel y kerosene por estación de servicio en Chile (CNE, Bencina en Línea). Filtra por región, marca o grupo dueño.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/combustible.js?v='+_pwv+'">')</script>
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -85,7 +85,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </section>
 </main>
 <script>document.write('<script src="data/combustible.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>document.write('<script src="assets/franja-macro.js?v='+_pwv+'"><\/script>')</script>
 <script>
 PW.montarNav("combustible.html"); const D = PW_DATA.combustible; const EST = D.estaciones, T = D.totales; function norm(s) { return (s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toUpperCase(); }
@@ -128,7 +128,7 @@ PW.pestanas("pestanas", async (id) => {
   g("ci-kpis").innerHTML = [
     ult ? [d1(ult.total), U + " en " + ult.anio, "último año completo"] : null,
     ref ? [pct(ref.total_dif), "frente al balance de la CNE", "en " + ref.anio + ", el último año con referencia"] : null,
-    curso ? [d1(curso.total), U + " en " + curso.anio, "año en curso, parcial"] : null,
+    curso ? [d1(curso.total), U + " en " + curso.anio, "año incompleto: enero a " + ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"][curso.mes_hasta - 1]] : null,
   ].filter(Boolean).map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${PW.esc(d[1])}</div><div class="d">${PW.esc(d[2])}</div></div>`).join("");
   const mg = v => (v === null || v === undefined) ? "—" : d1(v);
   PW.tabla("t-importada", [

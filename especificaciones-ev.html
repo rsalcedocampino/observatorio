@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Autonomía WLTP, batería, potencia, carga rápida, peso y maletero de decenas de modelos de autos eléctricos, versión por versión, con cifras de referencia de terceros e indicación de si cada modelo se vende en Chile.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/c_especificaciones_ev.js?v='+_pwv+'">')</script>
@@ -93,7 +93,7 @@ dl.d dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
       <li><b>La batería neta</b> es la energía que se puede usar; la bruta incluye la reserva que el fabricante no deja usar.</li>
       <li><b>La carga DC máxima</b> es el pico que acepta el auto, no lo que recibe todo el tiempo: la potencia baja a medida que la batería se llena. La
       forma de esa caída está en <a href="curvas-de-carga.html">Curvas de carga</a>.</li>
-      <li><b>«En Chile»</b> es un dato del modelo, no de la versión, y sale de cruzar fuentes del Observatorio. Que un modelo no aparezca
+      <li><b>«En Chile»</b> es un dato del modelo, no de la versión, y sale de comparar fuentes del Observatorio. Que un modelo no aparezca
       ahí no prueba que no se venda.</li>
     </ul>
     <ul class="leyenda-chile" id="leyenda-chile"></ul>
@@ -111,7 +111,7 @@ dl.d dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
   </div>
 </main>
 <script>document.write('<script src="data/c_especificaciones_ev.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("especificaciones-ev.html");
 (function () {
@@ -248,7 +248,7 @@ PW.montarNav("especificaciones-ev.html");
 
   // ---- leyenda de «En Chile» y fuente
   document.getElementById("leyenda-chile").innerHTML = Object.keys(D.estados).map(c => `<li><span class="etq-chile c-${esc(c)}">${esc(D.estados[c][0])}</span> ${esc(D.estados[c][1])}</li>`).join("");
-  document.getElementById("n-fuente").textContent = "Fuente: " + D.fuente + ". " + D.nota + " Datos generados el " + String(D.generado || "").slice(0, 10) + ".";
+  document.getElementById("n-fuente").textContent = "Fuente: " + D.fuente + ". " + D.nota + " Actualizado el " + String(D.generado || "").slice(0, 10) + ".";
 })();
 </script>
 </body>

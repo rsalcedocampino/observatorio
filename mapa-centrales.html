@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Mapa hora a hora de las centrales eléctricas de Chile: las solares se encienden al amanecer y se apagan al atardecer. Promedio del mes y un día destacado.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -205,7 +205,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     </details>
   </div>
 </main>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("mapa-centrales.html");
 (function () {
@@ -741,8 +741,8 @@ PW.montarNav("mapa-centrales.html");
       }
       t += ".";
       const falta = [];
-      if (num(su.n_centrales)) falta.push(`otras ${fmt(su.n_centrales)} porque no se pudo ubicar` + (num(su.inyeccion_pct) != null ? ` (${fmt(su.inyeccion_pct, 1)} % de la energía inyectada)` : ""));
-      if (num(sp.n_centrales)) falta.push(`otras ${fmt(sp.n_centrales)} porque no se encontró su central en el catálogo` + (num(sp.inyeccion_pct) != null ? ` (${fmt(sp.inyeccion_pct, 1)} %)` : ""));
+      if (num(su.n_centrales)) falta.push(`otras ${fmt(su.n_centrales)} porque no se pudieron ubicar` + (num(su.inyeccion_pct) != null ? ` (${fmt(su.inyeccion_pct, 1)} % de la energía inyectada)` : ""));
+      if (num(sp.n_centrales)) falta.push(`otras ${fmt(sp.n_centrales)} porque no se encontraron sus centrales en el catálogo` + (num(sp.inyeccion_pct) != null ? ` (${fmt(sp.inyeccion_pct, 1)} %)` : ""));
       if (falta.length) t += " No aparecen " + falta.join(" y ") + ". La lista está al final de esta sección.";
       li.push(t);
       // las que el catalogo trae sin coordenadas y se dibujan en su punto de conexion: la posicion es aproximada
@@ -782,11 +782,11 @@ PW.montarNav("mapa-centrales.html");
     function notas() {
       const li = [];
       const dia = diaTxt || "día destacado";
-      if (meta.fuente) li.push(`<b>Fuente.</b> ${esc(String(meta.fuente).replace(/[.\s]+$/, ""))}. Datos ${esc(deMes)}${meta.generado && diaTexto(meta.generado) ? ", preparados el " + esc(diaTexto(meta.generado)) : ""}.`);
+      if (meta.fuente) li.push(`<b>Fuente.</b> ${esc(String(meta.fuente).replace(/[.\s]+$/, ""))}. Datos ${esc(deMes)}${meta.generado && diaTexto(meta.generado) ? ", actualizados el " + esc(diaTexto(meta.generado)) : ""}.`);
       const total = num(meta.pares_central_tipo_en_el_csv), enMapa = num(meta.centrales_en_mapa);
       if (enMapa != null && total != null && total >= enMapa) {
         const falta = total - enMapa, partes = [];
-        if (num(meta.sin_cruzar_por_nombre)) partes.push(fmt(meta.sin_cruzar_por_nombre) + " sin coincidencia de nombre en el catálogo de centrales");
+        if (num(meta.sin_cruzar_por_nombre)) partes.push(fmt(meta.sin_cruzar_por_nombre) + " cuyo nombre no aparece en el catálogo de centrales");
         if (num(meta.nombre_ambiguo_omitidas)) partes.push(fmt(meta.nombre_ambiguo_omitidas) + " con nombre ambiguo");
         if (num(meta.sin_tecnologia_omitidas)) partes.push(fmt(meta.sin_tecnologia_omitidas) + " sin tecnología");
         li.push(`<b>Centrales.</b> El mapa muestra ${fmt(enMapa)} de las ${fmt(total)} centrales, sin contar baterías, que trae el archivo del Coordinador.` + (falta > 0

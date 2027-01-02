@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Rendimiento, CO2 y certificados de los vehículos livianos nuevos de 2025, y qué importadores quedaron sobre o bajo el estándar de eficiencia energética.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/livianos_2025.js?v='+_pwv+'">')</script>
@@ -82,7 +82,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
       (marzo de 2026), que es el definitivo.</li>
       <li><b>Los certificados, el rendimiento, el CO2 y el cumplimiento</b> vienen del informe de cumplimiento preliminar de la
       Subsecretaría de Transportes, versión V02 de enero de 2026. En esta página llevan el rótulo
-      <span class="etq-prel">preliminar V02 ene-2026</span>.</li>
+      <span class="etq-prel">preliminar, ene. 2026</span>.</li>
       <li><b>El cuadro de cumplimiento por importador no está en el listado del Ministerio.</b> Por eso esa parte sigue siendo la del
       informe preliminar, y puede cambiar cuando el cuadro del informe definitivo se incorpore.</li>
       <li id="li-verif" hidden><b>Cómo se verificaron las cifras.</b> <span id="txt-verif"></span></li>
@@ -92,7 +92,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <div class="kpis" id="kpis"></div>
 
   <div class="tarjeta" id="sec-cumple">
-    <div class="cabeza"><h2>¿Quién cumple el estándar?</h2><span class="etq-prel">preliminar V02 ene-2026</span></div>
+    <div class="cabeza"><h2>¿Quién cumple el estándar?</h2><span class="etq-prel">preliminar, ene. 2026</span></div>
     <p>La Ley 21.305 de eficiencia energética manda fijar un estándar para los vehículos livianos nuevos que se comercializan en
     el país. Los responsables de cumplirlo son los importadores o representantes de cada marca. El estándar se mide como el
     rendimiento promedio, en kilómetros por litro de gasolina equivalente (km/lge), de todos los certificados de homologación
@@ -133,7 +133,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </div>
 
   <div class="tarjeta" id="sec-tec">
-    <div class="cabeza"><h2>Certificados por tecnología</h2><span class="etq-prel">preliminar V02 ene-2026</span></div>
+    <div class="cabeza"><h2>Certificados por tecnología</h2><span class="etq-prel">preliminar, ene. 2026</span></div>
     <div id="g-tec"></div>
     <p class="nota" id="n-tec"></p>
   </div>
@@ -177,12 +177,12 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </div>
 </main>
 <script>document.write('<script src="data/livianos_2025.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("eficiencia-livianos-2025.html");
 (function () {
   const D = (window.PW_DATA || {}).livianos_2025;
-  const PRELIM = "preliminar V02 ene-2026";
+  const PRELIM = "preliminar, ene. 2026";
   const esc = PW.esc;
   const $ = id => document.getElementById(id);
   const nf0 = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 0 });
@@ -384,7 +384,7 @@ PW.montarNav("eficiencia-livianos-2025.html");
     "<b>Tecnología y combustible:</b> nómina oficial de homologaciones del 3CV, Subsecretaría de Transportes, cruzada por el CIT.",
   ].map(x => "<li>" + x + "</li>").join("");
   $("n-fuente").textContent = (meta.notas ? "Límites: " + meta.notas : "El cuadro de cumplimiento se tomó de la tabla 2 del informe preliminar.") +
-    (meta.generado ? " Datos generados el " + String(meta.generado).slice(0, 10) + "." : "");
+    (meta.generado ? " Datos actualizados el " + String(meta.generado).slice(0, 10) + "." : "");
   // lo que el dato dice de su propia verificación (las frases de _meta.notas que hablan de cotejo) va también arriba, en el aviso de cifras preliminares:
   // la página no afirma ni niega nada por su cuenta, repite lo que declara quien entrega el dato y cambia sola cuando esa nota cambia
   const cotejo = String(meta.notas || "").split(/\.\s+(?=[A-ZÁÉÍÓÚÑ])/).map(s => s.trim()).filter(s => /cotej/i.test(s)).map(s => s.replace(/\.?$/, "."));

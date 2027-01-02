@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="¿Sube la adopción de enchufables cuando sube la bencina? Participación de mercado enchufable frente al precio real de la bencina 93.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <style>
   /* flex-wrap: a 360px los 5 botones median 587px en una fila de 320 y desbordaban la pagina
      entera (medido: scrollWidth 584 contra ventana 360). El color de esta barra ahora sale de los tokens: con #000 el titulo activo quedaba negro sobre fondo oscuro (auditoria 2026-12-06). */
@@ -104,7 +104,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 
     <div class="tarjeta">
       <h2 style="margin-top:0">Stock de EVs <span class="ev-base">2025</span>-<span class="ev-anio">2026</span> por región</h2>
-      <p class="nota">REAL: <span class="ev-base">2025</span> es dato del INE, Permisos de Circulación. PROYECTADO: <span class="ev-anio">2026</span>, valor central con su
+      <p class="nota">El dato de <span class="ev-base">2025</span> es real: INE, Permisos de Circulación. El de <span class="ev-anio">2026</span> es una proyección, con valor central y su
       banda baja y alta. Se reemplaza por el dato real cuando el INE publique los Permisos <span class="ev-anio">2026</span>.</p>
       <div id="t-ev2025"></div>
       <p class="nota" style="margin-top:1rem; font-size:0.85rem; color:var(--ink-2);">
@@ -116,7 +116,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <div class="tarjeta">
       <h2 style="margin-top:0">Comparación: <span class="rot-corto">índice de cargos de potencia</span> vs Stock EV</h2>
       <p class="nota">¿A mayor cargo de potencia, menos stock de EVs? La tabla cruza ese cargo con el stock
-      proyectado <span class="ev-anio">2026</span> por región; la nota de la proyección, más arriba, explica de dónde sale y qué no es. Nota: Metropolitana domina cifras (<span id="pct-rm">—</span> del parque nacional).</p>
+      proyectado <span class="ev-anio">2026</span> por región; la nota de la proyección, más arriba, explica de dónde sale y qué no es. La Región Metropolitana concentra la mayoría (<span id="pct-rm">—</span> del parque nacional).</p>
       <div id="t-ev-tarifas"></div>
     </div>
 
@@ -190,7 +190,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
       <p class="nota" style="margin-top: 1.5rem; font-size: 0.85rem; color:var(--ink-2);">
         Datos: Precio de Nudo de Corto Plazo (CNE). Transmisión Nacional (220kV). El decreto se reemplaza
         cuando la CNE publica el siguiente; aquí se muestra el que está cargado, con su fecha.
-        Nota: estos son precios de transmisión. Para tarifa final al cliente, sumar VAD distribuidor.
+        Estos son precios de transmisión. Para llegar a la tarifa que paga el cliente hay que sumar el cargo de distribución.
       </p>
     </div>
   </div>
@@ -267,7 +267,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 })(); </script>
 <script>document.write('<script src="data/combustible.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/c_bencina93_serie.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 // Navegación de tabs
 document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -294,9 +294,9 @@ const D = PW_DATA.c_elasticidad; document.getElementById("nota").textContent = "
   [D.participacion.length ? PW.fmt(D.participacion[D.participacion.length - 1].pct, 1) + "%" : "—",
     "participación enchufable actual", D.participacion.length ? "mes " + D.participacion[D.participacion.length - 1].ym : ""],
 ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); document.getElementById("capturas-pie").textContent = n
-  ? "Regresión participación~precio con rezagos (0-6 meses): aún no implementada. " + n +
+  ? n +
     " capturas acumuladas del " + primeraCaptura + " al " + ultimaCaptura + "."
-  : "Regresión participación~precio con rezagos (0-6 meses): aún no implementada. Sin capturas propias todavía."; PW.tabla("t-capturas", [
+  : "Sin capturas propias todavía."; PW.tabla("t-capturas", [
   { k: "captura", titulo: "Fecha de captura" },
   { k: "p93", titulo: "Bencina 93 promedio país", num: true, fmt: v => PW.clp(v) + "/L" },
 ], D.capturas_p93, {}); // TAB 1b: buscador de la 93 por region/comuna/fecha (CAMBIOS 217).
@@ -643,10 +643,10 @@ function cargarTabEV2025() {
     setTimeout(cargarTabEV2025, 100); return; }
 
   const D = window.PW_DATA.c_ev_proyeccion; const T = D.totales; const AB = D.anio_base || 2024, AN = D.anio || (AB + 1); const kS = "stock_" + AB, kA = kS + "_ajustado", kP = "p" + AN; document.querySelectorAll(".ev-base").forEach(e => { e.textContent = AB; }); document.querySelectorAll(".ev-anio").forEach(e => { e.textContent = AN; }); document.getElementById("nota-ev2025").textContent = D.nota + " Actualizado " + (D.generado || "").slice(0, 10) + "."; const banda = (T[kP + "_alta"] - T[kP + "_baja"]); const kpis_html = [
-    [T[kS].toLocaleString(), "Stock " + AB + " (REAL)", "INE Permisos de Circulación"],
-    [T[kP].toLocaleString(), "Stock " + AN + " (PROYECTADO)",
-     "banda " + T[kP + "_baja"].toLocaleString() + " a " + T[kP + "_alta"].toLocaleString()],
-    ["+" + (T[kP] - T[kS]).toLocaleString(), "Incremento esperado",
+    [PW.fmt(T[kS]), "Stock " + AB + " (REAL)", "INE Permisos de Circulación"],
+    [PW.fmt(T[kP]), "Stock " + AN + " (PROYECTADO)",
+     "banda " + PW.fmt(T[kP + "_baja"]) + " a " + PW.fmt(T[kP + "_alta"])],
+    ["+" + PW.fmt(T[kP] - T[kS]), "Incremento esperado",
      "±" + PW.fmt(Math.round(banda / 2)) + " (banda de la proyección)"],
     [D.regiones.length, "regiones cubiertas", "según el código territorial oficial"],
   ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); document.getElementById("kpis-ev2025").innerHTML = kpis_html; // Tabla principal: stock por region, con la banda a la vista -- es una proyeccion y el
@@ -661,7 +661,7 @@ function cargarTabEV2025() {
     stock_base: r[kS],
     stock_base_aj: aj(r),
     stock_proy: r[kP],
-    rango: r[kP + "_baja"].toLocaleString() + " – " + r[kP + "_alta"].toLocaleString(),
+    rango: PW.fmt(r[kP + "_baja"]) + " – " + PW.fmt(r[kP + "_alta"]),
     incremento: r[kP] - aj(r),
     crecimiento: aj(r) ? PW.fmt(100 * (r[kP] - aj(r)) / aj(r), 1) + "%" : "—",
   }));
@@ -669,12 +669,12 @@ function cargarTabEV2025() {
     stock_proy: FL[kP], rango: "supuesto: constante", incremento: FL[kP] - FL[kS], crecimiento: "—" });
   const colsEv = [
     { k: "region", titulo: "Región", num: false },
-    { k: "stock_base", titulo: "Stock " + AB + (FL ? " (INE)" : " (REAL)"), num: true, fmt: v => v == null ? "—" : v.toLocaleString() },
-    { k: "stock_proy", titulo: "Stock " + AN + " (central)", num: true, fmt: v => v.toLocaleString() },
+    { k: "stock_base", titulo: "Stock " + AB + (FL ? " (INE)" : " (REAL)"), num: true, fmt: v => PW.fmt(v) },
+    { k: "stock_proy", titulo: "Stock " + AN + " (central)", num: true, fmt: v => PW.fmt(v) },
     { k: "rango", titulo: "Banda " + AN, num: false },
-    { k: "incremento", titulo: "Incremento unidades", num: true, fmt: v => v.toLocaleString() },
+    { k: "incremento", titulo: "Incremento unidades", num: true, fmt: v => PW.fmt(v) },
     { k: "crecimiento", titulo: "Crecimiento %", num: false },
-  ]; if (FL) colsEv.splice(2, 0, { k: "stock_base_aj", titulo: "Stock " + AB + " ajustado", num: true, fmt: v => v.toLocaleString() });
+  ]; if (FL) colsEv.splice(2, 0, { k: "stock_base_aj", titulo: "Stock " + AB + " ajustado", num: true, fmt: v => PW.fmt(v) });
   PW.tabla("t-ev2025", colsEv, filas_ev, { max: 20 });
   if (FL) { const cont = document.getElementById("t-ev2025"); if (cont) cont.insertAdjacentHTML("beforeend",
     '<p class="nota" style="margin:8px 0 0">' + PW.fmt(FL[kS]) + " inscripciones atípicas (probablemente de flotas; causa no verificada) " +
@@ -696,7 +696,7 @@ function cargarTabEV2025() {
     { k: "region", titulo: "Región", num: false },
     { k: "tarifa_potencia", titulo: D.rotulo_potencia || "Índice de cargos de potencia (promedio simple, no es tarifa final)", num: true, fmt: v => PW.fmt(v, 1) },
     { k: "tarifa_energia", titulo: D.rotulo_energia || "Tarifa Energía ($/kWh)", num: true, fmt: v => PW.fmt(v, 2) },
-    { k: "stock_proy", titulo: "Stock EV " + AN, num: true, fmt: v => v.toLocaleString() },
+    { k: "stock_proy", titulo: "Stock EV " + AN, num: true, fmt: v => PW.fmt(v) },
   ], filas_correlacion, { max: 20 }); // El filtro por tarifa_potencia deja regiones afuera sin decirlo: la tabla se leia como si
   // fuera el pais entero. Se declara cuantas y cuales.
   const sinTarifa = D.regiones.filter(r => r.tarifa_potencia == null).map(r => r.region); if (sinTarifa.length) {
@@ -836,7 +836,7 @@ function cargarElasticidadRegional() {
         ? "Este mes usa valores oficiales por subestación, promediados por región. "
         : "Estimación propia, no es publicación de la CNE. ") + R.nota_base;
       const C = TPD.calculo_regional_control || {};
-      document.getElementById("calculo-regional-metodo").textContent = [TPD.calculo_regional_metodo, TPD.aviso_base_julio_noviembre, TPD.nota_subestaciones, (C.lectura || C.nota) ? "Control: " + (C.lectura || C.nota) : ""].filter(Boolean).join(" ");
+      document.getElementById("calculo-regional-metodo").textContent = [TPD.calculo_regional_metodo, TPD.aviso_base_julio_noviembre, TPD.nota_subestaciones, (C.lectura || C.nota) || ""].filter(Boolean).join(" ");
       caja.style.display = "";
     };
     selM.innerHTML = "";

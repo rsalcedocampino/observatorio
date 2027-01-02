@@ -24,10 +24,10 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Ranking de operadores de carga — Energías Futuro</title>
-<meta name="description" content="Qué tan confiable es cada red de carga en Chile, medida en terreno de forma continua: porcentaje operativo, ocupación real y cargadores caídos.">
+<meta name="description" content="Qué tan confiable es cada red de carga en Chile, según el estado que informa cada operador: porcentaje operativo, ocupación real y cargadores caídos.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
@@ -42,8 +42,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <body>
 <main>
   <h1>Ranking de operadores de carga</h1>
-  <p class="sub">Qué tan confiable es cada red de carga en Chile, medida en terreno de forma
-  continua: porcentaje operativo, ocupación real y cargadores caídos de forma crónica. La
+  <p class="sub">Qué tan confiable es cada red de carga en Chile, según el estado que informa cada operador, revisado de forma continua: porcentaje operativo, ocupación real y cargadores caídos de forma crónica. La
   comparación que ningún operador publica.</p>
   <p class="nota" id="nota"></p>
 
@@ -57,7 +56,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <p class="nota" id="cont-mapa"></p>
     <p class="nota"><b>Solo registro oficial:</b> deja únicamente las estaciones declaradas ante el
     Estado —el registro del Ministerio de Energía (EcoCarga / formulario TE-6 de la SEC)—. Los demás
-    puntos se capturan en vivo de los feeds de los operadores (Copec, Enel X, Aramco, etc.) y aún no
+    puntos se toman de los datos que publica cada operador (Copec, Enel X, Aramco, etc.) y aún no
     figuran en ese registro. El registro oficial aporta ubicación y conectores, pero no el precio ni
     el estado en tiempo real: eso proviene de cada operador.</p>
   </div>
@@ -106,7 +105,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <script>document.write('<script src="data/operadores.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/sitios.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/mapa_carga.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("operadores.html"); // Mapa: estaciones coloreadas por estado en tiempo real, con filtros
 (function () {
@@ -152,7 +151,7 @@ PW.montarNav("operadores.html"); // Mapa: estaciones coloreadas por estado en ti
     </select></label>
     <label>Operador <select id="f-operador"><option value="">Todos</option>` +
     operadoresU.map(o => `<option>${o}</option>`).join("") + `</select></label>
-    <label>Potencia min (kW) <input type="number" id="f-kw" value="0" min="0" step="10" style="width:70px"></label>
+    <label>Potencia mínima (kW) <input type="number" id="f-kw" value="0" min="0" step="10" style="width:70px"></label>
     <label>Solo registro oficial <input type="checkbox" id="f-oficial"></label>`); ["f-estado", "f-operador", "f-kw", "f-oficial"].forEach(id =>
     document.getElementById(id).addEventListener("input", pintar)); pintar(); PW.leyendaMapa("ley-red", [
     ["Disponible", PW.color("--good")],
@@ -160,7 +159,7 @@ PW.montarNav("operadores.html"); // Mapa: estaciones coloreadas por estado en ti
     ["Fuera de servicio", PW.color("--critical")],
     ["Sin dato / no disponible", PW.color("--ink-3")],
   ]); })(); const D = PW_DATA.operadores; document.getElementById("nota").textContent =
-  "Ventana observada (UTC): " + (D.rango_historico_utc ? D.rango_historico_utc.join(" a ") : "sin histórico") +
+  "Período observado (hora UTC): " + (D.rango_historico_utc ? D.rango_historico_utc.join(" a ") : "sin histórico") +
   ". Actualizado " + (D.generado || "").slice(0, 10) + "."; const cols = [
   { k: "operador", titulo: "Operador" },
   { k: "grupo", titulo: "Grupo", fmt: v => v ? `<span class="pill">${v}</span>` : "" },
@@ -177,7 +176,7 @@ PW.montarNav("operadores.html"); // Mapa: estaciones coloreadas por estado en ti
     .sort((a, b) => b.pct_operativo - a.pct_operativo); PW.barras("g-operativo", {
     items: conMed.map(o => ({
       nombre: o.operador, valor: o.pct_operativo,
-      extra: PW.fmt(o.conectores) + " conectores, " + PW.fmt(o.obs) + " obs.",
+      extra: PW.fmt(o.conectores) + " conectores, " + PW.fmt(o.obs) + " observaciones",
       color: o.pct_operativo >= 90 ? PW.color("--s3") : (o.pct_operativo < 75 ? PW.color("--s2") : PW.color("--s1")),
     })),
     fmtV: v => PW.pct(v),
@@ -193,7 +192,7 @@ refrescar(); (function () {
   ], a.tramos.map(t => Object.assign({}, t, { tramo: rot(t.tramo) })), { buscador: false });
   const s = k => a.tramos.reduce((x, t) => x + t[k], 0);
   document.getElementById("nota-antiguedad").textContent = "Total: " + PW.fmt(s("cargadores")) + " cargadores y " + PW.fmt(s("conectores")) +
-    " conectores. Los días se cuentan desde la fecha que informa la fuente cargadorespublicos.cl; Copec, Enel X y Aramco no la entregan por sus canales propios. Una estación puede estar en más de un tramo. Este recuadro no usa la misma regla que la ocupación, que deja fuera a los conectores con más de 7 días en el mismo estado. Corte: " +
+    " conectores. Los días se cuentan desde la fecha que informa el portal público cargadorespublicos.cl; Copec, Enel X y Aramco no la entregan por sus canales propios. Una estación puede estar en más de un tramo. Este recuadro no usa la misma regla que la ocupación, que deja fuera a los conectores con más de 7 días en el mismo estado. Corte: " +
     a.corte_utc.slice(0, 16).replace("T", " ") + " UTC.";
 })(); // Marcas de cargador homologadas con su propio kit (Homologacion Marcas Cargador).
 // Se separan los FABRICANTES del equipo (ABB, Etrel, Infypower...) de la marca comercial
@@ -218,7 +217,7 @@ refrescar(); (function () {
   nota.push("Total con marca identificada: " + PW.fmt(total) + "."); document.getElementById("nota-marcas").textContent = nota.join(" "); })(); // ========== Datos de sitios (Top 20 comunas + Todas las comunas) ==========
 const DS = PW_DATA.sitios; const ATIP = DS.atipicas || {}; const esAtipica = c => !!(c && ATIP[c.cut] && c.ev_corregido != null && c.ev_corregido !== c.ev_parque); (function () {
   // [EV CORREGIDO] El puntaje usa ev_corregido en las comunas de `atipicas`; la tabla muestra el del INE.
-  const at = DS.comunas.filter(esAtipica).sort((a, b) => (b.ev_parque - b.ev_corregido) - (a.ev_parque - a.ev_corregido)); const el = document.getElementById("nota-sitios-atipicas"); if (!el || !at.length) return; el.hidden = false; el.textContent = "En " + at.length + " comunas el puntaje no usa el parque eléctrico registrado, sino uno corregido: ahí se pagan permisos de circulación de flotas que no circulan en la comuna. Las de mayor corrección: " + at.slice(0, 4).map(c => c.comuna + " (" + PW.fmt(c.ev_parque) + " registrados, " + PW.fmt(c.ev_corregido) + " corregidos)").join("; ") + ". La tabla muestra el dato del INE y, entre paréntesis, el corregido. Corrección del modelo del Reporte Regional."; })(); const selR = document.createElement("select"); selR.id = "f-region-sitios"; selR.innerHTML = `<option value="">Todas</option>`; [...new Set(DS.comunas.map(c => c.region))].sort().forEach(r => {
+  const at = DS.comunas.filter(esAtipica).sort((a, b) => (b.ev_parque - b.ev_corregido) - (a.ev_parque - a.ev_corregido)); const el = document.getElementById("nota-sitios-atipicas"); if (!el || !at.length) return; el.hidden = false; el.textContent = "En " + at.length + " comunas el puntaje no usa el parque eléctrico registrado, sino uno corregido: ahí se pagan permisos de circulación de flotas que no circulan en la comuna. Las de mayor corrección: " + at.slice(0, 4).map(c => c.comuna + " (" + PW.fmt(c.ev_parque) + " registrados, " + PW.fmt(c.ev_corregido) + " corregidos)").join("; ") + ". La tabla muestra el dato del INE y, entre paréntesis, el corregido. La corrección es la misma que usa el Reporte Regional."; })(); const selR = document.createElement("select"); selR.id = "f-region-sitios"; selR.innerHTML = `<option value="">Todas</option>`; [...new Set(DS.comunas.map(c => c.region))].sort().forEach(r => {
   const o = document.createElement("option"); o.value = r; o.textContent = r; selR.appendChild(o); }); const colsSitios = [
   { k: "score", titulo: "Puntaje", num: true, fmt: v => `<b>${PW.fmt(v, 1)}</b>` },
   { k: "comuna", titulo: "Comuna" },

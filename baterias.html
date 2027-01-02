@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="El mercado del litio importado que casi nadie sigue en Chile: cuánto entra, de qué química, para qué uso y desde dónde.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/baterias.js?v='+_pwv+'">')</script>
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -51,7 +51,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <div class="tarjeta">
       <h2 style="margin-top:0">Por química (CIF, 12 meses)</h2>
       <div id="g-quimica"></div>
-      <p class="nota">La química se extrae de la glosa; cobertura parcial.</p>
+      <p class="nota">La química se toma de la descripción declarada en Aduana; no todas las importaciones la indican.</p>
     </div>
     <div class="tarjeta">
       <h2 style="margin-top:0">Por segmento de uso (CIF, 12 meses)</h2>
@@ -69,18 +69,17 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <p class="nota"><b>Ojo:</b> la partida 8507.60 cubre <b>todas</b> las baterías de litio (notebooks,
     celulares, herramientas, almacenamiento de energía, data centers y vehículos), no solo las de
     tracción EV. El ranking mezcla esos usos, así que figurar en él <b>no</b> significa importar
-    baterías para autos eléctricos. Identidad por razón social vía DIN de Aduana; las importaciones
-    sin importador identificado no compiten en el ranking.</p>
+    baterías para autos eléctricos. Cada importador se identifica por la razón social de la declaración de Aduana; las importaciones sin importador identificado quedan fuera del ranking.</p>
     <p class="nota" id="nota-conf" hidden></p>
     <div id="g-importadores"></div>
   </div>
 
   <p class="nota">El despliegue físico del almacenamiento (mapa de proyectos, estados,
-  descarga diaria en el SEN e inversión de la cartera SEA) esta en la sección Energía:
+  descarga diaria en el SEN e inversión de la cartera SEA) está en la sección Energía:
   <a href="bess-cortes.html">Almacenamiento (BESS)</a>.</p>
 </main>
 <script>document.write('<script src="data/baterias.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>document.write('<script src="assets/franja-macro.js?v='+_pwv+'"><\/script>')</script>
 <script>
 PW.montarNav("baterias.html"); const D = PW_DATA.baterias; document.getElementById("nota").textContent =

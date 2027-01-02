@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="¿Sigue Chile su propio plan energético? La capacidad instalada real, por tecnología, frente a los tres escenarios oficiales de la PELP.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/c_pelp.js?v='+_pwv+'">')</script>
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -67,11 +67,11 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <h2 style="margin-top:0">Diagnóstico 2026 por tecnología (GW)</h2>
     <div id="t-diag"></div>
     <p class="nota">Los escenarios PELP parten en 2020 y son capacidad de expansión acumulada; el punto real y el escenario no siempre comparten base exacta, por eso la lectura correcta
-    es la PENDIENTE (que trayectoria sigue Chile), no la resta simple.</p>
+    es la pendiente (qué trayectoria sigue Chile), no la resta simple.</p>
   </div>
 </main>
 <script>document.write('<script src="data/c_pelp.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("pelp.html"); const D = PW_DATA.c_pelp; document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + ". " + D.nota; const tecs = Object.keys(D.real); const sel = document.getElementById("f-tec"); tecs.forEach(t => { const o = document.createElement("option"); o.value = t; o.textContent = t; sel.appendChild(o); }); if (tecs.includes("Solar")) sel.value = "Solar"; function pintar() {
   const t = sel.value; // eje comun: union de años reales y PELP

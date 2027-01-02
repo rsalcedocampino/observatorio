@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Subestaciones y líneas de transmisión de Chile, qué tan lejos de la red está cada estación de carga y cuánto potencial renovable tiene cada comuna.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
@@ -70,7 +70,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <div class="tarjeta">
     <h2 style="margin-top:0">Transmisión por región</h2>
     <p class="nota">Líneas de transmisión que tocan cada región, por rango de tensión (fuente:
-    Coordinador 2019 reconciliado con IDE Energía). Una línea que cruza regiones cuenta en cada una,
+    Coordinador 2019, combinados con IDE Energía). Una línea que cruza regiones cuenta en cada una,
     por eso la suma supera el total nacional.</p>
     <div id="g-transmision-region"></div>
     <div id="t-transmision-region" style="margin-top:14px"></div>
@@ -105,7 +105,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 
   <div class="tarjeta">
     <h2 style="margin-top:0">Potencial solar instalable por comuna (MW, estudio 2021)</h2>
-    <p class="nota">POTENCIAL instalable según el estudio del Ministerio de Energía (2021) —
+    <p class="nota">Potencial instalable según el estudio del Ministerio de Energía (2021) —
     no confundir con capacidad instalada. Quintiles: más oscuro = más potencial.</p>
     <div id="mapa-potencial"></div>
   </div>
@@ -121,7 +121,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <script>document.write('<script src="data/c_transmision_region.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/c_lineas_tension.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/c_obras_art102.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 // [OBRAS ART. 102] Tabla de obras de transmision en tramite (c_obras_art102).
 // Son tramites, no construccion: lo dice la nota del dato, que se muestra tal cual. Sin el dato la tarjeta no aparece.
@@ -165,7 +165,7 @@ PW.montarNav("red-electrica.html"); const D = PW_DATA.c_redelec; document.getEle
   [PW.fmt(K.subestaciones), "subestaciones", PW.fmt(K.mva_total) + " MVA de capacidad"],
   [PW.fmt(K.lineas_coordinador), "líneas de transmisión", K.km_lineas ? PW.fmt(K.km_lineas) + " km (trazados IDE)" : ""],
   [PW.fmt(K.dist_mediana_km, 1) + " km", "mediana cargador-subestación", "toda la red de carga"],
-  [PW.fmt(K.potencial_total_gw, 1) + " GW", "potencial renovable instalable", "estudio MinEnergia 2021"],
+  [PW.fmt(K.potencial_total_gw, 1) + " GW", "potencial renovable instalable", "estudio del Ministerio de Energía 2021"],
 ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); // Mapa de subestaciones (color por nivel de tension)
 let mapaSub = null; function colorKv(kv) {
   if (kv == null) return PW.color("--ink-3"); if (kv >= 220) return PW.color("--s2"); if (kv >= 66) return PW.color("--s1"); return PW.color("--s3"); }
@@ -235,9 +235,9 @@ function pintarInventario(q) {
     { k: "pa", titulo: "Paños", num: true },
     { k: "me", titulo: "Medidores", num: true },
     { k: "mapa", titulo: "En el mapa" },
-  ], sel.map(s => ({ ...s, mva: s.mva || 0, trafos: s.t2 + s.t3, mapa: s.lat != null ? "Sí" : (s.rev ? "Coordenada en revisión" : "Sin coordenada") })), { max: 25, orden: "mva" }); const sinPunto = sel.filter(s => s.lat == null).length; document.getElementById("cont-inventario").textContent =
+  ], sel.map(s => ({ ...s, mva: s.mva || 0, trafos: s.t2 + s.t3, mapa: s.lat != null ? "Sí" : (s.rev ? "Ubicación por confirmar" : "Sin coordenada") })), { max: 25, orden: "mva" }); const sinPunto = sel.filter(s => s.lat == null).length; document.getElementById("cont-inventario").textContent =
     PW.fmt(sel.length) + " subestaciones de " + PW.fmt(invFilas.length) + " · " + PW.fmt(Math.round(sel.reduce((a, s) => a + (s.mva || 0), 0))) + " MVA de transformación" +
-    (sinPunto ? " · " + PW.fmt(sinPunto) + " sin punto en el mapa (sin coordenada válida o con coordenada en revisión)." : "."); }
+    (sinPunto ? " · " + PW.fmt(sinPunto) + " sin punto en el mapa (sin ubicación válida o con ubicación por confirmar)." : "."); }
 let filtroTerr = { rcut: null, com: null }; async function pintarSub() {
   if (filtroTerr.com && !cutDeComuna) { await PW.cargarGeoComunas(); construirCutDeComuna(); }
   const kvMin = +document.getElementById("f-kv").value || 0; const q = norm(document.getElementById("f-busca-sub").value.trim()); const sel = D.subestaciones.filter(s =>
@@ -296,8 +296,8 @@ PW.filtrosTerritorio("filtros-mapa",
     ...x, reg: (D.conexion_regiones.find(r => r.rcut === x.rcut) || {}).region || x.rcut,
   })),
   f => { filtroTerr = f; pintarSub(); },
-  `<label>Tension minima (kV) <input type="number" id="f-kv" value="0" min="0" step="66" style="width:80px"></label>
-   <label>Buscar subestacion <input type="search" id="f-busca-sub" placeholder="Nombre o propietario..."></label>`); document.getElementById("f-kv").addEventListener("input", pintarSub); document.getElementById("f-busca-sub").addEventListener("input", pintarSub); pintarSub(); asegurarCutsLineas(); // si geo_lineas llego cacheado sin `cuts`, recargarlo fresco para el recorte por CUT
+  `<label>Tensión mínima (kV) <input type="number" id="f-kv" value="0" min="0" step="66" style="width:80px"></label>
+   <label>Buscar subestación <input type="search" id="f-busca-sub" placeholder="Nombre o propietario..."></label>`); document.getElementById("f-kv").addEventListener("input", pintarSub); document.getElementById("f-busca-sub").addEventListener("input", pintarSub); pintarSub(); asegurarCutsLineas(); // si geo_lineas llego cacheado sin `cuts`, recargarlo fresco para el recorte por CUT
 PW.leyendaMapa("ley-sub", [
   ["220 kV o más (troncal)", PW.color("--s2")],
   ["66 a 220 kV", PW.color("--s1")],

@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Marco normativo chileno del almacenamiento y manejo de sustancias peligrosas, residuos y baterías de litio, BESS y vehículos eléctricos.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <style>
 .lista-normas { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .lista-normas li { font-size: 13px; line-height: 1.4; padding-top: 8px; border-top: 1px solid var(--grid); }
@@ -53,44 +53,44 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <div class="tarjeta" id="aviso-baterias" style="border-left:3px solid var(--critical)"></div>
 
   <div class="tarjeta">
-    <h2 style="margin-top:0">Categorías curadas</h2>
-    <p class="nota">Las normas más relevantes del barrido, agrupadas por tema y con enlace directo
-    a LeyChile (y respaldo en PDF cuando está disponible). El resto del barrido — sin curar — está
+    <h2 style="margin-top:0">Categorías destacadas</h2>
+    <p class="nota">Las normas más relevantes, agrupadas por tema y con enlace directo
+    a LeyChile (y respaldo en PDF cuando está disponible). Las demás normas encontradas, sin revisión individual, están
     en el índice buscable más abajo.</p>
     <div class="grid-modulos" id="categorias"></div>
   </div>
 
   <div class="tarjeta">
-    <h2 style="margin-top:0">Índice completo: todas las normas del barrido</h2>
+    <h2 style="margin-top:0">Índice completo: todas las normas encontradas</h2>
     <p class="nota" id="indice-nota"></p>
     <div id="t-indice"></div>
   </div>
 </main>
 <script>document.write('<script src="data/c_bodegaje.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("bodegaje.html"); const D = PW_DATA.c_bodegaje; const M = D.meta; document.getElementById("nota").textContent =
   // Se fecha el barrido de LeyChile, no la ultima curacion (pedido de #10, CAMBIOS 1862). Sin el campo nuevo, como antes.
-  (M.fecha_barrido ? "Barrido LeyChile al " + M.fecha_barrido.split("-").reverse().join("-") : "Actualizado " + (D.generado || "").slice(0, 10)) +
+  (M.fecha_barrido ? "Búsqueda en LeyChile al " + M.fecha_barrido.split("-").reverse().join("-") : "Actualizado " + (D.generado || "").slice(0, 10)) +
   ". Fuente: " + M.fuente + "."; document.getElementById("kpis").innerHTML = [
-  [PW.fmt(M.total), "normas relevadas", "barrido temático LeyChile / BCN"],
-  [PW.fmt(M.destacadas), "normas destacadas", "curadas en " + D.categorias.length + " categorías"],
+  [PW.fmt(M.total), "normas encontradas", "búsqueda temática en LeyChile / BCN"],
+  [PW.fmt(M.destacadas), "normas destacadas", "agrupadas en " + D.categorias.length + " categorías"],
   [D.categorias.length, "categorías temáticas", "bodegaje, químicos, residuos, baterías, IMO/IMDG"],
 ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); document.getElementById("aviso-baterias").innerHTML =
   `<h3 style="margin-top:0">Baterías: vacío regulatorio</h3><p style="margin:0;color:var(--ink-2);font-size:13.5px;line-height:1.5">${PW.esc(M.nota_baterias)}</p>`; const catsEl = document.getElementById("categorias"); if (D.categorias.length) {
   catsEl.innerHTML = D.categorias.map(c => {
     const items = c.normas.map(n => {
       const nombre = PW.esc(n.nombre); const link = n.url ? `<a href="${PW.esc(n.url)}" target="_blank" rel="noopener">${nombre}</a>` : nombre; const pdf = n.drive ? ` <a class="pill pdf" href="${PW.esc(n.drive)}" target="_blank" rel="noopener">PDF</a>` : ""; return `<li>${link}${pdf}</li>`; }).join(""); return `<div class="tarjeta"><h3 style="margin-top:0">${PW.esc(c.titulo)}</h3><ul class="lista-normas">${items}</ul></div>`; }).join(""); } else {
-  catsEl.innerHTML = `<div class="cat-vacio">Sin categorías curadas disponibles por ahora — usa el índice completo.</div>`; }
+  catsEl.innerHTML = `<div class="cat-vacio">Sin categorías destacadas por ahora; usa el índice completo.</div>`; }
 
 document.getElementById("indice-nota").textContent =
-  "Las " + PW.fmt(D.v.length) + " normas del barrido, ordenadas por relevancia (score). Busca por norma, título u organismo."; PW.tabla("t-indice", [
+  "Las " + PW.fmt(D.v.length) + " normas encontradas, ordenadas por relevancia. Busca por norma, título u organismo."; PW.tabla("t-indice", [
   { k: "n", titulo: "Norma", fmt: (v, r) => {
       const txt = PW.esc(v || r.i || "—"); return r.u ? `<a href="${PW.esc(r.u)}" target="_blank" rel="noopener">${txt}</a>` : txt; } },
   { k: "t", titulo: "Título" },
   { k: "org", titulo: "Organismo" },
   { k: "f", titulo: "Fecha" },
-  { k: "s", titulo: "Score", num: true },
+  { k: "s", titulo: "Relevancia", num: true },
 ], D.v, { orden: "s", asc: false, max: 200 }); </script>
 </body>
 </html>

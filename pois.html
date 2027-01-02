@@ -24,7 +24,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Mapa de turismo, atractivos turísticos, naturaleza protegida, patrimonio cultural, salud, vialidad y destinos turísticos de Chile. Datos SERNATUR, MINSAL, CONAF, CMN y MOP.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
@@ -78,7 +78,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </section>
 </main>
 
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav(document.querySelector("main"), "pois.html");
 
@@ -90,7 +90,7 @@ const CAPAS_DEF = [
   { k: "salud",       label: "Salud",                color: "#904e15" },
   { k: "vialidad",    label: "Zonas de descanso",    color: "#205ade" },
   { k: "destinos",    label: "Destinos turísticos",  color: "#583fe4" },
-  { k: "zoit",        label: "ZOIT",                 color: "#537d12" },
+  { k: "zoit",        label: "Zonas de interés turístico (ZOIT)",                 color: "#537d12" },
   { k: "circuitos",   label: "Circuitos",            color: "#7c7412" },
   { k: "atractivos",  label: "Atractivos turísticos", color: "#106d58" },
   { k: "aeropuertos", label: "Aeropuertos",          color: "#167b9a" },
@@ -126,7 +126,7 @@ const COLS_DETALLE = {
   aeropuertos: [{ k: "n", titulo: "Nombre" }, { k: "iata", titulo: "IATA" }],
   museos:      [{ k: "n", titulo: "Nombre" }, { k: "t", titulo: "Tipo" }],
   centrales:   [{ k: "n", titulo: "Nombre" }, { k: "t", titulo: "Tecnología" }, { k: "mw", titulo: "MW", num: true, fmt: v => PW.fmt(v, 1) }],
-  escuelas:    [{ k: "n", titulo: "Nombre" }, { k: "d", titulo: "Dependencia" }],
+  escuelas:    [{ k: "n", titulo: "Nombre" }, { k: "d", titulo: "Dependencia", fmt: v => PW.esc({ "1": "Municipal", "2": "Particular subvencionado", "3": "Particular pagado", "4": "Corporación de administración delegada", "5": "Servicio Local de Educación Pública" }[v] || v) }],
 };
 
 const NOMBRES_REGION = {
@@ -177,7 +177,7 @@ function montarResumen(datos) {
     { k: "nd", titulo: "Destinos", num: true, fmt: v => PW.fmt(v, 0) },
     { k: "nz", titulo: "ZOIT", num: true, fmt: v => PW.fmt(v, 0) },
     { k: "nat", titulo: "Atractivos", num: true, fmt: v => PW.fmt(v, 0) },
-    { k: "nae", titulo: "Aerop.", num: true, fmt: v => PW.fmt(v, 0) },
+    { k: "nae", titulo: "Aeropuertos", num: true, fmt: v => PW.fmt(v, 0) },
     { k: "nmu", titulo: "Museos", num: true, fmt: v => PW.fmt(v, 0) },
     { k: "nce", titulo: "Centrales", num: true, fmt: v => PW.fmt(v, 0) },
     { k: "nes", titulo: "Escuelas", num: true, fmt: v => PW.fmt(v, 0) },
@@ -246,7 +246,7 @@ function init() {
   }
   const meta = datos._meta || {};
   document.getElementById("fuente-mapa").textContent =
-    "Fuente: " + (meta.fuente || "") + " — datos a " + (meta.fecha || "");
+    "Fuente: " + (meta.fuente || "") + " — actualizado el " + (meta.fecha || "");
   iniciarMapa(datos);
   montarResumen(datos);
   montarDetTabs();

@@ -24,10 +24,10 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Importaciones de cargadores EV — Energías Futuro</title>
-<meta name="description" content="Cuántos cargadores para vehículo eléctrico entran a Chile, de qué potencia, quién los trae y desde dónde — reconstruido desde la microdata aduanera, fila a fila.">
+<meta name="description" content="Cuántos cargadores para vehículo eléctrico entran a Chile, de qué potencia, quién los trae y desde dónde — según las declaraciones de Aduana.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/cargadores_importacion.js?v='+_pwv+'">')</script>
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -35,10 +35,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <body>
 <main>
   <h1>Importaciones de cargadores EV</h1>
-  <p class="sub">Cuánto entra, de qué potencia, quién lo trae y desde dónde: la microdata aduanera
-  de convertidores estáticos (partida 8504.40), curada fila a fila para aislar los cargadores de
-  vehículo eléctrico del resto (UPS, variadores de frecuencia, inversores solares, cargadores de
-  teléfono).</p>
+  <p class="sub">Cuánto entra, de qué potencia, quién lo trae y desde dónde, según las declaraciones de Aduana. De los convertidores estáticos (partida 8504.40) se separan los cargadores de vehículo eléctrico del resto (UPS, variadores de frecuencia, inversores solares, cargadores de teléfono).</p>
   <p class="nota" id="nota"></p>
 
   <div class="tarjeta">
@@ -72,7 +69,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </div>
 </main>
 <script>document.write('<script src="data/cargadores_importacion.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("cargadores-importacion.html"); const D = PW_DATA.cargadores_importacion;
 document.getElementById("nota").textContent =

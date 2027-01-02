@@ -24,10 +24,10 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Mejor hora para cargar — Energías Futuro</title>
-<meta name="description" content="A qué hora conviene cargar: la ocupación real de la red pública hora por hora, a partir del histórico de estados capturado en continuo. Menos fila, más sol.">
+<meta name="description" content="A qué hora conviene cargar: la ocupación real de la red pública hora por hora, a partir del registro de estados que se toma de forma continua. Menos fila, más sol.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/horas.js?v='+_pwv+'">')</script>
 <script>document.write('<link rel="preload" as="script" href="data/c_horaverde.js?v='+_pwv+'">')</script>
@@ -37,7 +37,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <main>
   <h1>Mejor hora para cargar</h1>
   <p class="sub">A qué hora conviene cargar: la ocupación real de la red pública hora por hora,
-  a partir del histórico de estados capturado en continuo. Menos fila, más sol.</p>
+  a partir del registro de estados que se toma de forma continua. Menos fila, más sol.</p>
   <p class="nota" id="nota"></p>
 
   <div class="tarjeta">
@@ -80,20 +80,20 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <h2 style="margin-top:0">La hora verde: sol proyectado vs ocupación actual</h2>
     <p class="puente" style="color:var(--ink-2);font-size:14px;max-width:860px">Cargar cuando
     el sistema es más solar y la red de carga está más vacía. La curva solar viene de la
-    proyección horaria de la PELP; la de ocupación, del histórico real de la red.</p>
+    proyección horaria de la Planificación Energética de Largo Plazo (PELP); la de ocupación, del registro de la red.</p>
     <div class="filtros">
       <label>Escenario PELP <select id="hv-esc"></select></label>
       <label>Año <select id="hv-anio"></select></label>
     </div>
     <div id="g-horaverde"></div>
-    <p class="nota">Ambas curvas son porcentajes: % solar en el mix de esa hora (PELP,
-    promedio anual) y % de conectores ocupados a esa hora (histórico propio, preliminar).
+    <p class="nota">Ambas curvas son porcentajes: % solar en la generación de esa hora (PELP,
+    promedio anual) y % de conectores ocupados a esa hora (registro propio, preliminar).
     La ventana donde el solar es alto y la ocupación baja es la hora verde.</p>
   </div>
 </main>
 <script>document.write('<script src="data/horas.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/c_horaverde.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("horas.html"); const D = PW_DATA.horas; if (!D.disponible) {
   document.getElementById("nota").textContent = "Sin histórico de estados disponible todavía."; } else {
@@ -135,11 +135,10 @@ PW.montarNav("horas.html"); const D = PW_DATA.horas; if (!D.disponible) {
   // series distintas). Lo que no mapea a un operador_id queda fuera del ranking, igual que en
   // el modulo de operadores; se declara cuanto es para que la exclusion no sea muda.
   const nOp = document.getElementById("nota-operadores"); if (D.obs_sin_homologar) {
-    nOp.textContent = "Operador homologado al catálogo canónico. Quedan fuera "
+    nOp.textContent = "Los nombres de operador están unificados. Quedan fuera "
       + PW.fmt(D.obs_sin_homologar) + " de " + PW.fmt(D.obs_operadores_total) + " observaciones ("
       + PW.fmt(100 * D.obs_sin_homologar / D.obs_operadores_total, 1)
-      + "%) cuya grafía del histórico no aparece en el catálogo de conectores, que es lo que "
-      + "permite reconocerlas: "
+      + "%) cuyo nombre en el registro no se puede asociar a un operador actual: "
       + (D.operadores_sin_homologar || []).join(", ") + "."; }
   // Select de operador: por defecto los 5 con mas observaciones (comportamiento de siempre); // elegir uno muestra solo esa curva. Orden alfabetico para navegar el listado completo.
   const selOp = document.getElementById("operador-sel"); Object.keys(D.por_operador || {}).sort((a, b) => a.localeCompare(b)).forEach(op => {
@@ -164,7 +163,7 @@ PW.montarNav("horas.html"); const D = PW_DATA.horas; if (!D.disponible) {
       const p = (HV.perfiles[selEsc.value] || {})[selAnio.value]; if (!p) return; PW.lineas("g-horaverde", {
         labels: horas.map(h => String(h).padStart(2, "0") + ":00"),
         series: [
-          { nombre: "% solar en el mix (PELP " + selAnio.value + ")", valores: p.pct_solar, color: PW.color("--s4"), area: true },
+          { nombre: "% solar en la generación (PELP " + selAnio.value + ")", valores: p.pct_solar, color: PW.color("--s4"), area: true },
           { nombre: "% ocupación red de carga (hoy)", valores: ocup, color: PW.color("--s1") },
         ],
         fmtV: v => PW.fmt(v, 1) + "%", fmtY: v => Math.round(v) + "%",

@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Qué modelos se certifican en Chile y cuándo: línea de tiempo de homologaciones de vehículos por fecha, con el avance de los electrificados frente a la combustión, los modelos del último mes y las motos.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/c_homologaciones.js?v='+_pwv+'">')</script>
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -45,7 +45,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <div class="kpis" id="kpis"></div>
 
   <div class="tarjeta">
-    <h2 style="margin-top:0">Homologaciones por mes: electrificados vs combustión</h2>
+    <h2 style="margin-top:0">Homologaciones por mes: electrificados frente a combustión</h2>
     <div id="g-tendencia"></div>
     <p class="nota" id="nota-tend"></p>
   </div>
@@ -79,7 +79,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </main>
 
 <script>document.write('<script src="data/c_homologaciones.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("homologaciones.html");
 const D = PW_DATA.c_homologaciones;
@@ -89,7 +89,7 @@ const NOM_MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
 const mesLargo = ym => { if (!ym) return ""; const p = ym.split("-"); return NOM_MES[(+p[1]) - 1] + " " + p[0]; };
 const TEC_TXT = { BEV: "Eléctrico", PHEV: "Híbrido enchufable", EREV: "Rango extendido",
   PEREV: "Rango ext. enchufable", FCEV: "Hidrógeno", HEV: "Híbrido", MHEV: "Híbrido leve",
-  Combustion: "Combustión", "s/d": "s/d" };
+  Combustion: "Combustión", "s/d": "sin dato" };
 const CARR_TXT = { sedan: "Sedán", hatchback: "Hatchback", suv: "SUV", "station-wagon": "Station wagon",
   coupe: "Coupé", cabrio: "Cabriolet", camioneta: "Camioneta", furgon: "Furgón", minibus: "Minibús",
   van: "Van", bus: "Bus", pickup: "Pickup", todoterreno: "Todo terreno", liviano: "Liviano" };
@@ -150,7 +150,7 @@ if (TEND.length) {
   const bajos = TEND.filter(t => t.n && t.n_ficha / t.n < 0.9)
     .map(t => t.ano + " con " + PW.fmt(t.n_ficha) + " de " + PW.fmt(t.n) + " (" + Math.round(100 * t.n_ficha / t.n) + "%)");
   g("nota-autonomia").textContent = "Autonomía media (km) de los BEV, PHEV y FCEV homologados cada año, " +
-    "cruzando cada CIT con la ficha del maestro TCO. Subió de " + PW.fmt(t0.autonomia_media) + " km en " +
+    "comparando el certificado de cada modelo (CIT) con su ficha en la base de precios y consumo del Observatorio. Subió de " + PW.fmt(t0.autonomia_media) + " km en " +
     t0.ano + " a " + PW.fmt(t1.autonomia_media) + " km en " + t1.ano + ". Cada barra promedia los enchufables " +
     "con ficha ese año, cobertura casi completa" + (bajos.length ? " salvo " + bajos.join(" y ") : "") +
     "; el año en curso se omite porque sus especificaciones llegan meses después de la homologación.";

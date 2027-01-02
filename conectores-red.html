@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="¿La red de carga instalada calza con los autos que entran al país? Conectores de la flota importada frente a los realmente instalados.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/c_conectred.js?v='+_pwv+'">')</script>
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -49,7 +49,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
       <h2 style="margin-top:0">Red pública instalada por conector</h2>
       <div id="g-red"></div>
       <p class="nota" id="nota-sin-tipo" hidden></p>
-      <p class="nota">Red <b>viva</b> (Cargadores y Conectores / OCPI, cada 30 min). La base
+      <p class="nota"><b>Red pública en vivo</b> (lo que informan los operadores, que se consulta cada 30 min). La base
       <b>declarada a la SEC</b> está en <a href="carga-registro-mapa.html#capacidad">Infraestructura de carga (SEC)</a>.</p>
     </div>
   </div>
@@ -58,32 +58,32 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <h2 style="margin-top:0">Vehículos entrantes por conector instalado</h2>
     <div id="t-ratio"></div>
     <p class="nota">Lectura: cuánta flota nueva compite por cada conector del estándar. El
-    stock CHAdeMO instalado (<span id="n-chademo">—</span>) sirve a una flota entrante mínima; CCS2 concentra la presión.
-    Cobertura del match marca/modelo indicada arriba: el resto de la flota no aparece.</p>
+    total de conectores CHAdeMO instalados (<span id="n-chademo">—</span>) sirve a muy pocos vehículos nuevos; la mayor demanda es por CCS2.
+    Arriba se indica qué parte de la flota se pudo identificar por marca y modelo; el resto no aparece.</p>
   </div>
 </main>
 <script>document.write('<script src="data/c_conectred.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("conectores-red.html"); const D = PW_DATA.c_conectred; // El 144 estaba escrito a mano en el texto y el dato decia 141: se lee del dato para que no
 // vuelva a quedar desfasado cuando la red cambie.
 {
   const _ch = (D.red || []).find(x => x.tipo === "chademo"); const _el = document.getElementById("n-chademo"); if (_el) _el.textContent = _ch ? PW.fmt(_ch.conectores) : "s/d"; }
 document.getElementById("nota").textContent =
-  "Ventana " + D.ventana + ". Cobertura del match marca/modelo: " + PW.fmt(D.cobertura_pct, 1) +
-  "% de las unidades BEV/PHEV importadas. Actualizado " + (D.generado || "").slice(0, 10) + ". " + D.nota;
+  "Período " + D.ventana + ". Vehículos identificados por marca y modelo: " + PW.fmt(D.cobertura_pct, 1) +
+  "% de los EV e híbridos enchufables importados. Actualizado " + (D.generado || "").slice(0, 10) + ". " + D.nota;
 if (D.red_sin_tipo) { const e = document.getElementById("nota-sin-tipo"); e.hidden = false;
   e.textContent = "Red pública: " + PW.fmt(D.red_publica) + " conectores; " + (D.red_sin_tipo === 1 ? "1 no informa el tipo y no aparece" : PW.fmt(D.red_sin_tipo) + " no informan el tipo y no aparecen") + " en este gráfico."; }
 PW.barras("g-flota", {
   items: D.flota_dc.filter(f => f.tipo !== "no-aplica").map(f => ({ nombre: f.tipo, valor: f.unidades })),
-  fmtV: v => PW.fmt(v) + " unid.",
+  fmtV: v => PW.fmt(v) + " unidades",
 }); PW.barras("g-red", {
   items: D.red.map(r => ({ nombre: r.tipo, valor: r.conectores })),
   color: PW.color("--s2"),
   fmtV: v => PW.fmt(v) + " conectores",
 }); PW.tabla("t-ratio", [
-  { k: "tipo", titulo: "Estándar (canónico)" },
-  { k: "vehiculos_24m", titulo: "Vehículos entrantes 24m", num: true, fmt: v => PW.fmt(v) },
+  { k: "tipo", titulo: "Tipo de conector" },
+  { k: "vehiculos_24m", titulo: "Vehículos entrantes (24 meses)", num: true, fmt: v => PW.fmt(v) },
   { k: "conectores_red", titulo: "Conectores instalados", num: true, fmt: v => PW.fmt(v) },
   { k: "veh_por_conector", titulo: "Vehículos por conector", num: true, fmt: v => v == null ? "—" : PW.fmt(v, 1) },
 ], D.ratio.filter(r => r.tipo !== "no-aplica"), { orden: "vehiculos_24m" }); </script>

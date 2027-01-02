@@ -1990,7 +1990,7 @@
       L.DomEvent.disableClickPropagation(det);
       L.DomEvent.disableScrollPropagation(det);
       const sum = L.DomUtil.create("summary", "", det);
-      sum.textContent = "Lista de " + a11yTotal + (a11yTotal === 1 ? " punto del mapa" : " puntos del mapa");
+      sum.textContent = "Lista de " + nf0.format(a11yTotal) + (a11yTotal === 1 ? " punto del mapa" : " puntos del mapa");
       const ul = L.DomUtil.create("ul", "", det);
       a11yPts.forEach(pt => {
         const b = L.DomUtil.create("button", "", L.DomUtil.create("li", "", ul));
@@ -2004,7 +2004,7 @@
       });
       if (a11yTotal > a11yPts.length) {
         const nota = L.DomUtil.create("li", "pw-mapa-lista-a11y-mas", ul);
-        nota.textContent = "Mostrando " + a11yPts.length + " de " + a11yTotal + ". Filtra por territorio para acotar.";
+        nota.textContent = "Mostrando " + nf0.format(a11yPts.length) + " de " + nf0.format(a11yTotal) + ". Filtra por territorio para acotar.";
       }
     }
     return m;

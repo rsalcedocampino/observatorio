@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Por qué un auto eléctrico no carga siempre a la misma velocidad: la curva de carga general de varios modelos, por qué en ruta conviene llegar a cerca del 80 % y qué fija el tiempo real; elige tu auto y estima el tiempo de carga con las cifras del catálogo.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/c_curva_general.js?v='+_pwv+'">')</script>
@@ -182,7 +182,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
       (agosto de 2024, actualizado en octubre de 2025). Explicación general; incluye ejemplos de curvas de varios modelos.</li>
       <li><a href="https://www.repsol.es/particulares/asesoramiento-consumo/curva-carga-coche-electrico/" target="_blank" rel="noopener noreferrer">Repsol (España): Curva de carga del vehículo eléctrico, ¿qué factores afectan a la carga?</a>
       (julio de 2025, actualizado en junio de 2026). Explicación general de la curva y de si todos los autos tienen la misma.</li>
-      <li><a href="https://www.epa.gov/system/files/documents/2024-06/mstrs-spr-mtg-dc-fast-chrg-consumer-info-2024-05-30.pdf" target="_blank" rel="noopener noreferrer">EPA de EE. UU. (Aaron Sobel): «DC Fast Charging: Information for Consumers»</a>
+      <li><a href="https://www.epa.gov/system/files/documents/2024-06/mstrs-spr-mtg-dc-fast-chrg-consumer-info-2024-05-30.pdf" target="_blank" rel="noopener noreferrer">EPA de EE. UU.: «DC Fast Charging: Information for Consumers»</a>
       (30 de mayo de 2024, PDF en inglés). Fuente oficial de la forma general: la diapositiva 5 dice que las curvas varían pero tienden a concentrar la carga rápida al comienzo y a bajarla al llenarse;
       la 6, que planificar un viaje tiende a cargar entre un nivel bajo y 80 %, donde se carga más rápido; y la 9, que muchos autos bajan a potencias muy bajas después de cerca de 80 %.
       Sus curvas de ejemplo son de terceros y no se reproducen aquí.</li>
@@ -193,7 +193,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </main>
 <script>document.write('<script src="data/c_curva_general.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/c_carga_modelos.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("curvas-de-carga.html");
 
@@ -501,7 +501,7 @@ function detalleDe(r) {
   const avisos = [];
   if (r.rv & 2) avisos.push("La potencia de carga DC (" + PW.fmt(r.pdc, 1) + " kW) supera los " + PW.fmt(M.rango_dc_kw[1]) + " kW, el umbral con que el Observatorio revisa esta cifra: está por confirmar y puede ser la capacidad del cargador y no la del auto. Si la real es menor, los tiempos con cargadores potentes serán mayores.");
   if (r.rv & 1) avisos.push("La potencia de carga AC (" + PW.fmt(r.pac, 1) + " kW) está fuera de " + PW.fmt(M.rango_ac_kw[0], 1) + " a " + PW.fmt(M.rango_ac_kw[1]) + " kW, el rango con que el Observatorio revisa esta cifra: está por confirmar.");
-  if ((r.pdc && r.pod === "cat") || (r.pac && r.poa === "cat")) avisos.push("La potencia de carga de este modelo viene del catálogo interno del Observatorio, que no declara su fuente: confírmala con la ficha de tu auto.");
+  if ((r.pdc && r.pod === "cat") || (r.pac && r.poa === "cat")) avisos.push("La potencia de carga de este modelo viene del catálogo del Observatorio, que no indica su fuente: confírmala con la ficha de tu auto.");
   if (r.poa === "web-baja" || r.pod === "web-baja") avisos.push("Alguna de las potencias de carga viene de una investigación con confianza baja.");
   if (!r.pdc && r.pod === "faltante") avisos.push("El catálogo no trae la potencia de carga DC (rápida) de este modelo: escríbela abajo si la conoces.");
   if (avisos.length) html += '<p class="nota" role="note" style="margin-top:0"><strong>Ojo:</strong> ' + avisos.map(PW.esc).join(" ") + "</p>";
@@ -658,7 +658,7 @@ function pintarVersiones() {
   ], filas, { buscador: false, orden: "bt", asc: true });
   document.getElementById("n-versiones").textContent = "Tiempo de " + PW.fmt(desde) + " % a " + PW.fmt(hasta) + " % en carga DC con «" + nombreDC + "» y en carga AC con «" + nombreAC + "», estimado con el mismo método de arriba para cada versión. " +
     "La base es la versión que elegiste: entre paréntesis, cuánto más o menos tarda cada una. La batería y la autonomía las declara el fabricante o el importador en el padrón oficial de Consumo Vehicular; " +
-    "la potencia de carga viene del catálogo del Observatorio (sin fuente declarada por valor) o de una investigación web: confírmala con la ficha del fabricante.";
+    "la potencia de carga viene del catálogo del Observatorio (sin fuente indicada para cada valor) o de una investigación web: confírmala con la ficha del fabricante.";
   bloque.hidden = false;
 }
 
@@ -750,7 +750,7 @@ function elegir(r) {
 pintarCurva();
 document.getElementById("titulo-proyeccion").textContent = HAY_CURVA ? "Elige tu auto y estima el tiempo de carga" : "Elige tu auto y calcula el tiempo mínimo de carga";
 document.getElementById("intro-proyeccion").textContent = "Elige tu auto y se completan la batería y las potencias máximas de carga AC y DC con las cifras del catálogo del Observatorio, o escribe tus propios datos. " +
-  "La batería y la autonomía vienen del padrón oficial de Consumo Vehicular; la potencia de carga, del catálogo interno del Observatorio (que no declara la fuente de cada valor) o de una investigación web por modelo con su confianza: confírmala con la ficha de tu auto. Cada cifra dice de dónde sale. " +
+  "La batería y la autonomía vienen del padrón oficial de Consumo Vehicular; la potencia de carga, del catálogo del Observatorio (sin fuente indicada para cada valor) o de una investigación web por modelo con su confianza: confírmala con la ficha de tu auto. Cada cifra dice de dónde sale. " +
   (HAY_CURVA ? "El tiempo se estima con la curva de tu modelo cuando el Observatorio la tiene (" + Object.keys(POR_MODELO).length + " modelos hoy) y, si no, con la curva general de arriba; se da un rango cuando hay varias curvas."
              : "El resultado es un mínimo: supone que el auto recibe su potencia máxima durante todo el tramo.");
 

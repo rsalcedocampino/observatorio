@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="El pulso comercial de cada marca: cuánto tarda en vender lo que importa y quién acumula stock, con importación y venta mensual marca por marca.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/c_rotacion.js?v='+_pwv+'">')</script>
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -50,7 +50,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </div>
 
   <div class="tarjeta">
-    <h2 style="margin-top:0">Resumen por marca (livianos electrificados, desde 2020-05)</h2>
+    <h2 style="margin-top:0">Resumen por marca (livianos electrificados, desde mayo de 2020)</h2>
     <div id="t-marcas"></div>
     <p class="nota">Meses de stock = stock estimado / venta promedio de los últimos 6 meses. El
     stock incluye unidades en tránsito, demos y flotas propias; valores altos sostenidos
@@ -58,11 +58,11 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </div>
 </main>
 <script>document.write('<script src="data/c_rotacion.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("rotacion.html"); const D = PW_DATA.c_rotacion; document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + ". " + D.nota; const sel = document.getElementById("f-marca"); D.marcas.forEach(m => { const o = document.createElement("option"); o.value = m.marca; o.textContent = m.marca; sel.appendChild(o); }); function pintar() {
   const m = D.marcas.find(x => x.marca === sel.value) || D.marcas[0]; document.getElementById("t-serie").textContent =
-    m.marca + " — lag de máxima correlación: " + (m.lag_meses != null ? m.lag_meses + (m.lag_meses === 1 ? " mes" : " meses") + " (r=" + m.correlacion + ")" : "sin dato"); PW.lineas("g-serie", {
+    m.marca + " — meses entre la importación y la venta: " + (m.lag_meses != null ? m.lag_meses + (m.lag_meses === 1 ? " mes" : " meses") + " (correlación " + m.correlacion + ")" : "sin dato"); PW.lineas("g-serie", {
     labels: D.meses,
     series: [
       { nombre: "Importado", valores: m.serie.imp },
@@ -76,8 +76,8 @@ sel.addEventListener("input", pintar); pintar(); PW.tabla("t-marcas", [
   { k: "vendido", titulo: "Vendido", num: true, fmt: v => PW.fmt(v) },
   { k: "stock_estimado", titulo: "Stock estimado", num: true, fmt: v => v < 0 ? "—" : PW.fmt(v) },
   { k: "meses_stock", titulo: "Meses de stock", num: true, fmt: v => v == null ? "—" : `<span class="${v > 6 ? "estado-mal" : ""}">${PW.fmt(v, 1)}</span>` },
-  { k: "lag_meses", titulo: "Lag (meses)", num: true },
-  { k: "correlacion", titulo: "r", num: true, fmt: v => v == null ? "—" : PW.fmt(v, 1) },
+  { k: "lag_meses", titulo: "Desfase (meses)", num: true },
+  { k: "correlacion", titulo: "Correlación", num: true, fmt: v => v == null ? "—" : PW.fmt(v, 1) },
 ], D.marcas, { orden: "vendido" }); </script>
 </body>
 </html>

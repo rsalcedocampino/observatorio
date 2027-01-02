@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Cuánto cuesta recorrer 100 km en tu comuna: precio real de la bencina de sus estaciones frente al precio real por kWh de sus cargadores públicos.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
@@ -59,7 +59,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <div class="tarjeta">
     <h2 style="margin-top:0">Mapa de precios: combustible y carga pública</h2>
     <p class="nota">Azul: estación de combustible. Naranja: estación de combustible que además
-    tiene carga EV (homologada por ubicación y operador). Verde: estación de carga con $/kWh
+    tiene carga EV (identificada por su ubicación y operador). Verde: estación de carga con $/kWh
     publicado. Gris: estación de carga sin precio publicado, incluidas las de acceso restringido
     (flotas, edificios, condominios). Cada punto es una estación, no un cargador. Pulsar un
     punto para ver sus precios.</p>
@@ -72,17 +72,17 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <div class="tarjeta">
     <h2 style="margin-top:0">Costo de 100 km por comuna</h2>
     <p class="nota">Solo comunas con al menos un precio de electricidad publicado por sus
-    cargadores. El EV doméstico (tarifa BT1 aprox. $262/kWh, mediana nacional de las 328 comunas) se muestra como referencia fija.</p>
+    cargadores. La carga en casa (tarifa residencial BT1, cerca de $262/kWh, mediana nacional de las 328 comunas) se muestra como referencia fija.</p>
     <div id="t-costo"></div>
   </div>
 </main>
 <script>document.write('<script src="data/costo.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/mapa.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("costo.html"); // Mapa de precios con filtros (territorio + combustible + marca)
 (function () {
-  const M = PW_DATA.mapa; const NOMBRES = { "93": "Bencina 93", "95": "Bencina 95", "97": "Bencina 97", "DI": "Diesel", "GLP": "GLP" }; // Sin Bandera: el filtro agrupa por marca_norm y el globo muestra la razon social (DECISIONES 709)
+  const M = PW_DATA.mapa; const NOMBRES = { "93": "Bencina 93", "95": "Bencina 95", "97": "Bencina 97", "DI": "Diésel", "GLP": "GLP" }; // Sin Bandera: el filtro agrupa por marca_norm y el globo muestra la razon social (DECISIONES 709)
   const nomComb = p => PW.esc((p.marca_norm === "Sin Bandera" ? p.n : p.marca_norm) || p.n || "");
   const marcas = [...new Set(M.combustible.map(p => p.marca_norm || p.n).filter(Boolean))].sort(); // promedio pais por combustible (desde los propios puntos)
   const refs = {}; Object.keys(NOMBRES).forEach(c => {
@@ -126,7 +126,7 @@ PW.montarNav("costo.html"); // Mapa de precios con filtros (territorio + combust
       popup: `<b>${nomComb(p) || "Estación de combustible"}</b>` +
         (p.dir ? `<br>${p.dir}` : "") +
         `<br>${p.com || ""}${p.reg ? ", " + p.reg : ""}` +
-        (p.at ? `<br>Atencion: ${p.at}` : "") +
+        (p.at ? `<br>Atención: ${p.at}` : "") +
         `<br><b>Combustibles:</b>` + preciosComb(p) +
         (p.f ? `<br><span style="opacity:.7;font-size:0.9em">Vigente al ${p.f}</span>` : "") +
         PW.waze(p.lat, p.lon),
@@ -213,10 +213,10 @@ let tab = null; function refrescar() {
     [base.comuna, sel ? "comuna seleccionada" : "sin comuna elegida", sel ? sel.region : "promedios nacionales"],
     [r.bencina != null ? PW.clp(r.bencina) : "—", "100 km en bencina 93", base.p93 != null ? "$" + PW.fmt(base.p93) + "/L " + (sel ? "en la comuna" : "promedio país") : "sin estaciones con precio"],
     [r.ev_publico != null ? PW.clp(r.ev_publico) : "—", "100 km en EV (carga en la red)", base.pkwh != null ? "$" + PW.fmt(base.pkwh) + "/kWh " + (sel ? "promedio de la comuna" : "promedio país") : "sin precio publicado"],
-    [PW.clp(r.ev_casa), "100 km en EV (casa, ref.)", "$" + TARIFA_CASA + "/kWh referencia BT1 (mediana nacional)"],
+    [PW.clp(r.ev_casa), "100 km en EV (en casa, de referencia)", "$" + TARIFA_CASA + "/kWh referencia de la tarifa residencial BT1 (mediana nacional)"],
     [ahorro != null ? ahorro + "%" : "—", "ahorro EV público vs bencina", ""],
     [D.nacional.nudo_clp_kwh != null ? PW.clp(D.nacional.nudo_clp_kwh) : "—",
-      "precio nudo energía (mayorista)",
+      "precio de nudo de la energía (mayorista)",
       D.nacional.nudo_clp_kwh != null
         ? "fijación " + D.nacional.nudo_fijacion + " — diferencia bruta con el precio medio de carga: $" +
           PW.fmt(Math.round(D.nacional.pkwh - D.nacional.nudo_clp_kwh)) + "/kWh (sin distribución ni potencia)"
@@ -236,7 +236,7 @@ let tab = null; function refrescar() {
     { k: "c_bencina", titulo: "100 km bencina", num: true, fmt: v => PW.clp(v) },
     { k: "c_ev", titulo: "100 km EV público", num: true, fmt: v => PW.clp(v) },
     { k: "ahorro", titulo: "Ahorro EV", num: true, fmt: v => `<span class="${v > 0 ? "estado-ok" : "estado-mal"}">${v}%</span>` },
-    { k: "estaciones", titulo: "Estaciones comb.", num: true },
+    { k: "estaciones", titulo: "Estaciones de combustible", num: true },
     { k: "conectores", titulo: "Conectores EV", num: true },
   ]; if (tab) tab.actualizar(filas); else tab = PW.tabla("t-costo", cols, filas, { orden: "ahorro" }); }
 ["busca", "kml", "kmkwh"].forEach(id => document.getElementById(id).addEventListener("input", refrescar)); refrescar(); </script>

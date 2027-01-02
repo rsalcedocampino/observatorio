@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Un solo mapa para cruzar la red de carga, transmisión, generación renovable, almacenamiento, distribución eléctrica y datos del Censo.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
@@ -96,7 +96,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <script>document.write('<script src="data/c_distribucion.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/geo_lineas.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/postes_index.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("mapas.html"); const M = window.PW_DATA.mapa || {}; const RED = window.PW_DATA.c_redelec || { subestaciones: [] }; const CEN = window.PW_DATA.c_censoelec || { comunas: [] }; const DIST = window.PW_DATA.c_distribucion || { comunas: [] }; // [DISTRIBUCION SEC] km BT/MT por comuna (346, 25+ empresas)
 let LIN = window.PW_DATA.geo_lineas || null; const C = PW.color;
@@ -351,7 +351,7 @@ function pintarKpis() {
   // las refleja. Se declara cuantas quedan fuera, mismo criterio usado hoy en todo el sitio.
   const suma = (arr, campo) => {
     const filtrado = arr.filter(dentro); const sinDato = filtrado.filter(x => x[campo] == null).length; return { total: filtrado.reduce((a, x) => a + (x[campo] || 0), 0), sinDato }; }; const notaSuma = (r, unidad) => PW.fmt(Math.round(r.total)) + " " + unidad + (r.sinDato ? " (" + PW.fmt(r.sinDato) + " sin dato)" : ""); const kpis = [
-    ["Estaciones de carga", conteos.carga, "de la red viva"],
+    ["Estaciones de carga", conteos.carga, "del registro en vivo"],
     ["Subestaciones", conteos.sub, notaSuma(suma(RED.subestaciones || [], "mva"), "MVA")],
     // La capa solar trae centrales en operacion y proyectos (aprobados, en construccion, en
     // calificacion): sumarlos sin decirlo daba mas MW solares que toda la capacidad del SEN.
@@ -429,7 +429,7 @@ function pintarLeyendaComunas(ind) {
 
 function pintarContador(ind) {
   const activas = CAPAS.filter(c => c.on).map(c => c.nombre.replace(/ \(.*\)/, "")); document.getElementById("cont-todo").textContent =
-    (activas.length ? "Capas activas: " + activas.join(", ") + "." : "Sin capas activas: encienda una arriba.") +
+    (activas.length ? "Capas activas: " + activas.join(", ") + "." : "Sin capas activas: enciende una arriba.") +
     (filtroTerr.rcut || filtroTerr.com ? " Filtrado por territorio." : " Todo Chile.") +
     (on("postes") ? postesHint() : "") +
     (on("mt") ? tramosHint("mt") : "") +

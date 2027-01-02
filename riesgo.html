@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="El suministro eléctrico de Chile en un solo lugar: quién está sin luz ahora según la SEC y el registro histórico de cortes desde 2017.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
@@ -93,7 +93,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <!-- =================== PARTE 2: HISTÓRICO =================== -->
   <h2 id="h-hist" style="border-top:1px solid var(--border); padding-top:28px; margin-top:42px">Histórico — 2017 a hoy</h2>
   <p class="sub">Historial de interrupciones de suministro (SEC). Dos miradas separadas: cuántos
-  CLIENTES quedan sin energía (magnitud) y cuántas HORAS sin energía acumula cada territorio
+  clientes quedan sin energía (magnitud) y cuántas horas sin energía acumula cada territorio
   (duración). Filtra por región, comuna y año.</p>
   <p class="nota" id="nota"></p>
 
@@ -110,8 +110,8 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <div class="fila2">
     <div class="tarjeta">
       <h2 style="margin-top:0" id="h-clientes">Clientes sin energía</h2>
-      <p class="nota">Peak de clientes simultáneos sin suministro (magnitud del corte). A nivel
-      región es la suma de los peaks comunales.</p>
+      <p class="nota">Máximo de clientes sin suministro al mismo tiempo (magnitud del corte). A nivel
+      región es la suma de los máximos de cada comuna.</p>
       <div class="kpis" id="kpis-clientes"></div>
       <div id="g-clientes"></div>
     </div>
@@ -134,28 +134,28 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <div class="tarjeta">
       <h2 style="margin-top:0" id="h-estacional">Estacionalidad (promedio mensual histórico)</h2>
       <div id="g-estacional"></div>
-      <p class="nota" id="nota-estacional">Serie nacional. Los huecos de fuente (nov-2018 a jun-2019) están excluidos.</p>
+      <p class="nota" id="nota-estacional">Serie nacional. No se incluyen los meses sin datos de la SEC (nov-2018 a jun-2019).</p>
     </div>
   </div>
 
   <div class="tarjeta">
     <h2 style="margin-top:0" id="titulo-tabla">Detalle territorial</h2>
     <div id="t-rank"></div>
-    <p class="nota">Clientes sin energía = peak simultáneo; Horas sin energía = horas con
+    <p class="nota">Clientes sin energía = máximo al mismo tiempo; Horas sin energía = horas con
     afectación; Cliente-horas = producto de ambos. Por habitante normaliza con Censo 2024.</p>
   </div>
 
   <div class="tarjeta">
     <h2 style="margin-top:0">Peores apagones registrados (por evento)</h2>
     <div class="scroll-x"><div id="t-eventos"></div></div>
-    <p class="nota">Eventos individuales con mayor peak de clientes afectados desde 2017 (umbral 500
+    <p class="nota">Cortes con el máximo más alto de clientes afectados desde 2017 (mínimo 500
     clientes). El apagón nacional del 25 de febrero de 2025 domina el registro.</p>
   </div>
 
   <div class="tarjeta">
     <h2 style="margin-top:0">Los peores días del país</h2>
     <div id="g-dias"></div>
-    <p class="nota">Peak de clientes simultáneamente sin luz en el día (barra) y cliente-horas
+    <p class="nota">Máximo de clientes sin luz al mismo tiempo en el día (barra) y cliente-horas
     acumuladas en la etiqueta.</p>
   </div>
   </section>
@@ -197,15 +197,15 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <h2 style="margin-top:0" id="pb-titulo-tabla">Detalle con la infraestructura expuesta</h2>
     <div id="pb-t-detalle"></div>
     <p class="nota">Expuesta = comunas con probabilidad de 75% o más en el mes elegido. La
-    infraestructura es la red de carga viva (actualizada cada 30 min); el historial de cortes
-    es 2017-2026 con el umbral SEC de 500+ clientes por evento.</p>
+    infraestructura es la red pública en vivo (se consulta cada 30 minutos y la página se actualiza cada 2 horas); el historial de cortes
+    es 2017-2026 y cuenta cortes de 500 clientes o más, según la SEC.</p>
   </div>
   </section>
   <section class="tab-content" id="resiliencia">
 <h2>Resiliencia de la red de carga ante cortes</h2>
   <p class="sub">Cuando la SEC registra un corte en una comuna, ¿se caen sus cargadores
-  públicos? Cruce del histórico de estados con los eventos de interrupción,
-  comuna por comuna. Nadie más puede medir esto: requiere ambos históricos propios.</p>
+  públicos? Se compara el estado histórico de los cargadores con los cortes,
+  comuna por comuna.</p>
   <p class="nota" id="rs-nota"></p>
 
   <div class="kpis" id="rs-kpis"></div>
@@ -225,7 +225,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <script>document.write('<script src="data/riesgo.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/cortes.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/mapa_carga.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("riesgo.html"); const D = PW_DATA.riesgo; const DC = window.PW_DATA.cortes || null; const kpiHTML = d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2] || ""}</div></div>`; // ============================================================
 // PARTE 1 — EN VIVO (cortes.js: foto SEC del momento)
@@ -251,7 +251,7 @@ PW.montarNav("riesgo.html"); const D = PW_DATA.riesgo; const DC = window.PW_DATA
     : "Sin cortes relevantes al momento de la última lectura de la SEC (" + (DC.hora_sec || "—") + ")."; document.getElementById("nota-vivo").textContent += avisoVivo; // Por empresa distribuidora (best-effort: el bloque puede faltar)
   const DI = DC.distribuidoras; if (DI && (DI.por_grupo || []).length) {
     document.getElementById("card-dist").style.display = ""; const cap = DI.capturado ? PW.horaChile(DI.capturado) : "s/f"; document.getElementById("dist-head").textContent =
-      "Snapshot " + cap + " · " + (DI.cobertura || "") + " · " +
+      "Lectura de " + cap + " · " + (DI.cobertura || "") + " · " +
       PW.fmt(DI.n_reales) + " fallas reales / " + PW.fmt(DI.clientes_reales) + " clientes."; PW.barras("g-dist-grupo", {
       items: (DI.por_grupo || []).map(g => ({
         nombre: g.grupo, valor: g.clientes, extra: PW.fmt(g.outages) + " fallas",
@@ -264,15 +264,15 @@ PW.montarNav("riesgo.html"); const D = PW_DATA.riesgo; const DC = window.PW_DATA
       { k: "clientes", titulo: "Clientes", num: true, fmt: v => `<b>${PW.fmt(v)}</b>` },
       { k: "outages", titulo: "Fallas", num: true, fmt: v => PW.fmt(v) },
     ], DI.por_comuna || [], { orden: "clientes", buscador: false }); document.getElementById("dist-caveats").innerHTML =
-      "<b>Cómo se arma:</b> la SEC entrega el corte por comuna <b>sin empresa</b>; esta atribución se " +
-      "construye con los feeds de fallas de las propias distribuidoras. " +
-      "<b>Cobertura parcial:</b> SAESA, CGE, Edelmag y Enel; falta Chilquinta (su feed responde 403) y las " +
+      "<b>Cómo se arma:</b> la SEC entrega el corte por comuna <b>sin empresa</b>; la empresa se " +
+      "obtiene de los avisos de fallas de las propias distribuidoras. " +
+      "<b>Cobertura parcial:</b> SAESA, CGE, Edelmag y Enel; faltan Chilquinta, cuyo sitio rechaza la consulta, y las " +
       "cooperativas/menores — lo no cubierto queda sin empresa. " +
-      "<b>Solo en vivo:</b> los feeds no tienen histórico, así que el registro SEC 2017–hoy del análisis " +
-      "histórico sigue sin empresa (la atribución se acumula hacia adelante). " +
-      "<b>No cuadra con el total SEC:</b> son fuentes y horas de captura distintas (feed por empresa vs. SEC " +
-      "agregado por comuna); no es una reconciliación del total nacional. Las fallas hipotéticas de SAESA " +
-      "(predicciones) están excluidas de los conteos."; }
+      "<b>Solo en vivo:</b> esos avisos no tienen historia, así que el registro SEC 2017–hoy del análisis " +
+      "histórico sigue sin empresa (la empresa se registra desde ahora en adelante). " +
+      "<b>No cuadra con el total SEC:</b> son fuentes y horas de lectura distintas (avisos de cada empresa y SEC " +
+      "sumada por comuna); los dos totales no se ajustan entre sí. Las fallas pronosticadas por SAESA " +
+      "no se cuentan."; }
 })(); // ============================================================
 // PARTE 1b — MAPA EN VIVO (mismo mapa de "Cargadores Públicos y Cortes": choropleth de cortes por
 // región + red de carga + tooltip por comuna anti-solape + foco Chile + zoom mínimo Chile). Usa DC
@@ -310,7 +310,7 @@ function mapaVivo() {
       Lc.push(`<b style="color:var(--warning-texto)">SIN DETALLE COMUNAL</b> · la SEC reporta ${PW.fmt(regCli[rc])} sin luz en la región, sin desglosar comunas (podría incluir esta)`); } else {
       Lc.push(`<b style="color:var(--good-texto)">CON LUZ</b> · sin corte reportado ahora`); }
     if (h && h.ev12 != null) {
-      Lc.push(`Últimos 12 meses: <b>${PW.fmt(h.ev12)}</b> corte${h.ev12 === 1 ? "" : "s"}` + (h.peak12 ? ` · peak ${PW.fmt(h.peak12)} clientes` : "") + (h.ch12 ? ` · ${PW.fmt(h.ch12)} cliente-horas` : "")); } else {
+      Lc.push(`Últimos 12 meses: <b>${PW.fmt(h.ev12)}</b> corte${h.ev12 === 1 ? "" : "s"}` + (h.peak12 ? ` · máximo ${PW.fmt(h.peak12)} clientes` : "") + (h.ch12 ? ` · ${PW.fmt(h.ch12)} cliente-horas` : "")); } else {
       Lc.push(`Últimos 12 meses: sin cortes registrados`); }
     return Lc.join("<br>"); }
 
@@ -388,8 +388,8 @@ document.getElementById("nota").textContent =
   "Fuente actualizada " + PW.horaChile(D.actualizado_fuente) + ". " + D.nota; // KPIs históricos nacionales (el "sin luz ahora" vive arriba, en la parte en vivo)
 const K = D.kpis || {}; document.getElementById("kpis").innerHTML = [
   [PW.fmt((K.cliente_horas_total || 0) / 1e6, 1) + "M", "cliente-horas acumuladas (país)", "2017 a hoy"],
-  [PW.fmt(K.eventos_totales), "eventos registrados", "umbral 500 clientes"],
-  [K.peak_historico ? PW.fmt(K.peak_historico.clientes) : "—", "peak histórico de clientes",
+  [PW.fmt(K.eventos_totales), "cortes registrados", "de 500 clientes o más"],
+  [K.peak_historico ? PW.fmt(K.peak_historico.clientes) : "—", "máximo histórico de clientes",
     K.peak_historico ? (K.peak_historico.evento || K.peak_historico.cuando) : ""],
 ].map(kpiHTML).join(""); // Filtros region -> comuna
 const selR = document.getElementById("f-region"); const selC = document.getElementById("f-comuna"); D.regiones.slice().sort((a, b) => a.region.localeCompare(b.region)).forEach(r => {
@@ -403,7 +403,7 @@ poblarComunas(); function refrescar() {
     : "Acumulado 2017 a hoy: incluye además los cortes menores de la serie horaria. Elige un año para ver ese período."; // filas comunales de la seleccion (fuente segun el año elegido)
   const comunas = fuente.filter(c => (!rcut || c.cod_region === rcut) && (!com || c.comuna === com)); // totales de la seleccion
   const totClientes = comunas.reduce((s, c) => s + c.peak_clientes, 0); const totHoras = comunas.reduce((s, c) => s + c.horas_afectada, 0); const totCH = comunas.reduce((s, c) => s + c.cliente_horas, 0); document.getElementById("h-clientes").textContent = "Clientes sin energía — " + periodo; document.getElementById("h-horas").textContent = "Horas sin energía — " + periodo; document.getElementById("kpis-clientes").innerHTML = [
-    [PW.fmt(totClientes), com ? "peak de clientes sin energía" : "clientes sin energía (peak sumado)", ambito],
+    [PW.fmt(totClientes), com ? "máximo de clientes sin energía" : "clientes sin energía (máximos sumados)", ambito],
     [comunas.length, com ? "comuna" : "comunas con registro", periodo],
   ].map(kpiHTML).join(""); document.getElementById("kpis-horas").innerHTML = [
     [PW.fmt(totHoras), com ? "horas con corte" : "horas-comuna sin energía", ambito],
@@ -419,7 +419,7 @@ poblarComunas(); function refrescar() {
   }); const ordHoras = comunas.slice().sort((a, b) => b.horas_afectada - a.horas_afectada).slice(0, 15); PW.barras("g-horas", {
     items: ordHoras.map(c => ({
       nombre: c.comuna, valor: c.horas_afectada,
-      extra: c.region + " — " + PW.fmt(c.peak_clientes) + " clientes en el peak",
+      extra: c.region + " — " + PW.fmt(c.peak_clientes) + " clientes como máximo",
       color: PW.color("--s2"),
     })),
     fmtV: v => PW.fmt(v) + " h",
@@ -441,9 +441,9 @@ const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "o
   // Si dos años de hueco son consecutivos (ej. 2018-2019), el texto va una sola vez, en el
   // primero, para que las etiquetas no se superpongan; la linea punteada igual marca cada año.
   const aniosHueco = new Set(D.anual.filter(a => a.hueco).map(a => a.anho)); const anot = [
-    { i: D.anual.findIndex(a => a.anho === 2025), texto: "Apagon nacional 25-feb" },
+    { i: D.anual.findIndex(a => a.anho === 2025), texto: "Apagón nacional 25-feb" },
     ...D.anual.map((a, i) => !a.hueco ? null :
-      { i, texto: aniosHueco.has(a.anho - 1) ? "" : "Hueco de fuente" }).filter(Boolean),
+      { i, texto: aniosHueco.has(a.anho - 1) ? "" : "Sin datos" }).filter(Boolean),
   ].filter(a => a.i >= 0); if (anho) {
     const iSel = D.anual.findIndex(a => String(a.anho) === anho); if (iSel >= 0) anot.push({ i: iSel, texto: "año elegido" }); }
   PW.columnas("g-anual", {
@@ -453,14 +453,14 @@ const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "o
     fmtY: v => PW.fmt(v / 1e6, 1) + "M",
     anotaciones: anot,
   }); const hEst = document.getElementById("h-estacional"); const nEst = document.getElementById("nota-estacional"); if (anho) {
-    const meses = (D.mensual || []).filter(m => m.ym.slice(0, 4) === anho); hEst.textContent = "Cliente-horas por mes — " + anho; nEst.textContent = "Serie nacional mensual de " + anho + ". Los meses sin dato de fuente quedan marcados en ámbar, no en cero."; PW.columnas("g-estacional", {
+    const meses = (D.mensual || []).filter(m => m.ym.slice(0, 4) === anho); hEst.textContent = "Cliente-horas por mes — " + anho; nEst.textContent = "Serie nacional mensual de " + anho + ". Los meses sin datos de la SEC se marcan en ámbar, no como cero."; PW.columnas("g-estacional", {
       labels: meses.map(m => MESES[+m.ym.slice(5, 7) - 1]),
       valores: meses.map(m => m.hueco ? null : m.cliente_horas),
       color: PW.color("--s2"),
       fmtV: v => PW.fmt(v) + " cliente-horas",
       fmtY: v => PW.fmt(v / 1e6, 1) + "M",
     }); } else {
-    hEst.textContent = "Estacionalidad (promedio mensual histórico)"; nEst.textContent = "Serie nacional. Los huecos de fuente (nov-2018 a jun-2019) están excluidos."; PW.columnas("g-estacional", {
+    hEst.textContent = "Estacionalidad (promedio mensual histórico)"; nEst.textContent = "Serie nacional. No se incluyen los meses sin datos de la SEC (nov-2018 a jun-2019)."; PW.columnas("g-estacional", {
       labels: D.estacionalidad.map(e => MESES[+e.mes - 1]),
       valores: D.estacionalidad.map(e => e.cliente_horas_prom),
       color: PW.color("--s2"),
@@ -476,7 +476,7 @@ if (DC) {
     { k: "region", titulo: "Región" },
     { k: "inicio", titulo: "Inicio" },
     { k: "duracion_h", titulo: "Duración (h)", num: true, fmt: v => PW.fmt(v) },
-    { k: "peak", titulo: "Peak clientes", num: true, fmt: v => `<b>${PW.fmt(v)}</b>` },
+    { k: "peak", titulo: "Máximo de clientes", num: true, fmt: v => `<b>${PW.fmt(v)}</b>` },
   ], DC.top_eventos || [], { orden: "peak", buscador: false }); PW.barras("g-dias", {
     items: (DC.peores_dias || []).map(x => ({
       nombre: x.fecha, valor: x.peak,
@@ -514,9 +514,9 @@ poblarComunas(); let tab = null; let mapaProb = null; function refrescar() {
   }); // KPIs: infraestructura expuesta en la seleccion para el mes elegido
   const expuestas = comunas.filter(c => c.prob[mes] >= UMBRAL); const est = expuestas.reduce((s, c) => s + c.est, 0); const carg = expuestas.reduce((s, c) => s + c.carg, 0); const con = expuestas.reduce((s, c) => s + c.con, 0); const ambito = comunaUnica ? comunaUnica.comuna : (rcut ? (D.regiones.find(r => r.rcut === rcut) || {}).region : "todo el país"); document.getElementById("pb-kpis").innerHTML = (comunaUnica ? [
     [PW.fmt(comunaUnica.prob[mes], 1) + "%", "probabilidad de corte en " + MESES[mes].toLowerCase(), comunaUnica.comuna],
-    [PW.fmt(comunaUnica.evprom[mes], 1), "cortes promedio ese mes", "eventos 500+ clientes"],
+    [PW.fmt(comunaUnica.evprom[mes], 1), "cortes promedio ese mes", "cortes de 500 clientes o más"],
     [PW.fmt(comunaUnica.carg), "cargadores en la comuna", comunaUnica.est + " estaciones"],
-    [PW.fmt(comunaUnica.con), "conectores en la comuna", comunaUnica.prob[mes] >= UMBRAL ? "EXPUESTOS este mes" : "riesgo moderado/bajo"],
+    [PW.fmt(comunaUnica.con), "conectores en la comuna", comunaUnica.prob[mes] >= UMBRAL ? "expuestos este mes" : "riesgo moderado/bajo"],
   ] : [
     [expuestas.length + " de " + comunas.length, "comunas con probabilidad alta (75%+)", MESES[mes] + ", " + ambito],
     [PW.fmt(est), "estaciones de carga expuestas", ""],
@@ -566,7 +566,7 @@ poblarComunas(); let tab = null; let mapaProb = null; function refrescar() {
     prob: c.prob[mes], evprom: c.evprom[mes],
     peor_mes: MES_ABR[c.prob.indexOf(Math.max(...c.prob))] + " (" + PW.fmt(Math.max(...c.prob), 0) + "%)",
     est: c.est, carg: c.carg, con: c.con,
-    expuesta: c.prob[mes] >= UMBRAL && c.con > 0 ? "Si" : "",
+    expuesta: c.prob[mes] >= UMBRAL && c.con > 0 ? "Sí" : "",
   })); const cols = [
     { k: "comuna", titulo: "Comuna" },
     { k: "region", titulo: "Región" },
@@ -576,7 +576,7 @@ poblarComunas(); let tab = null; let mapaProb = null; function refrescar() {
     { k: "est", titulo: "Estaciones", num: true, fmt: v => PW.fmt(v) },
     { k: "carg", titulo: "Cargadores", num: true, fmt: v => PW.fmt(v) },
     { k: "con", titulo: "Conectores", num: true, fmt: v => PW.fmt(v) },
-    { k: "expuesta", titulo: "Red expuesta", fmt: v => v ? `<span class="estado-mal">Si</span>` : "—" },
+    { k: "expuesta", titulo: "Red expuesta", fmt: v => v ? `<span class="estado-mal">Sí</span>` : "—" },
   ]; if (tab) tab.actualizar(filas, cols); else tab = PW.tabla("pb-t-detalle", cols, filas, { orden: "prob", max: 400 }); }
 selMes.addEventListener("input", refrescar); selR.addEventListener("input", () => { poblarComunas(); refrescar(); }); selC.addEventListener("input", refrescar); // geo_comunas.js (~4 MB) ya no se carga fijo: se trae bajo demanda (comun.js:cargarGeoComunas) y
 // recien entonces se pinta el choropleth inicial (los refrescos por filtro ya lo tienen cacheado).
@@ -588,20 +588,20 @@ PW.cargarGeoComunas().then(refrescar);
     if (!await PW.cargarDatos("c_resiliencia")) return;
     (function () {
 const D = PW_DATA.c_resiliencia; document.getElementById("rs-nota-metrica").textContent = D.nota || "";
-document.getElementById("rs-nota").textContent = "Ventana desde " + D.desde + ". Actualizado " + (D.generado || "").slice(0, 10) + ". " + D.nota; document.getElementById("rs-kpis").innerHTML = [
-  [PW.fmt(D.eventos_analizados), "cortes analizados", "peak 1.000+ clientes, en comunas con cargadores"],
-  [D.eventos_con_degradacion, "con degradación de la carga", "delta > 5 puntos"],
+document.getElementById("rs-nota").textContent = "Datos desde " + D.desde + ". Actualizado " + (D.generado || "").slice(0, 10) + "."; document.getElementById("rs-kpis").innerHTML = [
+  [PW.fmt(D.eventos_analizados), "cortes analizados", "de 1.000 clientes o más, en comunas con cargadores"],
+  [D.eventos_con_degradacion, "con empeoramiento de la carga", "sube más de 5 puntos"],
   [D.eventos_analizados ? Math.round(100 * D.eventos_con_degradacion / D.eventos_analizados) + "%" : "—",
-    "tasa de contagio corte-carga", "preliminar"],
+    "cortes con empeoramiento de la carga", "preliminar"],
 ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); PW.tabla("rs-t-casos", [
   { k: "comuna", titulo: "Comuna" },
   { k: "inicio", titulo: "Inicio corte" },
   { k: "fin", titulo: "Fin" },
-  { k: "peak_clientes", titulo: "Peak clientes", num: true, fmt: v => PW.fmt(v) },
-  { k: "fs_base", titulo: "no operativo base %", num: true, fmt: v => PW.fmt(v, 1) },
-  { k: "fs_durante", titulo: "no operativo durante %", num: true, fmt: v => PW.fmt(v, 1) },
-  { k: "delta", titulo: "Delta (pts)", num: true, fmt: v => `<span class="${v > 5 ? "estado-mal" : (v <= 0 ? "estado-ok" : "")}">${PW.fmt(v, 1)}</span>` },
-  { k: "obs", titulo: "Obs.", num: true },
+  { k: "peak_clientes", titulo: "Máximo de clientes", num: true, fmt: v => PW.fmt(v) },
+  { k: "fs_base", titulo: "sin operar, habitual %", num: true, fmt: v => PW.fmt(v, 1) },
+  { k: "fs_durante", titulo: "sin operar durante el corte %", num: true, fmt: v => PW.fmt(v, 1) },
+  { k: "delta", titulo: "Cambio (puntos)", num: true, fmt: v => `<span class="${v > 5 ? "estado-mal" : (v <= 0 ? "estado-ok" : "")}">${PW.fmt(v, 1)}</span>` },
+  { k: "obs", titulo: "Registros", num: true },
 ], D.casos, { orden: "delta" });
     })();
   }

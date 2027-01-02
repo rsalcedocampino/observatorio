@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="De dónde salen los datos del Observatorio, cómo se procesan y para qué se usa la inteligencia artificial, siempre con supervisión humana.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <link rel="stylesheet" href="assets/mapa-de-datos.css?v=261231i">
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -64,8 +64,8 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
       <li class="solo-det"><i class="k-pagina"></i>Página</li>
       <li><i class="k-tema"></i>Tema</li>
       <li><i class="k-elegido"></i>Línea rosada con flecha: recorrido de lo elegido y su sentido</li>
-      <li title="No indica que la fuente publicó algo nuevo."><i class="k-actual"></i>Línea punteada: lleva un dato recalculado hoy o ayer</li>
-      <li title="No indica que la fuente publicó algo nuevo."><i class="k-flujo"></i>Señal amarilla: archivo recalculado hoy o ayer, no dato nuevo de la fuente</li>
+      <li title="No indica que la fuente publicó algo nuevo."><i class="k-actual"></i>Línea punteada: lleva un dato actualizado hoy o ayer</li>
+      <li title="No indica que la fuente publicó algo nuevo."><i class="k-flujo"></i>Señal amarilla: actualizado hoy o ayer; no significa que la fuente publicó un dato nuevo</li>
     </ul>
   </section>
   <aside class="nn-panel" id="nn-panel" aria-live="polite"></aside>
@@ -115,7 +115,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <div id="nn-lista-c"></div>
 </section>
 <script>document.write('<script src="data/mapa_datos.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>PW.montarNav("como-se-hace.html");</script>
 <script src="assets/mapa-de-datos.js?v=261231j"></script>
 </body>

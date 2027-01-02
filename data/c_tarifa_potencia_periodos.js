@@ -1180,7 +1180,7 @@ window.PW_DATA.c_tarifa_potencia_periodos = {
         "15": 8954.25
       },
       "decreto_base": "4T/2026",
-      "nota_base": "Rótulo de la serie de la CNE: base 4T/2026. Los valores son oficiales por subestación (tabla 31 del PNCP de julio 2026) y coinciden con la base del decreto 16T/2026; el índice de julio de la CNE coincide con esa base 16T."
+      "nota_base": "La CNE rotula este mes con la base del decreto 4T/2026. Los valores son oficiales por subestación (tabla 31 del informe de precio de nudo de julio de 2026) y coinciden con la base del decreto 16T/2026; el índice de julio de la CNE también."
     },
     {
       "mes": "2026-08",
@@ -1197,7 +1197,7 @@ window.PW_DATA.c_tarifa_potencia_periodos = {
         "15": 8994.49
       },
       "decreto_base": "4T/2026",
-      "nota_base": "Base rotulada 4T por la serie de la CNE (el 16T rige desde el 1-oct). Valores = julio × índice del mes / índice de julio."
+      "nota_base": "La CNE rotula este mes con la base del decreto 4T/2026, aunque el 16T/2026 rige desde el 1 de octubre. Cada valor es el de julio ajustado con la variación del índice entre julio y este mes."
     },
     {
       "mes": "2026-09",
@@ -1214,7 +1214,7 @@ window.PW_DATA.c_tarifa_potencia_periodos = {
         "15": 9234.03
       },
       "decreto_base": "4T/2026",
-      "nota_base": "Base rotulada 4T por la serie de la CNE (el 16T rige desde el 1-oct). Valores = julio × índice del mes / índice de julio."
+      "nota_base": "La CNE rotula este mes con la base del decreto 4T/2026, aunque el 16T/2026 rige desde el 1 de octubre. Cada valor es el de julio ajustado con la variación del índice entre julio y este mes."
     },
     {
       "mes": "2026-10",
@@ -1231,7 +1231,7 @@ window.PW_DATA.c_tarifa_potencia_periodos = {
         "15": 9215.7
       },
       "decreto_base": "16T/2026",
-      "nota_base": "Base 16T/2026 (vigente desde el 1-oct). Valores = julio × índice del mes / índice de julio."
+      "nota_base": "Base del decreto 16T/2026, vigente desde el 1 de octubre. Cada valor es el de julio ajustado con la variación del índice entre julio y este mes."
     },
     {
       "mes": "2026-11",
@@ -1248,16 +1248,16 @@ window.PW_DATA.c_tarifa_potencia_periodos = {
         "15": 9443.87
       },
       "decreto_base": "16T/2026",
-      "nota_base": "Base 16T/2026 (vigente desde el 1-oct). Valores = julio × índice del mes / índice de julio."
+      "nota_base": "Base del decreto 16T/2026, vigente desde el 1 de octubre. Cada valor es el de julio ajustado con la variación del índice entre julio y este mes."
     }
   ],
-  "calculo_regional_metodo": "Cálculo propio del Observatorio, no publicación de la CNE. Por región y mes: promedio simple de sus subestaciones 220 kV del mapeo corregido. Ene-abr 2026: base 20T/2025 × (1 + variación del índice del nodo Nogales). May-jun 2026: base 4T/2026 × (1 + variación del índice). Jul 2026: valores oficiales por subestación de la tabla 31 del PNCP de julio 2026 (base 16T/2026). Ago-sep 2026: valor de julio × (índice del mes / índice de julio). Oct-nov 2026: base 16T/2026 — mismo método: valor de julio × (índice del mes / índice de julio), que es la base 16T con el índice de cada mes. El índice es pbi/fijación − 1 de la hoja «Indexacion» del Excel oficial de índices de la CNE. Supuesto: los factores de penalización de julio siguen vigentes en agosto-noviembre (no contrastado).",
+  "calculo_regional_metodo": "Cálculo propio del Observatorio, no es una publicación de la CNE. Cada valor es el promedio simple de las subestaciones de 220 kV de la región en ese mes. Enero a abril de 2026: precio del decreto 20T/2025 ajustado con la variación del índice de la CNE para el nodo Nogales. Mayo y junio: precio del decreto 4T/2026 con el mismo ajuste. Julio: valores oficiales por subestación (informe de precio de nudo de julio de 2026, tabla 31; base del decreto 16T/2026). Agosto a noviembre: valor de julio ajustado con la variación del índice entre julio y cada mes. El índice es el que publica la CNE en su archivo oficial de índices. Se supone que los factores de penalización de julio (ajuste por pérdidas de cada subestación) siguen vigentes de agosto a noviembre; esto no se ha podido comprobar.",
   "calculo_regional_control": {
     "mes": "2026-07",
-    "nota": "Oficial: los valores de julio 2026 por subestación (tabla 31 del PNCP) y la base 16T/2026 vigente desde el 1 de octubre. Estimado: agosto a noviembre, con el supuesto de que los factores de penalización de julio siguen vigentes; no está contrastado con publicación oficial por subestación posterior a julio. El error de agosto a noviembre no está medido."
+    "nota": "Julio de 2026 usa valores oficiales por subestación, iguales a la base vigente desde el 1 de octubre. Agosto a noviembre son estimaciones que suponen que los factores de penalización de julio siguen vigentes. Después de julio no hay publicación oficial por subestación para compararlas, así que no se conoce su error."
   },
   "aviso_desfase": "El decreto 4T/2026 indica vigencia desde el 1 de abril de 2026. La serie mensual de la Comisión Nacional de Energía aplica esa base desde mayo de 2026; el mes de abril aparece con la base del 20T/2025.",
   "aviso_etiqueta_noviembre": "En la hoja de indexación de la CNE, el mes de noviembre de 2026 aparece con la etiqueta 4T/2027; corresponde al Decreto 4T/2026, con la misma base de 8.600,95.",
   "aviso_base_julio_noviembre": "La serie mensual de la Comisión Nacional de Energía rotula julio a noviembre de 2026 con la base del Decreto 4T/2026, aunque su índice de julio coincide con la base del Decreto 16T/2026.",
-  "nota_subestaciones": "Punta Colorada, O'Higgins y Atacama aparecen como nudos oficiales en la tabla 31 del PNCP de julio de 2026. Su región viene del inventario de InfoTécnica del Coordinador y no está verificada: el PNCP no trae nemotécnico ni región."
+  "nota_subestaciones": "Punta Colorada, O'Higgins y Atacama figuran como puntos oficiales en el informe de precio de nudo de la CNE de julio de 2026 (tabla 31), que no indica su región. La región se tomó del inventario del Coordinador Eléctrico y no está verificada."
 };

@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Qué cubre y qué no el mercado asegurador chileno para un vehículo eléctrico, verificado contra los condicionados oficiales depositados en la CMF.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <style>
 .celda-cob { text-align: center; font-weight: 600; border-radius: 6px; padding: 3px 6px; display: inline-block; min-width: 54px; font-size: 12px; }
 .cob-si { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good-texto); }
@@ -45,7 +45,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <main>
   <h1>Seguros para vehículos eléctricos</h1>
   <p class="sub">Qué cubre (y qué no) el mercado asegurador chileno para un EV, verificado
-  contra los condicionados oficiales depositados en la CMF, con benchmark internacional.
+  contra los condicionados oficiales depositados en la CMF, con una comparación con otros países.
   Las primas son referenciales públicas, no cotizaciones.</p>
   <p class="nota" id="nota"></p>
 
@@ -55,7 +55,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <h2 style="margin-top:0">Matriz de coberturas EV por producto</h2>
     <p class="nota">Las 8 coberturas específicas de un vehículo eléctrico contra cada producto
     del mercado. S/I = el condicionado no lo menciona (que no es lo mismo que "no": la
-    ausencia es en sí el hallazgo). Pasa el mouse por el encabezado para ver la definición.</p>
+    falta de mención es en sí un resultado). Pasa el mouse por el encabezado para ver la definición.</p>
     <div class="filtros">
       <label>Aseguradora <select id="f-aseg"><option value="">Todas</option></select></label>
       <label>Tipo de cobertura <select id="f-tipo">
@@ -78,7 +78,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
       <h2 style="margin-top:0">Primas de referencia internacionales</h2>
       <div id="t-primas-int"></div>
       <p class="nota">Cada valor con su moneda y fecha de consulta original; no convertidos.
-      El recargo EV mundial es decreciente: el driver es la severidad de reparación, no la
+      El recargo EV mundial es decreciente: lo que lo explica es el costo de cada reparación, no la
       frecuencia.</p>
     </div>
   </div>
@@ -96,7 +96,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     tracción solo se cubre ante siniestro accidental, nunca por falla o degradación.</div>
     <div class="hallazgo"><b>Ningún seguro de hogar chileno nombra el wallbox</b> y ningún
     operador de electrolineras transparenta sus pólizas. Los mismos grupos (Mapfre, Zurich,
-    SURA, HDI) ya venden estas coberturas fuera de Chile: el gap es comercial, no técnico.</div>
+    SURA, HDI) ya venden estas coberturas fuera de Chile: la brecha es comercial, no técnica.</div>
     <div class="hallazgo">El canal real del seguro EV chileno es el <b>empaquetado en leasing y
     suscripción</b> (Tanner, Arval, Astara Move, Kia Seguros vía Marsh), no la venta directa.</div>
   </div>
@@ -111,7 +111,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </div>
 </main>
 <script>document.write('<script src="data/c_seguros.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("seguros.html"); const D = PW_DATA.c_seguros; // El texto decia 58 y la suma de los depositos que grafica la propia pagina da 68.
 {
@@ -124,8 +124,8 @@ document.getElementById("nota").textContent = "Actualizado " + (D.generado || ""
 const celdasEV = D.productos.length * Object.keys(D.coberturas_ev).length; const prodConEV = new Set(matEV.map(m => m.producto)).size; document.getElementById("kpis").innerHTML = [
   [D.aseguradoras.length, "aseguradoras analizadas", conEV + " con oferta EV específica"],
   [D.productos.length, "productos y planes", "condicionados POL/CAD citados"],
-  ["8", "coberturas EV canónicas", "del catálogo del proyecto"],
-  [cubiertas + " de " + celdasEV, "celdas EV con cobertura confirmada",
+  ["8", "coberturas EV comparadas", "propias de un vehículo eléctrico"],
+  [cubiertas + " de " + celdasEV, "cruces de producto y cobertura EV confirmados",
    "solo " + prodConEV + " de " + D.productos.length + (prodConEV === 1 ? " productos declara" : " productos declaran") + " cobertura EV"],
 ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); // selector de aseguradoras
 const selA = document.getElementById("f-aseg"); D.aseguradoras.forEach(a => {

@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="El retrato demográfico y habitacional de Chile según los Censos 2002, 2017 y 2024 del INE, por región y por cada una de las 346 comunas.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <style>
@@ -139,10 +139,10 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <section class="tab-content" id="electricidad">
 <h2>Electricidad en las viviendas</h2>
   <p class="sub">El <b>desglose de la fuente eléctrica del hogar</b> — red pública, <b>generador
-  propio</b>, panel solar, eólica, otra o sin electricidad — por comuna, directo del microdato del
+  propio</b>, panel solar, eólica, otra o sin electricidad — por comuna, a partir de los registros individuales del
   Censo 2024 (18,5 millones de registros). Complementa el mapa amplio del <a href="censo.html">Censo
   Nacional</a> separando la generación domiciliaria que el mapa general no distingue. La base real
-  para dimensionar la carga domiciliaria de vehículos eléctricos.</p>
+  para dimensionar la carga domiciliaria de EV.</p>
   <p class="nota" id="el-nota"></p>
 
   <div class="filtros">
@@ -158,13 +158,13 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <div class="filtros" style="margin:0 0 8px">
       <label>Fuente <select id="el-f-metrica">
         <option value="pct_solar">Placa solar</option>
-        <option value="pct_generador">Generador diesel/bencina</option>
+        <option value="pct_generador">Generador diésel o bencina</option>
         <option value="pct_sin">Sin electricidad</option>
         <option value="pct_red">Red pública</option>
       </select></label>
     </div>
-    <p class="nota">Quintiles: más oscuro = mayor proporción. En el extremo, comunas aisladas sin red
-    (General Lagos 68% solar, Río Verde 51%): allí la generación domiciliaria ES la red. Los filtros
+    <p class="nota">Más oscuro significa mayor proporción (cinco grupos de comunas). En el extremo, comunas aisladas sin red
+    (General Lagos 68% solar, Río Verde 51%): allí la generación en la propia vivienda reemplaza a la red. Los filtros
     de arriba acotan y hacen foco en el mapa.</p>
     <div id="el-mapa-solar"></div>
   </div>
@@ -195,7 +195,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     por omisión censal—, distinta de la censada.</p>
   <p class="nota" id="pr-nota"></p>
 
-  <div class="aviso-borrador" id="pr-aviso">Proyección ≠ censo. Esta sección muestra el nivel nacional. La proyección
+  <div class="aviso-borrador" id="pr-aviso">La proyección no es un censo. Esta sección muestra el nivel nacional. La proyección
     regional del INE, base Censo 2024, está en el filtro de año, opción «2025 (proyección)»; por comuna, esa opción
     es un reparto estimado y no una cifra oficial.</div>
 
@@ -225,7 +225,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 </main>
 
 <script>document.write('<script src="data/censo.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("censo.html"); const D = window.PW_DATA.censo; document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + "."; document.getElementById("fuente").textContent = D.nota; // ---------- indices + helpers ----------
 const comByCut = Object.fromEntries(D.comunas.map(c => [c.cut, c])); const cutByComuna = Object.fromEntries(D.comunas.map(c => [c.comuna, c.cut])); const regByName = Object.fromEntries(D.regiones.map(r => [r.region, r])); const VAR = D.variacion || {}; const serieCensada = (D.serie_nacional || []).filter(x => x.tipo === "censado"); const serieByAno = Object.fromEntries(serieCensada.map(x => [String(x.ano), x.poblacion])); const serieRowAno = Object.fromEntries(serieCensada.map(x => [String(x.ano), x])); // fila completa (var_pct, crec_anual)
@@ -315,8 +315,8 @@ function aplicar() {
       : ano === "2017"
       ? "Mostrando <b>" + PW.esc(terr) + "</b> · <b>Censo 2017</b>: población y variación 2017→2024 por " +
         "región/comuna. Los indicadores detallados (edad, escolaridad…) solo se midieron con este desglose en el Censo 2024."
-      : "Mostrando <b>Censo 2002</b>: solo el total nacional es homologable (los códigos comunales de 2002 " +
-        "no calzan con el CUT actual) — el mapa y el top comunal quedan sin dato para este año."; // KPIs POR AÑO: cada año muestra lo que ese censo tiene (nunca se inventa)
+      : "Mostrando <b>Censo 2002</b>: solo se puede comparar el total nacional (los códigos comunales de 2002 " +
+        "no coinciden con los actuales) — el mapa y el top comunal quedan sin dato para este año."; // KPIs POR AÑO: cada año muestra lo que ese censo tiene (nunca se inventa)
   const pob = poblacionTerritorio(ano, reg, com); const kpis = []; if (ano === "2024") {
     kpis.push([PW.fmt(pob), "habitantes", "Censo 2024 · " + terr]); if (row) {
       kpis.push([PW.fmt(row.edad_promedio, 1) + " años", "edad promedio", "Censo 2024"]); kpis.push([PW.fmt(row.escolaridad_prom_18mas, 1) + " años", "escolaridad (18+)", "Censo 2024"]); kpis.push([PW.fmt(row.pct_65_mas, 1) + "%", "65 años o más", "Censo 2024"]); kpis.push([PW.fmt(row.indice_envejecimiento, 0), "índice de envejecimiento", "Censo 2024"]); } else {
@@ -335,7 +335,7 @@ function aplicar() {
       kpis.push([PW.fmt(100 * pob / serieByAno["2017"], 1) + "%", "del país en 2017", "participación"]); const r17 = serieRowAno["2017"]; if (r17 && r17.var_pct != null)
       kpis.push([(r17.var_pct > 0 ? "+" : "") + PW.fmt(r17.var_pct, 1) + "%", "variación 2002 → 2017 (país)",
                  r17.crec_anual != null ? "crecimiento anual " + PW.fmt(r17.crec_anual, 1) + "%" : ""]); } else {  // 2002 — solo el dato de ESE censo (sin tarjetas de otros años, que confundían)
-    const r02 = serieRowAno["2002"] || {}; kpis.push([PW.fmt(serieByAno["2002"]), "habitantes (país)", "Censo 2002" + ((reg || com) ? " · sin dato comunal homologable" : "")]); if (r02.var_pct != null)
+    const r02 = serieRowAno["2002"] || {}; kpis.push([PW.fmt(serieByAno["2002"]), "habitantes (país)", "Censo 2002" + ((reg || com) ? " · sin dato comunal comparable" : "")]); if (r02.var_pct != null)
       kpis.push([(r02.var_pct > 0 ? "+" : "") + PW.fmt(r02.var_pct, 1) + "%", "variación 1992 → 2002 (país)",
                  r02.crec_anual != null ? "crecimiento anual " + PW.fmt(r02.crec_anual, 1) + "%" : ""]); }
   { const np = document.getElementById("nota-proy"); const tf = ano === "2025" ? [P25.fecha, (com && (P25.comunas || {})[cutByComuna[com]]) ? P25.nota_comunas : ""].filter(Boolean).join(" ") : ""; np.textContent = tf; np.hidden = !tf; } // a que fecha corresponde la cifra 2025 (viene del dato)
@@ -346,9 +346,9 @@ function aplicar() {
     PW.barras("g-edad", { items: edadItems(reg, com), fmtV: v => PW.fmt(v, 1) + "%" }); document.getElementById("nota-edad").textContent =
       "Distribución de la población por tramo de edad — " + (row ? terr : "país") + " (Censo 2024)."; } else {
     document.getElementById("g-edad").innerHTML =
-      '<p class="nota">El desglose de edad por tramo está homologado en el sitio solo para el <b>Censo 2024</b>. ' +
+      '<p class="nota">El desglose de edad por tramo está disponible solo para el <b>Censo 2024</b>. ' +
       'Elige "Censo 2024" en el filtro de Año para verlo.</p>'; document.getElementById("nota-edad").textContent =
-      "El Censo " + ano + " no está integrado con este desglose (dato homologado disponible: Censo 2024)."; }
+      "El Censo " + ano + " no tiene este desglose en el sitio (disponible: Censo 2024)."; }
 
   // Mapa: comuna => contexto de su region (no colapsa a 1 resultado) + resaltado rojo; region => zoom; nada => Chile
   const scopeReg = com ? (comByCut[cutByComuna[com]] || {}).region : reg; const foco = scopeReg ? D.comunas.filter(c => c.region === scopeReg).map(c => c.cut) : null; const resaltar = com ? cutByComuna[com] : null; pintarMapa(mk, anoDet, foco, resaltar); // Top-20 (region de contexto o todas) + tabla de comunas (detalle: filtra por comuna si hay)
@@ -456,7 +456,7 @@ const D = PW_DATA.c_censoelec; // Cobertura declarada: el Censo suprime la pregu
 const sinDato = D.comunas_sin_dato || []; document.getElementById("el-nota").textContent =
   "Actualizado " + (D.generado || "").slice(0, 10) + ". "
   + D.comunas.length + " de " + (D.n_comunas_padron || D.comunas.length) + " comunas con dato"
-  + (sinDato.length ? "; sin microdato utilizable: " + sinDato.map(c => c.comuna).join(", ") : "")
+  + (sinDato.length ? "; sin dato disponible: " + sinDato.map(c => c.comuna).join(", ") : "")
   + "."; // Filtros region/comuna. Censo 2024 es FOTO UNICA -> no hay filtro de año.
 const selR = document.getElementById("el-f-region"); const selC = document.getElementById("el-f-comuna"); [...new Set(D.comunas.map(c => c.region))].sort().forEach(r => {
   const o = document.createElement("option"); o.value = r; o.textContent = r; selR.appendChild(o); }); function poblarComunas() {
@@ -488,7 +488,7 @@ const cols = [
   { k: "comuna", titulo: "Comuna" },
   { k: "region", titulo: "Región" },
   { k: "viviendas", titulo: "Viviendas", num: true, fmt: v => PW.fmt(v) },
-  { k: "pct_red", titulo: "% red publica", num: true, fmt: v => PW.fmt(v, 1) + "%" },
+  { k: "pct_red", titulo: "% red pública", num: true, fmt: v => PW.fmt(v, 1) + "%" },
   { k: "pct_solar", titulo: "% placa solar", num: true, fmt: v => v >= 5 ? `<b>${PW.fmt(v, 1)}%</b>` : PW.fmt(v, 1) + "%" },
   { k: "pct_generador", titulo: "% generador", num: true, fmt: v => PW.fmt(v, 1) + "%" },
   { k: "pct_eolica", titulo: "% eólica", num: true, fmt: v => v == null ? "—" : (v >= 2 ? `<b>${PW.fmt(v, 1)}%</b>` : PW.fmt(v, 1) + "%") },
@@ -521,7 +521,7 @@ if (F) {
     [fmt(F.pob_2026), "población proyectada 2026", ""],
     [fmt(F.peak_pob), "máximo poblacional", "año " + F.peak_anio],
     [fmt(F.pob_2070), "población hacia 2070", "inicia descenso en 2036"],
-    [PW.fmt(F.tgf_2026, 2) + " h/mujer", "fecundidad 2026 (TGF)", PW.fmt(F.tgf_2024, 2) + " en 2024"],
+    [PW.fmt(F.tgf_2026, 2) + " hijos por mujer", "fecundidad 2026 (TGF)", PW.fmt(F.tgf_2024, 2) + " en 2024"],
     [F.omision + " %", "omisión censal 2024", ""],
   ].map(d => `<div class="kpi"><div class="v">${d[0]}</div><div class="l">${d[1]}</div><div class="d">${d[2]}</div></div>`).join(""); } else {
   document.getElementById("pr-aviso").innerHTML =
@@ -559,7 +559,7 @@ const S = D.serie_nacional || []; if (S.length) {
      </div>`; })(); // ---- Hitos de la proyección ----
 (function () {
   const PR = D.proyeccion || []; if (!PR.length) { document.getElementById("pr-tabla").innerHTML =
-    `<p class="pr-nota">Agregar el bloque <code>proyeccion</code> a data/censo.js (ESPEC parte A).</p>`; return; }
+    `<p class="pr-nota">Los datos de la proyección no están disponibles en este momento.</p>`; return; }
   const tipoTxt = t => t === "proyectado_interpolado" ? "interpolado" : "proyectado"; const filas = PR.map(r => `<tr><td>${r.ano}</td><td class="num">${fmt(r.poblacion)}</td>
     <td><span class="pill">${tipoTxt(r.tipo)}</span></td>
     <td style="color:var(--ink-3);font-size:12px">${r.nota || ""}</td></tr>`).join(""); document.getElementById("pr-tabla").innerHTML =

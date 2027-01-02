@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Cuánta energía consume hoy el parque de vehículos eléctricos y cuándo su crecimiento se hará sentir en el sistema eléctrico nacional.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <script>var _pwv=Math.floor(Date.now()/6e5)</script>
 <script>document.write('<link rel="preload" as="script" href="data/c_demanda.js?v='+_pwv+'">')</script>
 <script>try{var t=localStorage.getItem('pw-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -57,13 +57,13 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
     <div class="tarjeta">
       <h2 style="margin-top:0">Escenarios de crecimiento del parque</h2>
       <div id="t-esc"></div>
-      <p class="nota">Con el parque multiplicado por N, qué fracción del SEN actual representa
+      <p class="nota">Si el parque creciera varias veces, qué parte de la generación actual del SEN usaría
       la carga EV. La estrategia 2035 implica parques 10-30 veces el actual.</p>
     </div>
   </div>
 </main>
 <script>document.write('<script src="data/c_demanda.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("demanda-ev.html"); const D = PW_DATA.c_demanda; document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + ". " + D.nota; // Los campos parten con los supuestos del dato (rendimiento = mediana del catalogo), no con un valor fijo: antes el KPI mostraba 94,0 GWh y el modulo 97,7.
 const SUP = D.supuestos || {}; if (SUP.km_anuales) document.getElementById("f-km").value = SUP.km_anuales; if (SUP.rendimiento_km_kwh) document.getElementById("f-rend").value = SUP.rendimiento_km_kwh; function refrescar() {
@@ -84,7 +84,7 @@ const SUP = D.supuestos || {}; if (SUP.km_anuales) document.getElementById("f-km
     gwh: Math.round(gwh * f),
     pct: Math.round(1000 * gwh * f / D.kpis.gwh_sen_anual) / 10,
   })); document.getElementById("t-esc").innerHTML =
-    `<div class="scroll-x"><table class="pw"><thead><tr><th>Escenario</th><th class="num">Vehiculos</th><th class="num">GWh/año</th><th class="num">% del SEN</th></tr></thead><tbody>` +
+    `<div class="scroll-x"><table class="pw"><thead><tr><th>Escenario</th><th class="num">Vehículos</th><th class="num">GWh/año</th><th class="num">% del SEN</th></tr></thead><tbody>` +
     filas.map(f => `<tr><td>${f.escenario}</td><td class="num">${PW.fmt(f.vehiculos)}</td><td class="num">${PW.fmt(f.gwh)}</td><td class="num">${PW.fmt(f.pct, 1)}%</td></tr>`).join("") +
     `</tbody></table></div>`; }
 ["f-km", "f-rend"].forEach(id => document.getElementById(id).addEventListener("input", refrescar)); refrescar(); </script>

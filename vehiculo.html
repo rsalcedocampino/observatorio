@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Busca un modelo electrificado en Chile: su ficha 360 (importación, ventas, batería, autonomía y conectores) y el padrón con certificación CIT, ficha de rescate y seguro EV.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <style>
   #t-modelos tbody tr { cursor: pointer; }
   /* el foco tiene que verse: una fila enfocable sin indicador deja el teclado a ciegas */
@@ -96,7 +96,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   </section>
 </main>
 <script>document.write('<script src="data/vehiculo.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("vehiculo.html"); const D = PW_DATA.vehiculo; document.getElementById("nota").textContent = "Actualizado " + (D.generado || "").slice(0, 10) + ". " + D.nota; const selT = document.getElementById("f-tipo"); [...new Set(D.modelos.map(m => m.tipo).filter(Boolean))].sort().forEach(t => {
   const o = document.createElement("option"); o.value = t; o.textContent = t; selT.appendChild(o); }); function norm(s) {
@@ -104,14 +104,14 @@ PW.montarNav("vehiculo.html"); const D = PW_DATA.vehiculo; document.getElementBy
 
 function mostrarDetalle(m) {
   const marcaN = norm(m.marca); const info = D.marcas[marcaN] || {}; const totV = Object.values(info.ventas_anual || {}).reduce((s, v) => s + (v || 0), 0); const totI = Object.values(info.import_anual || {}).reduce((s, v) => s + (v || 0), 0); const marcaHTML = (totV || totI)
-    ? `<p class="nota" style="margin-top:12px"><b>Marca ${m.marca}:</b> ${PW.fmt(totV)} vendidos y ${PW.fmt(totI)} importados (acumulado electrificado). La <b>rotación mensual</b> por marca —importación vs venta, stock y rezago— está en <a href="rotacion.html">Rotación de inventario</a>.</p>`
-    : `<p class="nota" style="margin-top:12px">La <b>rotación por marca</b> (importación vs venta, stock, rezago) está en <a href="rotacion.html">Rotación de inventario</a>.</p>`; const det = document.getElementById("detalle"); det.innerHTML = `
+    ? `<p class="nota" style="margin-top:12px"><b>Marca ${m.marca}:</b> ${PW.fmt(totV)} vendidos y ${PW.fmt(totI)} importados (acumulado electrificado). La <b>rotación mensual</b> por marca —importación frente a venta, stock y rezago— está en <a href="rotacion.html">Rotación de inventario</a>.</p>`
+    : `<p class="nota" style="margin-top:12px">La <b>rotación por marca</b> (importación frente a venta, stock, rezago) está en <a href="rotacion.html">Rotación de inventario</a>.</p>`; const det = document.getElementById("detalle"); det.innerHTML = `
   <div class="tarjeta">
     <h2 style="margin-top:0">${m.marca} ${m.modelo}</h2>
     <div class="kpis">
-      <div class="kpi"><div class="v">${m.bateria_kwh != null ? PW.fmt(m.bateria_kwh, 1) + " kWh" : "—"}</div><div class="l">bateria</div></div>
-      <div class="kpi"><div class="v">${m.autonomia_km != null ? PW.fmt(m.autonomia_km) + " km" : "—"}</div><div class="l">autonomia ref.</div></div>
-      <div class="kpi"><div class="v">${m.dc_kw != null ? PW.fmt(m.dc_kw) + " kW" : "—"}</div><div class="l">carga DC max.</div><div class="d">${m.conector_dc || ""}</div></div>
+      <div class="kpi"><div class="v">${m.bateria_kwh != null ? PW.fmt(m.bateria_kwh, 1) + " kWh" : "—"}</div><div class="l">batería</div></div>
+      <div class="kpi"><div class="v">${m.autonomia_km != null ? PW.fmt(m.autonomia_km) + " km" : "—"}</div><div class="l">autonomía de referencia</div></div>
+      <div class="kpi"><div class="v">${m.dc_kw != null ? PW.fmt(m.dc_kw) + " kW" : "—"}</div><div class="l">carga DC máx.</div><div class="d">${m.conector_dc || ""}</div></div>
       <div class="kpi"><div class="v">${m.ac_kw != null ? PW.fmt(m.ac_kw, 1) + " kW" : "—"}</div><div class="l">carga AC</div><div class="d">${m.conector_ac || ""}</div></div>
       <div class="kpi"><div class="v">${m.precio_min != null ? PW.clp(m.precio_min) : "—"}</div><div class="l">${m.precio_bono ? m.precio_nota : "precio lista desde"}${!m.precio_bono && m.precio_nota ? " · " + m.precio_nota : ""}${m.precio_sf ? " · referencial, sin fuente verificada" : ""}${m.precio_iva ? " · IVA calculado sobre el precio neto publicado" : ""}${m.precio_mes ? " · lista de la marca, " + m.precio_mes : ""}${m.precio_fecha ? " · leído el " + m.precio_fecha.split("-").reverse().join("-") : ""}</div></div>
       <div class="kpi"><div class="v">${m.imp_unidades != null ? PW.fmt(m.imp_unidades) : "—"}</div><div class="l">unidades importadas</div><div class="d">${m.imp_unidades != null ? "de todas las versiones del modelo, según Aduana" : "sin registro por modelo"}</div></div>

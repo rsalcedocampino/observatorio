@@ -27,7 +27,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <meta name="description" content="Las centrales del Sistema Eléctrico Nacional (Coordinador y ACERA): tecnología, potencia, fase de operación, pruebas, construcción o desarrollo, y propietario.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/estilo.css?v=261231d">
+<link rel="stylesheet" href="assets/estilo.css?v=270101a">
 <style>
   .badge-fase { font-size: 11px; padding: 1px 7px; border-radius: 6px; font-weight: 600; white-space: nowrap; }
 </style>
@@ -52,8 +52,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <div class="tarjeta">
     <h2 style="margin-top:0">Capacidad instalada en operación</h2>
     <p class="nota">Potencia instalada del SEN (centrales en operación), por tecnología y por región.
-    Fuente: catastro de centrales en operación del Coordinador + ACERA (la misma base que la tabla de abajo). El 30 de diciembre de 2026 se corrigió la potencia de 51 baterías
-    que figuraban con 0 MW: el alza es una corrección del dato, no capacidad nueva.</p>
+    Fuente: catastro de centrales en operación del Coordinador + ACERA (la misma base que la tabla de abajo). Desde el 30 de diciembre de 2026, 51 baterías que antes figuraban con 0 MW muestran su potencia: el alza corrige el dato y no es capacidad nueva.</p>
     <div class="fila2">
       <div><h3 style="margin:2px 0 8px;font-size:13.5px">Por tecnología</h3><div id="g-cap-tec"></div></div>
       <div><h3 style="margin:2px 0 8px;font-size:13.5px">Por región (incluye almacenamiento)</h3><div id="g-cap-reg"></div></div>
@@ -64,7 +63,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
   <div class="tarjeta">
     <h2 style="margin-top:0">Generación por tecnología en el tiempo</h2>
     <p class="nota">Generación eléctrica bruta anual por tecnología (GWh), 1996–2024: la transición
-    del sistema (caída del carbón y el diésel, auge de solar y eólica). Fuente: CNE, homologada.</p>
+    del sistema (caída del carbón y el diésel, auge de solar y eólica). Fuente: CNE; nombres de tecnología unificados por el Observatorio.</p>
     <div id="g-genmix"></div>
     <p class="nota" id="nota-genmix"></p>
   </div>
@@ -110,7 +109,7 @@ try { if (localStorage.getItem('pw_consent') === 'si') window.pwCargarMedicion()
 <script>document.write('<script src="data/c_genmix.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/c_co2.js?v='+_pwv+'"><\/script>')</script>
 <script>document.write('<script src="data/c_gd.js?v='+_pwv+'"><\/script>')</script>
-<script src="assets/comun.js?v=261231d"></script>
+<script src="assets/comun.js?v=270101a"></script>
 <script>
 PW.montarNav("generacion.html"); const D = PW_DATA.generacion; const GEN = D.centrales, T = D.totales; function norm(s) { return (s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toUpperCase(); }
 function g(id) { return document.getElementById(id); }
